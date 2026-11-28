@@ -99,6 +99,16 @@ Deno.serve(async(req:Request)=>{
   ]);
   if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
   if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this media"},409);
+  const iconReferenceChecks=await Promise.all([
+   admin.from("services").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("products").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("workshops").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("technicians").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("contacts").select("id").eq("icon_media_id",mediaId).limit(1)
+  ]);
+  const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
+  if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
+  if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting this media."},409);
   const {error:deleteError}=await userClient.from("media").delete().eq("id",mediaId);
   if(deleteError)return reply(req,{error:deleteError.message},400);
   const {error:storageError}=await admin.storage.from("media").remove([media.file_path]);
