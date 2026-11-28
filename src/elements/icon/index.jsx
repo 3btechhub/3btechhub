@@ -84,6 +84,13 @@ const available=new Set([
   "field-json",
   "field-action",
   "field-skill",
+  "media-list-viewer",
+  "settings-list-viewer",
+  "relation-list-viewer",
+  "role-list-viewer",
+  "user-list-viewer",
+  "customization-list-viewer",
+  "permission-list-viewer",
   "list-service","list-product","list-workshop","list-technician","list-contact"
 ]);
 export function Icon({name,size=18,className=""}){
