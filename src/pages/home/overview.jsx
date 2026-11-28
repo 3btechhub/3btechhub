@@ -9,10 +9,9 @@ import {useLanguage} from "../../services/language.js";
 const sections=[
  {type:"service",title:"Services",intro:"Buy and sell, setup and installation, repair and maintenance."},
  {type:"product",title:"Products",intro:"Explore devices, accessories and replacement parts."},
- {type:"workshop",title:"Workshops",intro:"Find a local servicing center, its location and available support."},
+ {type:"workshop",title:"Workshop",intro:"Find a local servicing center, its location and available support."},
  {type:"technician",title:"Technicians",intro:"Meet technicians and review their listed skills."},
- {type:"contact",title:"Contact",intro:"Call a servicing center or open its saved map location."},
- {type:"media",title:"Media",intro:"Browse available images and shared media."}
+ {type:"contact",title:"Contacts",intro:"Call a servicing center or open its saved map location."}
 ];
 function itemSummary(item,type){
  if(type==="workshop")return item.location||item.description||"Servicing center";
@@ -36,7 +35,7 @@ function ContactTile({group}){
  const map=group.items.find(item=>item.type==="Map");
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
-  <span className="content-tile-type">{t("Contact")}</span>
+  <span className="content-tile-type">{t("Contacts")}</span>
   <strong>{group.name}</strong>
   <div className="contact-shortcuts">
    {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")} {phone.value}</a>}
@@ -69,10 +68,10 @@ export function HomeOverview(){
  },[rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
-  <section className="home-hero">
+  <section className="home-hero" aria-labelledby="home-intro-title">
    <div className="home-hero-copy">
-    <span className="eyebrow">THREE BROTHERS TECH HUB</span>
-    <h1>{t("Technology services, products and support.")}</h1>
+    <span className="eyebrow">{t("Intro")}</span>
+    <h1 id="home-intro-title">{t("Technology services, products and support.")}</h1>
     <p>{t("Find repair and installation services, browse products and parts, explore workshops and technicians, and contact a service center.")}</p>
     <div className="action-row">
      <Link className="button button-primary button-medium" to="/home/list">{t("Explore all content")}</Link>
