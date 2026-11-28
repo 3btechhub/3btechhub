@@ -10,7 +10,7 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
- {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Media","/dashboard/content/media","content.media"]]},
+ {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Photos","/dashboard/content/photos","content.media"],["Videos","/dashboard/content/videos","content.media"],["Icons","/dashboard/content/icons","content.media"]]},
  {title:"Administration",links:[["User","/dashboard/administration/user","users"],["Role","/dashboard/administration/role","roles"],["Permission","/dashboard/administration/permission","permissions"]]}
 ];
 export function Navigation(){
