@@ -1,12 +1,11 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Link} from "react-router-dom";
-import {fetchVisibleContent,entityTypes} from "../../services/records.js";
+import {fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
-
 const sections=[
  {type:"service",title:"Services"},
  {type:"product",title:"Products"},
@@ -14,37 +13,39 @@ const sections=[
  {type:"technician",title:"Technicians"},
  {type:"contact",title:"Contacts"}
 ];
+
 function itemSummary(item,type){
  if(type==="workshop")return item.location||"";
  if(type==="technician")return item.skill||"";
  return "";
 }
+
 function RecordTile({item,type}){
  const{t}=useLanguage();
- return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id}>
-  <span className="content-tile-type">{t(entityTypes.find(x=>x.type===type)?.label||type)}</span>
+ return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
+  <span className="content-tile-type">{t(type==="service"?"Services":type==="product"?"Products":type==="workshop"?"Workshop":"Technicians")}</span>
   <strong>{item.name}</strong>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
-  <span className="content-tile-open">{t("View details")} →</span>
  </Link>;
 }
+
 function ContactTile({group}){
  const{t}=useLanguage();
  const phone=group.items.find(item=>item.type==="Phone Number");
- const whatsapp=group.items.find(item=>item.type==="WhatsApp");
  const map=group.items.find(item=>item.type==="Map");
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
   <span className="content-tile-type">{t("Contacts")}</span>
-  <strong>{group.name}</strong>
+  <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
+   <strong>{group.name}</strong>
+  </Link>
   <div className="contact-shortcuts">
    {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")} {phone.value}</a>}
-   {whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>}
    {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}
   </div>
-  {primary&&<Link className="contact-detail-link" to={"/home/detail?type=contact&id="+primary.id}>{t("Contact details")} →</Link>}
  </article>;
 }
+
 export function HomeOverview(){
  const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const region=useRegion(),{t}=useLanguage();
@@ -79,21 +80,16 @@ export function HomeOverview(){
   {sections.map(section=>{
    const items=rows.filter(row=>row.entity_type===section.type);
    const contactSection=section.type==="contact";
-   const hasItems=contactSection?contactGroups.length>0:items.length>0;
-   const count=contactSection?contactGroups.length:items.length;
-   const visible=contactSection
-    ?contactGroups.slice(0,HOME_SECTION_PREVIEW_LIMIT)
-    :items.slice(0,HOME_SECTION_PREVIEW_LIMIT);
+   const source=contactSection?contactGroups:items;
+   const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
-     <div><span className="eyebrow">{t(section.title)}</span></div>
-     <Link to={"/home/list?type="+section.type}>{t("View all")} ({count})</Link>
+     <h2><Link className="home-section-title-link" to={"/home/list?type="+section.type}>{t(section.title)}</Link></h2>
     </div>
-    {hasItems?<div className="content-grid">
+    {source.length?<div className="content-grid">
      {contactSection
       ?visible.map(group=><ContactTile key={group.name} group={group}/>)
       :visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
-     {count>visible.length&&<Link className="content-tile content-tile-more" to={"/home/list?type="+section.type}><strong>{t("View all")} {t(section.title).toLowerCase()}</strong><span>{count} {t("results")}</span></Link>}
     </div>:<p className="muted">{t("No records yet.")}</p>}
    </section>;
   })}

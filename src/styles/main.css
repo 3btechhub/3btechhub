@@ -117,3 +117,19 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 /* Compact controls for region, language and theme in primary navigation */
 .navigation-setting-field{display:grid;gap:5px;padding:7px 12px;color:var(--text);font-size:var(--font-size-small,14px)}
 .navigation-setting-field select{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font:inherit}
+
+/* Home Overview — interactive headings and records, without View All/Details controls */
+.home-section-heading{display:flex;justify-content:center;align-items:center;text-align:center}
+.home-section-heading h2{font-size:clamp(24px,4vw,30px);font-weight:750;line-height:1.2}
+.home-section-title-link{display:inline-block;padding:4px 8px;color:var(--text);text-decoration:none}
+.home-section-title-link:hover{color:var(--primary)}
+.home-section-title-link:focus-visible,.contact-record-link:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:4px}
+.contact-record-link{display:inline-flex;align-items:center;min-height:40px;color:var(--text)}
+.contact-record-link:hover{color:var(--primary)}
+.contact-tile .contact-shortcuts{margin-top:auto}
+.home-hero-premium{border-color:#343A44;background:linear-gradient(145deg,#17191D 0%,#242932 100%);color:#FFFFFF;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.home-hero-premium .home-hero-brand-mark{color:#FFFFFF}
+.home-hero-premium .home-hero-brand-name{color:#FFFFFF}
+.home-hero-premium .home-hero-copy p{color:#C5CBD4}
+.home-hero-premium .home-hero-rule{background:#A7B2C3}
+@media(max-width:640px){.home-section-heading{align-items:center;flex-direction:row}}
