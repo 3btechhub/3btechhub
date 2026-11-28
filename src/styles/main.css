@@ -83,3 +83,9 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .contact-line>div{display:grid;gap:3px;min-width:0}
 .contact-line span{font-size:13px;color:var(--text-muted);overflow-wrap:anywhere}
 @media(max-width:640px){.home-hero{grid-template-columns:1fr}.home-hero-mark{width:100px;height:100px;border-radius:22px}.home-hero-mark span{font-size:40px}.directory-controls{grid-template-columns:1fr}.contact-line{align-items:flex-start;flex-direction:column}.home-section-heading{align-items:flex-start;flex-direction:column}}
+
+/* Home overview contact shortcuts */
+.contact-tile{align-items:flex-start}
+.contact-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.contact-detail-link{font-size:13px;font-weight:600;margin-top:auto}
+.content-tile-open{font-size:13px;font-weight:600;color:var(--primary);margin-top:auto}
