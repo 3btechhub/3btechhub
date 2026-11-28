@@ -31,7 +31,8 @@ export function HomeDetail(){
  },[type,id,region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  const record=context?.record,related=context?.related||[];
- const contacts=related.filter(x=>x.entity_type==="contact").map(x=>x.item);\n const contactItems=record?.entity_type==="contact"?[record]:contacts;
+ const contacts=related.filter(x=>x.entity_type==="contact").map(x=>x.item);
+ const contactItems=record?.entity_type==="contact"?[record]:contacts;
  const relatedContent=related.filter(x=>x.entity_type!=="contact"&&x.item);
  return <main className="page-shell home-page">
   <div className="page-intro"><Link to="/home/list">← {t("Back to directory")}</Link><span className="eyebrow">{t(record?.entity_label||"DETAIL")}</span></div>
