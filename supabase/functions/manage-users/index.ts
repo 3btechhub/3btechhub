@@ -16,7 +16,13 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await caller.from("profiles").select("id,email,status,role:roles(name)").eq("id",authData.user.id).single();
  if(profileError||!profile||profile.status!=="active")return reply(req,{error:"Active profile required"},403);
  const callerRole=(profile.role as {name?:string}|null)?.name||"Visitor";
- const hasPermission=async(name:string,permissionAction:string)=>{const {data,error}=await caller.rpc("check_permission",{p_name:name,p_action:permissionAction});return !error&&data===true;};
+ const hasPermission=async(name:string,permissionAction:string)=>{
+  const {data:callerProfile,error:callerProfileError}=await caller.from("profiles").select("role_id").eq("id",authData.user.id).single();
+  if(callerProfileError||!callerProfile?.role_id)return false;
+  const {data:grants,error}=await caller.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",callerProfile.role_id);
+  if(error)return false;
+  return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===permissionAction);
+ };
  if(!(await hasPermission("dashboard","View")))return reply(req,{error:"Dashboard permission required"},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,{error:"Invalid JSON"},400);}
  const action=String(body.action||"");
