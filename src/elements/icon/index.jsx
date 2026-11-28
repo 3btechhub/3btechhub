@@ -29,6 +29,7 @@ const aliases={
   "Type":"field-type",
   "Value":"field-value",
   "Value (JSON)":"field-json",
+  "Value (JSON)":"field-json",
   "Action":"field-action",
   "Skill":"field-skill",
 };
