@@ -9,9 +9,9 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 function ContactAction({item}){
  const{t}=useLanguage();
- if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer">{t("Open map")}</a>;
- if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}>{t("Call")}</a>;
- if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>;
+ if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="map"/>{t("Open map")}</a>;
+ if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}><Icon name="call"/>{t("Call")}</a>;
+ if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="phone"/>{t("WhatsApp")}</a>;
  return null;
 }
 export function HomeDetail(){
