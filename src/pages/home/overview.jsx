@@ -24,7 +24,7 @@ function itemSummary(item,type){
 function RecordTile({item,type}){
  const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-title"><strong>{item.name}</strong><Icon name={`record-${type}`} size={21}/></span>
+  <span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<img className="content-item-icon" src={item.icon_url} alt=""/>}</span>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
 }
@@ -36,7 +36,7 @@ function ContactTile({group}){
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
-   <span className="content-tile-title"><strong>{group.name}</strong><Icon name="record-contact" size={21}/></span>
+   <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<img className="content-item-icon" src={primary.icon_url} alt=""/>}</span>
   </Link>
   <div className="contact-shortcuts">
    {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}
