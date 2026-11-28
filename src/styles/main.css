@@ -154,3 +154,11 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .record-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
 .record-row .ui-icon{color:var(--primary)}
 @media(max-width:640px){.content-tile-title{gap:8px}.card-title{gap:8px}}
+
+
+.directory-search,.directory-filter{position:relative;display:flex;align-items:center;gap:10px;min-width:0}
+.directory-search>.ui-icon,.directory-filter>.ui-icon{color:var(--primary);flex:0 0 auto}
+.directory-search .input,.directory-filter .input{min-width:0}
+.home-section-title-link{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.home-section-title-link .ui-icon{color:var(--primary)}
+.contact-record-link .content-tile-title{width:100%}
