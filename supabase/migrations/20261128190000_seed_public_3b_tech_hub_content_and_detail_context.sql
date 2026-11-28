@@ -124,12 +124,8 @@ select distinct q.entity_type,q.entity_id,rg.id from (
 ) q join public.regions rg on rg.slug=q.region_slug
 on conflict(entity_type,entity_id,region_id) do nothing;
 
-create or replace function public.get_visible_record_context(p_entity_type text,p_entity_id uuid,p_region_slug text default 'global')
-returns jsonb
-language plpgsql
-stable
-security definer
-set search_path=''
+create or replace function private.get_visible_record_context(p_entity_type text,p_entity_id uuid,p_region_slug text default 'global')
+returns jsonb language plpgsql stable security definer set search_path=''
 as $function$
 declare v_record jsonb; v_related jsonb;
 begin
@@ -155,7 +151,12 @@ begin
  return jsonb_build_object('record',v_record,'related',v_related);
 end
 $function$;
+revoke all on function private.get_visible_record_context(text,uuid,text) from public;
+grant usage on schema private to anon,authenticated;
+grant execute on function private.get_visible_record_context(text,uuid,text) to anon,authenticated;
+create or replace function public.get_visible_record_context(p_entity_type text,p_entity_id uuid,p_region_slug text default 'global')
+returns jsonb language sql stable security invoker set search_path=''
+as $function$ select private.get_visible_record_context(p_entity_type,p_entity_id,p_region_slug); $function$;
 revoke all on function public.get_visible_record_context(text,uuid,text) from public;
 grant execute on function public.get_visible_record_context(text,uuid,text) to anon,authenticated;
-
 commit;
