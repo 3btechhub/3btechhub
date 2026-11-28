@@ -38,7 +38,7 @@ function ContactTile({group}){
    <strong>{group.name}</strong>
   </Link>
   <div className="contact-shortcuts">
-   {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")} {phone.value}</a>}
+   {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}
    {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}
   </div>
  </article>;
