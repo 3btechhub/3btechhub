@@ -1,14 +1,25 @@
 import React from "react";
+
 const aliases={
- "Home":"home","Account":"account","Dashboard":"dashboard","Overview":"dashboard","service":"services","product":"products","technicians":"technician","contacts":"contact","Services":"services","Service":"services","Service Category Editor":"services","Service Category List Viewer":"services",
- "Products":"products","Product":"products","Workshop":"workshop","Workshops":"workshop","Technicians":"technician","Technician":"technician","Contacts":"contact","Contact":"contact",
- "General":"dashboard","Content":"products","Administration":"role","Customization":"customization","Preference":"preference","Settings":"settings","Audits":"audits","Relation":"relation","Media":"media","User":"user","Users":"user","Role":"role","Roles":"role","Permission":"permission","Permissions":"permission",
- "Login":"login","Email":"email","Password":"password","Name":"account","Slug":"edit","Description":"info","Category Name":"services","Category Slug":"edit","Category Description":"info","File Type":"media","File Picker":"upload","Url":"open","Visibility":"role","Source Type":"relation","Source Name":"relation","Target":"relation","Location":"location","Skills":"technician","Contact type":"contact","Reference":"file","All content":"filter","Back to Home":"home","Back to directory":"home","Search by name…":"search","Phone Number":"phone","WhatsApp":"phone","Map":"map","Related information":"relation","Contact information":"contact","Existed List":"list","User Editor":"user","Service Category Editor":"services","Service Category List Viewer":"list","Profile":"profile","Browse content":"products","Region":"region","Language":"language","Theme":"theme",
- "Save":"save","Create":"create","Cancel":"cancel","Delete":"delete","Edit":"edit","Logout":"logout","Search":"search","Call":"call","Open map":"map","Open":"open","Activate":"success","Deactivate":"warning"
+  "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt","Overview":"dash-overview",
+  "Services":"section-services","Service":"record-service","service":"record-service","Products":"section-products","Product":"record-product","product":"record-product",
+  "Workshop":"section-workshop","Workshops":"section-workshop","Technicians":"section-technicians","Technician":"record-technician","technicians":"record-technician",
+  "Contacts":"section-contacts","Contact":"record-contact","contacts":"record-contact",
+  "Region":"nav-region","Language":"nav-language","Theme":"nav-theme",
+  "General":"dash-overview","Content":"dash-product","Administration":"dash-role","Customization":"dash-customization","Preference":"dash-preference","Settings":"dash-settings","Audits":"dash-audits","Relation":"dash-relation","Media":"dash-media","User":"dash-user","Users":"dash-user","Role":"dash-role","Roles":"dash-role","Permission":"dash-permission","Permissions":"dash-permission",
+  "Login":"login","Email":"email","Password":"password","Name":"account","Slug":"edit","Description":"info","Category Name":"record-service","Category Slug":"edit","Category Description":"info","File Type":"media","File Picker":"upload","Url":"open","Visibility":"role","Source Type":"relation","Source Name":"relation","Target":"relation","Location":"location","Skills":"technician","Contact type":"contact","Reference":"file","All content":"filter","Back to Home":"nav-home","Back to directory":"home","Search by name…":"search","Phone Number":"phone","WhatsApp":"phone","Map":"map","Related information":"relation","Contact information":"contact","Existed List":"list","User Editor":"dash-user","Service Category Editor":"record-service","Service Category List Viewer":"list","Profile":"profile","Browse content":"products",
+  "Save":"save","Create":"create","Cancel":"cancel","Delete":"delete","Edit":"edit","Logout":"logout","Search":"search","Call":"call","Open map":"map","Open":"open","Activate":"success","Deactivate":"warning"
 };
+const available=new Set([
+  "home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile",
+  "section-services","section-products","section-workshop","section-technicians","section-contacts",
+  "record-service","record-product","record-workshop","record-technician","record-contact",
+  "nav-home","nav-account","nav-dashboard","nav-dashboard-alt","nav-region","nav-language","nav-theme","nav-open","nav-close","nav-services","nav-products","nav-technicians","nav-workshop",
+  "dash-overview","dash-customization","dash-preference","dash-settings","dash-audits","dash-relation","dash-service","dash-product","dash-workshop","dash-technician","dash-contact","dash-media","dash-user","dash-role","dash-permission"
+]);
 export function Icon({name,size=18,className=""}){
- const available=new Set(["home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile"]);
- const key=aliases[name]||(available.has(name)?name:"info");
- const src=(import.meta.env.BASE_URL||"/")+ "assets/icons/"+key+".svg";
+ const key=aliases[name]||(available.has(name)?name:null);
+ if(!key)return null;
+ const src=(import.meta.env.BASE_URL||"/")+"assets/icons/"+key+".svg";
  return <span aria-hidden="true" className={`ui-icon ${className}`} style={{width:size,height:size,maskImage:`url("${src}")`,WebkitMaskImage:`url("${src}")`}}/>;
 }
