@@ -36,7 +36,13 @@ Deno.serve(async(req:Request)=>{
  if(authError||!authData.user)return reply(req,{error:"Invalid session"},401);
  const {data:profile,error:profileError}=await userClient.from("profiles").select("status,role:roles(name)").eq("id",authData.user.id).single();
  if(profileError||profile?.status!=="active")return reply(req,{error:"Active profile required"},403);
- const hasPermission=async(name:string,action:string)=>{const {data,error}=await userClient.rpc("check_permission",{p_name:name,p_action:action});return !error&&data===true;};
+ const hasPermission=async(name:string,action:string)=>{
+  const {data:callerProfile,error:callerProfileError}=await userClient.from("profiles").select("role_id").eq("id",authData.user.id).single();
+  if(callerProfileError||!callerProfile?.role_id)return false;
+  const {data:grants,error}=await userClient.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",callerProfile.role_id);
+  if(error)return false;
+  return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===action);
+ };
 
  if((req.headers.get("content-type")||"").includes("multipart/form-data")){
   if(!(await hasPermission("content.media","Upload"))||!(await hasPermission("content.media","Create")))return reply(req,{error:"Media upload permission required"},403);
