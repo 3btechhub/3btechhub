@@ -6,6 +6,7 @@ import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 import {Icon} from "../../elements/icon/index.jsx";
+import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 function ContactAction({item}){
  const{t}=useLanguage();
@@ -40,7 +41,7 @@ export function HomeDetail(){
   <Card size="large" className="detail-card">
    {error?<p className="error-message" role="alert">{error}</p>:record&&<>
     <span className="eyebrow">{t(record.entity_label)}</span>
-    <h1 className="ui-heading"><span>{record.name}</span>{record.icon_url&&<img className="content-item-icon detail-item-icon" src={record.icon_url} alt=""/>}</h1>
+    <h1 className="ui-heading"><span>{record.name}</span>{record.icon_url&&<MediaIcon className="detail-item-icon" src={record.icon_url} size={40}/>}</h1>
     {record.description&&<p className="detail-description">{record.description}</p>}
     <div className="detail-facts">
      {record.location&&<div><span>{t("Location")}</span><strong>{record.location}</strong></div>}
@@ -53,7 +54,7 @@ export function HomeDetail(){
   </Card>
   {relatedContent.length>0&&<Card title={t("Related information")} iconName="related-info">
    <div className="content-grid">{relatedContent.map(({item,entity_type,entity_label})=><Link className="content-tile" key={entity_type+item.id} to={"/home/detail?type="+entity_type+"&id="+item.id}>
-    <span className="content-tile-type">{t(entity_label)}</span><span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<img className="content-item-icon" src={item.icon_url} alt=""/>}</span>
+    <span className="content-tile-type">{t(entity_label)}</span><span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<MediaIcon src={item.icon_url}/>}</span>
     <span className="content-tile-summary">{item.location||item.skill||item.description||item.slug||""}</span>
    </Link>)}</div>
   </Card>}
