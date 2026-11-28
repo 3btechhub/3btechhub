@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "validate:icons": "node scripts/validate-icons.mjs",
+    "build": "npm run validate:icons && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
