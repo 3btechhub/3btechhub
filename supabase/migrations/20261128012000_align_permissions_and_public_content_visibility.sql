@@ -32,7 +32,7 @@ where mapping.role_id = role_record.id
   and permission_record.action in ('Create', 'Update', 'Delete');
 
 create or replace function public.check_permission(p_name text, p_action text)
-returns boolean language sql stable security definer set search_path = ''
+returns boolean language sql stable security invoker set search_path = ''
 as $function$
   select private.has_permission(p_name, p_action);
 $function$;
@@ -89,7 +89,7 @@ $function$;
 
 create or replace function public.get_visible_content(p_region_slug text default 'global')
 returns table(entity_type text, item jsonb)
-language sql stable security definer set search_path = ''
+language sql stable security invoker set search_path = ''
 as $function$
   select 'service'::text, to_jsonb(entity_row) from public.services entity_row
    where private.can_view_public_content('service', entity_row.id, p_region_slug)
@@ -113,7 +113,7 @@ $function$;
 create or replace function public.get_visible_content_record(
   p_entity_type text, p_entity_id uuid, p_region_slug text default 'global'
 )
-returns jsonb language plpgsql stable security definer set search_path = ''
+returns jsonb language plpgsql stable security invoker set search_path = ''
 as $function$
 declare v_item jsonb;
 begin
