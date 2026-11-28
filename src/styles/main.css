@@ -133,3 +133,24 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .home-hero-premium .home-hero-copy p{color:#C5CBD4}
 .home-hero-premium .home-hero-rule{background:#A7B2C3}
 @media(max-width:640px){.home-section-heading{align-items:center;flex-direction:row}}
+
+
+/* Unified semantic SVG icon system */
+.ui-icon{display:inline-block;flex:0 0 auto;background-color:currentColor;mask-repeat:no-repeat;mask-position:center;mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain;vertical-align:middle}
+.card-title,.ui-heading,.field-label-icon,.content-tile-title,.floating-navigation-panel a,.dashboard-nav-group a,.navigation-setting-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{width:100%;font-size:var(--font-h2)}
+.ui-heading{width:100%}
+.field-label-icon{justify-content:space-between}
+.content-tile-title{width:100%;min-width:0}
+.content-tile-title strong{min-width:0;overflow-wrap:anywhere}
+.content-tile-title .ui-icon{color:var(--primary)}
+.floating-navigation-panel a,.dashboard-nav-group a{flex-direction:row-reverse;justify-content:space-between}
+.floating-navigation-panel a .ui-icon,.dashboard-nav-group a .ui-icon{color:var(--primary)}
+.floating-navigation-panel .ui-icon{flex-shrink:0}
+.floating-navigation-toggle{display:grid;place-items:center}
+.button .ui-icon{color:currentColor}
+.navigation-setting-label{width:100%;justify-content:space-between}
+.navigation-setting-label .ui-icon{color:var(--primary)}
+.record-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.record-row .ui-icon{color:var(--primary)}
+@media(max-width:640px){.content-tile-title{gap:8px}.card-title{gap:8px}}
