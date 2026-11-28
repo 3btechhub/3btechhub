@@ -162,7 +162,7 @@ export function PermissionPage() {
         ) : <p>No Permission definitions available.</p>}
       </Card>
 
-      <Card title="Existed List">
+      <Card title="Existed List" iconName="permission-list-viewer">
         {rows.length ? <div className="record-list">{rows.map(permission => (
           <button className={"record-row" + (selected?.id === permission.id ? " selected" : "")} type="button" key={permission.id} onClick={() => choose(permission)}>
             <strong>{permission.name}</strong><span>{actionLabels[permission.action] || permission.action}</span>
