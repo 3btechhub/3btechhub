@@ -16,6 +16,6 @@ export function LanguageProvider({children}){
  const direction=language==="ar"?"rtl":"ltr";
  useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=direction;document.documentElement.dataset.language=language;},[language,direction]);
  const value=useMemo(()=>({language,direction,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,setLanguage]);
- return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+ return React.createElement(LanguageContext.Provider,{value},children);
 }
 export const useLanguage=()=>useContext(LanguageContext);
