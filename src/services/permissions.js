@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { supabase } from "./database/client.js";
+import { supabase } from "../database/client.js";
 import { useAuth } from "./authentication.js";
 export function usePermissions() {
   const { user, profile, loading: authLoading } = useAuth();
