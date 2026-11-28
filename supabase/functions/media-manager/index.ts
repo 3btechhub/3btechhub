@@ -36,10 +36,10 @@ Deno.serve(async(req:Request)=>{
  if(authError||!authData.user)return reply(req,{error:"Invalid session"},401);
  const {data:profile,error:profileError}=await userClient.from("profiles").select("status,role:roles(name)").eq("id",authData.user.id).single();
  if(profileError||profile?.status!=="active")return reply(req,{error:"Active profile required"},403);
- const role=(profile.role as {name?:string}|null)?.name||"Visitor";
- if(!["Owner","Admin"].includes(role))return reply(req,{error:"Media management permission required"},403);
+ const hasPermission=async(name:string,action:string)=>{const {data,error}=await userClient.rpc("check_permission",{p_name:name,p_action:action});return !error&&data===true;};
 
  if((req.headers.get("content-type")||"").includes("multipart/form-data")){
+  if(!(await hasPermission("content.media","Upload"))||!(await hasPermission("content.media","Create")))return reply(req,{error:"Media upload permission required"},403);
   const form=await req.formData(),file=form.get("file");
   if(!(file instanceof File))return reply(req,{error:"File is required"},400);
   const kind=String(form.get("file_type")||""),name=String(form.get("name")||file.name).trim(),description=String(form.get("description")||"");
@@ -74,14 +74,16 @@ Deno.serve(async(req:Request)=>{
 
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,{error:"Expected multipart upload or JSON action"},400);}
  if(body.action==="sign"){
+  if(!(await hasPermission("content.media","View")))return reply(req,{error:"Media view permission required"},403);
   const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
-  const {data:media,error:mediaError}=await userClient.from("media").select("id,file_path").eq("id",mediaId).single();
-  if(mediaError||!media)return reply(req,{error:"Media is not visible to this Role/Region"},404);
+  const {data:media,error:mediaError}=await userClient.rpc("get_visible_content_record",{p_entity_type:"media",p_entity_id:mediaId,p_region_slug:req.headers.get("x-region-slug")||"global"});
+  if(mediaError||!media?.file_path)return reply(req,{error:"Media is not visible to this Role/Region"},404);
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(media.file_path,3600);
   if(signedError)return reply(req,{error:signedError.message},400);
   return reply(req,{signed_url:signed.signedUrl});
  }
  if(body.action==="delete"){
+  if(!(await hasPermission("content.media","Delete")))return reply(req,{error:"Media delete permission required"},403);
   const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
   const {data:media,error:mediaError}=await userClient.from("media").select("id,file_path").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
