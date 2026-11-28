@@ -9,7 +9,7 @@ import {useLanguage} from "../../services/language.js";
 function ContactAction({item}){
  const{t}=useLanguage();
  if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer">{t("Open map")}</a>;
- if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}>{t("Call")} {item.value}</a>;
+ if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}>{t("Call")}</a>;
  if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>;
  return null;
 }
@@ -57,7 +57,7 @@ export function HomeDetail(){
    </Link>)}</div>
   </Card>}
   {contacts.length>0&&<Card title={t("Contact information")}>
-   <div className="record-list">{contacts.map(item=><div className="contact-line" key={item.id}><div><strong>{t(item.type)}</strong><span>{item.value}</span></div><ContactAction item={item}/></div>)}</div>
+   <div className="record-list">{contacts.map(item=><div className="contact-line" key={item.id}><div><strong>{t(item.type)}</strong></div><ContactAction item={item}/></div>)}</div>
   </Card>}
   <div className="action-row"><Link className="button button-quiet button-medium" to="/home/list">{t("Back to directory")}</Link><Link className="button button-primary button-medium" to="/home/overview">{t("Home")}</Link></div>
  </main>;
