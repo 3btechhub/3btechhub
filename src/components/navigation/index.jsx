@@ -27,8 +27,10 @@ export function Navigation(){
    <NavLink to={user?"/account/profile":"/account/login"}><span>{t("Account")}</span><Icon name="nav-account"/></NavLink>
    <NavLink to="/services"><span>{t("Services")}</span><Icon name="nav-services"/></NavLink>
    <NavLink to="/products"><span>{t("Products")}</span><Icon name="nav-products"/></NavLink>
-   <NavLink to="/technicians"><span>{t("Technicians")}</span><Icon name="nav-technicians"/></NavLink>
    <NavLink to="/workshop"><span>{t("Workshop")}</span><Icon name="nav-workshop"/></NavLink>
+   <NavLink to="/technicians"><span>{t("Technicians")}</span><Icon name="nav-technicians"/></NavLink>
+   <NavLink to="/contacts"><span>{t("Contacts")}</span><Icon name="nav-contacts"/></NavLink>
+   <NavLink to="/gallery"><span>{t("Gallery")}</span><Icon name="nav-gallery"/></NavLink>
    {showDashboard&&<NavLink to="/dashboard/general/overview"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
    <label className="navigation-setting-field"><span className="navigation-setting-label"><span>{t("Region")}</span><Icon name="nav-region" size={16}/></span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
    <label className="navigation-setting-field"><span className="navigation-setting-label"><span>{t("Language")}</span><Icon name="nav-language" size={16}/></span><select aria-label={t("Select Language")} value={language} onChange={event=>setLanguage(event.target.value)}><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></label>
