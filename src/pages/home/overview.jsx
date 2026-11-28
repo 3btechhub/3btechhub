@@ -68,12 +68,12 @@ export function HomeOverview(){
  },[rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
-  <section className="home-hero" aria-labelledby="home-intro-title">
+  <section className="home-hero home-hero-premium" aria-labelledby="home-intro-title">
    <div className="home-hero-copy">
-    <h1 id="home-intro-title">3B TECH HUB</h1>
+    <h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1>
+    <span className="home-hero-rule" aria-hidden="true"/>
     <p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p>
    </div>
-   <div className="home-hero-mark" aria-hidden="true"><span>3B</span><small>TECH HUB</small></div>
   </section>
   {error&&<p className="error-message" role="alert">{error}</p>}
   {sections.map(section=>{
