@@ -162,3 +162,11 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .home-section-title-link{display:inline-flex;align-items:center;justify-content:center;gap:12px}
 .home-section-title-link .ui-icon{color:var(--primary)}
 .contact-record-link .content-tile-title{width:100%}
+
+/* Per-record unique Icon media references */
+.content-item-icon{display:inline-block;flex:0 0 auto;width:24px;height:24px;object-fit:contain;vertical-align:middle}
+.detail-item-icon{width:40px;height:40px}
+.icon-media-preview{width:48px;height:48px;object-fit:contain;padding:6px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface)}
+.record-row-main{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.record-row-main strong{overflow-wrap:anywhere}
+.icon-media-field{padding-top:2px}
