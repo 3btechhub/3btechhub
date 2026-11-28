@@ -13,7 +13,7 @@ const sections=[
  {type:"product",title:"Products"},
  {type:"workshop",title:"Workshop"},
  {type:"technician",title:"Technicians"},
- {type:"contact",title:"Contacts"}
+ {type:"contact",title:"Contacts"},\n {type:"gallery",title:"Gallery"}
 ];
 
 function itemSummary(item,type){
@@ -30,7 +30,7 @@ function RecordTile({item,type}){
  </Link>;
 }
 
-function ContactTile({group}){
+function GalleryTile({item}){\n const{t}=useLanguage();\n return <Link className="gallery-tile" to={"/gallery?media="+item.id} aria-label={t("Open")+" "+item.name}>\n  {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}\n  <strong>{item.name}</strong>\n </Link>;\n}\n\nfunction ContactTile({group}){
  const{t}=useLanguage();
  const phone=group.items.find(item=>item.type==="Phone Number");
  const map=group.items.find(item=>item.type==="Map");
@@ -89,7 +89,7 @@ export function HomeOverview(){
     {source.length?<div className="content-grid">
      {contactSection
       ?visible.map(group=><ContactTile key={group.name} group={group}/>)
-      :visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
+      :gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>)\n      :visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
     </div>:<p className="muted">{t("No records yet.")}</p>}
    </section>;
   })}
