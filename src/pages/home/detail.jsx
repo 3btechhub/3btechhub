@@ -51,13 +51,13 @@ export function HomeDetail(){
     {contactItems.length>0&&<div className="detail-actions">{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
    </>}
   </Card>
-  {relatedContent.length>0&&<Card title={t("Related information")}>
+  {relatedContent.length>0&&<Card title={t("Related information")} iconName="related-info">
    <div className="content-grid">{relatedContent.map(({item,entity_type,entity_label})=><Link className="content-tile" key={entity_type+item.id} to={"/home/detail?type="+entity_type+"&id="+item.id}>
     <span className="content-tile-type">{t(entity_label)}</span><span className="content-tile-title"><strong>{item.name}</strong><Icon name={`related-${entity_type}`} size={21}/></span>
     <span className="content-tile-summary">{item.location||item.skill||item.description||item.slug||""}</span>
    </Link>)}</div>
   </Card>}
-  {contacts.length>0&&<Card title={t("Contact information")}>
+  {contacts.length>0&&<Card title={t("Contact information")} iconName="contact-info">
    <div className="record-list">{contacts.map(item=><div className="contact-line" key={item.id}><div><strong>{t(item.type)}</strong></div><ContactAction item={item}/></div>)}</div>
   </Card>}
   <div className="action-row"><Link className="button button-quiet button-medium" to="/home/list">{t("Back to directory")}</Link><Link className="button button-primary button-medium" to="/home/overview">{t("Home")}</Link></div>
