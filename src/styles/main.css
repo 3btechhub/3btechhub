@@ -33,3 +33,14 @@ html[dir="rtl"] .field-stack{text-align:start}
 .skeleton-permissions{height:120px;border-radius:var(--radius-card)}
 .skeleton-filter{height:44px;width:45%;border-radius:var(--radius-control)}
 .skeleton-list{height:96px;border-radius:var(--radius-card)}
+
+/* Floating, collapsible primary navigation */
+.floating-navigation{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.floating-navigation-toggle{width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-2,0 4px 16px rgba(0,0,0,.22));font-size:27px;line-height:1}
+.floating-navigation-panel{width:min(240px,calc(100vw - 40px));display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface-elevated);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.floating-navigation-panel a,.floating-navigation-panel button{min-height:42px;display:flex;align-items:center;padding:9px 12px;border-radius:var(--radius-control);color:var(--text);background:transparent;text-align:start}
+.floating-navigation-panel a.active{color:var(--primary);background:var(--surface-muted);font-weight:600}
+.floating-navigation-panel button{width:100%;border:1px solid var(--border);justify-content:flex-start}
+@media(max-width:600px){.floating-navigation{right:16px;bottom:16px}.floating-navigation-toggle{width:54px;height:54px}}
+html[dir="rtl"] .floating-navigation{right:auto;left:20px;align-items:flex-start}
+html[dir="rtl"] .floating-navigation-panel{direction:rtl}
