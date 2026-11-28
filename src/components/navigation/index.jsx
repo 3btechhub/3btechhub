@@ -2,20 +2,21 @@ import React from "react";
 import {NavLink,useLocation} from "react-router-dom";
 import {useAuth} from "../../services/authentication.js";
 import {usePermissions} from "../../services/permissions.js";
+import {useLanguage} from "../../services/language.js";
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
  {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Media","/dashboard/content/media","content.media"]]},
  {title:"Administration",links:[["User","/dashboard/administration/user","users"],["Role","/dashboard/administration/role","roles"],["Permission","/dashboard/administration/permission","permissions"]]}
 ];
 export function Navigation(){
- const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation();
+ const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
  const dashboard=location.pathname.startsWith("/dashboard"),account=location.pathname.startsWith("/account");
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
  return <header className="site-header"><NavLink className="brand" to="/home/overview">3B TECH HUB</NavLink><nav className="main-nav" aria-label="Main navigation">
- {!location.pathname.startsWith("/home")&&<NavLink to="/home/overview">Home</NavLink>}
- {!account&&<NavLink to={user?"/account/profile":"/account/login"}>Account</NavLink>}
- {showDashboard&&!dashboard&&<NavLink to="/dashboard/general/overview">Dashboard</NavLink>}
- {user&&<button className="button button-small button-quiet" onClick={signOut}>Logout</button>}
+ {!location.pathname.startsWith("/home")&&<NavLink to="/home/overview">{t("Home")}</NavLink>}
+ {!account&&<NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>}
+ {showDashboard&&!dashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
+ {user&&<button className="button button-small button-quiet" onClick={signOut}>{t("Logout")}</button>}
  </nav></header>;
 }
 export function DashboardNavigation(){
@@ -24,6 +25,6 @@ export function DashboardNavigation(){
  return <nav className="dashboard-nav" aria-label="Dashboard sections">{groups.map(group=>{
   const links=group.links.filter(([, ,permission])=>can(permission,"View"));
   if(!links.length)return null;
-  return <section className="dashboard-nav-group" key={group.title}><strong>{group.title}</strong><div>{links.map(([label,to])=><NavLink key={to} to={to}>{label}</NavLink>)}</div></section>;
+  return <section className="dashboard-nav-group" key={group.title}><strong>{t(group.title)}</strong><div>{links.map(([label,to])=><NavLink key={to} to={to}>{t(label)}</NavLink>)}</div></section>;
  })}</nav>;
 }
