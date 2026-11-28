@@ -83,7 +83,7 @@ export function HomeOverview(){
    const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
-     <h2><Link className="home-section-title-link" to={"/home/list?type="+section.type}>{t(section.title)}</Link></h2>
+     <h2><Link className="home-section-title-link" to={"/home/list?type="+section.type}><span>{t(section.title)}</span><Icon name={section.type} size={22}/></Link></h2>
     </div>
     {source.length?<div className="content-grid">
      {contactSection
