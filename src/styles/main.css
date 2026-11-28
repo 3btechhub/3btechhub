@@ -144,7 +144,7 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .content-tile-title{width:100%;min-width:0}
 .content-tile-title strong{min-width:0;overflow-wrap:anywhere}
 .content-tile-title .ui-icon{color:var(--primary)}
-.floating-navigation-panel a,.dashboard-nav-group a{flex-direction:row-reverse;justify-content:space-between}
+.floating-navigation-panel a,.dashboard-nav-group a{flex-direction:row;justify-content:space-between}
 .floating-navigation-panel a .ui-icon,.dashboard-nav-group a .ui-icon{color:var(--primary)}
 .floating-navigation-panel .ui-icon{flex-shrink:0}
 .floating-navigation-toggle{display:grid;place-items:center}
