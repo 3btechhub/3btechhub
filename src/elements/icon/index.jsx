@@ -15,7 +15,8 @@ const available=new Set([
   "section-services","section-products","section-workshop","section-technicians","section-contacts",
   "record-service","record-product","record-workshop","record-technician","record-contact",
   "nav-home","nav-account","nav-dashboard","nav-dashboard-alt","nav-region","nav-language","nav-theme","nav-open","nav-close","nav-services","nav-products","nav-technicians","nav-workshop",
-  "dash-overview","dash-customization","dash-preference","dash-settings","dash-audits","dash-relation","dash-service","dash-product","dash-workshop","dash-technician","dash-contact","dash-media","dash-user","dash-role","dash-permission"
+  "dash-overview","dash-customization","dash-preference","dash-settings","dash-audits","dash-relation","dash-service","dash-product","dash-workshop","dash-technician","dash-contact","dash-media","dash-user","dash-role","dash-permission",
+  "metric-service","metric-product","metric-workshop","metric-technician","metric-contact","metric-media","metric-users","metric-roles","metric-permissions","metric-relations"
 ]);
 export function Icon({name,size=18,className=""}){
  const key=aliases[name]||(available.has(name)?name:null);
