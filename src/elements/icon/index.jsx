@@ -31,6 +31,8 @@ const aliases={
   "Value (JSON)":"field-json",
   "Action":"field-action",
   "Skill":"field-skill",
+  "Icon":"field-icon",
+  "Existing Icon":"field-icon-library",
 };
 const available=new Set([
   "home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile",
@@ -92,6 +94,8 @@ const available=new Set([
   "customization-list-viewer",
   "permission-list-viewer",
   "list-service","list-product","list-workshop","list-technician","list-contact"
+  "field-icon",
+  "field-icon-library",
 ]);
 export function Icon({name,size=18,className=""}){
  const key=aliases[name]||(available.has(name)?name:null);
