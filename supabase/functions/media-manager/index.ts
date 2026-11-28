@@ -14,6 +14,8 @@ function sniff(bytes:Uint8Array,mime:string){
  if(mime==="image/png")return bytes[0]===0x89&&new TextDecoder().decode(bytes.slice(1,4))==="PNG";
  if(mime==="image/webp")return new TextDecoder().decode(bytes.slice(0,4))==="RIFF"&&new TextDecoder().decode(bytes.slice(8,12))==="WEBP";
  if(mime==="application/pdf")return new TextDecoder().decode(bytes.slice(0,5))==="%PDF-";
+ if(mime==="video/mp4")return new TextDecoder().decode(bytes.slice(4,8))==="ftyp";
+ if(mime==="video/webm")return bytes[0]===0x1a&&bytes[1]===0x45&&bytes[2]===0xdf&&bytes[3]===0xa3;
  return true;
 }
 function sanitizeSvg(raw:string){
@@ -50,12 +52,15 @@ Deno.serve(async(req:Request)=>{
   if(!(file instanceof File))return reply(req,{error:"File is required"},400);
   const kind=String(form.get("file_type")||""),name=String(form.get("name")||file.name).trim(),description=String(form.get("description")||"");
   let roleIds:string[],regionIds:string[];try{roleIds=JSON.parse(String(form.get("role_ids")||"[]"));regionIds=JSON.parse(String(form.get("region_ids")||"[]"));}catch{return reply(req,{error:"Invalid visibility selection"},400);}
-  if(!["Image","Icon","Document"].includes(kind))return reply(req,{error:"Unsupported media type"},400);
+  if(!["Image","Video","Icon","Document"].includes(kind))return reply(req,{error:"Unsupported media type"},400);
   if(!roleIds.length)return reply(req,{error:"Select at least one visible Role"},400);
   let bytes=new Uint8Array(await file.arrayBuffer()),mime=file.type||"",ext=file.name.split(".").pop()?.toLowerCase()||"";
   if(kind==="Image"){
    mime=({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"} as Record<string,string>)[ext]||mime;
    if(!["image/jpeg","image/png","image/webp"].includes(mime)||file.size>5*1024*1024)return reply(req,{error:"Images must be JPG, JPEG, PNG or WebP and no larger than 5 MB"},400);
+  }else if(kind==="Video"){
+   mime=({mp4:"video/mp4",webm:"video/webm"} as Record<string,string>)[ext]||mime;
+   if(!["video/mp4","video/webm"].includes(mime)||file.size>25*1024*1024)return reply(req,{error:"Videos must be MP4 or WebM and no larger than 25 MB"},400);
   }else if(kind==="Icon"){
    mime=({svg:"image/svg+xml",png:"image/png",webp:"image/webp"} as Record<string,string>)[ext]||mime;
    if(!["image/svg+xml","image/png","image/webp"].includes(mime)||file.size>1*1024*1024)return reply(req,{error:"Icons must be SVG, PNG or WebP and no larger than 1 MB"},400);
@@ -65,7 +70,7 @@ Deno.serve(async(req:Request)=>{
    if(mime!=="application/pdf"||file.size>10*1024*1024)return reply(req,{error:"Documents must be PDF and no larger than 10 MB"},400);
   }
   if(mime!=="image/svg+xml"&&!sniff(bytes,mime))return reply(req,{error:"File content does not match its declared type"},400);
-  const folder=kind==="Icon"?"icons":kind==="Image"?"images":"documents";
+  const folder=kind==="Icon"?"icons":kind==="Image"?"images":kind==="Video"?"videos":"documents";
   const path=folder+"/"+authData.user.id+"/"+crypto.randomUUID()+"-"+safeFilename(file.name);
   const {error:uploadError}=await admin.storage.from("media").upload(path,bytes,{contentType:mime,upsert:false});
   if(uploadError)return reply(req,{error:uploadError.message},400);
