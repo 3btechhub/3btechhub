@@ -4,15 +4,18 @@ import {useAuth} from "../../services/authentication.js";
 import {usePermissions} from "../../services/permissions.js";
 import {useLanguage} from "../../services/language.js";
 import {useRegion} from "../../services/region.js";
+import {useTheme} from "../../themes/theme-provider.jsx";
 import {supabase} from "../../database/client.js";
+
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
  {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Media","/dashboard/content/media","content.media"]]},
  {title:"Administration",links:[["User","/dashboard/administration/user","users"],["Role","/dashboard/administration/role","roles"],["Permission","/dashboard/administration/permission","permissions"]]}
 ];
+
 export function Navigation(){
- const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
- const region=useRegion();
+ const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation();
+ const{t,language,setLanguage}=useLanguage(),region=useRegion(),theme=useTheme();
  const[open,setOpen]=useState(false),[regions,setRegions]=useState([]),menuRef=useRef(null);
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
  useEffect(()=>{setOpen(false)},[location.pathname]);
@@ -33,8 +36,14 @@ export function Navigation(){
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/home/overview">{t("Home")}</NavLink>
    <NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>
+   <NavLink to="/home/list?type=service">{t("Services")}</NavLink>
+   <NavLink to="/home/list?type=product">{t("Products")}</NavLink>
+   <NavLink to="/home/list?type=technician">{t("Technicians")}</NavLink>
+   <NavLink to="/home/list?type=workshop">{t("Workshop")}</NavLink>
    {showDashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
-   <label className="navigation-region-field"><span>{t("Region")}</span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion(selected);}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
+   <label className="navigation-setting-field"><span>{t("Region")}</span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
+   <label className="navigation-setting-field"><span>{t("Language")}</span><select aria-label={t("Select Language")} value={language} onChange={event=>setLanguage(event.target.value)}><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></label>
+   <label className="navigation-setting-field"><span>{t("Theme")}</span><select aria-label={t("Theme")} value={theme.variant} onChange={event=>theme.setVariant(event.target.value)}><option value="light">{t("Light")}</option><option value="dark">{t("Dark")}</option></select></label>
    {user&&<button className="button button-small button-quiet" onClick={()=>{setOpen(false);signOut()}}>{t("Logout")}</button>}
   </nav>}
   <button className="floating-navigation-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?"×":"☰"}</button>
