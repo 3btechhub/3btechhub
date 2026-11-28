@@ -9,9 +9,9 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 function ContactAction({item}){
  const{t}=useLanguage();
- if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="map"/>{t("Open map")}</a>;
- if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}><Icon name="call"/>{t("Call")}</a>;
- if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="phone"/>{t("WhatsApp")}</a>;
+ if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a>;
+ if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}><Icon name="action-detail-call"/>{t("Call")}</a>;
+ if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>;
  return null;
 }
 export function HomeDetail(){
@@ -40,7 +40,7 @@ export function HomeDetail(){
   <Card size="large" className="detail-card">
    {error?<p className="error-message" role="alert">{error}</p>:record&&<>
     <span className="eyebrow">{t(record.entity_label)}</span>
-    <h1 className="ui-heading"><span>{record.name}</span><Icon name={`record-${record.entity_type}`} size={26}/></h1>
+    <h1 className="ui-heading"><span>{record.name}</span><Icon name={`detail-${record.entity_type}`} size={26}/></h1>
     {record.description&&<p className="detail-description">{record.description}</p>}
     <div className="detail-facts">
      {record.location&&<div><span>{t("Location")}</span><strong>{record.location}</strong></div>}
@@ -53,7 +53,7 @@ export function HomeDetail(){
   </Card>
   {relatedContent.length>0&&<Card title={t("Related information")}>
    <div className="content-grid">{relatedContent.map(({item,entity_type,entity_label})=><Link className="content-tile" key={entity_type+item.id} to={"/home/detail?type="+entity_type+"&id="+item.id}>
-    <span className="content-tile-type">{t(entity_label)}</span><span className="content-tile-title"><strong>{item.name}</strong><Icon name={`record-${entity_type}`} size={21}/></span>
+    <span className="content-tile-type">{t(entity_label)}</span><span className="content-tile-title"><strong>{item.name}</strong><Icon name={`related-${entity_type}`} size={21}/></span>
     <span className="content-tile-summary">{item.location||item.skill||item.description||item.slug||""}</span>
    </Link>)}</div>
   </Card>}
