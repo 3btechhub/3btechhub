@@ -44,7 +44,7 @@ export function HomeDetail(){
     <div className="detail-facts">
      {record.location&&<div><span>{t("Location")}</span><strong>{record.location}</strong></div>}
      {record.skill&&<div><span>{t("Skills")}</span><strong>{record.skill}</strong></div>}
-     {record.type&&<div><span>{t("Contact type")}</span><strong>{record.type}</strong></div>}
+     {record.type&&<div><span>{t("Contact type")}</span><strong>{t(record.type)}</strong></div>}
      {record.slug&&<div><span>{t("Reference")}</span><strong>{record.slug}</strong></div>}
     </div>
     {contactItems.length>0&&<div className="detail-actions">{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
@@ -57,7 +57,7 @@ export function HomeDetail(){
    </Link>)}</div>
   </Card>}
   {contacts.length>0&&<Card title={t("Contact information")}>
-   <div className="record-list">{contacts.map(item=><div className="contact-line" key={item.id}><div><strong>{item.type}</strong><span>{item.value}</span></div><ContactAction item={item}/></div>)}</div>
+   <div className="record-list">{contacts.map(item=><div className="contact-line" key={item.id}><div><strong>{t(item.type)}</strong><span>{item.value}</span></div><ContactAction item={item}/></div>)}</div>
   </Card>}
   <div className="action-row"><Link className="button button-quiet button-medium" to="/home/list">{t("Back to directory")}</Link><Link className="button button-primary button-medium" to="/home/overview">{t("Home")}</Link></div>
  </main>;
