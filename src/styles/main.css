@@ -54,6 +54,13 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .home-hero-mark{width:160px;height:160px;display:grid;align-content:center;justify-items:center;border:1px solid var(--border-strong);border-radius:32px;background:var(--surface-elevated);box-shadow:var(--shadow-1);transform:rotate(3deg)}
 .home-hero-mark span{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.08em}
 .home-hero-mark small{font-weight:700;letter-spacing:.2em}
+.home-hero-premium{grid-template-columns:1fr;justify-items:center;min-height:260px;padding:clamp(32px,7vw,72px) 24px;border:1px solid #343A44;border-radius:var(--radius-card);background:linear-gradient(145deg,#17191D 0%,#242932 100%);color:#FFFFFF;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.home-hero-premium .home-hero-copy{width:100%;max-width:100%;justify-items:center;gap:10px}
+.home-hero-premium .home-hero-copy h1{display:grid;justify-items:center;gap:0;font-size:clamp(28px,7vw,44px);line-height:1.08;letter-spacing:.035em}
+.home-hero-premium .home-hero-brand-mark{font-size:clamp(58px,12vw,76px);font-weight:800;line-height:.95;letter-spacing:-.09em}
+.home-hero-premium .home-hero-brand-name{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:.12em}
+.home-hero-premium .home-hero-copy p{margin-top:8px;color:#C5CBD4;font-size:14px;letter-spacing:.015em}
+.home-hero-premium .home-hero-rule{width:54px;height:2px;margin-top:4px;border-radius:2px;background:#A7B2C3}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
 .home-section{display:grid;gap:16px}
 .home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px}
