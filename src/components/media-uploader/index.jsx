@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from "react";
-const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
+const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
 async function hasValidSignature(file,kind,extension){
  const bytes=new Uint8Array(await file.slice(0,32).arrayBuffer()),ascii=(a,b)=>new TextDecoder().decode(bytes.slice(a,b));
  if(kind==="Image"){
@@ -7,13 +7,14 @@ async function hasValidSignature(file,kind,extension){
   if(extension==="png")return bytes[0]===0x89&&ascii(1,4)==="PNG";
   if(extension==="webp")return ascii(0,4)==="RIFF"&&ascii(8,12)==="WEBP";
  }
+ if(kind==="Video"){
+  if(extension==="mp4")return ascii(4,8)==="ftyp";
+  if(extension==="webm")return bytes[0]===0x1a&&bytes[1]===0x45&&bytes[2]===0xdf&&bytes[3]===0xa3;
+ }
  if(kind==="Icon"){
   if(extension==="png")return bytes[0]===0x89&&ascii(1,4)==="PNG";
   if(extension==="webp")return ascii(0,4)==="RIFF"&&ascii(8,12)==="WEBP";
-  if(extension==="svg"){
-   const head=new TextDecoder().decode(await file.slice(0,4096).arrayBuffer()).replace(/^\uFEFF/,"").trim();
-   return /^(?:<\?xml[^>]*>\s*)?(?:<!--[^]*?-->\s*)*<svg(?:\s|>)/i.test(head);
-  }
+  if(extension==="svg"){const head=new TextDecoder().decode(await file.slice(0,4096).arrayBuffer()).replace(/^\uFEFF/,"").trim();return /^(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<svg(?:\s|>)/i.test(head);}
  }
  if(kind==="Document"&&extension==="pdf")return ascii(0,5)==="%PDF-";
  return false;
