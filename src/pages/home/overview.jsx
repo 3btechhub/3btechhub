@@ -6,17 +6,16 @@ import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 
 const sections=[
- {type:"service",title:"Services",intro:"Buy and sell, setup and installation, repair and maintenance."},
- {type:"product",title:"Products",intro:"Explore devices, accessories and replacement parts."},
- {type:"workshop",title:"Workshop",intro:"Find a local servicing center, its location and available support."},
- {type:"technician",title:"Technicians",intro:"Meet technicians and review their listed skills."},
- {type:"contact",title:"Contacts",intro:"Call a servicing center or open its saved map location."}
+ {type:"service",title:"Services"},
+ {type:"product",title:"Products"},
+ {type:"workshop",title:"Workshop"},
+ {type:"technician",title:"Technicians"},
+ {type:"contact",title:"Contacts"}
 ];
 function itemSummary(item,type){
- if(type==="workshop")return item.location||item.description||"Servicing center";
- if(type==="technician")return [item.skill,item.description].filter(Boolean).join(" · ")||"Technician";
- if(type==="contact")return item.type==="Map"?"Map location":item.value;
- return item.description||"";
+ if(type==="workshop")return item.location||"";
+ if(type==="technician")return item.skill||"";
+ return "";
 }
 function RecordTile({item,type}){
  const{t}=useLanguage();
@@ -71,7 +70,6 @@ export function HomeOverview(){
    <div className="home-hero-copy">
     <h1 id="home-intro-title">3B TECH HUB</h1>
     <p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p>
-    <p className="home-intro-description">{t("Repair, Installation, Products & Parts — All in One Place.")}</p>
    </div>
    <div className="home-hero-mark" aria-hidden="true"><span>3B</span><small>TECH HUB</small></div>
   </section>
@@ -84,7 +82,7 @@ export function HomeOverview(){
    const visible=contactSection?contactGroups.slice(0,4):(items.length>4?items.slice(0,4):items);
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
-     <div><span className="eyebrow">{t(section.title)}</span><p>{t(section.intro)}</p></div>
+     <div><span className="eyebrow">{t(section.title)}</span></div>
      <Link to={"/home/list?type="+section.type}>{t("View all")} ({count})</Link>
     </div>
     {hasItems?<div className="content-grid">
