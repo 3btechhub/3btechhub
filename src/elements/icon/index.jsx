@@ -22,7 +22,7 @@ const available=new Set([
 ]);
 export function Icon({name,size=18,className=""}){
  const key=aliases[name]||(available.has(name)?name:null);
- if(!key)return null;
+ if(!key){if(import.meta.env.DEV)console.error(`[3B TECH HUB] Missing icon mapping: ${String(name)}`);return null;}
  const src=(import.meta.env.BASE_URL||"/")+"assets/icons/"+key+".svg";
  return <span aria-hidden="true" className={`ui-icon ${className}`} style={{width:size,height:size,maskImage:`url("${src}")`,WebkitMaskImage:`url("${src}")`}}/>;
 }
