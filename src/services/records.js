@@ -65,22 +65,35 @@ export function useContentManager(entityType,fields){
  async function remove(){if(!recordId||!window.confirm("Delete this record? Linked Relations must be removed first."))return;setBusy(true);setError("");const client=createRegionClient(region.slug)||supabase;const {error:e}=await client.from(config.table).delete().eq("id",recordId);if(e)setError(e.message);else{setNotice("Record deleted.");reset();await load();}setBusy(false);}
  return {rows,roles,regions,iconOptions,iconFile,setIconFile,recordId,form,setField,selectedRoles,setSelectedRoles,selectedRegions,setSelectedRegions,loading,busy,error,notice,selectRecord,reset,save,remove,reload:load};
 }
+async function attachIconUrls(items,client,regionSlug){
+ const rows=(items||[]).filter(Boolean);
+ const ids=[...new Set(rows.map(item=>item.icon_media_id).filter(Boolean))];
+ if(!ids.length)return rows.map(item=>({...item,icon_url:""}));
+ const {data,error}=await client.from("media").select("id,file_path").in("id",ids);
+ if(error)throw error;
+ const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.file_path,3600,regionSlug)];}catch{return[item.id,""];}}));
+ const map=new Map(urls);
+ return rows.map(item=>({...item,icon_url:map.get(item.icon_media_id)||""}));
+}
 export async function fetchVisibleContent(regionSlug="global"){
- const client=requireSupabase();
+ const client=createRegionClient(regionSlug)||requireSupabase();
  const {data,error}=await client.rpc("get_visible_content",{p_region_slug:regionSlug});
  if(error)throw error;
- return (data||[]).map(item=>{
+ const items=(data||[]).map(item=>{
   const config=entityTypes.find(x=>x.type===item.entity_type);
   return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};
- }).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ });
+ const withIcons=await attachIconUrls(items,client,regionSlug);
+ return withIcons.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
- const client=requireSupabase();
+ const client=createRegionClient(regionSlug)||requireSupabase();
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;
  if(!data)return null;
  const config=entityTypes.find(x=>x.type===entityType);
- return {...data,entity_type:entityType,entity_label:config?.label||entityType};
+ const [item]=await attachIconUrls([{...data,entity_type:entityType,entity_label:config?.label||entityType}],client,regionSlug);
+ return item;
 }
 export function useRelationManager(){
  const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceType]=useState("service"),[sourceId,setSourceId]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[selectedRelation,setSelectedRelation]=useState(null),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
@@ -93,22 +106,13 @@ export function useRelationManager(){
 }
 
 export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
- const client=requireSupabase();
- const {data,error}=await client.rpc("get_visible_record_context",{
-  p_entity_type:entityType,
-  p_entity_id:entityId,
-  p_region_slug:regionSlug
- });
+ const client=createRegionClient(regionSlug)||requireSupabase();
+ const {data,error}=await client.rpc("get_visible_record_context",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;
  if(!data)return null;
  const label=entityTypes.find(x=>x.type===entityType)?.label||entityType;
- return {
-  ...data,
-  record:{...data.record,entity_type:entityType,entity_label:label},
-  related:(data.related||[]).map(x=>({
-   ...x,
-   entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type,
-   item:{...x.item,entity_type:x.entity_type,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type}
-  }))
- };
+ const related=(data.related||[]).map(x=>({...x,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type,item:{...x.item,entity_type:x.entity_type,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type}}));
+ const [record]=await attachIconUrls([{...data.record,entity_type:entityType,entity_label:label}],client,regionSlug);
+ const relatedItems=await attachIconUrls(related.map(x=>x.item),client,regionSlug);
+ return {...data,record,related:related.map((x,i)=>({...x,item:relatedItems[i]}))};
 }
