@@ -81,7 +81,7 @@ The existing `media` table and private Storage bucket remain the single source o
 - Dashboard Media manager: `src/pages/dashboard/content/media.jsx`
 - Media access/data helpers: `src/services/records.js`, `src/services/storage.js`
 - Media server validation: `supabase/functions/media-manager/index.ts`
-- Video schema/storage migration: `supabase/migrations/20261129020000_add_video_media_support.sql`
+- Video schema/storage migration: `supabase/migrations/20261128221708_add_video_media_support.sql`
 - Distinct SVG assets are registered in `src/elements/icon/index.jsx` and checked by `npm run validate:icons`.
 
 ## Deployment and Verification
