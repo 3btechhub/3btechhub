@@ -4,6 +4,7 @@ import {Card} from "../../elements/card/index.jsx";
 import {fetchVisibleContent,entityTypes} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
+import {useLanguage} from "../../services/language.js";
 
 const sections=[
  {type:"service",title:"Services",intro:"Buy and sell, setup and installation, repair and maintenance."},
@@ -28,13 +29,13 @@ function RecordTile({item,type}){
 }
 export function HomeOverview(){
  const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
- const region=useRegion();
+ const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;
   if(region.loading)return;
   setLoading(true);setError("");
   fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data);})
-   .catch(()=>{if(active)setError("Content could not be loaded. Please try again later.");})
+   .catch(()=>{if(active)setError("{t("Content could not be loaded. Please try again later.")}");})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
  },[region.slug,region.loading]);
@@ -43,11 +44,11 @@ export function HomeOverview(){
   <section className="home-hero">
    <div className="home-hero-copy">
     <span className="eyebrow">THREE BROTHERS TECH HUB</span>
-    <h1>Technology services, products and support.</h1>
+    <h1>{t("Technology services, products and support.")}</h1>
     <p>Explore servicing centers, skilled technicians, products and parts available in your region.</p>
     <div className="action-row">
-     <Link className="button button-primary button-medium" to="/home/list">Explore all content</Link>
-     <Link className="button button-quiet button-medium" to="/account/login">Account</Link>
+     <Link className="button button-primary button-medium" to="/home/list">{t("Explore all content")}</Link>
+     <Link className="button button-quiet button-medium" to="/account/login">{t("Account")}</Link>
     </div>
    </div>
    <div className="home-hero-mark" aria-hidden="true"><span>3B</span><small>TECH HUB</small></div>
@@ -59,8 +60,8 @@ export function HomeOverview(){
    const visible=items.length>4?items.slice(0,3):items;
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
-     <div><span className="eyebrow">{section.title}</span><p>{section.intro}</p></div>
-     <Link to={"/home/list?type="+section.type}>View all</Link>
+     <div><span className="eyebrow">{t(section.title)}</span><p>{t(section.intro)}</p></div>
+     <Link to={"/home/list?type="+section.type}>{t("View all")}</Link>
     </div>
     <div className="content-grid">
      {visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
@@ -68,6 +69,6 @@ export function HomeOverview(){
     </div>
    </section>;
   })}
-  {!rows.length&&!error&&<Card title="Welcome"><p className="muted">No public content is currently available for this region.</p></Card>}
+  {!rows.length&&!error&&<Card title="Welcome"><p className="muted">{t("No public content is currently available for this region.")}</p></Card>}
  </main>;
 }
