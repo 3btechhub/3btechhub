@@ -1,5 +1,73 @@
-import React,{useEffect,useState} from "react";import {Link} from "react-router-dom";import {Card} from "../../elements/card/index.jsx";import {fetchVisibleContent,entityTypes} from "../../services/records.js";import {useRegion} from "../../services/region.js";import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
-export function HomeOverview(){const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");const region=useRegion();useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);fetchVisibleContent(region.slug).then(d=>{if(active)setRows(d);}).catch(e=>{if(active)setError("Content could not be loaded.");}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading]);
+import React,{useEffect,useState} from "react";
+import {Link} from "react-router-dom";
+import {Card} from "../../elements/card/index.jsx";
+import {fetchVisibleContent,entityTypes} from "../../services/records.js";
+import {useRegion} from "../../services/region.js";
+import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
+
+const sections=[
+ {type:"service",title:"Services",intro:"Buy and sell, setup and installation, repair and maintenance."},
+ {type:"workshop",title:"Workshops",intro:"Find a local servicing center and its available support."},
+ {type:"product",title:"Products",intro:"Explore devices, accessories and replacement parts."},
+ {type:"technician",title:"Technicians",intro:"Meet technicians and review their skills."},
+ {type:"contact",title:"Contact",intro:"Phone and location information for available workshops."},
+ {type:"media",title:"Media",intro:"Images and other shared media."}
+];
+function itemSummary(item,type){
+ if(type==="workshop")return item.location||"Servicing center";
+ if(type==="technician")return item.skill||"Technician";
+ if(type==="contact")return item.type==="Map"?"Open map":item.value;
+ return item.description||item.slug||"";
+}
+function RecordTile({item,type}){
+ return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id}>
+  <span className="content-tile-type">{entityTypes.find(x=>x.type===type)?.label||type}</span>
+  <strong>{item.name}</strong>
+  {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
+ </Link>;
+}
+export function HomeOverview(){
+ const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ const region=useRegion();
+ useEffect(()=>{
+  let active=true;
+  if(region.loading)return;
+  setLoading(true);setError("");
+  fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data);})
+   .catch(()=>{if(active)setError("Content could not be loaded. Please try again later.");})
+   .finally(()=>{if(active)setLoading(false);});
+  return()=>{active=false;};
+ },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
- return <main className="page-shell"><Card size="large"><h1>3B TECH HUB</h1><p>Technology services, products and support.</p><Link to="/home/list">Browse available content</Link></Card>{error?<p className="error-message">{error}</p>:entityTypes.map(type=>{const items=rows.filter(x=>x.entity_type===type.type);if(!items.length)return null;return <Card key={type.type} title={type.label}><div className="record-list">{items.slice(0,6).map(row=><Link className="record-row" key={row.id} to={"/home/detail?type="+row.entity_type+"&id="+row.id}><strong>{row.name}</strong><span>{row.description||row.slug||row.entity_label}</span></Link>)}</div></Card>;})}</main>;
+ return <main className="page-shell home-page">
+  <section className="home-hero">
+   <div className="home-hero-copy">
+    <span className="eyebrow">THREE BROTHERS TECH HUB</span>
+    <h1>Technology services, products and support.</h1>
+    <p>Explore servicing centers, skilled technicians, products and parts available in your region.</p>
+    <div className="action-row">
+     <Link className="button button-primary button-medium" to="/home/list">Explore all content</Link>
+     <Link className="button button-quiet button-medium" to="/account/login">Account</Link>
+    </div>
+   </div>
+   <div className="home-hero-mark" aria-hidden="true"><span>3B</span><small>TECH HUB</small></div>
+  </section>
+  {error&&<p className="error-message" role="alert">{error}</p>}
+  {sections.map(section=>{
+   const items=rows.filter(row=>row.entity_type===section.type);
+   if(!items.length)return null;
+   const visible=items.length>4?items.slice(0,3):items;
+   return <section className="home-section" key={section.type}>
+    <div className="home-section-heading">
+     <div><span className="eyebrow">{section.title}</span><p>{section.intro}</p></div>
+     <Link to={"/home/list?type="+section.type}>View all</Link>
+    </div>
+    <div className="content-grid">
+     {visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
+     {items.length>4&&<Link className="content-tile content-tile-more" to={"/home/list?type="+section.type}><strong>View all {section.title.toLowerCase()}</strong><span>Browse {items.length} records</span></Link>}
+    </div>
+   </section>;
+  })}
+  {!rows.length&&!error&&<Card title="Welcome"><p className="muted">No public content is currently available for this region.</p></Card>}
+ </main>;
 }
