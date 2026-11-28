@@ -85,7 +85,6 @@ export function HomeOverview(){
    const items=rows.filter(row=>row.entity_type===section.type);
    const contactSection=section.type==="contact";
    const hasItems=contactSection?contactGroups.length>0:items.length>0;
-   if(!hasItems)return null;
    const count=contactSection?contactGroups.length:items.length;
    const visible=contactSection?contactGroups.slice(0,4):(items.length>4?items.slice(0,4):items);
    return <section className="home-section" key={section.type}>
@@ -93,14 +92,13 @@ export function HomeOverview(){
      <div><span className="eyebrow">{t(section.title)}</span><p>{t(section.intro)}</p></div>
      <Link to={"/home/list?type="+section.type}>{t("View all")} ({count})</Link>
     </div>
-    <div className="content-grid">
+    {hasItems?<div className="content-grid">
      {contactSection
       ?visible.map(group=><ContactTile key={group.name} group={group}/>)
       :visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
      {count>visible.length&&<Link className="content-tile content-tile-more" to={"/home/list?type="+section.type}><strong>{t("View all")} {t(section.title).toLowerCase()}</strong><span>{count} {t("results")}</span></Link>}
-    </div>
+    </div>:<p className="muted">{t("No records yet.")}</p>}
    </section>;
   })}
-  {!rows.length&&!error&&<Card title={t("Welcome")}><p className="muted">{t("No public content is currently available for this region.")}</p></Card>}
  </main>;
 }
