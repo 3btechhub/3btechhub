@@ -24,7 +24,7 @@ function itemSummary(item,type){
 function RecordTile({item,type}){
  const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-title"><strong>{item.name}</strong><Icon name={type} size={21}/></span>
+  <span className="content-tile-title"><strong>{item.name}</strong><Icon name={`record-${type}`} size={21}/></span>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
 }
@@ -36,7 +36,7 @@ function ContactTile({group}){
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
-   <span className="content-tile-title"><strong>{group.name}</strong><Icon name="contact" size={21}/></span>
+   <span className="content-tile-title"><strong>{group.name}</strong><Icon name="record-contact" size={21}/></span>
   </Link>
   <div className="contact-shortcuts">
    {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}
@@ -83,7 +83,7 @@ export function HomeOverview(){
    const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
-     <h2><Link className="home-section-title-link" to={"/home/list?type="+section.type}><span>{t(section.title)}</span><Icon name={section.type} size={22}/></Link></h2>
+     <h2><Link className="home-section-title-link" to={"/home/list?type="+section.type}><span>{t(section.title)}</span><Icon name={`section-${section.type==="contact"?"contacts":section.type+"s"}`} size={22}/></Link></h2>
     </div>
     {source.length?<div className="content-grid">
      {contactSection
