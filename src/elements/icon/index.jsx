@@ -93,7 +93,7 @@ const available=new Set([
   "user-list-viewer",
   "customization-list-viewer",
   "permission-list-viewer",
-  "list-service","list-product","list-workshop","list-technician","list-contact"
+  "list-service","list-product","list-workshop","list-technician","list-contact",
   "field-icon",
   "field-icon-library",
 ]);
