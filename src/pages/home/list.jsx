@@ -36,7 +36,7 @@ export function HomeList({fixedType=null}){
    <div className="directory-summary"><span>{filtered.length} {t(filtered.length===1?"result":"results")}</span><Link to="/home/overview">{t("Back to Home")}</Link></div>
    {error?<p className="error-message" role="alert">{error}</p>:filtered.length?
     <div className="content-grid">{filtered.map(row=><Link className="content-tile" key={row.entity_type+row.id} to={"/home/detail?type="+row.entity_type+"&id="+row.id}>
-     <span className="content-tile-type">{t(entityTypes.find(x=>x.type===row.entity_type)?.label||row.entity_type)}</span><span className="content-tile-title"><strong>{row.name}</strong><Icon name={`list-${row.entity_type}`} size={21}/></span><span className="content-tile-summary">{row.entity_type==="contact"?"":row.location||row.skill||row.description||row.type||row.slug||""}</span>
+     <span className="content-tile-type">{t(entityTypes.find(x=>x.type===row.entity_type)?.label||row.entity_type)}</span><span className="content-tile-title"><strong>{row.name}</strong>{row.icon_url&&<img className="content-item-icon" src={row.icon_url} alt=""/>}</span><span className="content-tile-summary">{row.entity_type==="contact"?"":row.location||row.skill||row.description||row.type||row.slug||""}</span>
     </Link>)}</div>
     :<p className="muted">{t("No matching public content was found for this Role and Region.")}</p>}
   </Card>
