@@ -31,7 +31,7 @@ export function HomeDetail(){
  },[type,id,region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  const record=context?.record,related=context?.related||[];
- const contacts=related.filter(x=>x.entity_type==="contact").map(x=>x.item);
+ const contacts=related.filter(x=>x.entity_type==="contact").map(x=>x.item);\n const contactItems=record?.entity_type==="contact"?[record]:contacts;
  const relatedContent=related.filter(x=>x.entity_type!=="contact"&&x.item);
  return <main className="page-shell home-page">
   <div className="page-intro"><Link to="/home/list">← {t("Back to directory")}</Link><span className="eyebrow">{t(record?.entity_label||"DETAIL")}</span></div>
@@ -46,7 +46,7 @@ export function HomeDetail(){
      {record.type&&<div><span>{t("Contact type")}</span><strong>{record.type}</strong></div>}
      {record.slug&&<div><span>{t("Reference")}</span><strong>{record.slug}</strong></div>}
     </div>
-    {contacts.length>0&&<div className="detail-actions">{contacts.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
+    {contactItems.length>0&&<div className="detail-actions">{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
    </>}
   </Card>
   {relatedContent.length>0&&<Card title={t("Related information")}>
