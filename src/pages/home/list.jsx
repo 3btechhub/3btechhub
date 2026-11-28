@@ -29,9 +29,9 @@ export function HomeList({fixedType=null}){
  return <main className="page-shell home-page">
   <div className="page-intro"><span className="eyebrow">{t("DIRECTORY")}</span><h1>{fixedType?t(pageTitle||"Explore 3B TECH HUB"):t("Explore 3B TECH HUB")}</h1>{!fixedType&&<p>{t("Browse services, products, workshops, technicians and contact details available for your region.")}</p>}</div>
   <Card title={t(fixedType?pageTitle||"Browse content":"Browse content")}>
-   <div className="directory-controls">
-    <input className="input input-medium" type="search" placeholder={t("Search by name…")} value={search} onChange={e=>setSearch(e.target.value)} aria-label={t("Search content")}/>
-    {!fixedType&&<select className="input input-medium" value={selectedType} onChange={e=>setParams(e.target.value==="all"?{}:{type:e.target.value})} aria-label="Filter content type"><option value="all">{t("All content")}</option>{entityTypes.map(x=><option key={x.type} value={x.type}>{t(x.label)}</option>)}</select>}
+   <div className="directory-controls"><label className="directory-search"><Icon name="search" size={18}/>
+    <input className="input input-medium" type="search" placeholder={t("Search by name…")} value={search} onChange={e=>setSearch(e.target.value)} aria-label={t("Search content")}/></label>
+    {!fixedType&&<label className="directory-filter"><Icon name="filter" size={18}/><select className="input input-medium" value={selectedType} onChange={e=>setParams(e.target.value==="all"?{}:{type:e.target.value})} aria-label="Filter content type"><option value="all">{t("All content")}</option>{entityTypes.map(x=><option key={x.type} value={x.type}>{t(x.label)}</option>)}</select></label>}
    </div>
    <div className="directory-summary"><span>{filtered.length} {t(filtered.length===1?"result":"results")}</span><Link to="/home/overview">{t("Back to Home")}</Link></div>
    {error?<p className="error-message" role="alert">{error}</p>:filtered.length?
