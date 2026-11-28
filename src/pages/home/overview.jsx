@@ -23,7 +23,6 @@ function itemSummary(item,type){
 function RecordTile({item,type}){
  const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-type">{t(type==="service"?"Services":type==="product"?"Products":type==="workshop"?"Workshop":"Technicians")}</span>
   <strong>{item.name}</strong>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
@@ -35,7 +34,6 @@ function ContactTile({group}){
  const map=group.items.find(item=>item.type==="Map");
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
-  <span className="content-tile-type">{t("Contacts")}</span>
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
    <strong>{group.name}</strong>
   </Link>
