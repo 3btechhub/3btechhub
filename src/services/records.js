@@ -84,7 +84,8 @@ export async function fetchVisibleContent(regionSlug="global"){
   return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};
  });
  const withIcons=await attachIconUrls(items,client,regionSlug);
- return withIcons.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="media"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
+ return withMediaUrls.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
  const client=createRegionClient(regionSlug)||requireSupabase();
