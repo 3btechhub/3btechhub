@@ -19,27 +19,16 @@ export function Navigation(){
  const[open,setOpen]=useState(false),[regions,setRegions]=useState([]),menuRef=useRef(null);
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
  useEffect(()=>{setOpen(false)},[location.pathname]);
- useEffect(()=>{
-  let active=true;
-  if(supabase)supabase.from("regions").select("name,slug").order("name").then(({data})=>{if(active)setRegions(data||[]);});
-  return()=>{active=false;};
- },[]);
- useEffect(()=>{
-  if(!open)return;
-  const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false)};
-  const closeEscape=e=>{if(e.key==="Escape")setOpen(false)};
-  document.addEventListener("pointerdown",closeOutside);
-  document.addEventListener("keydown",closeEscape);
-  return()=>{document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape)};
- },[open]);
+ useEffect(()=>{let active=true;if(supabase)supabase.from("regions").select("name,slug").order("name").then(({data})=>{if(active)setRegions(data||[]);});return()=>{active=false;};},[]);
+ useEffect(()=>{if(!open)return;const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false)};const closeEscape=e=>{if(e.key==="Escape")setOpen(false)};document.addEventListener("pointerdown",closeOutside);document.addEventListener("keydown",closeEscape);return()=>{document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape)};},[open]);
  return <div className="floating-navigation" ref={menuRef}>
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/home/overview">{t("Home")}</NavLink>
    <NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>
-   <NavLink to="/home/list?type=service">{t("Services")}</NavLink>
-   <NavLink to="/home/list?type=product">{t("Products")}</NavLink>
-   <NavLink to="/home/list?type=technician">{t("Technicians")}</NavLink>
-   <NavLink to="/home/list?type=workshop">{t("Workshop")}</NavLink>
+   <NavLink to="/services">{t("Services")}</NavLink>
+   <NavLink to="/products">{t("Products")}</NavLink>
+   <NavLink to="/technicians">{t("Technicians")}</NavLink>
+   <NavLink to="/workshop">{t("Workshop")}</NavLink>
    {showDashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
    <label className="navigation-setting-field"><span>{t("Region")}</span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
    <label className="navigation-setting-field"><span>{t("Language")}</span><select aria-label={t("Select Language")} value={language} onChange={event=>setLanguage(event.target.value)}><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></label>
@@ -52,9 +41,5 @@ export function Navigation(){
 export function DashboardNavigation(){
  const{can,loading}=usePermissions(),{t}=useLanguage();
  if(loading)return <nav className="dashboard-nav" aria-label="Dashboard sections" aria-busy="true"><div className="skeleton-shape skeleton-nav"/></nav>;
- return <nav className="dashboard-nav" aria-label="Dashboard sections">{groups.map(group=>{
-  const links=group.links.filter(([, ,permission])=>can(permission,"View"));
-  if(!links.length)return null;
-  return <section className="dashboard-nav-group" key={group.title}><strong>{t(group.title)}</strong><div>{links.map(([label,to])=><NavLink key={to} to={to}>{t(label)}</NavLink>)}</div></section>;
- })}</nav>;
+ return <nav className="dashboard-nav" aria-label="Dashboard sections">{groups.map(group=>{const links=group.links.filter(([, ,permission])=>can(permission,"View"));if(!links.length)return null;return <section className="dashboard-nav-group" key={group.title}><strong>{t(group.title)}</strong><div>{links.map(([label,to])=><NavLink key={to} to={to}>{t(label)}</NavLink>)}</div></section>;})}</nav>;
 }
