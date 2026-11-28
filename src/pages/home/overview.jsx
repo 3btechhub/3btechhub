@@ -20,9 +20,9 @@ function itemSummary(item,type){
  if(type==="contact")return item.type==="Map"?"Open map":item.value;
  return item.description||item.slug||"";
 }
-function RecordTile({item,type}){
+function RecordTile({item,type}){\n const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id}>
-  <span className="content-tile-type">{entityTypes.find(x=>x.type===type)?.label||type}</span>
+  <span className="content-tile-type">{t(entityTypes.find(x=>x.type===type)?.label||type)}</span>
   <strong>{item.name}</strong>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
@@ -35,7 +35,7 @@ export function HomeOverview(){
   if(region.loading)return;
   setLoading(true);setError("");
   fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data);})
-   .catch(()=>{if(active)setError("{t("Content could not be loaded. Please try again later.")}");})
+   .catch(()=>{if(active)setError(t("Content could not be loaded. Please try again later."));})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
  },[region.slug,region.loading]);
@@ -45,7 +45,7 @@ export function HomeOverview(){
    <div className="home-hero-copy">
     <span className="eyebrow">THREE BROTHERS TECH HUB</span>
     <h1>{t("Technology services, products and support.")}</h1>
-    <p>Explore servicing centers, skilled technicians, products and parts available in your region.</p>
+    <p>{t("Browse services, products, workshops, technicians and contact details available for your region.")}</p>
     <div className="action-row">
      <Link className="button button-primary button-medium" to="/home/list">{t("Explore all content")}</Link>
      <Link className="button button-quiet button-medium" to="/account/login">{t("Account")}</Link>
@@ -65,10 +65,10 @@ export function HomeOverview(){
     </div>
     <div className="content-grid">
      {visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}
-     {items.length>4&&<Link className="content-tile content-tile-more" to={"/home/list?type="+section.type}><strong>View all {section.title.toLowerCase()}</strong><span>Browse {items.length} records</span></Link>}
+     {items.length>4&&<Link className="content-tile content-tile-more" to={"/home/list?type="+section.type}><strong>{t("View all")} {t(section.title).toLowerCase()}</strong><span>{items.length} {t("results")}</span></Link>}
     </div>
    </section>;
   })}
-  {!rows.length&&!error&&<Card title="Welcome"><p className="muted">{t("No public content is currently available for this region.")}</p></Card>}
+  {!rows.length&&!error&&<Card title={t("Welcome")}><p className="muted">{t("No public content is currently available for this region.")}</p></Card>}
  </main>;
 }
