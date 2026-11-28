@@ -1,2 +1,3 @@
 import React from "react";
-export function Selector({ label, options=[], ...props }) { return <label className="field-stack"><span className="field-label">{label}</span><select className="input input-medium" {...props}>{options.map(option=><option key={option.value||option} value={option.value||option}>{option.label||option}</option>)}</select></label>; }
+import {useLanguage} from "../../services/language.js";
+export function Selector({ label, options=[], ...props }) { const{t}=useLanguage();return <label className="field-stack"><span className="field-label">{t(label)}</span><select className="input input-medium" {...props}>{options.map(option=><option key={option.value||option} value={option.value||option}>{t(option.label||option)}</option>)}</select></label>; }
