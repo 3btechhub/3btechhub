@@ -3,6 +3,8 @@ import {NavLink,useLocation} from "react-router-dom";
 import {useAuth} from "../../services/authentication.js";
 import {usePermissions} from "../../services/permissions.js";
 import {useLanguage} from "../../services/language.js";
+import {useRegion} from "../../services/region.js";
+import {supabase} from "../../database/client.js";
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
  {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Media","/dashboard/content/media","content.media"]]},
@@ -10,10 +12,15 @@ const groups=[
 ];
 export function Navigation(){
  const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
- const[open,setOpen]=useState(false),menuRef=useRef(null);
- const dashboard=location.pathname.startsWith("/dashboard"),account=location.pathname.startsWith("/account");
+ const region=useRegion();
+ const[open,setOpen]=useState(false),[regions,setRegions]=useState([]),menuRef=useRef(null);
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
  useEffect(()=>{setOpen(false)},[location.pathname]);
+ useEffect(()=>{
+  let active=true;
+  if(supabase)supabase.from("regions").select("name,slug").order("name").then(({data})=>{if(active)setRegions(data||[]);});
+  return()=>{active=false;};
+ },[]);
  useEffect(()=>{
   if(!open)return;
   const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false)};
@@ -27,6 +34,7 @@ export function Navigation(){
    <NavLink to="/home/overview">{t("Home")}</NavLink>
    <NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>
    {showDashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
+   <label className="navigation-region-field"><span>{t("Region")}</span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion(selected);}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
    {user&&<button className="button button-small button-quiet" onClick={()=>{setOpen(false);signOut()}}>{t("Logout")}</button>}
   </nav>}
   <button className="floating-navigation-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?"×":"☰"}</button>
