@@ -1,6 +1,5 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Link} from "react-router-dom";
-import {Card} from "../../elements/card/index.jsx";
 import {fetchVisibleContent,entityTypes} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
@@ -70,13 +69,9 @@ export function HomeOverview(){
  return <main className="page-shell home-page">
   <section className="home-hero" aria-labelledby="home-intro-title">
    <div className="home-hero-copy">
-    <span className="eyebrow">{t("Intro")}</span>
-    <h1 id="home-intro-title">{t("Technology services, products and support.")}</h1>
-    <p>{t("Find repair and installation services, browse products and parts, explore workshops and technicians, and contact a service center.")}</p>
-    <div className="action-row">
-     <Link className="button button-primary button-medium" to="/home/list">{t("Explore all content")}</Link>
-     <Link className="button button-quiet button-medium" to="/account/login">{t("Account")}</Link>
-    </div>
+    <h1 id="home-intro-title">3B TECH HUB</h1>
+    <p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p>
+    <p className="home-intro-description">{t("Repair, Installation, Products & Parts — All in One Place.")}</p>
    </div>
    <div className="home-hero-mark" aria-hidden="true"><span>3B</span><small>TECH HUB</small></div>
   </section>
