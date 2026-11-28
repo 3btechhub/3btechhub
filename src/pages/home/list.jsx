@@ -28,7 +28,7 @@ export function HomeList(){
   <div className="page-intro"><span className="eyebrow">{t("DIRECTORY")}</span><h1>{t("Explore 3B TECH HUB")}</h1><p>{t("Browse services, products, workshops, technicians and contact details available for your region.")}</p></div>
   <Card title={t("Browse content")}>
    <div className="directory-controls">
-    <input className="input input-medium" type="search" placeholder={t("Search by name…")} value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search content"/>
+    <input className="input input-medium" type="search" placeholder={t("Search by name…")} value={search} onChange={e=>setSearch(e.target.value)} aria-label={t("Search content")}/>
     <select className="input input-medium" value={selectedType} onChange={e=>setParams(e.target.value==="all"?{}:{type:e.target.value})} aria-label="Filter content type">
      <option value="all">{t("All content")}</option>
      {entityTypes.map(x=><option key={x.type} value={x.type}>{t(x.label)}</option>)}
@@ -37,7 +37,7 @@ export function HomeList(){
    <div className="directory-summary"><span>{filtered.length} {t(filtered.length===1?"result":"results")}</span><Link to="/home/overview">{t("Back to Home")}</Link></div>
    {error?<p className="error-message" role="alert">{error}</p>:filtered.length?
     <div className="content-grid">{filtered.map(row=><Link className="content-tile" key={row.entity_type+row.id} to={"/home/detail?type="+row.entity_type+"&id="+row.id}>
-     <span className="content-tile-type">{entityTypes.find(x=>x.type===row.entity_type)?.label||row.entity_type}</span>
+     <span className="content-tile-type">{t(entityTypes.find(x=>x.type===row.entity_type)?.label||row.entity_type)}</span>
      <strong>{row.name}</strong>
      <span className="content-tile-summary">{row.location||row.skill||row.description||row.type||row.slug||""}</span>
     </Link>)}</div>
