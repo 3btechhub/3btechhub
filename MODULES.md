@@ -39,7 +39,7 @@ Home Overview presents these six sections. Content is filtered by the active Rol
 - Roles — `/dashboard/administration/role`
 - Permissions — `/dashboard/administration/permission`
 
-Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Photos, Videos and Icons are separate routes/views over the existing shared Media manager and `content.media` permission.
+Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Photos, Videos and Icons are separate routes/views over the existing shared Media manager and `content.media` permission. Dashboard Overview reports separate record counts for Photos, Videos and Icons.
 
 ## Other Features
 
