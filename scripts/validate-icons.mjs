@@ -48,6 +48,18 @@ async function scan(dir) {
           errors.push("Unregistered icon name " + name + " in " + path.relative(root, full) + ".");
         }
       }
+      for (const match of source.matchAll(/<Card\b[^>]*?title=["']([^"']+)["']/g)) {
+        const title = match[1];
+        if (!aliases.some(([label]) => label === title) && !available.includes(title)) {
+          errors.push("Card title has no icon mapping: " + title + " in " + path.relative(root, full) + ".");
+        }
+      }
+      for (const match of source.matchAll(/iconName=["']([^"']+)["']/g)) {
+        const name = match[1];
+        if (!available.includes(name) && !aliases.some(([label]) => label === name)) {
+          errors.push("Unregistered iconName " + name + " in " + path.relative(root, full) + ".");
+        }
+      }
     }
   }
 }
@@ -58,4 +70,4 @@ if (errors.length) {
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log("Icon validation passed: " + files.length + " distinct SVG assets; all aliases and static Icon references resolve.");
+console.log("Icon validation passed: " + files.length + " distinct SVG assets; all aliases, card titles and static Icon references resolve.");
