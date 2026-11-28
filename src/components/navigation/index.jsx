@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect,useRef,useState} from "react";
 import {NavLink,useLocation} from "react-router-dom";
 import {useAuth} from "../../services/authentication.js";
 import {usePermissions} from "../../services/permissions.js";
@@ -10,17 +10,30 @@ const groups=[
 ];
 export function Navigation(){
  const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
+ const[open,setOpen]=useState(false),menuRef=useRef(null);
  const dashboard=location.pathname.startsWith("/dashboard"),account=location.pathname.startsWith("/account");
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
- return <header className="site-header"><NavLink className="brand" to="/home/overview">3B TECH HUB</NavLink><nav className="main-nav" aria-label="Main navigation">
- {!location.pathname.startsWith("/home")&&<NavLink to="/home/overview">{t("Home")}</NavLink>}
- {!account&&<NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>}
- {showDashboard&&!dashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
- {user&&<button className="button button-small button-quiet" onClick={signOut}>{t("Logout")}</button>}
- </nav></header>;
+ useEffect(()=>{setOpen(false)},[location.pathname]);
+ useEffect(()=>{
+  if(!open)return;
+  const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false)};
+  const closeEscape=e=>{if(e.key==="Escape")setOpen(false)};
+  document.addEventListener("pointerdown",closeOutside);
+  document.addEventListener("keydown",closeEscape);
+  return()=>{document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape)};
+ },[open]);
+ return <div className="floating-navigation" ref={menuRef}>
+  {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
+   <NavLink to="/home/overview">{t("Home")}</NavLink>
+   <NavLink to={user?"/account/profile":"/account/login"}>{t("Account")}</NavLink>
+   {showDashboard&&<NavLink to="/dashboard/general/overview">{t("Dashboard")}</NavLink>}
+   {user&&<button className="button button-small button-quiet" onClick={()=>{setOpen(false);signOut()}}>{t("Logout")}</button>}
+  </nav>}
+  <button className="floating-navigation-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?"×":"☰"}</button>
+ </div>;
 }
 export function DashboardNavigation(){
- const{can,loading}=usePermissions();
+ const{can,loading}=usePermissions(),{t}=useLanguage();
  if(loading)return <nav className="dashboard-nav" aria-label="Dashboard sections" aria-busy="true"><div className="skeleton-shape skeleton-nav"/></nav>;
  return <nav className="dashboard-nav" aria-label="Dashboard sections">{groups.map(group=>{
   const links=group.links.filter(([, ,permission])=>can(permission,"View"));
