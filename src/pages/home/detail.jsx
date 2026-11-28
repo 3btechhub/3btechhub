@@ -52,7 +52,7 @@ export function HomeDetail(){
   </Card>
   {relatedContent.length>0&&<Card title={t("Related information")}>
    <div className="content-grid">{relatedContent.map(({item,entity_type,entity_label})=><Link className="content-tile" key={entity_type+item.id} to={"/home/detail?type="+entity_type+"&id="+item.id}>
-    <span className="content-tile-type">{entity_label}</span><strong>{item.name}</strong>
+    <span className="content-tile-type">{t(entity_label)}</span><strong>{item.name}</strong>
     <span className="content-tile-summary">{item.location||item.skill||item.description||item.slug||""}</span>
    </Link>)}</div>
   </Card>}
