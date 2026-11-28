@@ -113,3 +113,7 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .home-hero-premium .home-hero-rule{background:var(--primary)}
 .home-hero-premium .home-hero-brand-mark{color:var(--primary)}
 .home-hero-premium .home-hero-brand-name{color:var(--text)}
+
+/* Compact controls for region, language and theme in primary navigation */
+.navigation-setting-field{display:grid;gap:5px;padding:7px 12px;color:var(--text);font-size:var(--font-size-small,14px)}
+.navigation-setting-field select{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font:inherit}
