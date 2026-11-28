@@ -39,3 +39,24 @@ export function useRelationManager(){
  async function remove(){if(!selectedRelation||!window.confirm("Delete only this Relation? Source and Target records will remain."))return;setBusy(true);const {error}=await supabase.from("relations").delete().eq("id",selectedRelation.id);if(error)setError(error.message);else{setNotice("Relation removed.");setSelectedRelation(null);await load();}setBusy(false);}
  return{records,relations,sourceType,setSourceType,sourceId,setSourceId,sourceOptions,targetOptions,selectedTargets,setSelectedTargets,selectedRelation,setSelectedRelation,loading,busy,error,notice,save,remove,reload:load};
 }
+
+export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
+ const client=requireSupabase();
+ const {data,error}=await client.rpc("get_visible_record_context",{
+  p_entity_type:entityType,
+  p_entity_id:entityId,
+  p_region_slug:regionSlug
+ });
+ if(error)throw error;
+ if(!data)return null;
+ const label=entityTypes.find(x=>x.type===entityType)?.label||entityType;
+ return {
+  ...data,
+  record:{...data.record,entity_type:entityType,entity_label:label},
+  related:(data.related||[]).map(x=>({
+   ...x,
+   entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type,
+   item:{...x.item,entity_type:x.entity_type,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type}
+  }))
+ };
+}
