@@ -18,7 +18,7 @@ function sniff(bytes:Uint8Array,mime:string){
 }
 function sanitizeSvg(raw:string){
  const window=new JSDOM("").window;const purifier=createDOMPurify(window as unknown as Window);
- const clean=String(purifier.sanitize(raw,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:["script","foreignObject","iframe","object","embed","audio","video"],FORBID_ATTR:["onload","onclick","onerror"]}));
+ const clean=String(purifier.sanitize(raw,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:["script","foreignObject","iframe","object","embed","audio","video"],FORBID_ATTR:["style","href","xlink:href","onload","onclick","onerror"]}));
  if(!/<svg[\s>]/i.test(clean)||/(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|\/\/|data:|javascript:)/i.test(clean))throw new Error("SVG contains unsafe or invalid content.");
  return clean;
 }
