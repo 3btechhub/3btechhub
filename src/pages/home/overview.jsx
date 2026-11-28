@@ -20,7 +20,8 @@ function itemSummary(item,type){
  if(type==="contact")return item.type==="Map"?"Open map":item.value;
  return item.description||item.slug||"";
 }
-function RecordTile({item,type}){\n const{t}=useLanguage();
+function RecordTile({item,type}){
+ const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id}>
   <span className="content-tile-type">{t(entityTypes.find(x=>x.type===type)?.label||type)}</span>
   <strong>{item.name}</strong>
