@@ -1,3 +1,37 @@
 import React,{useEffect,useState} from "react";
 const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
-export function MediaUploader({fileType="Image",value=null,onChange,disabled=false}){const[preview,setPreview]=useState(""),[error,setError]=useState("");useEffect(()=>{if(!value||!value.type?.startsWith("image/")){setPreview("");return;}const url=URL.createObjectURL(value);setPreview(url);return()=>URL.revokeObjectURL(url);},[value]);const rule=rules[fileType]||rules.Image;function choose(e){const file=e.target.files?.[0]||null;setError("");if(file&&file.size>rule.max){setError("Selected file exceeds the maximum allowed size.");onChange?.(null);e.target.value="";return;}if(file){const ext=file.name.split(".").pop()?.toLowerCase(),allowed=rule.accept.split(",").map(x=>x.replace(".",""));if(!allowed.includes(ext)){setError("This file type is not allowed.");onChange?.(null);e.target.value="";return;}}onChange?.(file);}return <div className="field-stack"><span className="field-label">File Picker</span><input type="file" accept={rule.accept} disabled={disabled} onChange={choose}/><small className="muted">{rule.label}</small>{preview&&<img className="media-preview" src={preview} alt="Selected file preview"/>}{value&&<small>{value.name} · {(value.size/1024).toFixed(1)} KB</small>}{error&&<p className="error-message" role="alert">{error}</p>}</div>;}
+async function hasValidSignature(file,kind,extension){
+ const bytes=new Uint8Array(await file.slice(0,32).arrayBuffer()),ascii=(a,b)=>new TextDecoder().decode(bytes.slice(a,b));
+ if(kind==="Image"){
+  if(extension==="jpg"||extension==="jpeg")return bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff;
+  if(extension==="png")return bytes[0]===0x89&&ascii(1,4)==="PNG";
+  if(extension==="webp")return ascii(0,4)==="RIFF"&&ascii(8,12)==="WEBP";
+ }
+ if(kind==="Icon"){
+  if(extension==="png")return bytes[0]===0x89&&ascii(1,4)==="PNG";
+  if(extension==="webp")return ascii(0,4)==="RIFF"&&ascii(8,12)==="WEBP";
+  if(extension==="svg"){
+   const head=new TextDecoder().decode(await file.slice(0,4096).arrayBuffer()).replace(/^\uFEFF/,"").trim();
+   return /^(?:<\?xml[^>]*>\s*)?(?:<!--[^]*?-->\s*)*<svg(?:\s|>)/i.test(head);
+  }
+ }
+ if(kind==="Document"&&extension==="pdf")return ascii(0,5)==="%PDF-";
+ return false;
+}
+export function MediaUploader({fileType="Image",value=null,onChange,disabled=false}){
+ const[preview,setPreview]=useState(""),[error,setError]=useState(""),[checking,setChecking]=useState(false);
+ useEffect(()=>{if(!value||!value.type?.startsWith("image/")){setPreview("");return;}const url=URL.createObjectURL(value);setPreview(url);return()=>URL.revokeObjectURL(url);},[value]);
+ const rule=rules[fileType]||rules.Image;
+ async function choose(event){
+  const input=event.currentTarget,file=input.files?.[0]||null;setError("");
+  if(!file){onChange?.(null);return;}
+  if(file.size>rule.max){setError("Selected file exceeds the maximum allowed size.");onChange?.(null);input.value="";return;}
+  const extension=file.name.split(".").pop()?.toLowerCase()||"",allowed=rule.accept.split(",").map(item=>item.replace(".",""));
+  if(!allowed.includes(extension)){setError("This file type is not allowed.");onChange?.(null);input.value="";return;}
+  setChecking(true);
+  try{if(!(await hasValidSignature(file,fileType,extension)))throw new Error("File content does not match the selected file type.");onChange?.(file);}
+  catch(err){setError(err.message||"File validation failed.");onChange?.(null);input.value="";}
+  finally{setChecking(false);}
+ }
+ return <div className="field-stack"><label className="field-label" htmlFor="media-file-picker">File Picker</label><input id="media-file-picker" type="file" accept={rule.accept} disabled={disabled||checking} onChange={choose}/><small className="muted">{checking?"Checking file…":rule.label}</small>{preview&&<img className="media-preview" src={preview} alt="Selected file preview"/>}{value&&<small>{value.name} · {(value.size/1024).toFixed(1)} KB</small>}{error&&<p className="error-message" role="alert">{error}</p>}</div>;
+}
