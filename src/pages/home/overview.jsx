@@ -5,6 +5,8 @@ import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 
+const HOME_SECTION_PREVIEW_LIMIT=4;
+
 const sections=[
  {type:"service",title:"Services"},
  {type:"product",title:"Products"},
@@ -79,7 +81,9 @@ export function HomeOverview(){
    const contactSection=section.type==="contact";
    const hasItems=contactSection?contactGroups.length>0:items.length>0;
    const count=contactSection?contactGroups.length:items.length;
-   const visible=contactSection?contactGroups.slice(0,4):(items.length>4?items.slice(0,4):items);
+   const visible=contactSection
+    ?contactGroups.slice(0,HOME_SECTION_PREVIEW_LIMIT)
+    :items.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
      <div><span className="eyebrow">{t(section.title)}</span></div>
