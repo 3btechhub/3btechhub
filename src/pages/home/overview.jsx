@@ -5,6 +5,7 @@ import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 import {Icon} from "../../elements/icon/index.jsx";
+import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
 const sections=[
@@ -24,7 +25,7 @@ function itemSummary(item,type){
 function RecordTile({item,type}){
  const{t}=useLanguage();
  return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<img className="content-item-icon" src={item.icon_url} alt=""/>}</span>
+  <span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<MediaIcon src={item.icon_url}/>}</span>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
 }
@@ -36,7 +37,7 @@ function ContactTile({group}){
  const primary=phone||map||group.items[0];
  return <article className="content-tile contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
-   <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<img className="content-item-icon" src={primary.icon_url} alt=""/>}</span>
+   <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<MediaIcon src={primary.icon_url}/>}</span>
   </Link>
   <div className="contact-shortcuts">
    {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}
