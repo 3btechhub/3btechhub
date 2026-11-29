@@ -255,7 +255,7 @@ Relations are undirected links; both linked records can discover each other from
 - Each Target Module displays its existing records as a checklist. Existing relations are preselected; selecting creates a link and clearing removes it.
 - Relations remain bidirectional and are stored in the existing canonical `relations` table. Existing relation rows are preserved.
 - Each Source Item can configure each allowed Target Module with Details Page Display Fields, Display Order and Visibility.
-- Target display configuration is stored separately in `relation_display_configs`; it does not replace or delete relation rows.
+- Target display configuration is stored separately in `relation_display_configs`; it does not replace or delete relation rows. Default visible field settings are seeded for existing content records; new records use the same defaults until their Relation Manager settings are saved.
 - The shared Detail RPC returns the selected display configuration with the record and its related records.
 - Detail Page related groups follow configured Visibility and Display Order. Configured field selections control which related record fields are rendered. Empty related groups are omitted.
 - A Contact target exposes contact actions only when `Contact Action` is selected. Raw phone, WhatsApp and map values remain action destinations, never public text.
