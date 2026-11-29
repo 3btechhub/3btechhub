@@ -9,6 +9,8 @@ import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
 const sectionIcons={what_we_do:"section-what-we-do",related_products:"section-related-products",our_services:"section-our-services",our_products:"section-our-products",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
+const recordIcons={what_we_do:"what-we-do-navigation",related_products:"related-products-navigation",our_services:"record-service",our_products:"record-product",workshop:"record-workshop",technician:"record-technician",contact:"record-contact"};
+function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={recordIcons[type]||"content-browser"} size={size} className="home-default-icon"/>;}
 const sections=[
  {type:"what_we_do",title:"What We Do"},
  {type:"related_products",title:"Related Products"},
@@ -23,7 +25,7 @@ function itemSummary(item,type){if(type==="workshop")return item.location||"";if
 function RecordTile({item,type}){
  const{t}=useLanguage();
  return <Link className={"content-tile home-card home-card-"+type} to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<MediaIcon src={item.icon_url}/>}</span>
+  <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
 }
@@ -38,7 +40,7 @@ function ContactTile({group}){
  const{t}=useLanguage(),phone=group.items.find(item=>item.type==="Phone Number"),whatsapp=group.items.find(item=>item.type==="WhatsApp"),map=group.items.find(item=>item.type==="Map"),primary=phone||whatsapp||map||group.items[0];
  return <article className="content-tile home-card home-card-contact contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
-   <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<MediaIcon src={primary.icon_url}/>}</span>
+   <span className="content-tile-title"><strong>{group.name}</strong><RecordIcon item={primary} type="contact"/></span>
   </Link>
   <div className="contact-shortcuts">{phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}{whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>}{map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}</div>
  </article>;
