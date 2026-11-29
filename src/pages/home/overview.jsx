@@ -50,7 +50,38 @@ function ContactTile({group}){
 export function HomeOverview(){
  const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[sectionVisibility,setSectionVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
- useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);setError("");Promise.all([fetchVisibleContent(region.slug),supabase?supabase.from("settings").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null})]).then(([data,setting])=>{if(!active)return;setRows(data);if(!setting.error&&setting.data?.value)setSectionVisibility({...defaultHomeSections,...setting.data.value});}).catch(()=>{if(active)setError(t("Content could not be loaded. Please try again later."));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading,t]);
+ useEffect(()=>{
+  let active=true;
+  if(region.loading)return;
+  setLoading(true);setError("");
+  async function loadHome(){
+   try{
+    const [contentResult,settingResult]=await Promise.allSettled([
+     fetchVisibleContent(region.slug),
+     supabase?supabase.from("settings").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null})
+    ]);
+    if(!active)return;
+    if(contentResult.status==="rejected")throw contentResult.reason;
+    setRows(contentResult.value||[]);
+    // Home section preferences are optional. A settings outage must not
+    // replace the entire homepage with a content-loading error.
+    if(settingResult.status==="fulfilled"){
+     const setting=settingResult.value;
+     if(!setting.error&&setting.data?.value)setSectionVisibility({...defaultHomeSections,...setting.data.value});
+     else if(setting.error)console.warn("[3B TECH HUB] Home section settings could not be loaded; using defaults.",setting.error);
+    }else{
+     console.warn("[3B TECH HUB] Home section settings request failed; using defaults.",settingResult.reason);
+    }
+   }catch(error){
+    console.error("[3B TECH HUB] Homepage content request failed.",error);
+    if(active)setError(t("Content could not be loaded. Please try again later."));
+   }finally{
+    if(active)setLoading(false);
+   }
+  }
+  loadHome();
+  return()=>{active=false;};
+ },[region.slug,region.loading,t]);
  const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
