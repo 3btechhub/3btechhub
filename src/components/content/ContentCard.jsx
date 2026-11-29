@@ -109,12 +109,14 @@ export function ContactGroupCard({group,displayFields=null}) {
   if(!primary?.id)return null;
   const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
   const showType=!Array.isArray(displayFields)||displayFields.includes("Contact Type");
+  const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
   const showActions=!Array.isArray(displayFields)||displayFields.includes("Contact Action");
   return <article className="content-tile home-list-card home-list-card-contact">
     {showName&&<Link className="home-list-card-heading home-list-contact-heading" to={"/home/detail?type=contact&id="+encodeURIComponent(primary.id)}>
       <strong>{group.name}</strong>
-      <RecordMark record={{...primary,entity_type:"contact"}} size={24}/>
+      {showIcon&&<RecordMark record={{...primary,entity_type:"contact"}} size={24}/>}
     </Link>}
+    {!showName&&showIcon&&<RecordMark record={{...primary,entity_type:"contact"}} size={24}/>}
     {showType&&<div className="home-list-meta">{items.map(item=><span key={item.id}>{item.type}</span>)}</div>}
     {showActions&&<div className="contact-shortcuts">
       {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>Call</a>}
