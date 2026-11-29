@@ -302,3 +302,11 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 @media(max-width:360px){
   .content-grid-what_we_do{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Default visual assets: uploaded Media Icons always take precedence */
+.home-default-icon{color:var(--primary);background-color:currentColor}
+.home-card-what_we_do .content-tile-title{display:grid;justify-items:center;align-content:center;gap:10px}
+.home-card-what_we_do .content-tile-title .home-default-icon,.home-card-what_we_do .content-tile-title .media-icon{width:32px;height:32px}
+.home-card-related_products .content-tile-title .home-default-icon,.home-card-our_products .content-tile-title .home-default-icon{width:28px;height:28px}
+.home-card-our_services .content-tile-title .home-default-icon,.home-card-workshop .content-tile-title .home-default-icon,.home-card-technician .content-tile-title .home-default-icon,.home-card-contact .content-tile-title .home-default-icon{width:24px;height:24px}
