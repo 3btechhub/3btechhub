@@ -1,6 +1,6 @@
 import {PageSkeleton} from "../../../components/page-skeleton/index.jsx";
 import React,{useCallback,useEffect,useMemo,useState} from "react";
-import {useLocation,useNavigate} from "react-router-dom";
+import {useLocation} from "react-router-dom";
 import {Card} from "../../../elements/card/index.jsx";
 import {Input} from "../../../elements/input/index.jsx";
 import {Button} from "../../../elements/button/index.jsx";
@@ -12,8 +12,8 @@ import {uploadMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../../serv
 
 const categories={Photos:"Image",Videos:"Video",Icons:"Icon"};
 export function MediaPage(){
- const location=useLocation(),navigate=useNavigate();
- const category=location.pathname.endsWith("/photos")?"Photos":location.pathname.endsWith("/videos")?"Videos":location.pathname.endsWith("/icons")?"Icons":"All";
+ const location=useLocation();
+ const category=location.pathname.endsWith("/photos")?"Photos":location.pathname.endsWith("/videos")?"Videos":"Icons";
  const fixedType=categories[category]||"";
  const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[regions,setRegions]=useState([]),[name,setName]=useState(""),[slug,setSlug]=useState(""),[description,setDescription]=useState(""),[fileType,setFileType]=useState(fixedType||"Image"),[file,setFile]=useState(null),[selected,setSelected]=useState(null),[selectedRoles,setSelectedRoles]=useState([]),[selectedRegions,setSelectedRegions]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);const[a,b,c]=await Promise.all([supabase.from("media").select("*").order("created_at",{ascending:false}),supabase.from("roles").select("id,name").order("name"),supabase.from("regions").select("id,name").order("name")]);if(a.error)setError(a.error.message);const list=await Promise.all((a.data||[]).map(async x=>{try{return{...x,signed_url:await getSignedMediaUrl(x.file_path)};}catch{return{...x,signed_url:""};}}));setRows(list);setRoles(b.data||[]);setRegions(c.data||[]);if(b.error||c.error)setError(b.error?.message||c.error?.message||"Options unavailable.");setLoading(false);},[]);
@@ -25,9 +25,9 @@ export function MediaPage(){
  async function save(e){e.preventDefault();setBusy(true);setError("");setNotice("");try{if(!name.trim()||!slug.trim())throw new Error("Name and Slug are required.");if(!selectedRoles.length)throw new Error("Select at least one visible Role.");const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);if(file)await uploadMediaAsset({file,fileType,name,slug,description,roleIds,regionIds});else if(selected){const{error}=await supabase.from("media").update({name,slug,description}).eq("id",selected.id);if(error)throw error;const{error:v}=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:selected.id,p_role_ids:roleIds,p_region_ids:regionIds});if(v)throw v;}else throw new Error("Choose a file before uploading.");setNotice("Media saved.");reset();await load();}catch(err){setError(err.message||"Media could not be saved.");}setBusy(false);}
  async function remove(){if(!selected||!window.confirm("Delete this media? Linked Relations must be removed first."))return;setBusy(true);setError("");try{await deleteMediaAsset(selected.id);setNotice("Media deleted.");reset();await load();}catch(err){setError(err.message||"Media could not be deleted.");}setBusy(false);}
  if(loading)return <PageSkeleton variant="form"/>;
- const title=category==="All"?"Media Library":category==="Photos"?"Photo Library":category==="Videos"?"Video Library":"Icon Library";
+ const title=category==="Photos"?"Photo Library":category==="Videos"?"Video Library":"Icon Library";
  return <main className="page-shell">
-  <div className="media-tabs" role="group" aria-label="Media categories">{["Photos","Videos","Icons","All"].map(item=><Button key={item} size="small" variant={category===item?"primary":"quiet"} onClick={()=>navigate(item==="All"?"/dashboard/content/media":"/dashboard/content/"+item.toLowerCase())}>{item}</Button>)}</div>
+
   <Card size="large" title={category==="Photos"?"Photo Editor":category==="Videos"?"Video Editor":category==="Icons"?"Icon Editor":"Media Editor"}>
    <form className="field-stack" onSubmit={save}>
     <Input label="Name" value={name} onChange={e=>setName(e.target.value)} required/>
@@ -42,8 +42,8 @@ export function MediaPage(){
     <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?"Save":"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
    </form>
   </Card>
-  <Card title={title} iconName={category==="Photos"?"dash-photos":category==="Videos"?"dash-videos":category==="Icons"?"dash-icons":"dash-media"}>
-   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<img className="media-preview" src={x.signed_url} alt={x.name}/ >}{x.signed_url&&x.file_type==="Video"&&<video className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<img className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category==="All"?"Media":category} records yet.</p>}
+  <Card title={title} iconName={category==="Photos"?"dash-photos":category==="Videos"?"dash-videos":"dash-icons"}>
+   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<img className="media-preview" src={x.signed_url} alt={x.name}/ >}{x.signed_url&&x.file_type==="Video"&&<video className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<img className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
   </Card>
  </main>;
 }
