@@ -39,9 +39,9 @@ export function RolePage(){
      <div><strong>Assign Permissions</strong><p className="muted">Choose exactly what this Role can view, create, edit, delete or manage. Permissions are grouped by area and resource.</p></div>
      <p className="muted">{selectedPermissions.length} of {permissions.length} permissions selected</p>
      {Object.entries(grouped).map(([category,resourceMap])=><section className="role-permission-group" key={category}>
-      <div className="role-permission-group-heading"><strong>{category}</strong><Button size="small" variant="quiet" type="button" disabled={!owner} onClick={()=>toggleCategory(resourceMap,Object.values(resourceMap).flat().some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear All</Button></div>
+      <div className="role-permission-group-heading"><strong>{category}</strong><Button size="small" variant="quiet" type="button" disabled={!owner||protectedRole} onClick={()=>toggleCategory(resourceMap,Object.values(resourceMap).flat().some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear All</Button></div>
       {Object.entries(resourceMap).map(([resource,resourceRows])=><div className="role-permission-resource" key={resource}>
-       <div className="role-permission-resource-heading"><strong>{resourceLabels[resource]||resource}</strong><Button size="small" variant="quiet" type="button" disabled={!owner} onClick={()=>toggleResource(resourceRows,resourceRows.some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear</Button></div>
+       <div className="role-permission-resource-heading"><strong>{resourceLabels[resource]||resource}</strong><Button size="small" variant="quiet" type="button" disabled={!owner||protectedRole} onClick={()=>toggleResource(resourceRows,resourceRows.some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear</Button></div>
        <Checklist options={resourceRows.map(p=>({value:p.id,label:actionLabels[p.action]||p.action}))} value={selectedPermissions} onChange={setSelectedPermissions} disabled={!owner}/>
       </div>)}
      </section>)}
