@@ -14,8 +14,8 @@ import RelatedRecords from "./RelatedRecords.jsx";
 function ContactAction({item}) {
  const {t}=useLanguage();
  if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a>;
- if(item.type==="Phone Number")return <a className="button button-quiet button-medium" href={"tel:"+item.value}><Icon name="action-detail-call"/>{t("Call")}</a>;
- if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>;
+ if(item.type==="Phone Number")return <a className="button button-success button-medium" href={"tel:"+item.value}><Icon name="action-detail-call"/>{t("Call")}</a>;
+ if(item.type==="WhatsApp")return <a className="button button-success button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>;
  return null;
 }
 
