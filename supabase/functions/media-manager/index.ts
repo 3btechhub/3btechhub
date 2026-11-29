@@ -47,10 +47,20 @@ Deno.serve(async(req:Request)=>{
  };
 
  if((req.headers.get("content-type")||"").includes("multipart/form-data")){
-  if(!(await hasPermission("content.media","Upload"))||!(await hasPermission("content.media","Create")))return reply(req,{error:"Media upload permission required"},403);
-  const form=await req.formData(),file=form.get("file");
+  const form=await req.formData(),file=form.get("file"),action=String(form.get("action")||"create"),replaceId=String(form.get("media_id")||"");
+  if(!["create","replace"].includes(action))return reply(req,{error:"Unsupported media upload action"},400);
+  const requiredAction=action==="replace"?"Update":"Create";
+  if(!(await hasPermission("content.media","Upload"))||!(await hasPermission("content.media",requiredAction)))return reply(req,{error:"Media upload permission required"},403);
   if(!(file instanceof File))return reply(req,{error:"File is required"},400);
   const kind=String(form.get("file_type")||""),name=String(form.get("name")||file.name).trim(),description=String(form.get("description")||"");
+  let previousMedia:any=null;
+  if(action==="replace"){
+   if(kind!=="Icon"||!replaceId)return reply(req,{error:"Only an existing Icon can be replaced"},400);
+   const {data,error}=await userClient.from("media").select("*").eq("id",replaceId).single();
+   if(error||!data)return reply(req,{error:"Icon record not found"},404);
+   if(data.file_type!=="Icon")return reply(req,{error:"Only Icon media can be replaced here"},400);
+   previousMedia=data;
+  }
   let roleIds:string[],regionIds:string[];try{roleIds=JSON.parse(String(form.get("role_ids")||"[]"));regionIds=JSON.parse(String(form.get("region_ids")||"[]"));}catch{return reply(req,{error:"Invalid visibility selection"},400);}
   if(!["Image","Video","Icon","Document"].includes(kind))return reply(req,{error:"Unsupported media type"},400);
   if(!roleIds.length)return reply(req,{error:"Select at least one visible Role"},400);
@@ -75,12 +85,27 @@ Deno.serve(async(req:Request)=>{
   const {error:uploadError}=await admin.storage.from("media").upload(path,bytes,{contentType:mime,upsert:false});
   if(uploadError)return reply(req,{error:uploadError.message},400);
   const slug=slugify(String(form.get("slug")||name));
-  const {data:media,error:insertError}=await userClient.from("media").insert({name,slug,description,file_type:kind,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).select().single();
-  if(insertError||!media){await admin.storage.from("media").remove([path]);return reply(req,{error:insertError?.message||"Media record could not be saved"},400);}
+  let media:any=null;
+  if(action==="replace"){
+   const {data,error}=await userClient.from("media").update({name,slug,description,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).eq("id",replaceId).select().single();
+   if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Icon could not be replaced"},400);}
+   media=data;
+  }else{
+   const {data,error}=await userClient.from("media").insert({name,slug,description,file_type:kind,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).select().single();
+   if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Media record could not be saved"},400);}
+   media=data;
+  }
   const {error:visibilityError}=await userClient.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:media.id,p_role_ids:roleIds,p_region_ids:regionIds});
-  if(visibilityError){await userClient.from("media").delete().eq("id",media.id);await admin.storage.from("media").remove([path]);return reply(req,{error:visibilityError.message},400);}
+  if(visibilityError){
+   if(action==="replace")await userClient.from("media").update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
+   else await userClient.from("media").delete().eq("id",media.id);
+   await admin.storage.from("media").remove([path]);
+   return reply(req,{error:visibilityError.message},400);
+  }
+  let cleanupWarning:string|null=null;
+  if(action==="replace"){const {error}=await admin.storage.from("media").remove([previousMedia.file_path]);if(error)cleanupWarning=error.message;}
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(path,3600);
-  return reply(req,{media,signed_url:signed?.signedUrl||null,signed_url_error:signedError?.message||null},201);
+  return reply(req,{media,signed_url:signed?.signedUrl||null,signed_url_error:signedError?.message||null,cleanup_warning:cleanupWarning},action==="replace"?200:201);
  }
 
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,{error:"Expected multipart upload or JSON action"},400);}
@@ -105,8 +130,10 @@ Deno.serve(async(req:Request)=>{
   if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
   if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this media"},409);
   const iconReferenceChecks=await Promise.all([
-   admin.from("services").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("products").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("what_we_do").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("related_products").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("our_services").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("our_products").select("id").eq("icon_media_id",mediaId).limit(1),
    admin.from("workshops").select("id").eq("icon_media_id",mediaId).limit(1),
    admin.from("technicians").select("id").eq("icon_media_id",mediaId).limit(1),
    admin.from("contacts").select("id").eq("icon_media_id",mediaId).limit(1)
