@@ -420,3 +420,32 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .detail-related-group{display:grid;gap:var(--standard-gap);min-width:0}
 .detail-related-group h3{margin:0;font-size:var(--font-h3);line-height:1.35;color:var(--text)}
 .detail-related-group .detail-related{margin:0}
+
+
+/* Minimal, content-first Detail pages and compact related-item tiles */
+.detail-card-rich{gap:var(--standard-gap)}
+.detail-eyebrow,.detail-fact span,.detail-media-meta span{display:none}
+.detail-identity{align-items:center}
+.detail-supporting{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--text-muted);font-size:var(--font-small)}
+.detail-supporting span{overflow-wrap:anywhere}
+.detail-contact-section{gap:0}
+.detail-related-groups{display:grid;gap:var(--standard-gap)}
+.detail-related-group{display:grid;gap:var(--standard-gap);min-width:0}
+.detail-related-group h3{margin:0;font-size:var(--font-h3);line-height:1.35;color:var(--text)}
+.detail-related-group .detail-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--standard-gap);margin:0;padding:0}
+.detail-related .detail-tile{display:grid;grid-template-rows:1fr auto;align-content:start;justify-items:center;gap:10px;min-width:0;min-height:0;padding:12px;text-align:center;box-shadow:none;transition:background var(--transition-fast),border-color var(--transition-fast),transform var(--transition-fast)}
+.detail-related .detail-tile:hover{background:var(--surface-muted);border-color:var(--focus);color:var(--text);transform:translateY(-1px)}
+.detail-tile-mark{display:grid;place-items:center;width:100%;min-height:88px;overflow:hidden;border-radius:var(--radius-control);background:var(--surface-muted);color:var(--primary)}
+.detail-tile-mark img,.detail-tile-mark video{display:block;width:100%;aspect-ratio:4 / 3;object-fit:contain}
+.detail-tile-mark .media-icon,.detail-tile-mark .ui-icon{width:36px;height:36px}
+.detail-tile strong{width:100%;font-size:var(--font-small);font-weight:650;overflow-wrap:anywhere}
+@media(max-width:900px){.detail-related-group .detail-related{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+ .detail-card-rich{padding:18px}
+ .detail-identity{gap:12px}
+ .detail-card-rich .detail-item-icon{width:44px;height:44px}
+ .detail-related-group .detail-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-tile-mark{min-height:76px}
+ .detail-actions>*{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:reduce){.detail-related .detail-tile{transition:none}}
