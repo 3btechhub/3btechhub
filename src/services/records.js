@@ -98,9 +98,10 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
 }
 export function useRelationManager(){
  const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceType]=useState("what_we_do"),[sourceId,setSourceId]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[selectedRelation,setSelectedRelation]=useState(null),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);setError("");const lists=await Promise.all(entityTypes.map(async x=>{const {data,error}=await supabase.from(x.table).select("id,name").order("name");if(error)throw error;return[x.type,data||[]];}));setRecords(Object.fromEntries(lists));const {data,error}=await supabase.from("relations").select("*").order("created_at",{ascending:false});if(error)setError(error.message);else setRelations(data||[]);setLoading(false);},[]);
+ const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);setError("");const lists=await Promise.all(entityTypes.map(async x=>{const {data,error}=await supabase.from(x.table).select(x.type==="media"?"id,name,file_type":"id,name").order("name");if(error)throw error;return[x.type,data||[]];}));setRecords(Object.fromEntries(lists));const {data,error}=await supabase.from("relations").select("*").order("created_at",{ascending:false});if(error)setError(error.message);else setRelations(data||[]);setLoading(false);},[]);
  useEffect(()=>{load().catch(e=>{setError(e.message);setLoading(false);});},[load]);
- const sourceOptions=records[sourceType]||[],targetOptions=entityTypes.filter(x=>x.type!==sourceType).flatMap(x=>(records[x.type]||[]).map(r=>({value:x.type+"|"+r.id,label:x.label+" — "+r.name})));
+ const eligibleRecords=type=>(records[type]||[]).filter(record=>type!=="media"||["Image","Video"].includes(record.file_type));
+ const sourceOptions=eligibleRecords(sourceType),allowedTargetTypes=relationRules[sourceType]||[],targetOptions=entityTypes.filter(x=>allowedTargetTypes.includes(x.type)).flatMap(x=>eligibleRecords(x.type).map(r=>({value:x.type+"|"+r.id,label:x.label+" — "+r.name})));
  async function save(event){
   event?.preventDefault();
   setError("");setNotice("");
