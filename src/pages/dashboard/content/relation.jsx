@@ -33,17 +33,17 @@ export function RelationPage(){
     return <Card key={group.type} title={group.label}>
      <div className="field-stack">
       <p className="muted">{m.sourceId?selectedCount+" selected · "+items.length+" available":"Select a content item to load its relations."}</p>
-      {m.sourceId&&items.length>0
+      {items.length>0
        ?<div className="checklist">{items.map(item=>{
          const value=group.type+"|"+item.id;
          const checked=m.selectedTargets.includes(value);
          const allowed=m.canSelectTarget(group.type,item.id);
          return <label key={item.id}>
-          <input type="checkbox" checked={checked} disabled={m.busy||(!allowed&&!checked)} onChange={event=>m.toggleTarget(value,event.currentTarget.checked)}/>
-          <span>{item.name}{!allowed&&!checked?" · Not available for this relation":""}</span>
+          <input type="checkbox" checked={checked} disabled={m.busy||!m.sourceId||(!allowed&&!checked)} onChange={event=>m.toggleTarget(value,event.currentTarget.checked)}/>
+          <span>{item.name}{m.sourceId&&!allowed&&!checked?" · Not available for this relation":""}</span>
          </label>;
         })}</div>
-       :m.sourceId?<p className="muted">No items found in this group.</p>:null}
+       :<p className="muted">No items found in this group.</p>}
      </div>
     </Card>;
    })}
