@@ -42,7 +42,7 @@ function ContactTile({group}){
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
    <span className="content-tile-title"><strong>{group.name}</strong><RecordIcon item={primary} type="contact"/></span>
   </Link>
-  <div className="contact-shortcuts">{phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}{whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>}{map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}</div>
+  <div className="contact-shortcuts">{phone&&<a className="button button-success button-small" href={"tel:"+phone.value}>{t("Call")}</a>}{whatsapp&&<a className="button button-success button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>}{map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}</div>
  </article>;
 }
 export function HomeOverview(){
