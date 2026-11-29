@@ -201,3 +201,41 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - All types use the existing visibility-aware record-context RPC, active Region, Role visibility, Theme tokens, Standard Gap, shared typography and minimum touch-target rules.
 - Optional fields and relation sections are omitted when absent. No stock images, commerce facts, availability or other missing data are fabricated.
 - Linked Media uses signed Storage URLs. Raw private Storage paths are never exposed.
+
+
+## Navigation & Relation Map — Tap Outcomes
+
+### Shared Home navigation
+- Home Overview section title → the matching shared Home List, filtered to that section's entity type.
+- View All → the same matching Home List. It appears only when the section has more than the preview limit.
+- Any record tile/card → its exact shared Home Detail using the record's own entity type and ID.
+- Home List search/sort/filter controls → change only the visible list; they do not change the selected entity type or open a different page.
+- Detail Back to directory → return to Home List. Home link → Home Overview.
+- Every related record tile → the exact Detail page for that related record, never a generic or mismatched record.
+
+### Detail-page related content
+- What We Do Detail → related Product Families, Services and linked Gallery media.
+- Related Products Detail → related What We Do categories, Services, Products, Workshops and linked Gallery media.
+- Our Services Detail → related What We Do categories, Product Families, Products, Workshops, Technicians and linked Gallery media.
+- Our Products Detail → related Product Families, Services, Workshops and linked Gallery media.
+- Workshop Detail → related Product Families, Services, Products, Technicians, contact actions and linked Gallery media.
+- Technician Detail → related Services, Workshop and linked Gallery media.
+- Contact Detail → its Call / WhatsApp / Open map actions and its related Workshop.
+- Gallery Detail → full Image or Video viewer/player and any related linked content.
+- Contact actions are direct actions: Call opens the phone dialer, WhatsApp opens the WhatsApp destination, and Open map opens the map destination. Raw contact values are not printed.
+- Media cards open Media Detail. Image opens the large image view; Video opens the video player. Icon and Document assets are not offered as public Gallery relations.
+
+### Allowed Relation Editor pairs
+Relations are undirected links; both linked records can discover each other from Detail. The Relation Editor only offers these meaningful pairs:
+- What We Do ↔ Related Products, Our Services, Media (Image/Video).
+- Related Products ↔ What We Do, Our Services, Our Products, Workshops, Media (Image/Video).
+- Our Services ↔ What We Do, Related Products, Our Products, Workshops, Technicians, Media (Image/Video).
+- Our Products ↔ Related Products, Our Services, Workshops, Media (Image/Video).
+- Workshops ↔ Related Products, Our Services, Our Products, Technicians, Contacts, Media (Image/Video).
+- Technicians ↔ Our Services, Workshops, Media (Image/Video).
+- Contacts ↔ Workshops only.
+- Media (Image/Video) ↔ What We Do, Related Products, Our Services, Our Products, Workshops, Technicians.
+
+- The Relation Editor validates each selected target against the allowed pair map. Media targets are limited to Image and Video; Icons remain assigned through the existing Icon Media field, not Relations.
+- Relations are stored in the database's required lexical entity-type order while preserving the correct record IDs. This prevents the database pair-order constraint from rejecting otherwise valid selections.
+- Existing relations are not deleted or automatically rewritten by this UI update. No guessed links are created between existing records.
