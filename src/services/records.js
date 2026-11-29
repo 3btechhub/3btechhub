@@ -101,7 +101,33 @@ export function useRelationManager(){
  const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);setError("");const lists=await Promise.all(entityTypes.map(async x=>{const {data,error}=await supabase.from(x.table).select("id,name").order("name");if(error)throw error;return[x.type,data||[]];}));setRecords(Object.fromEntries(lists));const {data,error}=await supabase.from("relations").select("*").order("created_at",{ascending:false});if(error)setError(error.message);else setRelations(data||[]);setLoading(false);},[]);
  useEffect(()=>{load().catch(e=>{setError(e.message);setLoading(false);});},[load]);
  const sourceOptions=records[sourceType]||[],targetOptions=entityTypes.filter(x=>x.type!==sourceType).flatMap(x=>(records[x.type]||[]).map(r=>({value:x.type+"|"+r.id,label:x.label+" — "+r.name})));
- async function save(event){event?.preventDefault();const formSourceId=event?.currentTarget?.elements?.namedItem("sourceId")?.value;const selectedSourceId=String(formSourceId??sourceId??"").trim();if(!selectedSourceId){setError("Select a Source Name before saving.");return;}if(!selectedTargets.length){setError("Select at least one Target record before saving.");return;}setBusy(true);setError("");const {data:user}=await supabase.auth.getUser();const inserts=selectedTargets.map(t=>{const [target_type,target_id]=t.split("|");return{source_type:sourceType,source_id:selectedSourceId,target_type,target_id,created_by:user.user?.id};});const {error}=await supabase.from("relations").insert(inserts);if(error)setError(/duplicate key/i.test(error.message)?"One or more selected Relations already exist.":error.message);else{setNotice("Relations saved.");setSourceId("");setSelectedTargets([]);await load();}setBusy(false);}
+ async function save(event){
+  event?.preventDefault();
+  setError("");setNotice("");
+  const selectedSourceId=String(sourceId||"").trim();
+  const sourceExists=(records[sourceType]||[]).some(record=>record.id===selectedSourceId);
+  if(!selectedSourceId||!sourceExists){setError("Select a valid Source Type and Source Name.");return;}
+  if(!selectedTargets.length){setError("Select at least one Target record.");return;}
+  const inserts=selectedTargets.map(value=>{
+   const [target_type,target_id]=String(value).split("|");
+   return {source_type:sourceType,source_id:selectedSourceId,target_type,target_id,created_by:null};
+  });
+  const validTargets=inserts.every(item=>item.target_type&&item.target_id&&(records[item.target_type]||[]).some(record=>record.id===item.target_id)&&item.target_type!==sourceType);
+  if(!validTargets){setError("One or more selected Target records are invalid. Please select them again.");return;}
+  setBusy(true);
+  try{
+   const {data:userData,error:userError}=await supabase.auth.getUser();
+   if(userError)throw userError;
+   const rows=inserts.map(item=>({...item,created_by:userData.user?.id||null}));
+   const {error:insertError}=await supabase.from("relations").insert(rows);
+   if(insertError)throw insertError;
+   setNotice("Relations saved.");
+   setSourceId("");setSelectedTargets([]);setSelectedRelation(null);
+   await load();
+  }catch(error){
+   setError(/duplicate key/i.test(error.message||"")?"One or more selected Relations already exist.":(error.message||"Relations could not be saved."));
+  }finally{setBusy(false);}
+ }
  async function remove(){if(!selectedRelation||!window.confirm("Delete only this Relation? Source and Target records will remain."))return;setBusy(true);const {error}=await supabase.from("relations").delete().eq("id",selectedRelation.id);if(error)setError(error.message);else{setNotice("Relation removed.");setSelectedRelation(null);await load();}setBusy(false);}
  return{records,relations,sourceType,setSourceType,sourceId,setSourceId,sourceOptions,targetOptions,selectedTargets,setSelectedTargets,selectedRelation,setSelectedRelation,loading,busy,error,notice,save,remove,reload:load};
 }
