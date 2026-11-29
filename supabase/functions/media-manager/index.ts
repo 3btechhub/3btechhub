@@ -39,8 +39,9 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await userClient.from("profiles").select("status,role:roles(name)").eq("id",authData.user.id).single();
  if(profileError||profile?.status!=="active")return reply(req,{error:"Active profile required"},403);
  const hasPermission=async(name:string,action:string)=>{
-  const {data:callerProfile,error:callerProfileError}=await userClient.from("profiles").select("role_id").eq("id",authData.user.id).single();
+  const {data:callerProfile,error:callerProfileError}=await userClient.from("profiles").select("role_id,role:roles(name)").eq("id",authData.user.id).single();
   if(callerProfileError||!callerProfile?.role_id)return false;
+  if((callerProfile.role as {name?:string}|null)?.name==="Owner")return true;
   const {data:grants,error}=await userClient.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",callerProfile.role_id);
   if(error)return false;
   return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===action);
