@@ -1,18 +1,42 @@
-# 3B TECH HUB — Website & Dashboard
+# 3B TECH HUB — Page Structure
 
-## Public Website
+## Main Pages & Subpages — 20 pages
 
-- Home — `/home/overview`
-- What We Do — `/what-we-do`
-- Related Products — `/related-products`
-- Our Services — `/our-services`
-- Our Products — `/our-products`
-- Workshops — `/workshops`
-- Technicians — `/technicians`
-- Contacts — `/contacts`
-- Gallery — `/gallery`
+### Home — 3 pages
+- Overview — `/home/overview`
+- List — `/home/list`
+- Detail — `/home/detail`
 
-Home Overview shows these sections only when visible records exist. Section titles are left-aligned. A contextual View All action appears only when records exceed the preview limit. Public contact values are never printed as text; only relevant contact actions are exposed.
+### Account — 2 pages
+- Login — `/account/login`
+- Profile — `/account/profile`
+
+### Dashboard / General — 5 pages
+- Overview — `/dashboard/general/overview`
+- Customization — `/dashboard/general/customization`
+- Preference — `/dashboard/general/preference`
+- Settings — `/dashboard/general/settings`
+- Audits — `/dashboard/general/audits`
+
+### Dashboard / Content — 7 pages
+- Contact — `/dashboard/content/contact`
+- Photo — `/dashboard/content/photos`
+- Video — `/dashboard/content/videos`
+- Icon — `/dashboard/content/icons`
+- Relation — `/dashboard/content/relation`
+- Technician — `/dashboard/content/technician`
+- Workshop — `/dashboard/content/workshop`
+
+### Dashboard / Administration — 3 pages
+- Permission — `/dashboard/administration/permission`
+- Role — `/dashboard/administration/role`
+- User — `/dashboard/administration/user`
+
+Total: 20 pages (Home 3 + Account 2 + Dashboard 15).
+
+## Home Overview Sections
+
+Home Overview may display visible content sections such as What We Do, Related Products, Our Services, Our Products, Workshops, Technicians, Contacts and Gallery when matching public records exist. These are content sections, not additional page routes. Section titles are left-aligned. A contextual View All action appears only when records exceed the preview limit and opens the shared Home List page. Record selection opens the shared Home Detail page. Gallery uses the shared List and Detail pages; it does not have a separate route. Public contact values are never printed as text; only relevant contact actions are exposed. Empty sections remain hidden.
 
 ## Content Model
 
@@ -24,31 +48,29 @@ Home Overview shows these sections only when visible records exist. Section titl
 - Relations is the central entity-to-entity relationship manager.
 - Each Our Service can relate to What We Do and one or more Related Products.
 - An Our Product may relate to its matching Related Product family.
-- List and Detail interfaces use the shared content components. Related records are shown without explanatory headings.
+- Shared Home List and Detail interfaces display visible records and related records without explanatory headings.
 - Empty public sections are hidden. Item cards do not repeat the section name.
+- Content records and database entities remain separate from the count of Dashboard pages; this page list does not delete existing data or schema.
 
-## Dashboard
+## Dashboard Access & Navigation
 
-- General — Overview, Customization, Preference, Settings, Audits.
-- Content — Relation, What We Do, Related Products, Our Services, Our Products, Workshops, Technicians, Contacts, Media.
-- Administration — Users, Roles, Permissions.
-
-Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Icon and image fields use the shared Media Uploader. Each content record has a unique Icon reference.
+Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Only the 15 Dashboard pages listed above are registered as Dashboard routes and navigation entries. Photo, Video and Icon are separate routes over the shared Media table and shared Media Uploader. Icon and image fields use the shared Media Uploader. Each content record has a unique Icon reference.
 
 ## Media
 
-- Photos — Image
-- Videos — Video
-- Icons — Icon
-- Documents — Document
-
-The existing Media table and private Storage bucket remain the shared source. Signed URLs are used for visible assets; raw storage paths are not public links. Public Gallery includes visible Images and Videos only.
+- Photo — Image
+- Video — Video
+- Icon — Icon
+- Documents remain a supported Media file type in the existing data model, but are not an additional Dashboard page.
+- The existing Media table and private Storage bucket remain the shared source. Signed URLs are used for visible assets; raw storage paths are not public links. Public Gallery includes visible Images and Videos only.
 
 ## Shared Implementation
 
 - Routing: `src/root/index.jsx`
 - Navigation: `src/components/navigation/index.jsx`
 - Public Home: `src/pages/home/overview.jsx`
+- Shared Home List: `src/pages/home/list.jsx` and `src/components/content/ContentList.jsx`
+- Shared Home Detail: `src/pages/home/detail.jsx` and `src/components/content/ContentDetail.jsx`
 - Content data and relation logic: `src/services/records.js`
 - Shared Media Uploader: `src/components/media-uploader/`
-- Supabase migrations: `supabase/migrations/`
+- Supabase migrations and schema: `supabase/migrations/` (preserved)
