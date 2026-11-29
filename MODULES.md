@@ -269,9 +269,9 @@ Relations are undirected links; both linked records can discover each other from
 - Related Products — Name, Icon, Description.
 - Our Services — Name, Icon, Description.
 - Our Products — Name, Icon, Description.
-- Workshops — Name, Description, Location.
-- Technicians — Name, Description, Skills / Expertise.
-- Contacts — Name, Contact Type, Contact Action.
+- Workshops — Name, Icon, Description, Location.
+- Technicians — Name, Icon, Description, Skills / Expertise.
+- Contacts — Name, Icon, Contact Type, Contact Action.
 - Gallery — Name, Media, Media Type, Description.
 
 ### Current Data-Model Limits
