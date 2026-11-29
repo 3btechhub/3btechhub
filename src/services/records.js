@@ -139,7 +139,14 @@ export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="
  if(!data)return null;
  const label=entityTypes.find(x=>x.type===entityType)?.label||entityType;
  const related=(data.related||[]).map(x=>({...x,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type,item:{...x.item,entity_type:x.entity_type,entity_label:entityTypes.find(t=>t.type===x.entity_type)?.label||x.entity_type}}));
- const [record]=await attachIconUrls([{...data.record,entity_type:entityType,entity_label:label}],client,regionSlug);
+ const [recordWithIcon]=await attachIconUrls([{...data.record,entity_type:entityType,entity_label:label}],client,regionSlug);
  const relatedItems=await attachIconUrls(related.map(x=>x.item),client,regionSlug);
- return {...data,record,related:related.map((x,i)=>({...x,item:relatedItems[i]}))};
+ async function withMediaUrl(item){
+  if(item?.entity_type!=="media"||!item.file_path)return item;
+  try{return{...item,signed_url:await getSignedMediaUrl(item.file_path,3600,regionSlug)};}
+  catch{return{...item,signed_url:""};}
+ }
+ const record=await withMediaUrl(recordWithIcon);
+ const mediaRelated=await Promise.all(relatedItems.map(withMediaUrl));
+ return {...data,record,related:related.map((x,i)=>({...x,item:mediaRelated[i]}))};
 }
