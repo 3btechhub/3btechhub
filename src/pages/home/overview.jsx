@@ -8,7 +8,7 @@ import {Icon} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
-const sectionIcons={what_we_do:"section-services",related_products:"section-products",our_services:"record-service",our_products:"record-product",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
+const sectionIcons={what_we_do:"section-what-we-do",related_products:"section-related-products",our_services:"section-our-services",our_products:"section-our-products",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
 const sections=[
  {type:"what_we_do",title:"What We Do"},
  {type:"related_products",title:"Related Products"},

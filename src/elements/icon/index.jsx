@@ -38,7 +38,7 @@ const available=new Set([
   "detail-service","detail-product","detail-workshop","detail-technician","detail-contact","related-service","related-product","related-workshop","related-technician","action-detail-map","action-detail-call","action-detail-whatsapp",
   "back-home",
   "dash-general",
-  "what-we-do-editor","what-we-do-list-viewer","related-products-editor","related-products-list-viewer","our-services-editor","our-services-list-viewer","our-products-editor","our-products-list-viewer","what-we-do-navigation","related-products-navigation","metric-what-we-do","metric-related-products","dash-content","content-browser",
+  "what-we-do-editor","what-we-do-list-viewer","related-products-editor","related-products-list-viewer","our-services-editor","our-services-list-viewer","our-products-editor","our-products-list-viewer","what-we-do-navigation","related-products-navigation","metric-what-we-do","metric-related-products","dash-content","content-browser","section-what-we-do","section-related-products","section-our-services","section-our-products",
   "editor-service",
   "field-category",
   "editor-user",
