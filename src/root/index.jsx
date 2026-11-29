@@ -4,6 +4,7 @@ import {Navigation,DashboardNavigation} from "../components/navigation/index.jsx
 import {AuthenticationGuard} from "../components/authentication-guard/index.jsx";
 import {RoleBasedView} from "../components/role-based-view/index.jsx";
 import {PermissionGuard} from "../components/permission-guard/index.jsx";
+import {PageSkeleton} from "../components/page-skeleton/index.jsx";
 import {useAuth} from "../services/authentication.js";
 import {HomeOverview} from "../pages/home/overview.jsx";
 import {HomeList} from "../pages/home/list.jsx";
@@ -30,6 +31,16 @@ function AccountDefault(){
  if(loading)return <main className="page-shell"><div className="skeleton-card"/></main>;
  return <Navigate to={user?"/account/profile":"/account/login"} replace/>;
 }
+function LoginRoute(){
+ const{user,role,loading}=useAuth(),location=useLocation();
+ if(loading)return <PageSkeleton variant="profile"/>;
+ if(user){
+  const requested=location.state?.from;
+  const destination=requested?.startsWith("/dashboard")&&!["Owner","Admin"].includes(role)?"/account/profile":requested||"/account/profile";
+  return <Navigate to={destination} replace/>;
+ }
+ return <Login/>;
+}
 function DashboardRoute({children,permission}){
  return <AuthenticationGuard><RoleBasedView allow={["Owner","Admin"]}><PermissionGuard permission={permission}><DashboardNavigation/>{children}</PermissionGuard></RoleBasedView></AuthenticationGuard>;
 }
@@ -42,7 +53,7 @@ export function AppRoutes(){
   <Route path="/home/detail" element={<HomeDetail/>}/>
 
   <Route path="/account" element={<AccountDefault/>}/>
-  <Route path="/account/login" element={<Login/>}/>
+  <Route path="/account/login" element={<LoginRoute/>}/>
   <Route path="/account/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
 
   <Route path="/dashboard" element={<Navigate to="/dashboard/general/overview" replace/>}/>
