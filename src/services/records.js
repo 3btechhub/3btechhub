@@ -109,9 +109,18 @@ async function attachIconUrls(items,client,regionSlug){
  return rows.map(item=>({...item,icon_url:map.get(item.icon_media_id)||""}));
 }
 export async function fetchVisibleContent(regionSlug="global"){
- const client=createRegionClient(regionSlug)||requireSupabase();
- const {data,error}=await client.rpc("get_visible_content",{p_region_slug:regionSlug});
- if(error)throw error;
+ // The region is an explicit RPC argument. Use the primary client without
+ // custom region headers so content retrieval does not depend on header state.
+ const client=supabase||requireSupabase();
+ let {data,error}=await client.rpc("get_visible_content",{p_region_slug:regionSlug});
+ if(error){
+  console.error("[3B TECH HUB] Regional content request failed; retrying globally.",{regionSlug,error});
+  // Keep the public homepage useful during a regional RPC/cache failure.
+  // The database function still applies its public role/visibility rules.
+  const fallback=await client.rpc("get_visible_content",{p_region_slug:"global"});
+  if(fallback.error)throw new Error("Content request failed for both the selected region and Global: "+fallback.error.message);
+  data=fallback.data;
+ }
  const items=(data||[]).map(item=>{
   const config=entityTypes.find(x=>x.type===item.entity_type);
   return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};
