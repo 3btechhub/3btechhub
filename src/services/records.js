@@ -121,8 +121,18 @@ export const relationGroups=[
  {type:"contact",label:"Contacts"},
  {type:"media",label:"Gallery"}
 ];
+export const relationFieldOptions={
+ what_we_do:["Name","Icon","Description"],
+ related_products:["Name","Icon","Description"],
+ our_services:["Name","Icon","Description"],
+ our_products:["Name","Icon","Description"],
+ workshop:["Name","Description","Location"],
+ technician:["Name","Description","Skills / Expertise"],
+ contact:["Name","Contact Type","Contact Action"],
+ media:["Name","Media","Media Type","Description"]
+};
 export function useRelationManager(){
- const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceTypeState]=useState("what_we_do"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[relationDisplayConfigs,setRelationDisplayConfigs]=useState([]),[displayConfigs,setDisplayConfigs]=useState({}),[sourceType,setSourceTypeState]=useState("what_we_do"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const managedTypes=relationGroups.map(group=>group.type);
  const load=useCallback(async()=>{
   if(!supabase){setLoading(false);return;}
@@ -136,10 +146,15 @@ export function useRelationManager(){
     if(error)throw error;
     return[item.type,data||[]];
    }));
-   const {data:relationRows,error:relationError}=await supabase.from("relations").select("*").order("created_at",{ascending:false});
+   const [{data:relationRows,error:relationError},{data:configRows,error:configError}]=await Promise.all([
+    supabase.from("relations").select("*").order("created_at",{ascending:false}),
+    supabase.from("relation_display_configs").select("*")
+   ]);
    if(relationError)throw relationError;
+   if(configError)throw configError;
    setRecords(Object.fromEntries(lists));
    setRelations(relationRows||[]);
+   setRelationDisplayConfigs(configRows||[]);
   }catch(err){setError(err.message||"Relation data could not be loaded.");}
   finally{setLoading(false);}
  },[]);
@@ -157,6 +172,9 @@ export function useRelationManager(){
   if(!id){setSelectedTargets([]);return;}
   const existing=relations.map(row=>relationTarget(row,type,id)).filter(item=>item&&managedTypes.includes(item.type)).map(item=>item.type+"|"+item.id);
   setSelectedTargets([...new Set(existing)]);
+  const configs=relationDisplayConfigs.filter(row=>row.source_type===type&&row.source_id===id);
+  setDisplayConfigs(Object.fromEntries(configs.map(row=>[row.target_type,{display_fields:row.display_fields||[],display_order:row.display_order??0,is_visible:row.is_visible!==false}])));
+
  }
  function canSelectTarget(type,id){
   if(!sourceId||!id||sourceType===type)return false;
@@ -211,7 +229,15 @@ export function useRelationManager(){
     const {error:deleteError}=await supabase.from("relations").delete().in("id",removals);
     if(deleteError)throw new Error("New relations were saved, but some removed relations could not be deleted: "+deleteError.message);
    }
-   setNotice("Relations updated successfully.");
+   const configRows=relationGroups.filter(group=>canRelateEntities(sourceType,group.type)).map((group,index)=>{
+    const config=displayConfigs[group.type]||{};
+    return{source_type:sourceType,source_id:sourceId,target_type:group.type,display_fields:config.display_fields||relationFieldOptions[group.type]||[],display_order:Number.isFinite(Number(config.display_order))?Number(config.display_order):index,is_visible:config.is_visible!==false};
+   });
+   if(configRows.length){
+    const {error:configError}=await supabase.from("relation_display_configs").upsert(configRows,{onConflict:"source_type,source_id,target_type"});
+    if(configError)throw new Error("Relations saved, but display settings could not be saved: "+configError.message);
+   }
+   setNotice("Relations and detail display settings updated successfully.");
    await load();
    setSelectedTargets([...desired]);
   }catch(err){
@@ -219,7 +245,10 @@ export function useRelationManager(){
    await load();
   }finally{setBusy(false);}
  }
- return{records,relations,sourceType,sourceId,sourceOptions,targetGroups,selectedTargets,loading,busy,error,notice,hasChanges,setSourceType,selectSource,toggleTarget,canSelectTarget,save,reload:load};
+ function setDisplayFields(type,fields){setDisplayConfigs(old=>({...old,[type]:{...(old[type]||{}),display_fields:fields}}));}
+ function setDisplayOrder(type,value){setDisplayConfigs(old=>({...old,[type]:{...(old[type]||{}),display_order:value}}));}
+ function setGroupVisibility(type,value){setDisplayConfigs(old=>({...old,[type]:{...(old[type]||{}),is_visible:value}}));}
+ return{records,relations,relationDisplayConfigs,displayConfigs,sourceType,sourceId,sourceOptions,targetGroups,selectedTargets,loading,busy,error,notice,hasChanges,setSourceType,selectSource,toggleTarget,canSelectTarget,setDisplayFields,setDisplayOrder,setGroupVisibility,save,reload:load};
 }
 
 export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
