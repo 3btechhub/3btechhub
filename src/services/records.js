@@ -116,6 +116,9 @@ export const relationGroups=[
  {type:"related_products",label:"Related Products"},
  {type:"our_services",label:"Our Services"},
  {type:"our_products",label:"Our Products"},
+ {type:"workshop",label:"Workshops"},
+ {type:"technician",label:"Technicians"},
+ {type:"contact",label:"Contacts"},
  {type:"media",label:"Gallery"}
 ];
 export function useRelationManager(){
