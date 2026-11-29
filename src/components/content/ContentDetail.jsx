@@ -10,9 +10,6 @@ import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import PageHeader from "./PageHeader.jsx";
 import RelatedRecords from "./RelatedRecords.jsx";
 
-const detailTitles={what_we_do:"Category details",related_products:"Product family details",our_services:"Service details",our_products:"Product details",workshop:"Business profile",technician:"Professional profile",contact:"Contact details",media:"Media details"};
-const relationTitles={what_we_do:"Related services and product families",related_products:"Related products and services",our_services:"Related categories and product families",our_products:"Related product family and services",workshop:"Workshop team and services",technician:"Workshop and related services",contact:"Related business information",media:"Related content"};
-
 function ContactAction({item}) {
  const {t}=useLanguage();
  if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a>;
@@ -20,10 +17,7 @@ function ContactAction({item}) {
  if(item.type==="WhatsApp")return <a className="button button-quiet button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>;
  return null;
 }
-function Fact({label,children}) {
- if(!children)return null;
- return <div className="detail-fact"><span>{label}</span><strong>{children}</strong></div>;
-}
+
 export default function ContentDetail() {
  const [params]=useSearchParams(),type=params.get("type"),id=params.get("id");
  const [context,setContext]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
@@ -43,32 +37,27 @@ export default function ContentDetail() {
  const record=context?.record,related=context?.related||[];
  const relationConfig=context?.relation_config||[];
  const hasRelationConfig=relationConfig.length>0;
- const configFor=type=>relationConfig.find(item=>item.target_type===type);
- const targetVisible=type=>!hasRelationConfig||(Boolean(configFor(type))&&configFor(type).is_visible!==false);
+ const configFor=targetType=>relationConfig.find(item=>item.target_type===targetType);
+ const targetVisible=targetType=>!hasRelationConfig||(Boolean(configFor(targetType))&&configFor(targetType).is_visible!==false);
+ const otherRelated=related.filter(item=>targetVisible(item.entity_type));
  const contactItems=record?.entity_type==="contact"?[record]:[];
- const otherRelated=related.filter(x=>targetVisible(x.entity_type));
  const mediaRecord=record?.entity_type==="media";
+ const supporting=[record?.location,record?.skill].filter(value=>String(value||"").trim());
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
   <PageHeader to="/home/list" label="Back to directory" className="detail-page-header" linkClassName="detail-back-link"/>
   {error?<Card className="detail-state"><p className="muted">{error}</p><Link className="button button-quiet button-medium" to="/home/overview">{t("Home")}</Link></Card>:record&&<>
    <Card size="large" className={"detail-card detail-card-rich detail-card-"+record.entity_type}>
-    <p className="detail-eyebrow">{t(detailTitles[record.entity_type]||"Details")}</p>
     <div className={"detail-identity detail-identity-"+record.entity_type}>
      {mediaRecord&&record.signed_url
       ?record.file_type==="Video"?<video className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:<img className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
       :record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
      <div className="detail-identity-copy"><h1 className="ui-heading">{record.name}</h1>{record.description&&<p className="detail-description">{record.description}</p>}</div>
     </div>
-    {!mediaRecord&&<div className="detail-facts">
-     <Fact label={t("Location")}>{record.location}</Fact>
-     <Fact label={t("Skills")}>{record.skill}</Fact>
-     <Fact label={t("Contact type")}>{record.type&&t(record.type)}</Fact>
-    </div>}
-    {mediaRecord&&record.file_type&&<div className="detail-media-meta"><span>{t("Media type")}</span><strong>{t(record.file_type)}</strong></div>}
-    {contactItems.length>0&&<section className="detail-section detail-contact-section"><h2>{t("Contact actions")}</h2><div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>) }</div></section>}
+    {supporting.length>0&&<div className="detail-supporting">{supporting.map((value,index)=><span key={index}>{value}</span>)}</div>}
+    {contactItems.length>0&&<div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
    </Card>
-   {otherRelated.length>0&&<section className="detail-section detail-related-section"><h2>{t(relationTitles[record.entity_type]||"Related records")}</h2><RelatedRecords records={otherRelated} relationConfig={relationConfig}/></section>}
+   {otherRelated.length>0&&<RelatedRecords records={otherRelated} relationConfig={relationConfig}/>}
   </>}
  </main>;
 }
