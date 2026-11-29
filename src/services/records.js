@@ -88,8 +88,10 @@ export function useContentManager(entityType,fields){
    if(result.error||!result.data)throw new Error(result.error?.message||"Record could not be saved.");
    const visibility=await supabase.rpc("replace_content_visibility",{p_entity_type:entityType,p_entity_id:result.data.id,p_role_ids:roleIds,p_region_ids:regionIds});
    if(visibility.error)throw new Error("Record saved, but visibility was not updated: "+visibility.error.message);
-   const iconVisibility=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:iconMediaId,p_role_ids:roleIds,p_region_ids:regionIds});
-   if(iconVisibility.error)throw new Error("Record saved, but Icon visibility was not updated: "+iconVisibility.error.message);
+   if(iconMediaId){
+    const iconVisibility=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:iconMediaId,p_role_ids:roleIds,p_region_ids:regionIds});
+    if(iconVisibility.error)throw new Error("Record saved, but Icon visibility was not updated: "+iconVisibility.error.message);
+   }
    setNotice(recordId?"Changes saved.":"Record created.");reset();await load();
   }catch(err){setError(err.message||"Record could not be saved.");}
   setBusy(false);
