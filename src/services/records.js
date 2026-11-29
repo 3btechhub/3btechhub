@@ -16,7 +16,7 @@ export const relationRules={
  media:["what_we_do","related_products","our_services","our_products","workshop","technician"]
 };
 export function generateSlug(value){
- return String(value??"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim().replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
+ return String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
 }
 export function canRelateEntities(sourceType,targetType){
  return Boolean(sourceType&&targetType&&sourceType!==targetType&&(relationRules[sourceType]||[]).includes(targetType));
