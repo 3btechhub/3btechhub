@@ -266,7 +266,7 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .content-grid-workshop,.content-grid-technician{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .home-card-technician{
   min-height:104px;justify-content:center;
-  border-radius:calc(var(--radius-card) * 1.25);
+  border-radius:var(--radius-card);
 }
 .home-card-contact{
   min-height:0;gap:12px;padding:16px;
