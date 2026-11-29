@@ -45,11 +45,8 @@ export default function ContentDetail() {
  const hasRelationConfig=relationConfig.length>0;
  const configFor=type=>relationConfig.find(item=>item.target_type===type);
  const targetVisible=type=>!hasRelationConfig||(Boolean(configFor(type))&&configFor(type).is_visible!==false);
- const contactConfig=configFor("contact");
- const showRelatedContactActions=!hasRelationConfig||(Boolean(contactConfig)&&contactConfig.is_visible!==false&&(contactConfig.display_fields||[]).some(field=>["Contact Action","Contact Type"].includes(field)));
- const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact"&&targetVisible("contact")).map(x=>x.item),[related,relationConfig]);
- const contactItems=record?.entity_type==="contact"?[record]:(showRelatedContactActions?relatedContacts:[]);
- const otherRelated=related.filter(x=>x.entity_type!=="contact"&&targetVisible(x.entity_type));
+ const contactItems=record?.entity_type==="contact"?[record]:[];
+ const otherRelated=related.filter(x=>targetVisible(x.entity_type));
  const mediaRecord=record?.entity_type==="media";
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
@@ -69,7 +66,7 @@ export default function ContentDetail() {
      <Fact label={t("Contact type")}>{record.type&&t(record.type)}</Fact>
     </div>}
     {mediaRecord&&record.file_type&&<div className="detail-media-meta"><span>{t("Media type")}</span><strong>{t(record.file_type)}</strong></div>}
-    {contactItems.length>0&&<section className="detail-section detail-contact-section"><h2>{t("Contact actions")}</h2><div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><React.Fragment key={item.id}>{record?.entity_type!=="contact"&&contactConfig?.display_fields?.includes("Contact Type")&&<span>{t(item.type)}</span>}{(record?.entity_type==="contact"||!hasRelationConfig||contactConfig?.display_fields?.includes("Contact Action"))&&<ContactAction item={item}/>}</React.Fragment>)}</div></section>}
+    {contactItems.length>0&&<section className="detail-section detail-contact-section"><h2>{t("Contact actions")}</h2><div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>) }</div></section>}
    </Card>
    {otherRelated.length>0&&<section className="detail-section detail-related-section"><h2>{t(relationTitles[record.entity_type]||"Related records")}</h2><RelatedRecords records={otherRelated} relationConfig={relationConfig}/></section>}
   </>}
