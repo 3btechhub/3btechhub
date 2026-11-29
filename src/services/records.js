@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useRef,useState} from "react";
-import {supabase,requireSupabase,createRegionClient} from "../database/client.js";
+import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[{type:"what_we_do",table:"what_we_do",label:"What We Do"},{type:"related_products",table:"related_products",label:"Related Products"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"workshops",label:"Workshops"},{type:"technician",table:"technicians",label:"Technicians"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"media",label:"Media"}];
@@ -30,11 +30,7 @@ export function useContentManager(entityType,fields){
  const load=useCallback(async()=>{
   if(!supabase||!config){setLoading(false);return;}
   setLoading(true);setError("");
-  const client=createRegionClient(region.slug)||supabase;
-  // Region-scoped clients are separate Supabase instances. Hydrate their persisted
-  // auth session before the first protected content query to avoid an anon request.
-  const {error:sessionError}=await client.auth.getSession();
-  if(sessionError){setError(sessionError.message);setLoading(false);return;}
+  const client=supabase;
   const [a,b,c,d]=await Promise.all([
    client.from(config.table).select("*").order("created_at",{ascending:false}),
    client.from("roles").select("id,name").order("name"),
@@ -62,9 +58,7 @@ export function useContentManager(entityType,fields){
  function setIconFile(file){setIconFileState(file);if(file)setForm(old=>({...old,icon_media_id:""}));}
  async function selectRecord(row){
   slugManuallyEdited.current=false;setRecordId(row.id);setForm(Object.fromEntries(managedFields.map(f=>[f,row[f]??""])));setIconFileState(null);setError("");setNotice("");
-  const client=createRegionClient(region.slug)||supabase;
-  const {error:sessionError}=await client.auth.getSession();
-  if(sessionError){setError(sessionError.message);return;}
+  const client=supabase;
   const [r,g]=await Promise.all([client.from("content_role_visibility").select("role:roles(name)").eq("entity_type",entityType).eq("entity_id",row.id),client.from("content_region_visibility").select("region:regions(name)").eq("entity_type",entityType).eq("entity_id",row.id)]);
   if(r.error||g.error){setError(r.error?.message||g.error?.message||"Visibility could not be loaded.");return;}
   setSelectedRoles((r.data||[]).map(x=>x.role?.name).filter(Boolean));setSelectedRegions((g.data||[]).map(x=>x.region?.name).filter(Boolean));
@@ -96,7 +90,7 @@ export function useContentManager(entityType,fields){
   }catch(err){setError(err.message||"Record could not be saved.");}
   setBusy(false);
  }
- async function remove(){if(!recordId||!window.confirm("Delete this record? Linked Relations must be removed first."))return;setBusy(true);setError("");const client=createRegionClient(region.slug)||supabase;const {error:sessionError}=await client.auth.getSession();if(sessionError){setError(sessionError.message);setBusy(false);return;}const {error:e}=await client.from(config.table).delete().eq("id",recordId);if(e)setError(e.message);else{setNotice("Record deleted.");reset();await load();}setBusy(false);}
+ async function remove(){if(!recordId||!window.confirm("Delete this record? Linked Relations must be removed first."))return;setBusy(true);setError("");const client=supabase;const {error:e}=await client.from(config.table).delete().eq("id",recordId);if(e)setError(e.message);else{setNotice("Record deleted.");reset();await load();}setBusy(false);}
  return {rows,roles,regions,iconOptions,iconFile,setIconFile,recordId,form,setField,selectedRoles,setSelectedRoles,selectedRegions,setSelectedRegions,loading,busy,error,notice,selectRecord,reset,save,remove,reload:load};
 }
 async function attachIconUrls(items,client,regionSlug){
