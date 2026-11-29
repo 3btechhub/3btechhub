@@ -88,7 +88,7 @@ Deno.serve(async(req:Request)=>{
   const slug=slugify(String(form.get("slug")||name));
   let media:any=null;
   if(action==="replace"){
-   const {data,error}=await userClient.from("media").update({name,slug,description,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).eq("id",replaceId).select().single();
+   const {data,error}=await userClient.from("media").update({name,slug,description,file_path:path,url:null,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).eq("id",replaceId).select().single();
    if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Icon could not be replaced"},400);}
    media=data;
   }else{
@@ -98,13 +98,13 @@ Deno.serve(async(req:Request)=>{
   }
   const {error:visibilityError}=await userClient.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:media.id,p_role_ids:roleIds,p_region_ids:regionIds});
   if(visibilityError){
-   if(action==="replace")await userClient.from("media").update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
+   if(action==="replace")await userClient.from("media").update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,url:previousMedia.url,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
    else await userClient.from("media").delete().eq("id",media.id);
    await admin.storage.from("media").remove([path]);
    return reply(req,{error:visibilityError.message},400);
   }
   let cleanupWarning:string|null=null;
-  if(action==="replace"){const {error}=await admin.storage.from("media").remove([previousMedia.file_path]);if(error)cleanupWarning=error.message;}
+  if(action==="replace"&&!previousMedia.url){const {error}=await admin.storage.from("media").remove([previousMedia.file_path]);if(error)cleanupWarning=error.message;}
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(path,3600);
   return reply(req,{media,signed_url:signed?.signedUrl||null,signed_url_error:signedError?.message||null,cleanup_warning:cleanupWarning},action==="replace"?200:201);
  }
@@ -115,6 +115,7 @@ Deno.serve(async(req:Request)=>{
   const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
   const {data:media,error:mediaError}=await userClient.rpc("get_visible_content_record",{p_entity_type:"media",p_entity_id:mediaId,p_region_slug:req.headers.get("x-region-slug")||"global"});
   if(mediaError||!media?.file_path)return reply(req,{error:"Media is not visible to this Role/Region"},404);
+  if(media.url)return reply(req,{signed_url:media.url});
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(media.file_path,3600);
   if(signedError)return reply(req,{error:signedError.message},400);
   return reply(req,{signed_url:signed.signedUrl});
@@ -122,7 +123,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="delete"){
   if(!(await hasPermission("content.media","Delete")))return reply(req,{error:"Media delete permission required"},403);
   const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
-  const {data:media,error:mediaError}=await userClient.from("media").select("id,file_path").eq("id",mediaId).single();
+  const {data:media,error:mediaError}=await userClient.from("media").select("id,file_path,url").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
   const [sourceLinks,targetLinks]=await Promise.all([
    userClient.from("relations").select("id").eq("source_type","media").eq("source_id",mediaId).limit(1),
@@ -144,6 +145,7 @@ Deno.serve(async(req:Request)=>{
   if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting this media."},409);
   const {error:deleteError}=await userClient.from("media").delete().eq("id",mediaId);
   if(deleteError)return reply(req,{error:deleteError.message},400);
+  if(media.url)return reply(req,{success:true});
   const {error:storageError}=await admin.storage.from("media").remove([media.file_path]);
   if(storageError)return reply(req,{success:true,cleanup_pending:true,warning:storageError.message});
   return reply(req,{success:true});
