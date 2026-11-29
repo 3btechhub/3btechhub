@@ -24,16 +24,6 @@ function Fact({label,children}) {
  if(!children)return null;
  return <div className="detail-fact"><span>{label}</span><strong>{children}</strong></div>;
 }
-function MediaGallery({items=[],displayFields=null}) {
- const {t}=useLanguage();
- if(!items.length)return null;
- return <section className="detail-section detail-media-section"><h2>{t("Photos and videos")}</h2><div className="detail-media-grid">
-  {items.map(item=><figure className="detail-media-item" key={item.id}>
-   {(!displayFields||displayFields.includes("Media"))&&(item.file_type==="Video"?<video src={item.signed_url} controls playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name||""} loading="lazy"/>)}
-   {(!displayFields||displayFields.includes("Name")||displayFields.includes("Media Type")||displayFields.includes("Description"))&&<figcaption>{(!displayFields||displayFields.includes("Name"))&&item.name}{(!displayFields||displayFields.includes("Media Type"))&&item.file_type&&<span>{item.file_type}</span>}{(!displayFields||displayFields.includes("Description"))&&item.description&&<span>{item.description}</span>}</figcaption>}
-  </figure>)}
- </div></section>;
-}
 export default function ContentDetail() {
  const [params]=useSearchParams(),type=params.get("type"),id=params.get("id");
  const [context,setContext]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
@@ -55,13 +45,11 @@ export default function ContentDetail() {
  const hasRelationConfig=relationConfig.length>0;
  const configFor=type=>relationConfig.find(item=>item.target_type===type);
  const targetVisible=type=>!hasRelationConfig||(Boolean(configFor(type))&&configFor(type).is_visible!==false);
- const mediaConfig=configFor("media");
  const contactConfig=configFor("contact");
  const showRelatedContactActions=!hasRelationConfig||(Boolean(contactConfig)&&contactConfig.is_visible!==false&&(contactConfig.display_fields||[]).some(field=>["Contact Action","Contact Type"].includes(field)));
- const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&targetVisible("media")&&(!mediaConfig||(mediaConfig.display_fields||[]).length>0)&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related,relationConfig]);
  const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact"&&targetVisible("contact")).map(x=>x.item),[related,relationConfig]);
  const contactItems=record?.entity_type==="contact"?[record]:(showRelatedContactActions?relatedContacts:[]);
- const otherRelated=related.filter(x=>x.entity_type!=="contact"&&x.entity_type!=="media"&&targetVisible(x.entity_type));
+ const otherRelated=related.filter(x=>x.entity_type!=="contact"&&targetVisible(x.entity_type));
  const mediaRecord=record?.entity_type==="media";
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
@@ -83,7 +71,6 @@ export default function ContentDetail() {
     {mediaRecord&&record.file_type&&<div className="detail-media-meta"><span>{t("Media type")}</span><strong>{t(record.file_type)}</strong></div>}
     {contactItems.length>0&&<section className="detail-section detail-contact-section"><h2>{t("Contact actions")}</h2><div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><React.Fragment key={item.id}>{record?.entity_type!=="contact"&&contactConfig?.display_fields?.includes("Contact Type")&&<span>{t(item.type)}</span>}{(record?.entity_type==="contact"||!hasRelationConfig||contactConfig?.display_fields?.includes("Contact Action"))&&<ContactAction item={item}/>}</React.Fragment>)}</div></section>}
    </Card>
-   {!mediaRecord&&<MediaGallery items={relatedMedia} displayFields={mediaConfig?.display_fields||null}/>}
    {otherRelated.length>0&&<section className="detail-section detail-related-section"><h2>{t(relationTitles[record.entity_type]||"Related records")}</h2><RelatedRecords records={otherRelated} relationConfig={relationConfig}/></section>}
   </>}
  </main>;
