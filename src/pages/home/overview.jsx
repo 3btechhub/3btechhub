@@ -6,20 +6,22 @@ import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
+import {supabase} from "../../database/client.js";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
+const defaultHomeSections={intro:true,what_we_do:true,related_products:true,our_services:false,our_products:false,workshop:false,technician:false,contact:true,gallery:true};
 const sectionIcons={what_we_do:"section-what-we-do",related_products:"section-related-products",our_services:"section-our-services",our_products:"section-our-products",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
 const recordIcons={what_we_do:"what-we-do-navigation",related_products:"related-products-navigation",our_services:"record-service",our_products:"record-product",workshop:"record-workshop",technician:"record-technician",contact:"record-contact"};
 function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||recordIcons[type]||"content-browser"} size={size} className="home-default-icon"/>;}
 const sections=[
- {type:"what_we_do",title:"What We Do"},
- {type:"related_products",title:"Related Products"},
- {type:"our_services",title:"Our Services"},
- {type:"our_products",title:"Our Products"},
- {type:"workshop",title:"Workshops"},
- {type:"technician",title:"Technicians"},
- {type:"contact",title:"Contacts"},
- {type:"gallery",title:"Gallery"}
+ {type:"what_we_do",key:"what_we_do",title:"What We Do"},
+ {type:"related_products",key:"related_products",title:"Related Products"},
+ {type:"our_services",key:"our_services",title:"Our Services"},
+ {type:"our_products",key:"our_products",title:"Our Products"},
+ {type:"workshop",key:"workshop",title:"Workshops"},
+ {type:"technician",key:"technician",title:"Technicians"},
+ {type:"contact",key:"contact",title:"Contacts"},
+ {type:"gallery",key:"gallery",title:"Gallery"}
 ];
 function itemSummary(item,type){if(type==="workshop")return item.location||"";if(type==="technician")return item.skill||"";return "";}
 function RecordTile({item,type}){
@@ -46,15 +48,15 @@ function ContactTile({group}){
  </article>;
 }
 export function HomeOverview(){
- const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[sectionVisibility,setSectionVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
- useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);setError("");fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data);}).catch(()=>{if(active)setError(t("Content could not be loaded. Please try again later."));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading]);
+ useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);setError("");Promise.all([fetchVisibleContent(region.slug),supabase?supabase.from("settings").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null})]).then(([data,setting])=>{if(!active)return;setRows(data);if(!setting.error&&setting.data?.value)setSectionVisibility({...defaultHomeSections,...setting.data.value});}).catch(()=>{if(active)setError(t("Content could not be loaded. Please try again later."));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading,t]);
  const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
-  <section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
+  {sectionVisibility.intro&&<section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
   {error&&<p className="error-message" role="alert">{error}</p>}
-  {!error&&sections.map(section=>{
+  {!error&&sections.filter(section=>sectionVisibility[section.key]).map(section=>{
    const gallerySection=section.type==="gallery",contactSection=section.type==="contact";
    const items=gallerySection?rows.filter(row=>row.entity_type==="media"&&["Image","Video"].includes(row.file_type)&&row.signed_url):rows.filter(row=>row.entity_type===section.type);
    const source=contactSection?contactGroups:items;
