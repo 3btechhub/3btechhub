@@ -42,7 +42,7 @@ export function RolePage(){
       <div className="role-permission-group-heading"><strong>{category}</strong><Button size="small" variant="quiet" type="button" disabled={!owner||protectedRole} onClick={()=>toggleCategory(resourceMap,Object.values(resourceMap).flat().some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear All</Button></div>
       {Object.entries(resourceMap).map(([resource,resourceRows])=><div className="role-permission-resource" key={resource}>
        <div className="role-permission-resource-heading"><strong>{resourceLabels[resource]||resource}</strong><Button size="small" variant="quiet" type="button" disabled={!owner||protectedRole} onClick={()=>toggleResource(resourceRows,resourceRows.some(p=>!selectedPermissions.includes(p.id)))}>Select / Clear</Button></div>
-       <Checklist options={resourceRows.map(p=>({value:p.id,label:actionLabels[p.action]||p.action}))} value={selectedPermissions} onChange={setSelectedPermissions} disabled={!owner}/>
+       <Checklist options={resourceRows.map(p=>({value:p.id,label:actionLabels[p.action]||p.action}))} value={selectedPermissions} onChange={setSelectedPermissions} disabled={!owner||protectedRole}/>
       </div>)}
      </section>)}
     </div>
