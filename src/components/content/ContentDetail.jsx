@@ -58,7 +58,7 @@ export default function ContentDetail() {
  const mediaConfig=configFor("media");
  const contactConfig=configFor("contact");
  const showRelatedContactActions=!hasRelationConfig||(Boolean(contactConfig)&&contactConfig.is_visible!==false&&(contactConfig.display_fields||[]).some(field=>["Contact Action","Contact Type"].includes(field)));
- const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&targetVisible("media")&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related,relationConfig]);
+ const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&targetVisible("media")&&(!mediaConfig||(mediaConfig.display_fields||[]).length>0)&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related,relationConfig]);
  const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact"&&targetVisible("contact")).map(x=>x.item),[related,relationConfig]);
  const contactItems=record?.entity_type==="contact"?[record]:(showRelatedContactActions?relatedContacts:[]);
  const otherRelated=related.filter(x=>x.entity_type!=="contact"&&x.entity_type!=="media"&&targetVisible(x.entity_type));
