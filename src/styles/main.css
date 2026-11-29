@@ -413,3 +413,10 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
  .detail-media-grid{grid-template-columns:1fr}
  .detail-actions>*{flex:1 1 140px}
 }
+
+
+/* Related Detail records are grouped by their destination content type */
+.detail-related-groups{display:grid;gap:var(--standard-gap)}
+.detail-related-group{display:grid;gap:var(--standard-gap);min-width:0}
+.detail-related-group h3{margin:0;font-size:var(--font-h3);line-height:1.35;color:var(--text)}
+.detail-related-group .detail-related{margin:0}
