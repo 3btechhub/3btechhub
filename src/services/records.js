@@ -3,6 +3,21 @@ import {supabase,requireSupabase,createRegionClient} from "../database/client.js
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[{type:"what_we_do",table:"what_we_do",label:"What We Do"},{type:"related_products",table:"related_products",label:"Related Products"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"workshops",label:"Workshops"},{type:"technician",table:"technicians",label:"Technicians"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"media",label:"Media"}];
+
+// Allowed public content relationships. Links are bidirectional.
+export const relationRules={
+ what_we_do:["related_products","our_services","media"],
+ related_products:["what_we_do","our_services","our_products","workshop","media"],
+ our_services:["what_we_do","related_products","our_products","workshop","technician","media"],
+ our_products:["related_products","our_services","workshop","media"],
+ workshop:["related_products","our_services","our_products","technician","contact","media"],
+ technician:["our_services","workshop","media"],
+ contact:["workshop"],
+ media:["what_we_do","related_products","our_services","our_products","workshop","technician"]
+};
+export function canRelateEntities(sourceType,targetType){
+ return Boolean(sourceType&&targetType&&sourceType!==targetType&&(relationRules[sourceType]||[]).includes(targetType));
+}
 export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
  const managedFields=[...new Set([...fields,"icon_media_id"])];
@@ -106,14 +121,17 @@ export function useRelationManager(){
   event?.preventDefault();
   setError("");setNotice("");
   const selectedSourceId=String(sourceId||"").trim();
-  const sourceExists=(records[sourceType]||[]).some(record=>record.id===selectedSourceId);
+  const sourceExists=sourceOptions.some(record=>record.id===selectedSourceId);
   if(!selectedSourceId||!sourceExists){setError("Select a Source Name for the chosen Source Type before adding Target records.");return;}
   if(!selectedTargets.length){setError("Select at least one Target record.");return;}
   const inserts=selectedTargets.map(value=>{
    const [target_type,target_id]=String(value).split("|");
-   return {source_type:sourceType,source_id:selectedSourceId,target_type,target_id,created_by:null};
+   // Relations are undirected; persist entity types in the database's lexical order.
+   return sourceType<target_type
+    ?{source_type:sourceType,source_id:selectedSourceId,target_type,target_id,created_by:null}
+    :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:selectedSourceId,created_by:null};
   });
-  const validTargets=inserts.every(item=>item.target_type&&item.target_id&&(records[item.target_type]||[]).some(record=>record.id===item.target_id)&&item.target_type!==sourceType);
+  const validTargets=inserts.every(item=>item.target_type&&item.target_id&&eligibleRecords(item.target_type).some(record=>record.id===item.target_id)&&canRelateEntities(sourceType,item.target_type));
   if(!validTargets){setError("One or more selected Target records are invalid. Please select them again.");return;}
   setBusy(true);
   try{
@@ -130,7 +148,7 @@ export function useRelationManager(){
   }finally{setBusy(false);}
  }
  async function remove(){if(!selectedRelation||!window.confirm("Delete only this Relation? Source and Target records will remain."))return;setBusy(true);const {error}=await supabase.from("relations").delete().eq("id",selectedRelation.id);if(error)setError(error.message);else{setNotice("Relation removed.");setSelectedRelation(null);await load();}setBusy(false);}
- return{records,relations,sourceType,setSourceType,sourceId,setSourceId,sourceOptions,targetOptions,selectedTargets,setSelectedTargets,selectedRelation,setSelectedRelation,loading,busy,error,notice,save,remove,reload:load};
+ return{records,relations,sourceType,setSourceType,sourceId,setSourceId,sourceOptions,targetOptions,allowedTargetTypes,setSelectedTargets,selectedTargets,selectedRelation,setSelectedRelation,loading,busy,error,notice,save,remove,reload:load};
 }
 
 export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
