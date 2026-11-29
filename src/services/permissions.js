@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../database/client.js";
 import { useAuth } from "./authentication.js";
 export function usePermissions() {
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, role, loading: authLoading } = useAuth();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
     if (authLoading) { setLoading(true); return () => { active = false; }; }
-    if (!user || !profile?.role_id || !supabase) {
+    if (!user || !profile?.role_id || !supabase || role === "Owner") {
       setRows([]); setError(""); setLoading(false);
       return () => { active = false; };
     }
@@ -22,8 +22,8 @@ export function usePermissions() {
         setLoading(false);
       });
     return () => { active = false; };
-  }, [user?.id, profile?.role_id, authLoading]);
+  }, [user?.id, profile?.role_id, role, authLoading]);
   const permissions = useMemo(() => new Set(rows.map(row => row.name + ":" + row.action)), [rows]);
-  const can = (name, action = "View") => permissions.has(name + ":" + action);
+  const can = (name, action = "View") => role === "Owner" || permissions.has(name + ":" + action);
   return { can, permissions, loading: authLoading || loading, error };
 }
