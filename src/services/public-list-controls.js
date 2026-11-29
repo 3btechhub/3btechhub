@@ -3,6 +3,6 @@ import {supabase} from "../database/client.js";
 export const defaultPublicListControls={search:true,filter:true,sort:true};
 export function usePublicListControls(){
  const[controls,setControls]=useState(defaultPublicListControls);
- useEffect(()=>{let active=true;if(!supabase)return()=>{active=false;};supabase.rpc("get_public_list_controls").then(({data,error})=>{if(active&&!error&&data)setControls({...defaultPublicListControls,...data});}).catch(()=>{});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;if(!supabase)return()=>{active=false;};supabase.from("settings").select("value").eq("name","public_list_controls").maybeSingle().then(({data,error})=>{if(active&&!error&&data?.value)setControls({...defaultPublicListControls,...data.value});}).catch(()=>{});return()=>{active=false;};},[]);
  return controls;
 }
