@@ -96,9 +96,9 @@ const available=new Set([
   "field-icon-library",
 ]);
 const contentIconRules=[
- [/\b(remote|controller)\b/,"remote-control"],
  [/\b(battery|charger|charging)\b/,"battery"],
  [/\b(cable|hdmi|coaxial)\b/,"cable"],
+ [/\b(remote|controller)\b/,"remote-control"],
  [/\b(tv|television|led|smart[ -]?tv)\b/,"television"],
  [/\b(phone|mobile|smartphone|handset)\b/,"smartphone"],
  [/\b(satellite|dish|antenna|lnb|receiver)\b/,"satellite-dish"],
