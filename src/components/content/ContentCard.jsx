@@ -100,22 +100,26 @@ export default function ContentCard({record,displayFields=null}) {
   </DetailLink>;
 }
 
-export function ContactGroupCard({group}) {
+export function ContactGroupCard({group,displayFields=null}) {
   const items=group.items||[];
   const phone=items.find(item=>item.type==="Phone Number");
   const whatsapp=items.find(item=>item.type==="WhatsApp");
   const map=items.find(item=>item.type==="Map");
   const primary=phone||whatsapp||map||items[0];
   if(!primary?.id)return null;
+  const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
+  const showType=!Array.isArray(displayFields)||displayFields.includes("Contact Type");
+  const showActions=!Array.isArray(displayFields)||displayFields.includes("Contact Action");
   return <article className="content-tile home-list-card home-list-card-contact">
-    <Link className="home-list-card-heading home-list-contact-heading" to={"/home/detail?type=contact&id="+encodeURIComponent(primary.id)}>
+    {showName&&<Link className="home-list-card-heading home-list-contact-heading" to={"/home/detail?type=contact&id="+encodeURIComponent(primary.id)}>
       <strong>{group.name}</strong>
       <RecordMark record={{...primary,entity_type:"contact"}} size={24}/>
-    </Link>
-    <div className="contact-shortcuts">
+    </Link>}
+    {showType&&<div className="home-list-meta">{items.map(item=><span key={item.id}>{item.type}</span>)}</div>}
+    {showActions&&<div className="contact-shortcuts">
       {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>Call</a>}
       {whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">WhatsApp</a>}
       {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">Open map</a>}
-    </div>
+    </div>}
   </article>;
 }
