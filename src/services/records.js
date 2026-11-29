@@ -111,44 +111,112 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  const [item]=await attachIconUrls([{...data,entity_type:entityType,entity_label:config?.label||entityType}],client,regionSlug);
  return item;
 }
+export const relationGroups=[
+ {type:"what_we_do",label:"What We Do"},
+ {type:"related_products",label:"Related Products"},
+ {type:"our_services",label:"Our Services"},
+ {type:"our_products",label:"Our Products"},
+ {type:"media",label:"Gallery"}
+];
 export function useRelationManager(){
- const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceType]=useState("what_we_do"),[sourceId,setSourceId]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[selectedRelation,setSelectedRelation]=useState(null),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);setError("");const lists=await Promise.all(entityTypes.map(async x=>{const {data,error}=await supabase.from(x.table).select(x.type==="media"?"id,name,file_type":"id,name").order("name");if(error)throw error;return[x.type,data||[]];}));setRecords(Object.fromEntries(lists));const {data,error}=await supabase.from("relations").select("*").order("created_at",{ascending:false});if(error)setError(error.message);else setRelations(data||[]);setLoading(false);},[]);
- useEffect(()=>{load().catch(e=>{setError(e.message);setLoading(false);});},[load]);
- const eligibleRecords=type=>(records[type]||[]).filter(record=>type!=="media"||["Image","Video"].includes(record.file_type));
- const sourceOptions=eligibleRecords(sourceType),allowedTargetTypes=relationRules[sourceType]||[],targetOptions=entityTypes.filter(x=>allowedTargetTypes.includes(x.type)).flatMap(x=>eligibleRecords(x.type).map(r=>({value:x.type+"|"+r.id,label:x.label+" — "+r.name})));
- async function save(event){
-  event?.preventDefault();
-  setError("");setNotice("");
-  const selectedSourceId=String(sourceId||"").trim();
-  const sourceExists=sourceOptions.some(record=>record.id===selectedSourceId);
-  if(!selectedSourceId||!sourceExists){setError("Select a Source Name for the chosen Source Type before adding Target records.");return;}
-  if(!selectedTargets.length){setError("Select at least one Target record.");return;}
-  const inserts=selectedTargets.map(value=>{
-   const [target_type,target_id]=String(value).split("|");
-   // Relations are undirected; persist entity types in the database's lexical order.
-   return sourceType<target_type
-    ?{source_type:sourceType,source_id:selectedSourceId,target_type,target_id,created_by:null}
-    :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:selectedSourceId,created_by:null};
-  });
-  const validTargets=inserts.every(item=>item.target_type&&item.target_id&&eligibleRecords(item.target_type).some(record=>record.id===item.target_id)&&canRelateEntities(sourceType,item.target_type));
-  if(!validTargets){setError("One or more selected Target records are invalid. Please select them again.");return;}
-  setBusy(true);
+ const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceTypeState]=useState("what_we_do"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const managedTypes=relationGroups.map(group=>group.type);
+ const load=useCallback(async()=>{
+  if(!supabase){setLoading(false);return;}
+  setLoading(true);setError("");
   try{
-   const {data:userData,error:userError}=await supabase.auth.getUser();
-   if(userError)throw userError;
-   const rows=inserts.map(item=>({...item,created_by:userData.user?.id||null}));
-   const {error:insertError}=await supabase.from("relations").insert(rows);
-   if(insertError)throw insertError;
-   setNotice("Relations saved.");
-   setSourceId("");setSelectedTargets([]);setSelectedRelation(null);
+   const lists=await Promise.all(entityTypes.map(async item=>{
+    const query=item.type==="media"
+     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video"]).order("name")
+     :supabase.from(item.table).select("id,name").order("name");
+    const {data,error}=await query;
+    if(error)throw error;
+    return[item.type,data||[]];
+   }));
+   const {data:relationRows,error:relationError}=await supabase.from("relations").select("*").order("created_at",{ascending:false});
+   if(relationError)throw relationError;
+   setRecords(Object.fromEntries(lists));
+   setRelations(relationRows||[]);
+  }catch(err){setError(err.message||"Relation data could not be loaded.");}
+  finally{setLoading(false);}
+ },[]);
+ useEffect(()=>{load();},[load]);
+ const sourceOptions=records[sourceType]||[];
+ const targetGroups=Object.fromEntries(relationGroups.map(group=>[group.type,records[group.type]||[]]));
+ function relationTarget(row,type,id){
+  if(row.source_type===type&&row.source_id===id)return{type:row.target_type,id:row.target_id};
+  if(row.target_type===type&&row.target_id===id)return{type:row.source_type,id:row.source_id};
+  return null;
+ }
+ function setSourceType(type){setSourceTypeState(type);setSourceIdState("");setSelectedTargets([]);setError("");setNotice("");}
+ function selectSource(type,id){
+  setSourceTypeState(type);setSourceIdState(id);setError("");setNotice("");
+  if(!id){setSelectedTargets([]);return;}
+  const existing=relations.map(row=>relationTarget(row,type,id)).filter(item=>item&&managedTypes.includes(item.type)).map(item=>item.type+"|"+item.id);
+  setSelectedTargets([...new Set(existing)]);
+ }
+ function canSelectTarget(type,id){
+  if(!sourceId||!id||sourceType===type)return false;
+  const alreadySelected=selectedTargets.includes(type+"|"+id);
+  return alreadySelected||canRelateEntities(sourceType,type);
+ }
+ function toggleTarget(value,checked){
+  setSelectedTargets(current=>checked?[...new Set([...current,value])]:current.filter(item=>item!==value));
+  setError("");setNotice("");
+ }
+ const currentRelations=relations.filter(row=>
+  (row.source_type===sourceType&&row.source_id===sourceId&&managedTypes.includes(row.target_type))||
+  (row.target_type===sourceType&&row.target_id===sourceId&&managedTypes.includes(row.source_type))
+ );
+ const existingKeys=currentRelations.map(row=>{
+  const target=relationTarget(row,sourceType,sourceId);
+  return target?target.type+"|"+target.id:null;
+ }).filter(Boolean);
+ const desiredKeys=selectedTargets.filter(value=>{
+  const [type,id]=value.split("|");
+  return managedTypes.includes(type)&&(records[type]||[]).some(item=>item.id===id);
+ });
+ const hasChanges=existingKeys.some(value=>!desiredKeys.includes(value))||desiredKeys.some(value=>!existingKeys.includes(value));
+ async function save(){
+  if(!supabase||!sourceId)return;
+  setBusy(true);setError("");setNotice("");
+  try{
+   const sourceExists=(records[sourceType]||[]).some(item=>item.id===sourceId);
+   if(!sourceExists)throw new Error("The selected content item is no longer available.");
+   const desired=new Set(desiredKeys);
+   const existingByKey=new Map(currentRelations.map(row=>{
+    const target=relationTarget(row,sourceType,sourceId);
+    return[target?target.type+"|"+target.id:"",row];
+   }));
+   const additions=[...desired].filter(value=>!existingByKey.has(value)).map(value=>{
+    const [target_type,target_id]=value.split("|");
+    if(!canRelateEntities(sourceType,target_type))throw new Error("One or more selected relations are not supported.");
+    return sourceType<target_type
+     ?{source_type:sourceType,source_id:sourceId,target_type,target_id}
+     :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:sourceId};
+   });
+   const removals=[...existingByKey].filter(([key])=>!desired.has(key)).map(([,row])=>row.id);
+   if(!additions.length&&!removals.length){setNotice("No relation changes to save.");return;}
+   if(additions.length){
+    const {data:userData,error:userError}=await supabase.auth.getUser();
+    if(userError)throw userError;
+    const rows=additions.map(row=>({...row,created_by:userData.user?.id||null}));
+    const {error:insertError}=await supabase.from("relations").insert(rows);
+    if(insertError)throw insertError;
+   }
+   if(removals.length){
+    const {error:deleteError}=await supabase.from("relations").delete().in("id",removals);
+    if(deleteError)throw new Error("New relations were saved, but some removed relations could not be deleted: "+deleteError.message);
+   }
+   setNotice("Relations updated successfully.");
    await load();
-  }catch(error){
-   setError(/duplicate key/i.test(error.message||"")?"One or more selected Relations already exist.":(error.message||"Relations could not be saved."));
+   setSelectedTargets([...desired]);
+  }catch(err){
+   setError(/duplicate key/i.test(err.message||"")?"A selected relation already exists. The latest relation list has been reloaded.":(err.message||"Relations could not be saved."));
+   await load();
   }finally{setBusy(false);}
  }
- async function remove(){if(!selectedRelation||!window.confirm("Delete only this Relation? Source and Target records will remain."))return;setBusy(true);const {error}=await supabase.from("relations").delete().eq("id",selectedRelation.id);if(error)setError(error.message);else{setNotice("Relation removed.");setSelectedRelation(null);await load();}setBusy(false);}
- return{records,relations,sourceType,setSourceType,sourceId,setSourceId,sourceOptions,targetOptions,allowedTargetTypes,setSelectedTargets,selectedTargets,selectedRelation,setSelectedRelation,loading,busy,error,notice,save,remove,reload:load};
+ return{records,relations,sourceType,sourceId,sourceOptions,targetGroups,selectedTargets,loading,busy,error,notice,hasChanges,setSourceType,selectSource,toggleTarget,canSelectTarget,save,reload:load};
 }
 
 export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
