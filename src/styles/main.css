@@ -214,7 +214,7 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 @media(prefers-reduced-motion:reduce){.content-tile-minimal{transition:none}}
 
 /* Homepage section actions */
-.home-section-heading{position:relative;display:flex;justify-content:center;align-items:center;text-align:center;min-height:40px}
+.home-section-heading{position:relative;display:flex;justify-content:flex-start;align-items:center;text-align:left;min-height:40px}
 .home-section-heading h2{margin:0}
 .home-section-heading .home-view-all{position:absolute;right:0;top:50%;transform:translateY(-50%);white-space:nowrap;text-decoration:none}
 @media(max-width:640px){
