@@ -140,14 +140,12 @@ export function getContentIconName(item={},entityType=""){
  }
  const label=(String(item.name||"")+" "+slug).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
  if(type==="what_we_do"){
-  if(/\\bbuy\\b/.test(label))return "item-buy";
-  if(/\\bsell\\b/.test(label))return "item-sell";
-  if(/\\brepair\\b/.test(label))return "item-repair";
-  if(/\\binstall\\b/.test(label))return "item-install";
+  if(slug==="buy")return "item-buy";
+  if(slug==="sell")return "item-sell";
+  if(slug==="repair")return "item-repair";
+  if(slug==="install")return "item-install";
  }
  for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
- if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
- if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
  if(type==="what_we_do")return "tools";
  if(type==="related_products"||type==="our_products")return "products";
  if(type==="our_services")return "repair-maintenance";
