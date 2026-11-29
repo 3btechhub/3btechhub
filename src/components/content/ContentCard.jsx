@@ -63,7 +63,7 @@ export default function ContentCard({record}) {
   if(type==="workshop") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-workshop">
       <span className="home-list-card-heading"><RecordMark record={record} size={28}/>{title}</span>
-      {record.location&&<span className="home-list-meta"><Icon name="content-location" size={15}/>{record.location}</span>}
+      {record.location&&<span className="home-list-meta"><Icon name="Location" size={15}/>{record.location}</span>}
       {record.description&&<span className="content-tile-summary">{record.description}</span>}
     </DetailLink>;
   }
@@ -71,7 +71,7 @@ export default function ContentCard({record}) {
   if(type==="technician") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-technician">
       <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
-      {record.skill&&<span className="home-list-meta"><Icon name="content-skills" size={15}/>{record.skill}</span>}
+      {record.skill&&<span className="home-list-meta"><Icon name="Skills" size={15}/>{record.skill}</span>}
       {record.description&&<span className="content-tile-summary">{record.description}</span>}
     </DetailLink>;
   }
