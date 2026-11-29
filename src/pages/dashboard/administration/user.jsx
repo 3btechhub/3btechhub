@@ -9,7 +9,7 @@ import {supabase} from "../../../database/client.js";
 export function UserPage(){
  const{role:currentRole}=useAuth();
  const[rows,setRows]=useState([]),[availableRoles,setAvailableRoles]=useState([]),[id,setId]=useState(null),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[role,setRole]=useState("Member"),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const roleOptions=availableRoles.filter(x=>x.name!=="Owner").map(x=>({value:x.name,label:x.name})),selectedRow=rows.find(x=>x.id===id),isOwner=selectedRow?.role?.name==="Owner",restrictedByAdmin=Boolean(id&&currentRole==="Admin"&&selectedRow?.role?.name!=="Member");
+ const roleOptions=availableRoles.filter(x=>x.name!=="Owner"&&(currentRole==="Owner"||x.name==="Member")).map(x=>({value:x.name,label:x.name})),selectedRow=rows.find(x=>x.id===id),isOwner=selectedRow?.role?.name==="Owner",restrictedByAdmin=Boolean(id&&currentRole==="Admin"&&selectedRow?.role?.name!=="Member");
  const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);const[u,r]=await Promise.all([supabase.from("profiles").select("id,name,email,status,role:roles(name)").order("created_at",{ascending:false}),supabase.from("roles").select("id,name,is_system").order("name")]);if(u.error)setError(u.error.message);else setRows(u.data||[]);if(r.error)setError(r.error.message);else setAvailableRoles(r.data||[]);setLoading(false);},[]);
  useEffect(()=>{load();},[load]);
  function reset(){setId(null);setName("");setEmail("");setPassword("");setRole("Member");setError("");setNotice("");}
