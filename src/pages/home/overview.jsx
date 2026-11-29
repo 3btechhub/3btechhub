@@ -35,12 +35,12 @@ function GalleryTile({item}){
  </Link>;
 }
 function ContactTile({group}){
- const{t}=useLanguage(),phone=group.items.find(item=>item.type==="Phone Number"),map=group.items.find(item=>item.type==="Map"),primary=phone||map||group.items[0];
+ const{t}=useLanguage(),phone=group.items.find(item=>item.type==="Phone Number"),whatsapp=group.items.find(item=>item.type==="WhatsApp"),map=group.items.find(item=>item.type==="Map"),primary=phone||whatsapp||map||group.items[0];
  return <article className="content-tile contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
    <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<MediaIcon src={primary.icon_url}/>}</span>
   </Link>
-  <div className="contact-shortcuts">{phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}{map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}</div>
+  <div className="contact-shortcuts">{phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>{t("Call")}</a>}{whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>}{map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">{t("Open map")}</a>}</div>
  </article>;
 }
 export function HomeOverview(){
