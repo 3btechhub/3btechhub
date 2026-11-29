@@ -29,7 +29,7 @@ function RecordTile({item,type}){
 }
 function GalleryTile({item}){
  const{t}=useLanguage();
- return <Link className="gallery-tile" to={"/gallery?media="+item.id} aria-label={t("Open")+" "+item.name}>
+ return <Link className="gallery-tile" to={"/home/detail?type=media&id="+item.id} aria-label={t("Open")+" "+item.name}>
   {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}
   <strong>{item.name}</strong>
  </Link>;
@@ -58,7 +58,7 @@ export function HomeOverview(){
    const source=contactSection?contactGroups:items;
    if(!source.length)return null;
    const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
-   const target=gallerySection?"/gallery":"/home/list?type="+section.type;
+   const target="/home/list?type="+(gallerySection?"gallery":section.type);
    const iconKey=sectionIcons[section.type];
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
