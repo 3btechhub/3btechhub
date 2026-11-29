@@ -166,3 +166,22 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Gallery continues to use the actual visible uploaded Photo/Video media. No stock image is substituted for a real Workshop, Technician, Product or Gallery record.
 - All icon assets inherit active Theme color through the shared icon mask system. The default is replaceable at any time by selecting/uploading a Media Icon; no data or media record is locked.
 - External stock photos are not silently assigned to real business records. Product, Workshop and Technician photos must be supplied or selected by an authorized editor through Media Uploader.
+
+
+## Home List — Type-Specific Presentation Standards
+
+- The shared Home List route remains the only public List page. It uses one data-loading and navigation layer, with a presentation selected by the requested content type; no new routes or modules are added.
+- All List records must come from the existing visibility-aware fetch and remain subject to the active Region and Role visibility rules.
+- Every record card opens the existing shared Detail route. The List page retains the Home back link.
+- Search is available across public record text fields (name, slug, description, location and skill). Contact values such as phone numbers, WhatsApp numbers and map URLs are never rendered as public text or included in the search index.
+- Sorting options are Newest, Oldest, Name A–Z and Name Z–A. Newest is the default to preserve the previous created-date ordering.
+- Filters are shown only where the current content model has a useful field: Workshop by Location, Technician by Skill, Contact by Contact Type, and Gallery by Media Type. Other types do not show an empty or non-functional filter.
+- What We Do uses a compact icon-first category grid (three columns on normal phones, two when narrow).
+- Related Products uses compact product-family tiles (two columns on phones).
+- Our Services uses feature cards with service name first and description only when stored.
+- Our Products uses product cards with the available unique Media Icon and stored description. Do not fabricate product photographs, prices, condition, stock or other commerce fields that are not present in the current public record payload.
+- Workshops use business-profile cards with name, authorized location and stored description when available.
+- Technicians use professional-profile cards with name, authorized skills and stored description when available.
+- Contacts are grouped by business/contact display name. Each group exposes only available Call, WhatsApp and Open map actions; the group name opens the existing Contact Detail page. Raw contact values are action destinations only.
+- Gallery displays visible Image and Video media with signed media URLs, 4:3 thumbnails and media names. Icon and Document records are excluded.
+- Empty results and no-match results are distinct. Search/filter controls must remain usable on mobile and inherit active Theme tokens, Standard Gap, typography, focus styles and touch-target standards.
