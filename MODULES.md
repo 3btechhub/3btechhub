@@ -76,21 +76,83 @@ Dashboard routes require authentication, Owner/Admin role access and the relevan
 - Supabase migrations and schema: `supabase/migrations/` (preserved)
 
 
-## Home Overview — Mobile-First Visual Standard
 
-- Mobile View is the first design and validation target. Tablet and Desktop layouts adapt from the mobile layout; desktop-first styling is not permitted for Home Overview.
-- The Intro remains a concise Premium Brand Hero. Its colors, surfaces, borders and text must come from the active Theme tokens; no fixed theme name, hard-coded light/dark palette or forced dark appearance is allowed.
-- Every Home section has its own card treatment while retaining the shared Standard CSS Standard Gap, typography scale, border-radius system, focus behavior and active Theme tokens.
-- What We Do — compact Icon Category Grid; three columns on typical mobile widths, reducing to two on very narrow screens.
-- Related Products — Product Family Tiles; two columns on mobile where space allows.
-- Our Services — Service Feature Cards; one column on mobile and a wider responsive grid on larger screens.
-- Our Products — E-commerce Product Cards; two columns on mobile where space allows.
-- Workshops — Business Profile Cards; one column on mobile.
-- Technicians — Professional Profile Cards; one column on mobile.
-- Contacts — Interactive Contact Panels; contact values remain private and only permitted Call, WhatsApp and Map actions are shown.
-- Gallery — Media Showcase Grid; two columns on mobile, preserving media aspect ratio.
-- Card height is content-driven; do not force uniform heights that clip or truncate content. Grid columns and card widths adapt to available viewport width.
-- Home section headings remain left-aligned. View All stays at the right of the same heading row and appears only when the visible record count exceeds the preview limit.
-- Empty sections remain hidden. Existing data, entity relationships, Role/Region visibility, shared List/Detail routes and media handling remain unchanged.
-- Touch targets must be comfortably usable on mobile; interactive cards and actions must retain keyboard focus visibility and accessible names.
-- Validate at narrow mobile widths (including 320px), common phone widths, tablet and desktop; prevent horizontal page overflow and clipped content.
+## Home Overview — Canonical Design Standards (Mandatory)
+
+These standards govern the nine Home Overview visual components. They are the source of truth for design, implementation and later revisions. If a required standard is absent, define it in `src/themes/standard-style.css` and this specification before using it. Do not create one-off values where a shared standard exists.
+
+### Shared Standards — All Nine Designs
+
+- Mobile-first: design and validate at 320px and common phone widths first; adapt to tablet and desktop afterward. No horizontal page overflow, clipped text or inaccessible controls.
+- Active Theme: every background, foreground, border, surface, focus and state color must use active Theme tokens. No hard-coded light/dark palette and no component may depend on a Theme name.
+- Spacing: use `--standard-gap` and the standard spacing scale; do not introduce arbitrary per-component gaps without documenting a reusable need.
+- Typography: use the shared typography scale. Keep headings, labels, captions and body text consistent; avoid section-specific arbitrary font sizes.
+- Shape and elevation: use `--radius-card`, `--radius-control` and shared shadow tokens. Section personality comes from composition and content hierarchy, not unrelated visual systems.
+- Sizing: cards are content-height by default. Do not force equal heights, clip content or truncate important names and actions.
+- Touch and accessibility: interactive targets are at least `--standard-touch-target` (44px); visible keyboard focus, accessible names, semantic elements and reduced-motion support are required.
+- Responsive grids: use minmax-based flexible columns. Grid density may differ by section but must fit the available width.
+- Media: preserve intrinsic content and use the standard media ratio unless the section's documented purpose requires a different ratio.
+- Content integrity: show only available, authorized data. Do not invent price, stock, rating, location, availability, skills or other fields. Respect Role/Region visibility and existing relations.
+- Empty states: hide a section entirely when it has no eligible visible records. Do not render empty cards, empty headings or empty View All actions.
+- Navigation: section headings link to the corresponding shared List page; record cards open the shared Detail page; View All appears only above the existing preview limit.
+- Consistency: all nine designs must share the same standard spacing, typography, active Theme, accessibility and interaction rules. Unique layout is allowed; unique ungoverned design tokens are not.
+
+### Design-Specific Standards
+
+- Intro — Premium Brand Hero
+  - Center the brand identity with a clear hierarchy: prominent `3B`, separate `TECH HUB`, short divider and the approved tagline.
+  - Keep only Brand Name and Tagline; no extra descriptive paragraph or oversized CTA.
+  - Use active Theme surface/text/border tokens; responsive type sizes and padding; maintain balanced whitespace and legibility at 320px.
+
+- What We Do — Icon Category Grid
+  - Use a compact, equal-column category grid with a clear icon-over/alongside-label hierarchy.
+  - Icon size and tile padding must use shared component sizing; labels must wrap safely without clipping.
+  - Mobile: 3 columns at normal phone widths, 2 columns when the available width is too narrow.
+
+- Related Products — Product Family Tiles
+  - Make product family identity the primary content; use a family icon/image only when an authorized asset exists.
+  - Use a compact two-column mobile tile grid where width permits; keep family names readable and avoid displaying inventory-specific claims.
+
+- Our Services — Service Feature Cards
+  - Make the service name the primary heading; show only approved concise supporting metadata such as category or related product family when available.
+  - Use a clear feature-card hierarchy and a restrained theme-token accent; no invented descriptions.
+  - Mobile: one card per row; wider layouts may expand responsively.
+
+- Our Products — E-commerce Product Cards
+  - Prioritize product image, product name and only those commerce attributes actually stored and authorized (e.g. price, condition, stock).
+  - Keep image proportions consistent, text readable and actions discoverable; do not fabricate unavailable commerce data.
+  - Mobile: two columns only when each card remains readable; otherwise collapse to one.
+
+- Workshops — Business Profile Cards
+  - Present business/workshop identity first, then authorized location and available image/logo.
+  - Keep location secondary, allow long names and addresses to wrap; do not show unavailable details.
+  - Mobile: one card per row.
+
+- Technicians — Professional Profile Cards
+  - Present technician identity first, then profile image/avatar and authorized skills as secondary information.
+  - Do not infer qualifications or add unrecorded skills; long skill lists must wrap safely.
+  - Mobile: one card per row.
+
+- Contacts — Interactive Contact Panel
+  - Group contact actions by the relevant workshop/business identity.
+  - Never print raw phone number, WhatsApp number or map URL as public text; use them only as action destinations.
+  - Use clearly labeled Call, WhatsApp and Open map actions, with minimum 44px touch targets and safe wrapping.
+  - Do not add a duplicate View Details action; preserve the approved contact-record interaction.
+
+- Gallery — Media Showcase Grid
+  - Display only eligible visible Photo and Video records; exclude Icon and Document assets.
+  - Use the shared media ratio (4:3 by default), object-fit cover for thumbnails, lazy image loading and a clear media title.
+  - Videos remain identifiable and open through the shared Detail interaction; no separate Gallery route.
+  - Mobile: two columns where thumbnails remain usable; collapse when viewport width requires it.
+
+### Standard Tokens
+
+The canonical base values live in `src/themes/standard-style.css`: spacing scale, Standard Gap, typography scale, card/control radii, shadows, transitions, card padding, touch target, media ratio, content width and focus width. Components must consume these tokens rather than duplicate literal values.
+
+### Validation Gate
+
+- Check 320px, 360px, 390px, tablet and desktop widths.
+- Check light and dark active Themes without hard-coded theme assumptions.
+- Check long names, missing optional media, missing metadata, no records, 1–4 records and more-than-preview records.
+- Check keyboard navigation, focus visibility, touch target size, reduced motion, Call/WhatsApp/Map destinations and shared List/Detail navigation.
+- A design is not considered complete until its section-specific standard and all shared standards pass.
