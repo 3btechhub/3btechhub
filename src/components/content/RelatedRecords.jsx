@@ -9,7 +9,7 @@ export default function RelatedRecords({records=[],relationConfig=[]}) {
  const {t}=useLanguage();
  const configMap=new Map((relationConfig||[]).map(item=>[item.target_type,item]));
  const visible=(records||[]).filter(entry=>entry?.item?.id&&entry?.entity_type!=="contact")
-  .filter(entry=>!configMap.has(entry.entity_type)||configMap.get(entry.entity_type).is_visible!==false)
+  .filter(entry=>!configMap.has(entry.entity_type)||(configMap.get(entry.entity_type).is_visible!==false&&(configMap.get(entry.entity_type).display_fields||[]).length>0))
   .map(entry=>({...entry.item,entity_type:entry.entity_type||entry.item.entity_type}));
  const groups=new Map();
  visible.forEach(record=>{if(!groups.has(record.entity_type))groups.set(record.entity_type,[]);groups.get(record.entity_type).push(record);});
