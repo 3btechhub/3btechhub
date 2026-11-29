@@ -173,9 +173,7 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - The shared Home List route remains the only public List page. It uses one data-loading and navigation layer, with a presentation selected by the requested content type; no new routes or modules are added.
 - All List records must come from the existing visibility-aware fetch and remain subject to the active Region and Role visibility rules.
 - Every record card opens the existing shared Detail route. The List page retains the Home back link.
-- Search is available across public record text fields (name, slug, description, location and skill). Contact values such as phone numbers, WhatsApp numbers and map URLs are never rendered as public text or included in the search index.
-- Sorting options are Newest, Oldest, Name A–Z and Name Z–A. Newest is the default to preserve the previous created-date ordering.
-- Filters are shown only where the current content model has a useful field: Workshop by Location, Technician by Skill, Contact by Contact Type, and Gallery by Media Type. Other types do not show an empty or non-functional filter.
+- Search, Filter and Sort are available on public content lists and Gallery by default. Each feature has a separate global Enable/Disable control in Dashboard → Settings → Website Features. Disabling a feature hides its UI and stops its behaviour across public content pages. All three are enabled by default.
 - What We Do uses a compact icon-first category grid (three columns on normal phones, two when narrow).
 - Related Products uses compact product-family tiles (two columns on phones).
 - Our Services uses feature cards with service name first and description only when stored.
@@ -184,7 +182,7 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Technicians use professional-profile cards with name, authorized skills and stored description when available.
 - Contacts are grouped by business/contact display name. Each group exposes only available Call, WhatsApp and Open map actions; the group name opens the existing Contact Detail page. Raw contact values are action destinations only.
 - Gallery displays visible Image and Video media with signed media URLs, 4:3 thumbnails and media names. Icon and Document records are excluded.
-- Empty results and no-match results are distinct. Search/filter controls must remain usable on mobile and inherit active Theme tokens, Standard Gap, typography, focus styles and touch-target standards.
+- Empty results and no-match results are distinct. Enabled controls inherit active Theme tokens, Standard Gap, typography, focus styles and touch-target standards.
 
 
 ## Home Detail — Type-Specific Presentation Standards
@@ -209,7 +207,7 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Home Overview section title → the matching shared Home List, filtered to that section's entity type.
 - View All → the same matching Home List. It appears only when the section has more than the preview limit.
 - Any record tile/card → its exact shared Home Detail using the record's own entity type and ID.
-- Home List search/sort/filter controls → change only the visible list; they do not change the selected entity type or open a different page.
+- Enabled Home List search/sort/filter controls change only the visible list; each can be globally disabled from Dashboard Settings.
 - Detail Back to directory → return to Home List. Home link → Home Overview.
 - Every related record tile → the exact Detail page for that related record, never a generic or mismatched record.
 
