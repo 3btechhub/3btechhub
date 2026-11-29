@@ -14,10 +14,29 @@ function DetailLink({record,className,children}) {
   return <Link className={className} to={to}>{children}</Link>;
 }
 
-export default function ContentCard({record}) {
+export default function ContentCard({record,displayFields=null}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
   const title=<strong>{record.name}</strong>;
+  if(Array.isArray(displayFields)){
+    const extra=displayFields.filter(field=>field!=="Name");
+    return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>
+      {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
+        ?<video src={record.signed_url} muted playsInline preload="metadata"/>
+        :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>)}
+      {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
+      {displayFields.includes("Name")&&title}
+      {extra.map(field=>{
+        const value=field==="Description"?record.description
+          :field==="Location"?record.location
+          :field==="Skills / Expertise"?record.skill
+          :field==="Contact Type"?record.type
+          :field==="Media Type"?record.file_type
+          :null;
+        return value?<span className="content-tile-summary" key={field}>{value}</span>:null;
+      })}
+    </DetailLink>;
+  }
 
   if(type==="media") {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
