@@ -1,5 +1,18 @@
 import React,{useEffect,useState} from "react";
 const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
+function readFileIntoMemory(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("The selected file could not be read. Please choose a file stored on this device and try again."));
+  reader.onabort=()=>reject(new Error("File reading was interrupted. Please select the file again."));
+  reader.onload=()=>{
+   if(!(reader.result instanceof ArrayBuffer)||reader.result.byteLength===0){reject(new Error("The selected file is empty or unavailable. Please select it again."));return;}
+   try{resolve(new File([reader.result],file.name,{type:file.type,lastModified:file.lastModified}));}
+   catch{reject(new Error("The selected file could not be prepared for upload. Please select it again."));}
+  };
+  reader.readAsArrayBuffer(file);
+ });
+}
 async function hasValidSignature(file,kind,extension){
  const bytes=new Uint8Array(await file.slice(0,32).arrayBuffer()),ascii=(a,b)=>new TextDecoder().decode(bytes.slice(a,b));
  if(kind==="Image"){
@@ -24,15 +37,19 @@ export function MediaUploader({fileType="Image",value=null,onChange,disabled=fal
  useEffect(()=>{if(!value||!value.type?.startsWith("image/")){setPreview("");return;}const url=URL.createObjectURL(value);setPreview(url);return()=>URL.revokeObjectURL(url);},[value]);
  const rule=rules[fileType]||rules.Image;
  async function choose(event){
-  const input=event.currentTarget,file=input.files?.[0]||null;setError("");
-  if(!file){onChange?.(null);return;}
-  if(file.size>rule.max){setError("Selected file exceeds the maximum allowed size.");onChange?.(null);input.value="";return;}
-  const extension=file.name.split(".").pop()?.toLowerCase()||"",allowed=rule.accept.split(",").map(item=>item.replace(".",""));
+  const input=event.currentTarget,selectedFile=input.files?.[0]||null;setError("");
+  if(!selectedFile){onChange?.(null);return;}
+  if(selectedFile.size>rule.max){setError("Selected file exceeds the maximum allowed size.");onChange?.(null);input.value="";return;}
+  const extension=selectedFile.name.split(".").pop()?.toLowerCase()||"",allowed=rule.accept.split(",").map(item=>item.replace(".",""));
   if(!allowed.includes(extension)){setError("This file type is not allowed.");onChange?.(null);input.value="";return;}
   setChecking(true);
-  try{if(!(await hasValidSignature(file,fileType,extension)))throw new Error("File content does not match the selected file type.");onChange?.(file);}
-  catch(err){setError(err.message||"File validation failed.");onChange?.(null);input.value="";}
+  try{
+   // Snapshot temporary Android photo/document-provider references while the picker grant is active.
+   const file=await readFileIntoMemory(selectedFile);
+   if(!(await hasValidSignature(file,fileType,extension)))throw new Error("File content does not match the selected file type.");
+   onChange?.(file);
+  }catch(err){setError(err.message||"File validation failed.");onChange?.(null);input.value="";}
   finally{setChecking(false);}
  }
- return <div className="field-stack"><label className="field-label" htmlFor="media-file-picker">File Picker</label><input id="media-file-picker" type="file" accept={rule.accept} disabled={disabled||checking} onChange={choose}/><small className="muted">{checking?"Checking file…":rule.label}</small>{preview&&<img className="media-preview" src={preview} alt="Selected file preview"/>}{value&&<small>{value.name} · {(value.size/1024).toFixed(1)} KB</small>}{error&&<p className="error-message" role="alert">{error}</p>}</div>;
+ return <div className="field-stack"><label className="field-label" htmlFor="media-file-picker">File Picker</label><input id="media-file-picker" type="file" accept={rule.accept} disabled={disabled||checking} onChange={choose}/><small className="muted">{checking?"Reading and checking file…":rule.label}</small>{preview&&<img className="media-preview" src={preview} alt="Selected file preview"/>}{value&&<small>{value.name} · {(value.size/1024).toFixed(1)} KB</small>}{error&&<p className="error-message" role="alert">{error}</p>}</div>;
 }
