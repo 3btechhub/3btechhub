@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useRef,useState} from "react";
 import {supabase,requireSupabase,createRegionClient} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
@@ -15,6 +15,9 @@ export const relationRules={
  contact:["workshop"],
  media:["what_we_do","related_products","our_services","our_products","workshop","technician"]
 };
+export function generateSlug(value){
+ return String(value??"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim().replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
+}
 export function canRelateEntities(sourceType,targetType){
  return Boolean(sourceType&&targetType&&sourceType!==targetType&&(relationRules[sourceType]||[]).includes(targetType));
 }
@@ -22,6 +25,7 @@ export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
  const managedFields=[...new Set([...fields,"icon_media_id"])];
  const region=useRegion();
+ const slugManuallyEdited=useRef(false);
  const [rows,setRows]=useState([]),[roles,setRoles]=useState([]),[regions,setRegions]=useState([]),[iconOptions,setIconOptions]=useState([]),[iconFile,setIconFileState]=useState(null),[recordId,setRecordId]=useState(null),[form,setForm]=useState({}),[selectedRoles,setSelectedRoles]=useState([]),[selectedRegions,setSelectedRegions]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{
   if(!supabase||!config){setLoading(false);return;}
@@ -46,10 +50,18 @@ export function useContentManager(entityType,fields){
   setLoading(false);
  },[config?.table,region.slug]);
  useEffect(()=>{load();},[load]);
- function setField(name,value){setForm(old=>({...old,[name]:value}));if(name==="icon_media_id")setIconFileState(null);}
+ function setField(name,value){
+  if(name==="slug")slugManuallyEdited.current=Boolean(String(value??"").trim());
+  setForm(old=>{
+   const next={...old,[name]:value};
+   if(name==="name"&&!slugManuallyEdited.current)next.slug=generateSlug(value);
+   return next;
+  });
+  if(name==="icon_media_id")setIconFileState(null);
+ }
  function setIconFile(file){setIconFileState(file);if(file)setForm(old=>({...old,icon_media_id:""}));}
  async function selectRecord(row){
-  setRecordId(row.id);setForm(Object.fromEntries(managedFields.map(f=>[f,row[f]??""])));setIconFileState(null);setError("");setNotice("");
+  slugManuallyEdited.current=false;setRecordId(row.id);setForm(Object.fromEntries(managedFields.map(f=>[f,row[f]??""])));setIconFileState(null);setError("");setNotice("");
   const client=createRegionClient(region.slug)||supabase;
   const {error:sessionError}=await client.auth.getSession();
   if(sessionError){setError(sessionError.message);return;}
@@ -57,7 +69,7 @@ export function useContentManager(entityType,fields){
   if(r.error||g.error){setError(r.error?.message||g.error?.message||"Visibility could not be loaded.");return;}
   setSelectedRoles((r.data||[]).map(x=>x.role?.name).filter(Boolean));setSelectedRegions((g.data||[]).map(x=>x.region?.name).filter(Boolean));
  }
- function reset(){setRecordId(null);setForm({});setIconFileState(null);setSelectedRoles([]);setSelectedRegions([]);setError("");setNotice("");}
+ function reset(){slugManuallyEdited.current=false;setRecordId(null);setForm({});setIconFileState(null);setSelectedRoles([]);setSelectedRegions([]);setError("");setNotice("");}
  async function save(event){
   event?.preventDefault();if(!config||!supabase)return;
   if(!String(form.name||"").trim()||!String(form.slug||"").trim()){setError("Name and Slug are required.");return;}
