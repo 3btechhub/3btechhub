@@ -24,13 +24,13 @@ function Fact({label,children}) {
  if(!children)return null;
  return <div className="detail-fact"><span>{label}</span><strong>{children}</strong></div>;
 }
-function MediaGallery({items=[]}) {
+function MediaGallery({items=[],displayFields=null}) {
  const {t}=useLanguage();
  if(!items.length)return null;
  return <section className="detail-section detail-media-section"><h2>{t("Photos and videos")}</h2><div className="detail-media-grid">
   {items.map(item=><figure className="detail-media-item" key={item.id}>
    {item.file_type==="Video"?<video src={item.signed_url} controls playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name||""} loading="lazy"/>}
-   {item.name&&<figcaption>{item.name}</figcaption>}
+   {(!displayFields||displayFields.includes("Name")||displayFields.includes("Media Type")||displayFields.includes("Description"))&&<figcaption>{(!displayFields||displayFields.includes("Name"))&&item.name}{(!displayFields||displayFields.includes("Media Type"))&&item.file_type&&<span>{item.file_type}</span>}{(!displayFields||displayFields.includes("Description"))&&item.description&&<span>{item.description}</span>}</figcaption>}
   </figure>)}
  </div></section>;
 }
@@ -51,10 +51,15 @@ export default function ContentDetail() {
   load();return()=>{active=false;};
  },[type,id,region.slug,region.loading,t]);
  const record=context?.record,related=context?.related||[];
- const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related]);
- const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact").map(x=>x.item),[related]);
+ const relationConfig=context?.relation_config||[];
+ const hasRelationConfig=relationConfig.length>0;
+ const configFor=type=>relationConfig.find(item=>item.target_type===type);
+ const targetVisible=type=>!hasRelationConfig||(Boolean(configFor(type))&&configFor(type).is_visible!==false);
+ const mediaConfig=configFor("media");
+ const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&targetVisible("media")&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related,relationConfig]);
+ const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact"&&targetVisible("contact")).map(x=>x.item),[related,relationConfig]);
  const contactItems=record?.entity_type==="contact"?[record,...relatedContacts]:relatedContacts;
- const otherRelated=related.filter(x=>x.entity_type!=="contact"&&x.entity_type!=="media");
+ const otherRelated=related.filter(x=>x.entity_type!=="contact"&&x.entity_type!=="media"&&targetVisible(x.entity_type));
  const mediaRecord=record?.entity_type==="media";
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
@@ -76,8 +81,8 @@ export default function ContentDetail() {
     {mediaRecord&&record.file_type&&<div className="detail-media-meta"><span>{t("Media type")}</span><strong>{t(record.file_type)}</strong></div>}
     {contactItems.length>0&&<section className="detail-section detail-contact-section"><h2>{t("Contact actions")}</h2><div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div></section>}
    </Card>
-   {!mediaRecord&&<MediaGallery items={relatedMedia}/>}
-   {otherRelated.length>0&&<section className="detail-section detail-related-section"><h2>{t(relationTitles[record.entity_type]||"Related records")}</h2><RelatedRecords records={otherRelated}/></section>}
+   {!mediaRecord&&<MediaGallery items={relatedMedia} displayFields={mediaConfig?.display_fields||null}/>}
+   {otherRelated.length>0&&<section className="detail-section detail-related-section"><h2>{t(relationTitles[record.entity_type]||"Related records")}</h2><RelatedRecords records={otherRelated} relationConfig={relationConfig}/></section>}
   </>}
  </main>;
 }
