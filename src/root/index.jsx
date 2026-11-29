@@ -1,5 +1,5 @@
 import React from "react";
-import {Navigate,Route,Routes} from "react-router-dom";
+import {Navigate,Route,Routes,useLocation} from "react-router-dom";
 import {Navigation,DashboardNavigation} from "../components/navigation/index.jsx";
 import {AuthenticationGuard} from "../components/authentication-guard/index.jsx";
 import {RoleBasedView} from "../components/role-based-view/index.jsx";
