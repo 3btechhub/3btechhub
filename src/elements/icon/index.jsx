@@ -15,8 +15,6 @@ const aliases={
   "Media Editor":"media-editor",
   "Contact Editor":"contact-editor",
   "Contact List Viewer":"contact-list-viewer",
-  "Product Editor":"product-editor",
-  "Product List Viewer":"product-list-viewer",
   "Settings Editor":"settings-editor",
   "Relation Editor":"relation-editor",
   "Workshop Editor":"workshop-editor",
