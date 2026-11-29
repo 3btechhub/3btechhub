@@ -16,6 +16,7 @@ const aliases={
   "Audit History":"audit-history",
   "Media Editor":"media-editor",
   "Settings Editor":"settings-editor",
+  "Relation Manager":"relation-editor",
   "Relation Editor":"relation-editor",
   "Preference Editor":"preference-editor",
   "Role Editor":"role-editor",
