@@ -29,7 +29,7 @@ const aliases={
   "Action":"field-action",
   "Skill":"field-skill",
   "Icon":"field-icon",
-  "Existing Icon":"field-icon-library",
+  "Existing Icon":"field-icon-library","Existing Roles":"role-list-viewer","Existing Users":"user-list-viewer",
 };
 const available=new Set([
   "buy-and-sell","battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
