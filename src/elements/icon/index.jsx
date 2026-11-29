@@ -96,37 +96,37 @@ const available=new Set([
   "field-icon-library",
 ]);
 const contentIconRules=[
- [/\\b(remote|controller)\\b/,"remote-control"],
- [/\\b(battery|charger|charging)\\b/,"battery"],
- [/\\b(cable|hdmi|coaxial)\\b/,"cable"],
- [/\\b(tv|television|led|smart[ -]?tv)\\b/,"television"],
- [/\\b(phone|mobile|smartphone|handset)\\b/,"smartphone"],
- [/\\b(satellite|dish|antenna|lnb|receiver)\\b/,"satellite-dish"],
- [/\\b(computer|desktop|pc|cpu|monitor)\\b/,"computer"],
- [/\\b(laptop|notebook)\\b/,"laptop"],
- [/\\b(air[ -]?conditioner|aircon|\\bac\\b)\\b/,"air-conditioner"],
- [/\\b(printer|printing)\\b/,"printer"],
- [/\\b(camera|cctv)\\b/,"camera"],
- [/\\b(headphone|earphone|headset)\\b/,"headphones"],
- [/\\b(game[ -]?console|playstation|xbox)\\b/,"game-console"],
- [/\\b(router|wifi|wi[ -]?fi|modem)\\b/,"router"],
- [/\\b(washing[ -]?machine|washer)\\b/,"washing-machine"],
- [/\\b(microwave)\\b/,"microwave"],
- [/\\b(fan|ceiling[ -]?fan)\\b/,"fan"],
- [/\\b(light|bulb|lighting)\\b/,"lightbulb"],
- [/\\b(speaker|sound[ -]?box)\\b/,"speaker"]
+ [/\b(remote|controller)\b/,"remote-control"],
+ [/\b(battery|charger|charging)\b/,"battery"],
+ [/\b(cable|hdmi|coaxial)\b/,"cable"],
+ [/\b(tv|television|led|smart[ -]?tv)\b/,"television"],
+ [/\b(phone|mobile|smartphone|handset)\b/,"smartphone"],
+ [/\b(satellite|dish|antenna|lnb|receiver)\b/,"satellite-dish"],
+ [/\b(computer|desktop|pc|cpu|monitor)\b/,"computer"],
+ [/\b(laptop|notebook)\b/,"laptop"],
+ [/\b(air[ -]?conditioner|aircon|\bac\b)\b/,"air-conditioner"],
+ [/\b(printer|printing)\b/,"printer"],
+ [/\b(camera|cctv)\b/,"camera"],
+ [/\b(headphone|earphone|headset)\b/,"headphones"],
+ [/\b(game[ -]?console|playstation|xbox)\b/,"game-console"],
+ [/\b(router|wifi|wi[ -]?fi|modem)\b/,"router"],
+ [/\b(washing[ -]?machine|washer)\b/,"washing-machine"],
+ [/\b(microwave)\b/,"microwave"],
+ [/\b(fan|ceiling[ -]?fan)\b/,"fan"],
+ [/\b(light|bulb|lighting)\b/,"lightbulb"],
+ [/\b(speaker|sound[ -]?box)\b/,"speaker"]
 ];
 export function getContentIconName(item={},entityType=""){
  const type=entityType||item.entity_type||"";
  const label=(String(item.name||"")+" "+String(item.slug||"")).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
  if(type==="what_we_do"){
-  if(/\\b(buy|sell|shop|market|purchase)\\b/.test(label))return "buy-and-sell";
-  if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
-  if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
+  if(/\b(buy|sell|shop|market|purchase)\b/.test(label))return "buy-and-sell";
+  if(/\b(setup|install|mount|configure)\b/.test(label))return "setup-installation";
+  if(/\b(repair|maintain|service|fix)\b/.test(label))return "repair-maintenance";
  }
  for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
- if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
- if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
+ if(/\b(setup|install|mount|configure)\b/.test(label))return "setup-installation";
+ if(/\b(repair|maintain|service|fix)\b/.test(label))return "repair-maintenance";
  if(type==="what_we_do")return "tools";
  if(type==="related_products"||type==="our_products")return "products";
  if(type==="our_services")return "repair-maintenance";
