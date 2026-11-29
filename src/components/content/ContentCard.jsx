@@ -14,10 +14,23 @@ function DetailLink({record,className,children}) {
   return <Link className={className} to={to}>{children}</Link>;
 }
 
-export default function ContentCard({record,displayFields=null}) {
+export default function ContentCard({record,displayFields=null,compact=false}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
   const title=<strong>{record.name}</strong>;
+  if(compact){
+    const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
+    const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
+    const showMedia=!Array.isArray(displayFields)||displayFields.includes("Media");
+    return <DetailLink record={record} className={"content-tile detail-tile home-list-card home-list-card-"+type}>
+      {type==="media"&&showMedia&&record.signed_url
+        ?<span className="detail-tile-mark">{record.file_type==="Video"
+          ?<video src={record.signed_url} muted playsInline preload="metadata"/>
+          :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>}</span>
+        :showIcon&&<span className="detail-tile-mark"><RecordMark record={record} size={34}/></span>}
+      {showName&&title}
+    </DetailLink>;
+  }
   if(Array.isArray(displayFields)){
     const extra=displayFields.filter(field=>field!=="Name");
     return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>
