@@ -156,3 +156,13 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Check long names, missing optional media, missing metadata, no records, 1–4 records and more-than-preview records.
 - Check keyboard navigation, focus visibility, touch target size, reduced motion, Call/WhatsApp/Map destinations and shared List/Detail navigation.
 - A design is not considered complete until its section-specific standard and all shared standards pass.
+
+
+## Home Visual Assets — Editable Defaults
+
+- Home Overview card icons use the record's selected Media Icon whenever one is assigned. This remains the source of truth and can be replaced from the existing Dashboard Media Uploader / record editor.
+- If a record has no assigned icon yet, the UI displays a section-appropriate built-in SVG icon as a visual fallback; it does not create a database record, alter visibility, or replace uploaded media.
+- What We Do uses a larger centered icon-over-label treatment. Related Products and Our Products use compact family/product icons. Services, Workshops, Technicians and Contacts use restrained identity icons.
+- Gallery continues to use the actual visible uploaded Photo/Video media. No stock image is substituted for a real Workshop, Technician, Product or Gallery record.
+- All icon assets inherit active Theme color through the shared icon mask system. The default is replaceable at any time by selecting/uploading a Media Icon; no data or media record is locked.
+- External stock photos are not silently assigned to real business records. Product, Workshop and Technician photos must be supplied or selected by an authorized editor through Media Uploader.
