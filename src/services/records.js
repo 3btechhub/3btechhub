@@ -217,7 +217,6 @@ export function useRelationManager(){
      :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:sourceId};
    });
    const removals=[...existingByKey].filter(([key])=>!desired.has(key)).map(([,row])=>row.id);
-   if(!additions.length&&!removals.length){setNotice("No relation changes to save.");return;}
    if(additions.length){
     const {data:userData,error:userError}=await supabase.auth.getUser();
     if(userError)throw userError;
