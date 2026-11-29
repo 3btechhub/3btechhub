@@ -15,10 +15,6 @@ create function private.validate_relation_display_config()
 returns trigger language plpgsql security definer set search_path to '' as $function$
 declare v_allowed boolean:=false;
 begin
- if not private.validate_entity_reference(new.source_type,new.source_id)
-   or not private.validate_entity_reference(new.target_type,new.source_id) then
-  null;
- end if;
  if not private.validate_entity_reference(new.source_type,new.source_id) then
   raise exception 'Relation display configuration source does not exist.';
  end if;
@@ -33,6 +29,7 @@ begin
   when 'media' then v_allowed:=new.target_type=any(array['what_we_do','related_products','our_services','our_products','workshop','technician']);
  end case;
  if not v_allowed then raise exception 'This cross-module relation is not allowed.'; end if;
+ if not private.validate_entity_reference(new.target_type,new.target_id) then raise exception 'Relation display configuration target does not exist.'; end if;
  return new;
 end $function$;
 
