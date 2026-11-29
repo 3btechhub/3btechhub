@@ -20,7 +20,7 @@ export function RelationPage(){
      <span className="field-label">Source Name</span>
      <select className="input input-medium" value={m.sourceId} onChange={event=>m.selectSource(m.sourceType,event.currentTarget.value)}>
       <option value="">Select an item</option>
-      {m.sourceOptions.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+      {m.sourceOptions.map(item=><option key={item.id} value={item.id}>{item.name}{item.type?" · "+item.type:item.file_type?" · "+item.file_type:""}</option>)}
      </select>
     </label>
     {!m.sourceOptions.length&&<p className="muted">No items are available in this module.</p>}
@@ -43,7 +43,7 @@ export function RelationPage(){
          const allowed=m.canSelectTarget(group.type,item.id);
          return <label key={item.id}>
           <input type="checkbox" checked={checked} disabled={m.busy||(!allowed&&!checked)} onChange={event=>m.toggleTarget(value,event.currentTarget.checked)}/>
-          <span>{item.name}{!allowed&&!checked?" · Not available for this relation":""}</span>
+          <span>{item.name}{item.type?" · "+item.type:item.file_type?" · "+item.file_type:""}{!allowed&&!checked?" · Not available for this relation":""}</span>
          </label>;
         })}</div>
        :<p className="muted">No items found in this group.</p>}
