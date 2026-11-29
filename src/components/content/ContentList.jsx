@@ -14,7 +14,7 @@ export default function ContentList({fixedType=null}) {
   const selectedType=fixedType||params.get("type")||"all";
   const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
   const region=useRegion(),{t}=useLanguage();
-  const pageTitle=entityTypes.find(x=>x.type===selectedType)?.label;
+  const pageTitle=selectedType==="gallery"?"Gallery":entityTypes.find(x=>x.type===selectedType)?.label;
 
   useEffect(()=>{
     let active=true;
@@ -28,11 +28,11 @@ export default function ContentList({fixedType=null}) {
   },[region.slug,region.loading,t]);
 
   if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
-  const visible=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
+  const visible=rows.filter(record=>selectedType==="all"||(selectedType==="gallery"?record.entity_type==="media"&&["Image","Video"].includes(record.file_type):record.entity_type===selectedType));
 
   return <main className="page-shell home-page home-list-page">
     <PageHeader to="/home/overview" label="Home">
-      <h1>{t(fixedType?pageTitle||"Explore 3B TECH HUB":"Explore 3B TECH HUB")}</h1>
+      <h1>{t(pageTitle||"Explore 3B TECH HUB")}</h1>
     </PageHeader>
     <Card className="directory-card">
       {error?<div className="directory-state" role="alert"><p>{error}</p></div>
