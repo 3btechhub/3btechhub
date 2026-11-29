@@ -45,6 +45,9 @@ create policy our_products_insert on public.our_products for insert to authentic
 create policy our_products_update on public.our_products for update to authenticated using(private.has_permission('content.our_products','Update')) with check(private.has_permission('content.our_products','Update'));
 create policy our_products_delete on public.our_products for delete to authenticated using(private.has_permission('content.our_products','Delete'));
 
+grant select on public.what_we_do,public.related_products,public.our_services,public.our_products to anon,authenticated;
+grant insert,update,delete on public.what_we_do,public.related_products,public.our_services,public.our_products to authenticated;
+
 create trigger what_we_do_audit after insert or update or delete on public.what_we_do for each row execute function private.audit_row_change();
 create trigger related_products_audit after insert or update or delete on public.related_products for each row execute function private.audit_row_change();
 create trigger our_services_audit after insert or update or delete on public.our_services for each row execute function private.audit_row_change();
