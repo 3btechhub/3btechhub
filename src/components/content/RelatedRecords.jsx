@@ -3,7 +3,7 @@ import {useLanguage} from "../../services/language.js";
 import ContentCard,{ContactGroupCard} from "./ContentCard.jsx";
 import ContentGrid from "./ContentGrid.jsx";
 
-const groupLabels={what_we_do:"What We Do",related_products:"Related Products",our_services:"Our Services",our_products:"Our Products",workshop:"Workshops",technician:"Technicians",media:"Gallery"};
+const groupLabels={what_we_do:"What We Do",related_products:"Related Products",our_services:"Our Services",our_products:"Our Products",workshop:"Workshops",technician:"Technicians",contact:"Contacts",media:"Gallery"};
 
 export default function RelatedRecords({records=[],relationConfig=[]}) {
  const {t}=useLanguage();
