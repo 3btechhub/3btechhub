@@ -97,9 +97,14 @@ async function attachIconUrls(items,client,regionSlug){
  const rows=(items||[]).filter(Boolean);
  const ids=[...new Set(rows.map(item=>item.icon_media_id).filter(Boolean))];
  if(!ids.length)return rows.map(item=>({...item,icon_url:""}));
+ // Icons are optional presentation data. A failed icon lookup must never hide
+ // otherwise valid public content on Home, Lists, or Detail pages.
  const {data,error}=await client.from("media").select("id,file_path,url").in("id",ids);
- if(error)throw error;
- const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)];}catch{return[item.id,""];}}));
+ if(error){
+  console.warn("[3B TECH HUB] Icon metadata could not be loaded; showing content without icons.",error);
+  return rows.map(item=>({...item,icon_url:""}));
+ }
+ const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)];}catch(error){console.warn("[3B TECH HUB] An icon URL could not be resolved.",error);return[item.id,""];}}));
  const map=new Map(urls);
  return rows.map(item=>({...item,icon_url:map.get(item.icon_media_id)||""}));
 }
