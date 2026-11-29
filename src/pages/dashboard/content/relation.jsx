@@ -28,6 +28,7 @@ export function RelationPage(){
      {!m.sourceOptions.length&&<p>No source records are available for this type.</p>}
     </label>
     <span className="field-label">Target Records</span>
+    <p className="muted">Only compatible content types are available for the selected Source Type.</p>
     {!m.sourceId?<p>Select a Source Name first.</p>:m.targetOptions.length?<Checklist options={m.targetOptions} value={m.selectedTargets} onChange={m.setSelectedTargets}/>:<p>No eligible Target records are available.</p>}
     {m.error&&<p className="error-message">{m.error}</p>}
     {m.notice&&<p className="success-message">{m.notice}</p>}
