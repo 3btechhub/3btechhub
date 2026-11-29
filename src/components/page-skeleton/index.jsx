@@ -11,7 +11,7 @@ const fallback={
   "/dashboard/general/customization":["heading","field","field","action","list"],
   "/dashboard/general/preference":["heading","field","field","action","list"],
   "/dashboard/general/settings":["heading","field","field","action","list"],
-  "/dashboard/general/audits":["heading","filter","row","row","row"],
+  "/dashboard/general/audits":["heading","row","row","row"],
   "/dashboard/content/relation":["heading","selector","selector","selector","action","list"],
   "/dashboard/content/what-we-do":["heading","field","field","field","visibility","action","list"],
   "/dashboard/content/related-products":["heading","field","field","field","visibility","action","list"],
@@ -25,7 +25,7 @@ const fallback={
   "/dashboard/administration/role":["heading","field","permissions","action","list"],
   "/dashboard/administration/permission":["heading","field","selector","action","list"]
 };
-const typeMap={"list-row":"row","paragraph":"paragraph","avatar":"avatar","metric":"metric","filter":"filter","selector":"selector","visibility":"visibility","upload":"upload","permissions":"permissions"};
+const typeMap={"list-row":"row","paragraph":"paragraph","avatar":"avatar","metric":"metric","selector":"selector","visibility":"visibility","upload":"upload","permissions":"permissions"};
 let cachedTemplates=null,pending=null;
 function loadTemplates(){
  if(cachedTemplates)return Promise.resolve(cachedTemplates);
