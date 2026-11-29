@@ -589,3 +589,22 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
   .home-card-what_we_do .content-tile-title>.media-icon{width:36px;height:36px;padding:7px}
   .gallery-tile strong,.gallery-media-caption{padding:10px 12px}
 }
+
+
+/* Final active-theme overrides for the existing premium home hero */
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--primary) 4%,transparent),transparent 34rem),
+    var(--background);
+}
+.home-hero-premium{
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 88% 8%,var(--primary-subtle),transparent 48%),
+    linear-gradient(135deg,var(--surface-elevated),var(--surface-muted));
+  border-color:var(--border);
+}
+.home-hero-premium .home-hero-copy p{color:var(--text-muted)}
+.home-hero-premium .home-hero-rule{background:var(--primary)}
+.home-hero-premium .home-hero-brand-mark,
+.home-hero-premium .home-hero-brand-name{color:var(--text)}
