@@ -238,4 +238,9 @@ Relations are undirected links; both linked records can discover each other from
 
 - The Relation Editor validates each selected target against the allowed pair map. Media targets are limited to Image and Video; Icons remain assigned through the existing Icon Media field, not Relations.
 - Relations are stored in the database's required lexical entity-type order while preserving the correct record IDs. This prevents the database pair-order constraint from rejecting otherwise valid selections.
-- Existing relations are not deleted or automatically rewritten by this UI update. No guessed links are created between existing records.
+- Existing Relations are preserved. The 17 explicit Product Family ↔ Our Product links were also created from the existing seed catalogue:
+  - Phone ↔ Phone Display, Phone Battery, Phone Charger, Phone Cover, Display Protector, Earphone.
+  - Television ↔ TV Wall Mount, TV Stand, TV Remote, TV LED, Remote Battery.
+  - Satellite Dish ↔ Satellite Receiver, Receiver Charger, Satellite LNB, Receiver Remote, Coaxial Cable, HDMI Cable.
+- Existing Workshop ↔ Technician, Workshop ↔ Contact, Workshop ↔ Related Product and Workshop ↔ Our Product links remain intact.
+- No speculative What We Do ↔ Product Family or Service links were created. Those should be connected only after the intended category/service mapping is confirmed and the corresponding Service records exist.
