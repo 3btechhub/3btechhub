@@ -1,4 +1,5 @@
 name: Deploy GitHub Pages
+# Fresh push runs create a clean Pages artifact set for deployment.
 on:
   push:
     branches: [main]
