@@ -20,7 +20,7 @@ export default function RelatedRecords({records=[],relationConfig=[]}) {
    const fields=configMap.get(type)?.display_fields||null;
    return <section className="detail-related-group" key={type}>
     <h3>{t(groupLabels[type]||"Related records")}</h3>
-    <ContentGrid className="detail-related">{type==="contact"?[...items.reduce((map,item)=>{const key=item.name||"Contact";if(!map.has(key))map.set(key,{name:key,items:[]});map.get(key).items.push(item);return map;},new Map()).values()].map(group=><ContactGroupCard key={group.name} group={group} displayFields={fields}/>):items.map(record=><ContentCard key={record.entity_type+record.id} record={record} displayFields={fields}/>)}</ContentGrid>
+    <ContentGrid className="detail-related">{type==="contact"?[...items.reduce((map,item)=>{const key=item.name||"Contact";if(!map.has(key))map.set(key,{name:key,items:[]});map.get(key).items.push(item);return map;},new Map()).values()].map(group=><ContactGroupCard key={group.name} group={group} displayFields={fields}/>):items.map(record=><ContentCard key={record.entity_type+record.id} record={record} displayFields={fields} compact/>)}</ContentGrid>
    </section>;
   })}
  </div>;
