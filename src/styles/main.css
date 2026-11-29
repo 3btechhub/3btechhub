@@ -221,3 +221,84 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
  .home-section-heading{padding-right:88px;min-height:40px}
  .home-section-heading .home-view-all{right:0}
 }
+
+
+/* Home Overview — section-specific, mobile-first card system */
+.home-hero-premium{
+  border-color:var(--border);
+  background:linear-gradient(145deg,var(--surface-elevated),var(--surface-muted));
+  color:var(--text);
+  box-shadow:var(--shadow-1);
+}
+.home-hero-premium .home-hero-copy p{color:var(--text-muted)}
+.home-hero-premium .home-hero-rule{background:var(--border-strong)}
+.home-section{min-width:0}
+.home-section-heading{align-items:center;flex-direction:row;gap:12px}
+.home-section-heading h2{min-width:0}
+.home-section-heading>a{flex:0 0 auto}
+.home-section-title-link{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.home-section-title-link:hover{color:var(--primary)}
+.content-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:stretch}
+.home-card{min-width:0;min-height:0;overflow-wrap:anywhere}
+.home-card-what_we_do{
+  min-height:104px;align-items:center;justify-content:center;text-align:center;
+  padding:12px 8px;background:var(--surface);box-shadow:none;
+}
+.content-grid-what_we_do{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-card-related_products{
+  min-height:136px;justify-content:space-between;
+  background:var(--surface-muted);border-color:transparent;box-shadow:none;
+}
+.content-grid-related_products{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.home-card-our_services{
+  min-height:112px;justify-content:center;
+  border-inline-start:3px solid var(--primary);
+}
+.content-grid-our_services{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.home-card-our_products{
+  min-height:0;padding:14px;background:var(--surface-elevated);
+}
+.content-grid-our_products{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.home-card-workshop{
+  min-height:112px;justify-content:center;
+  background:var(--surface);box-shadow:none;
+}
+.content-grid-workshop,.content-grid-technician{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.home-card-technician{
+  min-height:104px;justify-content:center;
+  border-radius:calc(var(--radius-card) * 1.25);
+}
+.home-card-contact{
+  min-height:0;gap:12px;padding:16px;
+  background:var(--surface-muted);box-shadow:none;
+}
+.contact-shortcuts{display:flex;flex-wrap:wrap;gap:var(--standard-gap);width:100%}
+.contact-shortcuts .button{min-height:40px}
+.content-grid-contact{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.home-card-gallery{
+  min-height:0;padding:0;overflow:hidden;border:0;
+  background:var(--surface-muted);box-shadow:none;
+}
+.gallery-tile img,.gallery-tile video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-tile strong{display:block;padding:10px 12px}
+.content-grid-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+@media(max-width:640px){
+  .home-page{gap:24px}
+  .home-hero-premium{min-height:190px;padding:28px 16px}
+  .home-section{gap:12px}
+  .home-section-heading{flex-direction:row;align-items:center}
+  .home-section-heading h2{font-size:var(--font-h2)}
+  .home-section-heading>a{font-size:13px}
+  .content-grid{gap:var(--standard-gap)}
+  .content-grid-what_we_do{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .content-grid-related_products,.content-grid-our_products,.content-grid-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid-our_services,.content-grid-workshop,.content-grid-technician,.content-grid-contact{grid-template-columns:minmax(0,1fr)}
+  .home-card-what_we_do{min-height:92px;padding:10px 6px}
+  .home-card-related_products,.home-card-our_products{padding:12px}
+  .home-card-our_services,.home-card-workshop,.home-card-technician{padding:14px}
+  .home-card-contact{padding:14px}
+  .contact-shortcuts .button{flex:1 1 auto}
+}
+@media(max-width:360px){
+  .content-grid-what_we_do{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
