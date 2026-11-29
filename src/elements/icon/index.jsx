@@ -32,7 +32,7 @@ const aliases={
   "Existing Icon":"field-icon-library","Existing Roles":"role-list-viewer","Existing Users":"user-list-viewer",
 };
 const available=new Set([
-  "buy-and-sell","battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
+  "buy-and-sell","item-buy","item-sell","item-repair","item-install","item-television-repair","item-phone-repair","item-satellite-dish-repair","item-satellite-dish-installation","item-coaxial-cable","item-display-protector","item-earphone","item-hdmi-cable","item-phone-battery","item-phone-charger","item-phone-cover","item-phone-display","item-receiver-charger","item-receiver-remote","item-remote-battery","item-satellite-lnb","item-satellite-receiver","item-tv-led","item-tv-remote","item-tv-stand","item-tv-wall-mount","item-all-servicing-center","item-aynul-tv-servicing-center","item-faruk-phone-servicing-center","item-aynul-haque","item-omor-faruk","item-roni-mia","item-all-center-phone","item-all-center-map","item-aynul-center-phone","item-aynul-center-map","item-faruk-center-phone","item-faruk-center-map", "battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
   "home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile",
   "section-services","section-products","section-workshop","section-technicians","section-contacts","section-gallery",
   "record-service","record-product","record-workshop","record-technician","record-contact",
@@ -118,17 +118,36 @@ const contentIconRules=[
  [/\b(light|bulb|lighting)\b/,"lightbulb"],
  [/\b(speaker|sound[ -]?box)\b/,"speaker"]
 ];
+const itemIconMap={
+ what_we_do:{buy:"item-buy",sell:"item-sell",repair:"item-repair",install:"item-install"},
+ our_services:{"television-repair":"item-television-repair","phone-repair":"item-phone-repair","satellite-dish-repair":"item-satellite-dish-repair","satellite-dish-installation":"item-satellite-dish-installation"},
+ our_products:{"coaxial-cable":"item-coaxial-cable","display-protector":"item-display-protector",earphone:"item-earphone","hdmi-cable":"item-hdmi-cable","phone-battery":"item-phone-battery","phone-charger":"item-phone-charger","phone-cover":"item-phone-cover","phone-display":"item-phone-display","receiver-charger":"item-receiver-charger","receiver-remote":"item-receiver-remote","remote-battery":"item-remote-battery","satellite-lnb":"item-satellite-lnb","satellite-receiver":"item-satellite-receiver","tv-led":"item-tv-led","tv-remote":"item-tv-remote","tv-stand":"item-tv-stand","tv-wall-mount":"item-tv-wall-mount"},
+ workshop:{"all-servicing-center":"item-all-servicing-center","aynul-tv-servicing-center":"item-aynul-tv-servicing-center","faruk-phone-servicing-center":"item-faruk-phone-servicing-center"},
+ technician:{"aynul-haque":"item-aynul-haque","omor-faruk":"item-omor-faruk","roni-mia":"item-roni-mia"},
+ contact:{"All Servicing Center:Phone Number":"item-all-center-phone","All Servicing Center:Map":"item-all-center-map","Aynul TV Servicing Center:Phone Number":"item-aynul-center-phone","Aynul TV Servicing Center:Map":"item-aynul-center-map","Faruk Phone Servicing Center:Phone Number":"item-faruk-center-phone","Faruk Phone Servicing Center:Map":"item-faruk-center-map"}
+};
 export function getContentIconName(item={},entityType=""){
  const type=entityType||item.entity_type||"";
- const label=(String(item.name||"")+" "+String(item.slug||"")).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
+ const slug=String(item.slug||"");
+ if(itemIconMap[type]?.[slug])return itemIconMap[type][slug];
+ if(type==="related_products"){
+  const related={phone:"smartphone","satellite-dish":"satellite-dish",television:"television"};
+  if(related[slug])return related[slug];
+ }
+ if(type==="contact"){
+  const contactIcon=itemIconMap.contact[String(item.name||"")+":"+String(item.type||"")];
+  if(contactIcon)return contactIcon;
+ }
+ const label=(String(item.name||"")+" "+slug).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
  if(type==="what_we_do"){
-  if(/\b(buy|sell|shop|market|purchase)\b/.test(label))return "buy-and-sell";
-  if(/\b(setup|install|mount|configure)\b/.test(label))return "setup-installation";
-  if(/\b(repair|maintain|service|fix)\b/.test(label))return "repair-maintenance";
+  if(/\\bbuy\\b/.test(label))return "item-buy";
+  if(/\\bsell\\b/.test(label))return "item-sell";
+  if(/\\brepair\\b/.test(label))return "item-repair";
+  if(/\\binstall\\b/.test(label))return "item-install";
  }
  for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
- if(/\b(setup|install|mount|configure)\b/.test(label))return "setup-installation";
- if(/\b(repair|maintain|service|fix)\b/.test(label))return "repair-maintenance";
+ if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
+ if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
  if(type==="what_we_do")return "tools";
  if(type==="related_products"||type==="our_products")return "products";
  if(type==="our_services")return "repair-maintenance";
