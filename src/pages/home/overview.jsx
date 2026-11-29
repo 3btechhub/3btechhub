@@ -4,13 +4,13 @@ import {fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
-import {Icon} from "../../elements/icon/index.jsx";
+import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
 const sectionIcons={what_we_do:"section-what-we-do",related_products:"section-related-products",our_services:"section-our-services",our_products:"section-our-products",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
 const recordIcons={what_we_do:"what-we-do-navigation",related_products:"related-products-navigation",our_services:"record-service",our_products:"record-product",workshop:"record-workshop",technician:"record-technician",contact:"record-contact"};
-function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={recordIcons[type]||"content-browser"} size={size} className="home-default-icon"/>;}
+function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||recordIcons[type]||"content-browser"} size={size} className="home-default-icon"/>;}
 const sections=[
  {type:"what_we_do",title:"What We Do"},
  {type:"related_products",title:"Related Products"},
