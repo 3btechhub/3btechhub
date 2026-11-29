@@ -26,7 +26,7 @@ export function Audits(){
  if(loading)return <PageSkeleton variant="form"/>;
  function resourceLabel(row){
   if(row.resource_type==="services")return "What We Do";
-  if(row.resource_type==="products")return relatedIds.has(row.resource_id)?"Related Products":"Our Products";
+  if(row.resource_type==="products"){if(relatedIds.has(row.resource_id))return "Related Products";if(ourProductIds.has(row.resource_id))return "Our Products";return "Content Record";}
   return row.resource_type;
  }
  function displaySummary(row){
