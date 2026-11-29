@@ -56,7 +56,6 @@ export function useContentManager(entityType,fields){
   event?.preventDefault();if(!config||!supabase)return;
   if(!String(form.name||"").trim()||!String(form.slug||"").trim()){setError("Name and Slug are required.");return;}
   if(!selectedRoles.length){setError("Select at least one visible Role.");return;}
-  if(!form.icon_media_id&&!iconFile){setError("Select an existing unique Icon or upload a new Icon.");return;}
   setBusy(true);setError("");setNotice("");
   const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);
   let iconMediaId=form.icon_media_id||"";
