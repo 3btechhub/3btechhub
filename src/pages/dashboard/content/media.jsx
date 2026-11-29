@@ -8,7 +8,7 @@ import {Checklist} from "../../../elements/checklist/index.jsx";
 import {Selector} from "../../../elements/selector/index.jsx";
 import {MediaUploader} from "../../../components/media-uploader/index.jsx";
 import {supabase} from "../../../database/client.js";
-import {uploadMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../../services/storage.js";
+import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../../services/storage.js";
 
 const categories={Photos:"Image",Videos:"Video",Icons:"Icon"};
 export function MediaPage(){
@@ -22,7 +22,7 @@ export function MediaPage(){
  const visibleRows=useMemo(()=>rows.filter(x=>!fixedType||x.file_type===fixedType),[rows,fixedType]);
  function reset(){setName("");setSlug("");setDescription("");setFileType(fixedType||"Image");setFile(null);setSelected(null);setSelectedRoles([]);setSelectedRegions([]);setError("");setNotice("");}
  async function choose(x){setSelected(x);setName(x.name);setSlug(x.slug);setDescription(x.description||"");setFileType(x.file_type);setFile(null);const[r,g]=await Promise.all([supabase.from("content_role_visibility").select("role:roles(name)").eq("entity_type","media").eq("entity_id",x.id),supabase.from("content_region_visibility").select("region:regions(name)").eq("entity_type","media").eq("entity_id",x.id)]);setSelectedRoles((r.data||[]).map(y=>y.role?.name).filter(Boolean));setSelectedRegions((g.data||[]).map(y=>y.region?.name).filter(Boolean));}
- async function save(e){e.preventDefault();setBusy(true);setError("");setNotice("");try{if(!name.trim()||!slug.trim())throw new Error("Name and Slug are required.");if(!selectedRoles.length)throw new Error("Select at least one visible Role.");const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);if(file)await uploadMediaAsset({file,fileType,name,slug,description,roleIds,regionIds});else if(selected){const{error}=await supabase.from("media").update({name,slug,description}).eq("id",selected.id);if(error)throw error;const{error:v}=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:selected.id,p_role_ids:roleIds,p_region_ids:regionIds});if(v)throw v;}else throw new Error("Choose a file before uploading.");setNotice("Media saved.");reset();await load();}catch(err){setError(err.message||"Media could not be saved.");}setBusy(false);}
+ async function save(e){e.preventDefault();setBusy(true);setError("");setNotice("");try{if(!name.trim()||!slug.trim())throw new Error("Name and Slug are required.");if(!selectedRoles.length)throw new Error("Select at least one visible Role.");const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);if(file){const payload={file,fileType,name,slug,description,roleIds,regionIds};if(selected&&category==="Icons")await replaceMediaAsset({...payload,mediaId:selected.id});else await uploadMediaAsset(payload);}else if(selected){const{error}=await supabase.from("media").update({name,slug,description}).eq("id",selected.id);if(error)throw error;const{error:v}=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:selected.id,p_role_ids:roleIds,p_region_ids:regionIds});if(v)throw v;}else throw new Error("Choose a file before uploading.");setNotice("Media saved.");reset();await load();}catch(err){setError(err.message||"Media could not be saved.");}setBusy(false);}
  async function remove(){if(!selected||!window.confirm("Delete this media? Linked Relations must be removed first."))return;setBusy(true);setError("");try{await deleteMediaAsset(selected.id);setNotice("Media deleted.");reset();await load();}catch(err){setError(err.message||"Media could not be deleted.");}setBusy(false);}
  if(loading)return <PageSkeleton variant="form"/>;
  const title=category==="Photos"?"Photo Library":category==="Videos"?"Video Library":"Icon Library";
@@ -34,12 +34,12 @@ export function MediaPage(){
     <Input label="Slug" value={slug} onChange={e=>setSlug(e.target.value)} required/>
     <Input label="Description" value={description} onChange={e=>setDescription(e.target.value)}/>
     <Selector label="File Type" options={["Image","Video","Icon","Document"]} value={fileType} onChange={e=>setFileType(e.target.value)} disabled={Boolean(selected)||Boolean(fixedType)}/>
-    <MediaUploader fileType={fileType} value={file} onChange={setFile} disabled={Boolean(selected)||busy}/>
+    <MediaUploader fileType={fileType} value={file} onChange={setFile} disabled={busy||(Boolean(selected)&&category!=="Icons")}/>
     <Input label="Url" value={selected?.signed_url||""} readOnly/>
     <div className="field-stack"><span className="field-label">Role</span><Checklist options={roles.map(x=>x.name)} value={selectedRoles} onChange={setSelectedRoles}/></div>
     <div className="field-stack"><span className="field-label">Region</span><Checklist options={regions.map(x=>x.name)} value={selectedRegions} onChange={setSelectedRegions}/></div>
     {error&&<p className="error-message" role="alert">{error}</p>}{notice&&<p className="success-message" role="status">{notice}</p>}
-    <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?"Save":"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
+    <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?(file&&category==="Icons"?"Replace Icon":"Save"):"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
    </form>
   </Card>
   <Card title={title} iconName={category==="Photos"?"dash-photos":category==="Videos"?"dash-videos":"dash-icons"}>
