@@ -1,7 +1,7 @@
 import React from "react";
 
 const aliases={
-  "Buy & Sell":"buy-and-sell","Buy and Sell":"buy-and-sell","Setup & Installation":"setup-installation","Setup and Installation":"setup-installation","Repair & Maintenance":"repair-maintenance","Repair and Maintenance":"repair-maintenance",
+  "Buy & Sell":"buy-and-sell","Battery":"battery","Charger":"battery","Cable":"cable","Remote":"remote-control","Buy and Sell":"buy-and-sell","Setup & Installation":"setup-installation","Setup and Installation":"setup-installation","Repair & Maintenance":"repair-maintenance","Repair and Maintenance":"repair-maintenance",
   "Television":"television","TV":"television","Phone":"smartphone","Smartphone":"smartphone","Mobile Phone":"smartphone","Satellite Dish":"satellite-dish","Computer":"computer","Desktop Computer":"computer","Laptop":"laptop","Air Conditioner":"air-conditioner","AC":"air-conditioner","Tools":"tools","Printer":"printer","Camera":"camera","Headphones":"headphones","Game Console":"game-console","Router":"router","Washing Machine":"washing-machine","Microwave":"microwave","Fan":"fan","Light":"lightbulb","Speaker":"speaker",
   "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt","Overview":"dash-overview",
   "What We Do":"section-what-we-do","Related Products":"section-related-products","Our Services":"section-our-services","Our Products":"section-our-products",
@@ -31,7 +31,7 @@ const aliases={
   "Existing Icon":"field-icon-library",
 };
 const available=new Set([
-  "buy-and-sell","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
+  "buy-and-sell","battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
   "home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile",
   "section-services","section-products","section-workshop","section-technicians","section-contacts","section-gallery",
   "record-service","record-product","record-workshop","record-technician","record-contact",
@@ -96,6 +96,9 @@ const available=new Set([
   "field-icon-library",
 ]);
 const contentIconRules=[
+ [/\\b(remote|controller)\\b/,"remote-control"],
+ [/\\b(battery|charger|charging)\\b/,"battery"],
+ [/\\b(cable|hdmi|coaxial)\\b/,"cable"],
  [/\\b(tv|television|led|smart[ -]?tv)\\b/,"television"],
  [/\\b(phone|mobile|smartphone|handset)\\b/,"smartphone"],
  [/\\b(satellite|dish|antenna|lnb|receiver)\\b/,"satellite-dish"],
