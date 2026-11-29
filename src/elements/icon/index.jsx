@@ -101,6 +101,7 @@ const contentIconRules=[
  [/\b(remote|controller)\b/,"remote-control"],
  [/\b(tv|television|led|smart[ -]?tv)\b/,"television"],
  [/\b(phone|mobile|smartphone|handset)\b/,"smartphone"],
+ [/\b(display|screen|protector|cover)\b/,"smartphone"],
  [/\b(satellite|dish|antenna|lnb|receiver)\b/,"satellite-dish"],
  [/\b(computer|desktop|pc|cpu|monitor)\b/,"computer"],
  [/\b(laptop|notebook)\b/,"laptop"],
