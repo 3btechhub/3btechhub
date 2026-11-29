@@ -151,7 +151,7 @@ declare v_record jsonb; v_related jsonb;
 begin
  if not private.can_view_public_content(p_entity_type,p_entity_id,p_region_slug) then return null; end if;
  v_record:=private.get_visible_content_record(p_entity_type,p_entity_id,p_region_slug);
- select coalesce(jsonb_agg(jsonb_build_object('entity_type',rel.other_type,'item',private.get_visible_content_record(rel.other_type,rel.other_id,p_region_slug) order by rel.other_type),'[]'::jsonb)
+ select coalesce(jsonb_agg(jsonb_build_object('entity_type',rel.other_type,'item',private.get_visible_content_record(rel.other_type,rel.other_id,p_region_slug)) order by rel.other_type),'[]'::jsonb)
  into v_related from (
   select case when r.source_type=p_entity_type and r.source_id=p_entity_id then r.target_type else r.source_type end other_type,
          case when r.source_type=p_entity_type and r.source_id=p_entity_id then r.target_id else r.source_id end other_id
