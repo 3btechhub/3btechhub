@@ -1,5 +1,15 @@
 [data-theme="dark"] {
   color-scheme: dark;
+  /* 3B TECH HUB core palette, adapted for dark-theme contrast */
+  --brand-white:#FFFFFF;
+  --brand-black:#171717;
+  --brand-gray:#9CA3AF;
+  --brand-yellow:#FDE047;
+  --brand-green:#4ADE80;
+  --brand-blue:#60A5FA;
+  --brand-red:#F87171;
+  --brand-red-hover:#FCA5A5;
+  --brand-red-subtle:#7F1D1D;
   --background:#0B1220;
   --surface:#172235;
   --surface-muted:#202F45;
@@ -13,12 +23,12 @@
   --primary-active:#BFDBFE;
   --primary-subtle:#1E3A5F;
   --on-primary:#0F172A;
-  --accent:#38BDF8;
-  --success:#4ADE80;
-  --warning:#FBBF24;
-  --danger:#F87171;
-  --info:#38BDF8;
-  --focus:#60A5FA;
+  --accent:var(--brand-red);
+  --success:var(--brand-green);
+  --warning:var(--brand-yellow);
+  --danger:var(--brand-red);
+  --info:var(--brand-blue);
+  --focus:var(--brand-blue);
   --focus-ring:#1D4ED8;
   --disabled-bg:#202F45;
   --disabled-text:#8493A7;
