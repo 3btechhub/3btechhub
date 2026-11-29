@@ -1,0 +1,1 @@
+update public.what_we_do set description='Purchase new or used devices and replacement parts.' where slug='buy';
