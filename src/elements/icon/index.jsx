@@ -1,8 +1,10 @@
 import React from "react";
 
 const aliases={
+  "Buy & Sell":"buy-and-sell","Buy and Sell":"buy-and-sell","Setup & Installation":"setup-installation","Setup and Installation":"setup-installation","Repair & Maintenance":"repair-maintenance","Repair and Maintenance":"repair-maintenance",
+  "Television":"television","TV":"television","Phone":"smartphone","Smartphone":"smartphone","Mobile Phone":"smartphone","Satellite Dish":"satellite-dish","Computer":"computer","Desktop Computer":"computer","Laptop":"laptop","Air Conditioner":"air-conditioner","AC":"air-conditioner","Tools":"tools","Printer":"printer","Camera":"camera","Headphones":"headphones","Game Console":"game-console","Router":"router","Washing Machine":"washing-machine","Microwave":"microwave","Fan":"fan","Light":"lightbulb","Speaker":"speaker",
   "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt","Overview":"dash-overview",
-  "What We Do":"section-services","Related Products":"section-products","Our Services":"record-service","Our Products":"record-product",
+  "What We Do":"section-what-we-do","Related Products":"section-related-products","Our Services":"record-service","Our Products":"record-product",
   "what-we-do-navigation":"what-we-do-navigation","related-products-navigation":"related-products-navigation","metric-what-we-do":"metric-what-we-do","metric-related-products":"metric-related-products",
   "Workshops":"section-workshop","Technicians":"section-technicians","Contacts":"section-contacts","Gallery":"section-gallery","Photos":"dash-photos","Videos":"dash-videos","Icons":"dash-icons",
   "Region":"field-region","Language":"card-language","Theme":"nav-theme",
@@ -29,6 +31,7 @@ const aliases={
   "Existing Icon":"field-icon-library",
 };
 const available=new Set([
+  "buy-and-sell","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
   "home","account","dashboard","services","products","workshop","technician","contact","settings","customization","preference","audits","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile",
   "section-services","section-products","section-workshop","section-technicians","section-contacts","section-gallery",
   "record-service","record-product","record-workshop","record-technician","record-contact",
@@ -92,6 +95,43 @@ const available=new Set([
   "field-icon",
   "field-icon-library",
 ]);
+const contentIconRules=[
+ [/\\b(tv|television|led|smart[ -]?tv)\\b/,"television"],
+ [/\\b(phone|mobile|smartphone|handset)\\b/,"smartphone"],
+ [/\\b(satellite|dish|antenna|lnb|receiver)\\b/,"satellite-dish"],
+ [/\\b(computer|desktop|pc|cpu|monitor)\\b/,"computer"],
+ [/\\b(laptop|notebook)\\b/,"laptop"],
+ [/\\b(air[ -]?conditioner|aircon|\\bac\\b)\\b/,"air-conditioner"],
+ [/\\b(printer|printing)\\b/,"printer"],
+ [/\\b(camera|cctv)\\b/,"camera"],
+ [/\\b(headphone|earphone|headset)\\b/,"headphones"],
+ [/\\b(game[ -]?console|playstation|xbox)\\b/,"game-console"],
+ [/\\b(router|wifi|wi[ -]?fi|modem)\\b/,"router"],
+ [/\\b(washing[ -]?machine|washer)\\b/,"washing-machine"],
+ [/\\b(microwave)\\b/,"microwave"],
+ [/\\b(fan|ceiling[ -]?fan)\\b/,"fan"],
+ [/\\b(light|bulb|lighting)\\b/,"lightbulb"],
+ [/\\b(speaker|sound[ -]?box)\\b/,"speaker"]
+];
+export function getContentIconName(item={},entityType=""){
+ const type=entityType||item.entity_type||"";
+ const label=(String(item.name||"")+" "+String(item.slug||"")).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
+ if(type==="what_we_do"){
+  if(/\\b(buy|sell|shop|market|purchase)\\b/.test(label))return "buy-and-sell";
+  if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
+  if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
+ }
+ for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
+ if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
+ if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
+ if(type==="what_we_do")return "tools";
+ if(type==="related_products"||type==="our_products")return "package";
+ if(type==="our_services")return "repair-maintenance";
+ if(type==="workshop")return "workshop";
+ if(type==="technician")return "technician";
+ if(type==="contact")return "contact";
+ return "content-browser";
+}
 export function Icon({name,size=18,className=""}){
  const key=aliases[name]||(available.has(name)?name:null);
  if(!key){if(import.meta.env.DEV)console.error(`[3B TECH HUB] Missing icon mapping: ${String(name)}`);return null;}
