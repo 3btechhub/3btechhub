@@ -141,7 +141,9 @@ export function useRelationManager(){
    const lists=await Promise.all(entityTypes.map(async item=>{
     const query=item.type==="media"
      ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video"]).order("name")
-     :supabase.from(item.table).select("id,name").order("name");
+     :item.type==="contact"
+      ?supabase.from(item.table).select("id,name,type").order("name")
+      :supabase.from(item.table).select("id,name").order("name");
     const {data,error}=await query;
     if(error)throw error;
     return[item.type,data||[]];
