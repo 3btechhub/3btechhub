@@ -244,3 +244,39 @@ Relations are undirected links; both linked records can discover each other from
   - Satellite Dish ↔ Satellite Receiver, Receiver Charger, Satellite LNB, Receiver Remote, Coaxial Cable, HDMI Cable.
 - Existing Workshop ↔ Technician, Workshop ↔ Contact, Workshop ↔ Related Product and Workshop ↔ Our Product links remain intact.
 - No speculative What We Do ↔ Product Family or Service links were created. Those should be connected only after the intended category/service mapping is confirmed and the corresponding Service records exist.
+
+
+## Universal Relation Manager — Implemented Behaviour
+
+- Relation Manager uses one shared Source Area for every supported Content Module.
+- Source Type options: What We Do, Related Products, Our Services, Our Products, Workshops, Technicians, Contacts and Gallery.
+- Source Name lists records from the selected Source Type.
+- Target Area is generated from the allowed cross-module relation map only. The source module itself is never offered as a target.
+- Each Target Module displays its existing records as a checklist. Existing relations are preselected; selecting creates a link and clearing removes it.
+- Relations remain bidirectional and are stored in the existing canonical `relations` table. Existing relation rows are preserved.
+- Each Source Item can configure each allowed Target Module with Details Page Display Fields, Display Order and Visibility.
+- Target display configuration is stored separately in `relation_display_configs`; it does not replace or delete relation rows.
+- The shared Detail RPC returns the selected display configuration with the record and its related records.
+- Detail Page related groups follow configured Visibility and Display Order. Configured field selections control which related record fields are rendered. Empty related groups are omitted.
+- A Contact target exposes contact actions only when `Contact Action` is selected. Raw phone, WhatsApp and map values remain action destinations, never public text.
+- Gallery targets remain limited to Image and Video. Icon assets continue to use the existing Icon Media reference and are not Gallery relations.
+- Native fields belonging to the Source Item are not Target Area fields. For example, Technician Name, Description and Skills / Expertise belong to the Technician record itself; they are not relations to another Technician.
+- Same-module relations are prohibited in both the application rules and database constraints.
+
+### Relation Target Display Field Catalogue
+
+- What We Do — Name, Icon, Description.
+- Related Products — Name, Icon, Description.
+- Our Services — Name, Icon, Description.
+- Our Products — Name, Icon, Description.
+- Workshops — Name, Description, Location.
+- Technicians — Name, Description, Skills / Expertise.
+- Contacts — Name, Contact Type, Contact Action.
+- Gallery — Name, Media, Media Type, Description.
+
+### Current Data-Model Limits
+
+- Technician and Workshop records currently have an Icon Media reference, not a separate Profile Photo field.
+- Our Products currently has Name, Slug, Description and Icon Media reference; a Price field is not present.
+- Related Products and Our Products currently do not have separate Image Media fields.
+- These absent fields are not fabricated or displayed as if data exists. Adding Profile Photo, product Image or Price requires a separate data-model and content-editor update using the shared Media Uploader where applicable.
