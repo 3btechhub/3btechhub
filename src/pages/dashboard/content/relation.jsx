@@ -13,7 +13,7 @@ export function RelationPage(){
     <label className="field-stack">
      <span className="field-label">Source Type</span>
      <select className="input input-medium" value={m.sourceType} onChange={event=>m.setSourceType(event.currentTarget.value)}>
-      {entityTypes.map(item=><option key={item.type} value={item.type}>{item.label}</option>)}
+      {entityTypes.map(item=><option key={item.type} value={item.type}>{item.type==="media"?"Gallery":item.label}</option>)}
      </select>
     </label>
     <label className="field-stack">
