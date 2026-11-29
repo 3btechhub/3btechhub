@@ -1,6 +1,6 @@
 # 3B TECH HUB — Page Structure
 
-## Main Pages & Subpages — 20 pages
+## Main Pages & Subpages — 24 pages
 
 ### Home — 3 pages
 - Overview — `/home/overview`
@@ -18,7 +18,11 @@
 - Settings — `/dashboard/general/settings`
 - Audits — `/dashboard/general/audits`
 
-### Dashboard / Content — 7 pages
+### Dashboard / Content — 11 pages
+- What We Do — `/dashboard/content/what-we-do`
+- Related Products — `/dashboard/content/related-products`
+- Our Services — `/dashboard/content/our-services`
+- Our Products — `/dashboard/content/our-products`
 - Contact — `/dashboard/content/contact`
 - Photo — `/dashboard/content/photos`
 - Video — `/dashboard/content/videos`
@@ -32,7 +36,7 @@
 - Role — `/dashboard/administration/role`
 - User — `/dashboard/administration/user`
 
-Total: 20 pages (Home 3 + Account 2 + Dashboard 15).
+Total: 24 pages (Home 3 + Account 2 + Dashboard 19).
 
 ## Home Overview Sections
 
@@ -54,7 +58,7 @@ Home Overview may display visible content sections such as What We Do, Related P
 
 ## Dashboard Access & Navigation
 
-Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Only the 15 Dashboard pages listed above are registered as Dashboard routes and navigation entries. Photo, Video and Icon are separate routes over the shared Media table and shared Media Uploader. Icon and image fields use the shared Media Uploader. Each content record has a unique Icon reference.
+Dashboard routes require authentication, Owner/Admin role access and the relevant central permission. Only the 19 Dashboard pages listed above are registered as Dashboard routes; navigation visibility follows the active access and permission rules. Photo, Video and Icon are separate routes over the shared Media table and shared Media Uploader. Icon and image fields use the shared Media Uploader. Each content record has a unique Icon reference.
 
 ## Media
 
