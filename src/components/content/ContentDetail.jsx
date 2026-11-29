@@ -7,6 +7,7 @@ import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
+import {getProductIllustrationUrl} from "./product-illustration.js";
 import PageHeader from "./PageHeader.jsx";
 import RelatedRecords from "./RelatedRecords.jsx";
 
@@ -42,6 +43,7 @@ export default function ContentDetail() {
  const otherRelated=related.filter(item=>targetVisible(item.entity_type));
  const contactItems=record?.entity_type==="contact"?[record]:[];
  const mediaRecord=record?.entity_type==="media";
+ const productIllustration=getProductIllustrationUrl(record);
  const supporting=[record?.location,record?.skill].filter(value=>String(value||"").trim());
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
@@ -51,7 +53,7 @@ export default function ContentDetail() {
     <div className={"detail-identity detail-identity-"+record.entity_type}>
      {mediaRecord&&record.signed_url
       ?record.file_type==="Video"?<video className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:<img className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
-      :record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
+      :productIllustration?<img className="detail-product-illustration" src={productIllustration} alt={record.name||""}/>:record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
      <div className="detail-identity-copy"><h1 className="ui-heading">{record.name}</h1>{record.description&&<p className="detail-description">{record.description}</p>}</div>
     </div>
     {supporting.length>0&&<div className="detail-supporting">{supporting.map((value,index)=><span key={index}>{value}</span>)}</div>}

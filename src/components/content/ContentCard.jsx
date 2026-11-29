@@ -2,6 +2,7 @@ import React from "react";
 import {Link} from "react-router-dom";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
+import {getProductIllustrationUrl} from "./product-illustration.js";
 
 function RecordMark({record,size=28}) {
   return record.icon_url
@@ -18,6 +19,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
   const title=<strong>{record.name}</strong>;
+  const productImage=getProductIllustrationUrl(record);
   if(compact){
     const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
     const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
@@ -27,7 +29,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
         ?<span className="detail-tile-mark">{record.file_type==="Video"
           ?<video src={record.signed_url} muted playsInline preload="metadata"/>
           :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>}</span>
-        :showIcon&&<span className="detail-tile-mark"><RecordMark record={record} size={34}/></span>}
+        :showIcon&&<span className="detail-tile-mark">{productImage?<img className="product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>}
       {showName&&title}
     </DetailLink>;
   }
@@ -72,7 +74,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
 
   if(type==="related_products") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
-      <RecordMark record={record} size={32}/>
+      {productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={32}/>}
       {title}
     </DetailLink>;
   }
@@ -86,7 +88,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
 
   if(type==="our_products") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-product">
-      <span className="home-list-product-mark"><RecordMark record={record} size={34}/></span>
+      <span className="home-list-product-mark">{productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>
       <span className="home-list-card-heading">{title}</span>
       {record.description&&<span className="content-tile-summary">{record.description}</span>}
     </DetailLink>;
