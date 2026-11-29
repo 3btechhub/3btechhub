@@ -31,13 +31,13 @@ export function useContentManager(entityType,fields){
    client.from(config.table).select("*").order("created_at",{ascending:false}),
    client.from("roles").select("id,name").order("name"),
    client.from("regions").select("id,name,slug").order("name"),
-   client.from("media").select("id,name,file_path").eq("file_type","Icon").order("name")
+   client.from("media").select("id,name,file_path,url").eq("file_type","Icon").order("name")
   ]);
   if(a.error)setError(a.error.message);else setRows(a.data||[]);
   if(b.error)setError(old=>old||b.error.message);else setRoles(b.data||[]);
   if(c.error)setError(old=>old||c.error.message);else setRegions(c.data||[]);
   if(d.error)setError(old=>old||d.error.message);
-  const options=await Promise.all((d.data||[]).map(async item=>{try{return{...item,signed_url:await getSignedMediaUrl(item.file_path,3600,region.slug)};}catch{return{...item,signed_url:""};}}));
+  const options=await Promise.all((d.data||[]).map(async item=>{try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,region.slug)};}catch{return{...item,signed_url:""};}}));
   setIconOptions(options);
   setLoading(false);
  },[config?.table,region.slug]);
@@ -83,9 +83,9 @@ async function attachIconUrls(items,client,regionSlug){
  const rows=(items||[]).filter(Boolean);
  const ids=[...new Set(rows.map(item=>item.icon_media_id).filter(Boolean))];
  if(!ids.length)return rows.map(item=>({...item,icon_url:""}));
- const {data,error}=await client.from("media").select("id,file_path").in("id",ids);
+ const {data,error}=await client.from("media").select("id,file_path,url").in("id",ids);
  if(error)throw error;
- const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.file_path,3600,regionSlug)];}catch{return[item.id,""];}}));
+ const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)];}catch{return[item.id,""];}}));
  const map=new Map(urls);
  return rows.map(item=>({...item,icon_url:map.get(item.icon_media_id)||""}));
 }
@@ -98,7 +98,7 @@ export async function fetchVisibleContent(regionSlug="global"){
   return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};
  });
  const withIcons=await attachIconUrls(items,client,regionSlug);
- const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="media"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
+ const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="media"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
  return withMediaUrls.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
