@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
-import {Icon} from "../../elements/icon/index.jsx";
+import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {fetchVisibleRecordContext} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
@@ -58,7 +58,7 @@ export default function ContentDetail() {
       <Card size="large" className="detail-card detail-card-minimal">
         <h1 className="ui-heading">
           <span>{record.name}</span>
-          {record.icon_url&&<MediaIcon className="detail-item-icon" src={record.icon_url} size={42}/>}
+          {record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={42}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={42}/>}
         </h1>
         {record.description&&<p className="detail-description">{record.description}</p>}
         <div className="detail-facts">
