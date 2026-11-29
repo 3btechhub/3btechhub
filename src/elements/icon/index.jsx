@@ -125,7 +125,7 @@ export function getContentIconName(item={},entityType=""){
  if(/\\b(setup|install|mount|configure)\\b/.test(label))return "setup-installation";
  if(/\\b(repair|maintain|service|fix)\\b/.test(label))return "repair-maintenance";
  if(type==="what_we_do")return "tools";
- if(type==="related_products"||type==="our_products")return "package";
+ if(type==="related_products"||type==="our_products")return "products";
  if(type==="our_services")return "repair-maintenance";
  if(type==="workshop")return "workshop";
  if(type==="technician")return "technician";
