@@ -30,17 +30,17 @@ Deno.serve(async(req:Request)=>{
   if(!(await hasPermission("users","Create")))return reply(req,{error:"User creation permission required"},403);
   const email=String(body.email||"").trim().toLowerCase(),password=String(body.password||""),name=String(body.name||"").trim(),requestedRole=String(body.role||"Member");
   if(!email||!password||!name)return reply(req,{error:"Name, email and password are required"},400);
-  if(!["Member","Admin"].includes(requestedRole))return reply(req,{error:"Only Member or Admin accounts can be created"},400);
+  const {data:requestedRoleRow,error:requestedRoleError}=await admin.from("roles").select("id,name").eq("name",requestedRole).single();
+  if(requestedRoleError||!requestedRoleRow||requestedRole==="Owner")return reply(req,{error:"A valid non-Owner Role must be selected"},400);
   if(requestedRole==="Member"&&!(await hasPermission("roles","AssignMember")))return reply(req,{error:"Member assignment permission required"},403);
-  if(requestedRole==="Admin"&&(callerRole!=="Owner"||!(await hasPermission("roles","Assign"))))return reply(req,{error:"Only Owner may assign Admin"},403);
+  if(requestedRole!=="Member"&&(callerRole!=="Owner"||!(await hasPermission("roles","Assign"))))return reply(req,{error:"Only Owner may assign elevated or custom Roles"},403);
   const {data:reserved,error:reservedError}=await admin.rpc("is_reserved_owner_email",{p_email:email});
   if(reservedError)return reply(req,{error:"Unable to verify reserved identity"},500);
   if(reserved)return reply(req,{error:"The permanent Owner email is reserved"},403);
   const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{name}});
   if(createError||!created.user)return reply(req,{error:createError?.message||"User creation failed"},400);
-  if(requestedRole==="Admin"){
-   const {data:roleRow,error:roleError}=await admin.from("roles").select("id").eq("name","Admin").single();
-   if(roleError||!roleRow){await admin.auth.admin.deleteUser(created.user.id);return reply(req,{error:"Requested role is unavailable"},500);}
+  {
+   const roleRow=requestedRoleRow;
    const {error:updateError}=await admin.from("profiles").update({role_id:roleRow.id}).eq("id",created.user.id);
    if(updateError){await admin.auth.admin.deleteUser(created.user.id);return reply(req,{error:"Account created but role assignment failed"},500);}
   }
@@ -54,11 +54,10 @@ Deno.serve(async(req:Request)=>{
  if(targetRole==="Owner")return reply(req,{error:"The permanent Owner account is immutable"},403);
  if(callerRole==="Admin"&&targetRole!=="Member")return reply(req,{error:"Admin can manage Member accounts only"},403);
  if(action==="assign-role"){
-  const nextRole=String(body.role||"");if(!["Member","Admin"].includes(nextRole))return reply(req,{error:"Owner cannot be assigned"},403);
+  const nextRole=String(body.role||"");const {data:roleRow,error:roleError}=await admin.from("roles").select("id,name").eq("name",nextRole).single();
+  if(roleError||!roleRow||nextRole==="Owner")return reply(req,{error:"A valid non-Owner Role must be selected"},404);
   if(nextRole==="Member"&&!(await hasPermission("roles","AssignMember")))return reply(req,{error:"Member assignment permission required"},403);
-  if(nextRole==="Admin"&&(callerRole!=="Owner"||!(await hasPermission("roles","Assign"))))return reply(req,{error:"Only Owner may assign Admin"},403);
-  const {data:roleRow,error:roleError}=await admin.from("roles").select("id").eq("name",nextRole).single();
-  if(roleError||!roleRow)return reply(req,{error:"Role not found"},404);
+  if(nextRole!=="Member"&&(callerRole!=="Owner"||!(await hasPermission("roles","Assign"))))return reply(req,{error:"Only Owner may assign elevated or custom Roles"},403);
   const {error}=await admin.from("profiles").update({role_id:roleRow.id}).eq("id",targetId);if(error)return reply(req,{error:error.message},400);
   await admin.from("audits").insert({actor_id:authData.user.id,action:"ASSIGN_ROLE",resource_type:"profiles",resource_id:targetId,result:"success",summary:"Assigned "+nextRole});
   return reply(req,{success:true,role:nextRole});
