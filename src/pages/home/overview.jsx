@@ -49,15 +49,20 @@ export function HomeOverview(){
  return <main className="page-shell home-page">
   <section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
   {error&&<p className="error-message" role="alert">{error}</p>}
-  {sections.map(section=>{
+  {!error&&sections.map(section=>{
    const gallerySection=section.type==="gallery",contactSection=section.type==="contact";
    const items=gallerySection?rows.filter(row=>row.entity_type==="media"&&["Image","Video"].includes(row.file_type)&&row.signed_url):rows.filter(row=>row.entity_type===section.type);
-   const source=contactSection?contactGroups:items,visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
+   const source=contactSection?contactGroups:items;
+   if(!source.length)return null;
+   const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    const target=gallerySection?"/gallery":"/home/list?type="+section.type;
    const iconKey=gallerySection?"section-gallery":section.type==="contact"?"section-contacts":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":"section-"+section.type+"s";
    return <section className="home-section" key={section.type}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={iconKey} size={22}/></Link></h2></div>
-    {source.length?<div className="content-grid">{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>:<p className="muted">{t("No records yet.")}</p>}
+    <div className="home-section-heading">
+     <h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={iconKey} size={22}/></Link></h2>
+     {source.length>HOME_SECTION_PREVIEW_LIMIT&&<Link className="button button-quiet button-small home-view-all" to={target}>{t("View All")}</Link>}
+    </div>
+    <div className="content-grid">{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
  </main>;
