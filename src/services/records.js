@@ -126,9 +126,9 @@ export const relationFieldOptions={
  related_products:["Name","Icon","Description"],
  our_services:["Name","Icon","Description"],
  our_products:["Name","Icon","Description"],
- workshop:["Name","Description","Location"],
- technician:["Name","Description","Skills / Expertise"],
- contact:["Name","Contact Type","Contact Action"],
+ workshop:["Name","Icon","Description","Location"],
+ technician:["Name","Icon","Description","Skills / Expertise"],
+ contact:["Name","Icon","Contact Type","Contact Action"],
  media:["Name","Media","Media Type","Description"]
 };
 export function useRelationManager(){
