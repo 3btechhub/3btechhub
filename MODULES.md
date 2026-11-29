@@ -280,3 +280,28 @@ Relations are undirected links; both linked records can discover each other from
 - Our Products currently has Name, Slug, Description and Icon Media reference; a Price field is not present.
 - Related Products and Our Products currently do not have separate Image Media fields.
 - These absent fields are not fabricated or displayed as if data exists. Adding Profile Photo, product Image or Price requires a separate data-model and content-editor update using the shared Media Uploader where applicable.
+
+
+### Current List View Field Catalogue
+
+- What We Do — Icon, Name.
+- Related Products — Icon, Name.
+- Our Services — Icon, Name, Description.
+- Our Products — Icon, Name, Description.
+- Workshops — Icon, Name, Location, Description.
+- Technicians — Icon, Name, Skills / Expertise, Description.
+- Contacts — Name, Call, WhatsApp and Open map actions; raw contact values are hidden.
+- Gallery — Thumbnail, Name, Media Type.
+
+### Native Detail Fields
+
+- What We Do — Name, Icon, Description.
+- Related Products — Name, Icon, Description.
+- Our Services — Name, Icon, Description.
+- Our Products — Name, Icon, Description.
+- Workshops — Name, Icon, Description, Location.
+- Technicians — Name, Icon, Description, Skills / Expertise.
+- Contacts — Name, Contact Type, Contact Action.
+- Gallery — Name, Media, Media Type, Description.
+
+Native Detail Fields belong to their own record and are not offered as same-module Relation targets. Related module fields are configured separately in Relation Manager.
