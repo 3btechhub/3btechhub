@@ -134,8 +134,8 @@ export function ContactGroupCard({group,displayFields=null}) {
     {!showName&&showIcon&&<RecordMark record={{...primary,entity_type:"contact"}} size={24}/>}
     {showType&&<div className="home-list-meta">{items.map(item=><span key={item.id}>{item.type}</span>)}</div>}
     {showActions&&<div className="contact-shortcuts">
-      {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>Call</a>}
-      {whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">WhatsApp</a>}
+      {phone&&<a className="button button-success button-small" href={"tel:"+phone.value}>Call</a>}
+      {whatsapp&&<a className="button button-success button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">WhatsApp</a>}
       {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">Open map</a>}
     </div>}
   </article>;
