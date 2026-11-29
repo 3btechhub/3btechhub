@@ -15,6 +15,7 @@ import {Customization} from "../pages/dashboard/general/customization.jsx";
 import {Preference} from "../pages/dashboard/general/preference.jsx";
 import {Settings} from "../pages/dashboard/general/settings.jsx";
 import {Audits} from "../pages/dashboard/general/audits.jsx";
+import {ContentEntityPage} from "../pages/dashboard/content/entities.jsx";
 import {RelationPage} from "../pages/dashboard/content/relation.jsx";
 import {WorkshopPage} from "../pages/dashboard/content/workshop.jsx";
 import {TechnicianPage} from "../pages/dashboard/content/technician.jsx";
@@ -51,6 +52,10 @@ export function AppRoutes(){
   <Route path="/dashboard/general/settings" element={<DashboardRoute permission="settings"><Settings/></DashboardRoute>}/>
   <Route path="/dashboard/general/audits" element={<DashboardRoute permission="audits"><Audits/></DashboardRoute>}/>
 
+  <Route path="/dashboard/content/what-we-do" element={<DashboardRoute permission="content.what_we_do"><ContentEntityPage entityType="what_we_do" title="What We Do"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/related-products" element={<DashboardRoute permission="content.related_products"><ContentEntityPage entityType="related_products" title="Related Products"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/our-services" element={<DashboardRoute permission="content.our_services"><ContentEntityPage entityType="our_services" title="Our Services"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/our-products" element={<DashboardRoute permission="content.our_products"><ContentEntityPage entityType="our_products" title="Our Products"/></DashboardRoute>}/>
   <Route path="/dashboard/content/contact" element={<DashboardRoute permission="content.contact"><ContactPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/photos" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/videos" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
