@@ -106,7 +106,7 @@ export function useRelationManager(){
   setError("");setNotice("");
   const selectedSourceId=String(sourceId||"").trim();
   const sourceExists=(records[sourceType]||[]).some(record=>record.id===selectedSourceId);
-  if(!selectedSourceId||!sourceExists){setError("Select a valid Source Type and Source Name.");return;}
+  if(!selectedSourceId||!sourceExists){setError("Select a Source Name for the chosen Source Type before adding Target records.");return;}
   if(!selectedTargets.length){setError("Select at least one Target record.");return;}
   const inserts=selectedTargets.map(value=>{
    const [target_type,target_id]=String(value).split("|");

@@ -20,14 +20,15 @@ export function RelationPage(){
      </select>
     </label>
     <label className="field-stack">
-     <span className="field-label">Name</span>
-     <select className="input input-medium" required value={m.sourceId} onChange={event=>m.setSourceId(event.currentTarget.value)}>
+     <span className="field-label">Source Name (required)</span>
+     <select className="input input-medium" required value={m.sourceId} onChange={event=>{m.setSourceId(event.currentTarget.value);m.setSelectedTargets([]);}}>
       <option value="">Select Source Name</option>
       {m.sourceOptions.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
      </select>
+     {!m.sourceOptions.length&&<p>No source records are available for this type.</p>}
     </label>
-    <span className="field-label">Target Field</span>
-    {m.targetOptions.length?<Checklist options={m.targetOptions} value={m.selectedTargets} onChange={m.setSelectedTargets}/>:<p>No eligible Target records are available.</p>}
+    <span className="field-label">Target Records</span>
+    {!m.sourceId?<p>Select a Source Name first.</p>:m.targetOptions.length?<Checklist options={m.targetOptions} value={m.selectedTargets} onChange={m.setSelectedTargets}/>:<p>No eligible Target records are available.</p>}
     {m.error&&<p className="error-message">{m.error}</p>}
     {m.notice&&<p className="success-message">{m.notice}</p>}
     <div className="action-row">
