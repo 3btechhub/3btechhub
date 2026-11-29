@@ -29,7 +29,7 @@ function MediaGallery({items=[],displayFields=null}) {
  if(!items.length)return null;
  return <section className="detail-section detail-media-section"><h2>{t("Photos and videos")}</h2><div className="detail-media-grid">
   {items.map(item=><figure className="detail-media-item" key={item.id}>
-   {item.file_type==="Video"?<video src={item.signed_url} controls playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name||""} loading="lazy"/>}
+   {(!displayFields||displayFields.includes("Media"))&&(item.file_type==="Video"?<video src={item.signed_url} controls playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name||""} loading="lazy"/>)}
    {(!displayFields||displayFields.includes("Name")||displayFields.includes("Media Type")||displayFields.includes("Description"))&&<figcaption>{(!displayFields||displayFields.includes("Name"))&&item.name}{(!displayFields||displayFields.includes("Media Type"))&&item.file_type&&<span>{item.file_type}</span>}{(!displayFields||displayFields.includes("Description"))&&item.description&&<span>{item.description}</span>}</figcaption>}
   </figure>)}
  </div></section>;
@@ -56,9 +56,11 @@ export default function ContentDetail() {
  const configFor=type=>relationConfig.find(item=>item.target_type===type);
  const targetVisible=type=>!hasRelationConfig||(Boolean(configFor(type))&&configFor(type).is_visible!==false);
  const mediaConfig=configFor("media");
+ const contactConfig=configFor("contact");
+ const showRelatedContactActions=!hasRelationConfig||(Boolean(contactConfig)&&contactConfig.is_visible!==false&&(contactConfig.display_fields||[]).includes("Contact Action"));
  const relatedMedia=useMemo(()=>related.filter(x=>x.entity_type==="media"&&targetVisible("media")&&x.item?.signed_url&&["Image","Video"].includes(x.item.file_type)).map(x=>x.item),[related,relationConfig]);
  const relatedContacts=useMemo(()=>related.filter(x=>x.entity_type==="contact"&&targetVisible("contact")).map(x=>x.item),[related,relationConfig]);
- const contactItems=record?.entity_type==="contact"?[record,...relatedContacts]:relatedContacts;
+ const contactItems=record?.entity_type==="contact"?[record]:(showRelatedContactActions?relatedContacts:[]);
  const otherRelated=related.filter(x=>x.entity_type!=="contact"&&x.entity_type!=="media"&&targetVisible(x.entity_type));
  const mediaRecord=record?.entity_type==="media";
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
