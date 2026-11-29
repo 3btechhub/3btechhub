@@ -10,7 +10,19 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
- {title:"Content",links:[["Contact","/dashboard/content/contact","content.contact","dash-contact"],["Photo","/dashboard/content/photos","content.media","dash-photos"],["Video","/dashboard/content/videos","content.media","dash-videos"],["Icon","/dashboard/content/icons","content.media","dash-icons"],["Relation","/dashboard/content/relation","content.relation","dash-relation"],["Technician","/dashboard/content/technician","content.technician","dash-technician"],["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"]]},
+ {title:"Content",links:[
+  ["What We Do","/dashboard/content/what-we-do","content.what_we_do","dash-what-we-do"],
+  ["Related Products","/dashboard/content/related-products","content.related_products","dash-related-products"],
+  ["Our Services","/dashboard/content/our-services","content.our_services","dash-our-services"],
+  ["Our Products","/dashboard/content/our-products","content.our_products","dash-our-products"],
+  ["Contact","/dashboard/content/contact","content.contact","dash-contact"],
+  ["Photo","/dashboard/content/photos","content.media","dash-photos"],
+  ["Video","/dashboard/content/videos","content.media","dash-videos"],
+  ["Icon","/dashboard/content/icons","content.media","dash-icons"],
+  ["Relation","/dashboard/content/relation","content.relation","dash-relation"],
+  ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
+  ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"]
+ ]},
  {title:"Administration",links:[["Permission","/dashboard/administration/permission","permissions"],["Role","/dashboard/administration/role","roles"],["User","/dashboard/administration/user","users"]]}
 ];
 export function Navigation(){
