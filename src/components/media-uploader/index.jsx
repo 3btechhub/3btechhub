@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from "react";
-const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
+const rules={Image:{accept:".jpg,.jpeg,.jpe,.png,.webp,.gif,.avif,.heic,.heif,.bmp,.tif,.tiff",max:5*1024*1024,label:"JPG, JPEG, PNG, WebP, GIF, AVIF, HEIC/HEIF, BMP or TIFF — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
 function readFileIntoMemory(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -19,6 +19,11 @@ async function hasValidSignature(file,kind,extension){
   if(extension==="jpg"||extension==="jpeg")return bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff;
   if(extension==="png")return bytes[0]===0x89&&ascii(1,4)==="PNG";
   if(extension==="webp")return ascii(0,4)==="RIFF"&&ascii(8,12)==="WEBP";
+  if(extension==="gif")return ["GIF87a","GIF89a"].includes(ascii(0,6));
+  if(extension==="avif")return ascii(4,8)==="ftyp"&&["avif","avis","mif1","msf1"].includes(ascii(8,12));
+  if(extension==="heic"||extension==="heif")return ascii(4,8)==="ftyp"&&["heic","heix","hevc","hevx","mif1","msf1"].includes(ascii(8,12));
+  if(extension==="bmp")return ascii(0,2)==="BM";
+  if(extension==="tif"||extension==="tiff")return (bytes[0]===0x49&&bytes[1]===0x49&&bytes[2]===0x2a&&bytes[3]===0)||(bytes[0]===0x4d&&bytes[1]===0x4d&&bytes[2]===0&&bytes[3]===0x2a);
  }
  if(kind==="Video"){
   if(extension==="mp4")return ascii(4,8)==="ftyp";
