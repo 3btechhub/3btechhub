@@ -9,9 +9,9 @@ import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
 const sections=[
- {type:"service",title:"Services"},
- {type:"product",title:"Products"},
- {type:"workshop",title:"Workshop"},
+ {type:"service",title:"What We Do"},
+ {type:"product",title:"Related Products"},
+ {type:"workshop",title:"Workshops"},
  {type:"technician",title:"Technicians"},
  {type:"contact",title:"Contacts"},
  {type:"gallery",title:"Gallery"}
