@@ -74,3 +74,23 @@ Dashboard routes require authentication, Owner/Admin role access and the relevan
 - Content data and relation logic: `src/services/records.js`
 - Shared Media Uploader: `src/components/media-uploader/`
 - Supabase migrations and schema: `supabase/migrations/` (preserved)
+
+
+## Home Overview — Mobile-First Visual Standard
+
+- Mobile View is the first design and validation target. Tablet and Desktop layouts adapt from the mobile layout; desktop-first styling is not permitted for Home Overview.
+- The Intro remains a concise Premium Brand Hero. Its colors, surfaces, borders and text must come from the active Theme tokens; no fixed theme name, hard-coded light/dark palette or forced dark appearance is allowed.
+- Every Home section has its own card treatment while retaining the shared Standard CSS Standard Gap, typography scale, border-radius system, focus behavior and active Theme tokens.
+- What We Do — compact Icon Category Grid; three columns on typical mobile widths, reducing to two on very narrow screens.
+- Related Products — Product Family Tiles; two columns on mobile where space allows.
+- Our Services — Service Feature Cards; one column on mobile and a wider responsive grid on larger screens.
+- Our Products — E-commerce Product Cards; two columns on mobile where space allows.
+- Workshops — Business Profile Cards; one column on mobile.
+- Technicians — Professional Profile Cards; one column on mobile.
+- Contacts — Interactive Contact Panels; contact values remain private and only permitted Call, WhatsApp and Map actions are shown.
+- Gallery — Media Showcase Grid; two columns on mobile, preserving media aspect ratio.
+- Card height is content-driven; do not force uniform heights that clip or truncate content. Grid columns and card widths adapt to available viewport width.
+- Home section headings remain left-aligned. View All stays at the right of the same heading row and appears only when the visible record count exceeds the preview limit.
+- Empty sections remain hidden. Existing data, entity relationships, Role/Region visibility, shared List/Detail routes and media handling remain unchanged.
+- Touch targets must be comfortably usable on mobile; interactive cards and actions must retain keyboard focus visibility and accessible names.
+- Validate at narrow mobile widths (including 320px), common phone widths, tablet and desktop; prevent horizontal page overflow and clipped content.
