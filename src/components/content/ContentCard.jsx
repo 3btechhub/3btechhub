@@ -3,13 +3,100 @@ import {Link} from "react-router-dom";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 
+function RecordMark({record,size=28}) {
+  return record.icon_url
+    ? <MediaIcon src={record.icon_url} size={size}/>
+    : <Icon name={getContentIconName(record,record.entity_type)} size={size}/>;
+}
+
+function DetailLink({record,className,children}) {
+  const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
+  return <Link className={className} to={to}>{children}</Link>;
+}
+
 export default function ContentCard({record}) {
   if (!record?.id || !record?.entity_type) return null;
-  const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
-  return <Link className="content-tile content-tile-minimal" to={to} aria-label={record.name||"Open record"}>
-    <span className="content-tile-title">
-      <strong>{record.name}</strong>
-      {record.icon_url?<MediaIcon src={record.icon_url} size={28}/>:<Icon name={getContentIconName(record,record.entity_type)} size={28}/>}
-    </span>
-  </Link>;
+  const type=record.entity_type;
+  const title=<strong>{record.name}</strong>;
+
+  if(type==="media") {
+    return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
+      {record.file_type==="Video"
+        ? <video src={record.signed_url} muted playsInline preload="metadata"/>
+        : <img src={record.signed_url} alt={record.name||"Gallery image"} loading="lazy"/>}
+      <span className="gallery-media-caption">
+        {title}
+        {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}
+      </span>
+    </DetailLink>;
+  }
+
+  if(type==="what_we_do") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-category">
+      <RecordMark record={record} size={36}/>
+      {title}
+    </DetailLink>;
+  }
+
+  if(type==="related_products") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
+      <RecordMark record={record} size={32}/>
+      {title}
+    </DetailLink>;
+  }
+
+  if(type==="our_services") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-service">
+      <span className="home-list-card-heading">{title}<RecordMark record={record} size={24}/></span>
+      {record.description&&<span className="content-tile-summary">{record.description}</span>}
+    </DetailLink>;
+  }
+
+  if(type==="our_products") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-product">
+      <span className="home-list-product-mark"><RecordMark record={record} size={34}/></span>
+      <span className="home-list-card-heading">{title}</span>
+      {record.description&&<span className="content-tile-summary">{record.description}</span>}
+    </DetailLink>;
+  }
+
+  if(type==="workshop") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-workshop">
+      <span className="home-list-card-heading"><RecordMark record={record} size={28}/>{title}</span>
+      {record.location&&<span className="home-list-meta"><Icon name="content-location" size={15}/>{record.location}</span>}
+      {record.description&&<span className="content-tile-summary">{record.description}</span>}
+    </DetailLink>;
+  }
+
+  if(type==="technician") {
+    return <DetailLink record={record} className="content-tile home-list-card home-list-card-technician">
+      <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
+      {record.skill&&<span className="home-list-meta"><Icon name="content-skills" size={15}/>{record.skill}</span>}
+      {record.description&&<span className="content-tile-summary">{record.description}</span>}
+    </DetailLink>;
+  }
+
+  return <DetailLink record={record} className="content-tile content-tile-minimal home-list-card">
+    <span className="content-tile-title">{title}<RecordMark record={record}/></span>
+  </DetailLink>;
+}
+
+export function ContactGroupCard({group}) {
+  const items=group.items||[];
+  const phone=items.find(item=>item.type==="Phone Number");
+  const whatsapp=items.find(item=>item.type==="WhatsApp");
+  const map=items.find(item=>item.type==="Map");
+  const primary=phone||whatsapp||map||items[0];
+  if(!primary?.id)return null;
+  return <article className="content-tile home-list-card home-list-card-contact">
+    <Link className="home-list-card-heading home-list-contact-heading" to={"/home/detail?type=contact&id="+encodeURIComponent(primary.id)}>
+      <strong>{group.name}</strong>
+      <RecordMark record={{...primary,entity_type:"contact"}} size={24}/>
+    </Link>
+    <div className="contact-shortcuts">
+      {phone&&<a className="button button-primary button-small" href={"tel:"+phone.value}>Call</a>}
+      {whatsapp&&<a className="button button-quiet button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">WhatsApp</a>}
+      {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">Open map</a>}
+    </div>
+  </article>;
 }
