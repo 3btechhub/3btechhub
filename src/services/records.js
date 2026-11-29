@@ -166,10 +166,10 @@ export function useRelationManager(){
   if(row.target_type===type&&row.target_id===id)return{type:row.source_type,id:row.source_id};
   return null;
  }
- function setSourceType(type){setSourceTypeState(type);setSourceIdState("");setSelectedTargets([]);setError("");setNotice("");}
+ function setSourceType(type){setSourceTypeState(type);setSourceIdState("");setSelectedTargets([]);setDisplayConfigs({});setError("");setNotice("");}
  function selectSource(type,id){
   setSourceTypeState(type);setSourceIdState(id);setError("");setNotice("");
-  if(!id){setSelectedTargets([]);return;}
+  if(!id){setSelectedTargets([]);setDisplayConfigs({});return;}
   const existing=relations.map(row=>relationTarget(row,type,id)).filter(item=>item&&managedTypes.includes(item.type)).map(item=>item.type+"|"+item.id);
   setSelectedTargets([...new Set(existing)]);
   const configs=relationDisplayConfigs.filter(row=>row.source_type===type&&row.source_id===id);
