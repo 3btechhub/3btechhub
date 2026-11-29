@@ -22,21 +22,21 @@ const sections=[
 function itemSummary(item,type){if(type==="workshop")return item.location||"";if(type==="technician")return item.skill||"";return "";}
 function RecordTile({item,type}){
  const{t}=useLanguage();
- return <Link className="content-tile" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
+ return <Link className={"content-tile home-card home-card-"+type} to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
   <span className="content-tile-title"><strong>{item.name}</strong>{item.icon_url&&<MediaIcon src={item.icon_url}/>}</span>
   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
  </Link>;
 }
 function GalleryTile({item}){
  const{t}=useLanguage();
- return <Link className="gallery-tile" to={"/home/detail?type=media&id="+item.id} aria-label={t("Open")+" "+item.name}>
+ return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={t("Open")+" "+item.name}>
   {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}
   <strong>{item.name}</strong>
  </Link>;
 }
 function ContactTile({group}){
  const{t}=useLanguage(),phone=group.items.find(item=>item.type==="Phone Number"),whatsapp=group.items.find(item=>item.type==="WhatsApp"),map=group.items.find(item=>item.type==="Map"),primary=phone||whatsapp||map||group.items[0];
- return <article className="content-tile contact-tile">
+ return <article className="content-tile home-card home-card-contact contact-tile">
   <Link className="contact-record-link" to={"/home/detail?type=contact&id="+primary.id}>
    <span className="content-tile-title"><strong>{group.name}</strong>{primary.icon_url&&<MediaIcon src={primary.icon_url}/>}</span>
   </Link>
@@ -60,12 +60,12 @@ export function HomeOverview(){
    const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    const target="/home/list?type="+(gallerySection?"gallery":section.type);
    const iconKey=sectionIcons[section.type];
-   return <section className="home-section" key={section.type}>
+   return <section className={"home-section home-section-"+section.type} key={section.type}>
     <div className="home-section-heading">
      <h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={iconKey} size={22}/></Link></h2>
      {source.length>HOME_SECTION_PREVIEW_LIMIT&&<Link className="button button-quiet button-small home-view-all" to={target}>{t("View All")}</Link>}
     </div>
-    <div className="content-grid">{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
+    <div className={"content-grid content-grid-"+section.type}>{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
  </main>;
