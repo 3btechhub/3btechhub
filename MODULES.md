@@ -185,3 +185,19 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Contacts are grouped by business/contact display name. Each group exposes only available Call, WhatsApp and Open map actions; the group name opens the existing Contact Detail page. Raw contact values are action destinations only.
 - Gallery displays visible Image and Video media with signed media URLs, 4:3 thumbnails and media names. Icon and Document records are excluded.
 - Empty results and no-match results are distinct. Search/filter controls must remain usable on mobile and inherit active Theme tokens, Standard Gap, typography, focus styles and touch-target standards.
+
+
+## Home Detail — Type-Specific Presentation Standards
+
+- The shared `/home/detail` route remains the only public Detail page. Presentation is selected from the existing record entity type; no additional routes, modules, tables or fields are created.
+- What We Do: category identity, description, and related Services/Product Families.
+- Related Products: product-family identity, description, and related Products/Services.
+- Our Services: service identity, description, related What We Do categories and Product Families.
+- Our Products: product identity, description, related Product Family/Services, and linked uploaded media when available. Price, condition, stock and purchase actions appear only if already present in authorized data.
+- Workshops: business identity, description, location, related Technicians/Services, and linked uploaded photos/videos when available.
+- Technicians: professional identity, description, skills, related Workshop/Services, and linked uploaded photos/videos when available. No qualifications are inferred.
+- Contacts: available Call, WhatsApp and Map actions are shown without printing raw contact values.
+- Gallery: a large image viewer or playable video, media title/description and media type; related records appear only when existing relations are available.
+- All types use the existing visibility-aware record-context RPC, active Region, Role visibility, Theme tokens, Standard Gap, shared typography and minimum touch-target rules.
+- Optional fields and relation sections are omitted when absent. No stock images, commerce facts, availability or other missing data are fabricated.
+- Linked Media uses signed Storage URLs. Raw private Storage paths are never exposed.
