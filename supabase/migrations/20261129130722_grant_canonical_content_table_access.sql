@@ -1,0 +1,2 @@
+grant select on public.what_we_do,public.related_products,public.our_services,public.our_products to anon,authenticated;
+grant insert,update,delete on public.what_we_do,public.related_products,public.our_services,public.our_products to authenticated;
