@@ -8,6 +8,7 @@ import {Icon} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
+const sectionIcons={what_we_do:"section-services",related_products:"section-products",our_services:"record-service",our_products:"record-product",workshop:"section-workshop",technician:"section-technicians",contact:"section-contacts",gallery:"section-gallery"};
 const sections=[
  {type:"what_we_do",title:"What We Do"},
  {type:"related_products",title:"Related Products"},
@@ -58,7 +59,7 @@ export function HomeOverview(){
    if(!source.length)return null;
    const visible=source.slice(0,HOME_SECTION_PREVIEW_LIMIT);
    const target=gallerySection?"/gallery":"/home/list?type="+section.type;
-   const iconKey=gallerySection?"section-gallery":section.type==="contact"?"section-contacts":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":"section-"+section.type+"s";
+   const iconKey=sectionIcons[section.type];
    return <section className="home-section" key={section.type}>
     <div className="home-section-heading">
      <h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={iconKey} size={22}/></Link></h2>
