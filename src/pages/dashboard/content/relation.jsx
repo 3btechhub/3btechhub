@@ -69,7 +69,7 @@ export function RelationPage(){
   {m.error&&<p className="error-message">{m.error}</p>}
   {m.notice&&<p className="success-message">{m.notice}</p>}
   <div className="action-row">
-   <Button type="button" disabled={m.busy||!m.sourceId||!m.hasChanges&&!Object.keys(m.displayConfigs).length} onClick={m.save}>{m.busy?"Saving…":"Save Relations"}</Button>
+   <Button type="button" disabled={m.busy||!m.sourceId||!m.hasChanges&&!Object.keys(m.displayConfigs).length} onClick={m.save}>{m.busy?"Saving…":"Save Changes"}</Button>
    <Button type="button" variant="quiet" disabled={m.busy||!m.sourceId} onClick={()=>m.selectSource(m.sourceType,"")}>Cancel</Button>
   </div>
  </main>;
