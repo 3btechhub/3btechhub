@@ -2,7 +2,7 @@ import {useCallback,useEffect,useState} from "react";
 import {supabase,requireSupabase,createRegionClient} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
-export const entityTypes=[{type:"service",table:"services",label:"Service"},{type:"product",table:"products",label:"Product"},{type:"workshop",table:"workshops",label:"Workshop"},{type:"technician",table:"technicians",label:"Technician"},{type:"contact",table:"contacts",label:"Contact"},{type:"media",table:"media",label:"Media"}];
+export const entityTypes=[{type:"what_we_do",table:"what_we_do",label:"What We Do"},{type:"related_products",table:"related_products",label:"Related Products"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"workshops",label:"Workshops"},{type:"technician",table:"technicians",label:"Technicians"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"media",label:"Media"}];
 export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
  const managedFields=[...new Set([...fields,"icon_media_id"])];
@@ -97,7 +97,7 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  return item;
 }
 export function useRelationManager(){
- const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceType]=useState("service"),[sourceId,setSourceId]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[selectedRelation,setSelectedRelation]=useState(null),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[sourceType,setSourceType]=useState("what_we_do"),[sourceId,setSourceId]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[selectedRelation,setSelectedRelation]=useState(null),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{if(!supabase){setLoading(false);return;}setLoading(true);setError("");const lists=await Promise.all(entityTypes.map(async x=>{const {data,error}=await supabase.from(x.table).select("id,name").order("name");if(error)throw error;return[x.type,data||[]];}));setRecords(Object.fromEntries(lists));const {data,error}=await supabase.from("relations").select("*").order("created_at",{ascending:false});if(error)setError(error.message);else setRelations(data||[]);setLoading(false);},[]);
  useEffect(()=>{load().catch(e=>{setError(e.message);setLoading(false);});},[load]);
  const sourceOptions=records[sourceType]||[],targetOptions=entityTypes.filter(x=>x.type!==sourceType).flatMap(x=>(records[x.type]||[]).map(r=>({value:x.type+"|"+r.id,label:x.label+" — "+r.name})));

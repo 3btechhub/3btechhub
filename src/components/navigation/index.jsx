@@ -10,7 +10,7 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 const groups=[
  {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
- {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["Service","/dashboard/content/service","content.service"],["Product","/dashboard/content/product","content.product"],["Workshop","/dashboard/content/workshop","content.workshop"],["Technician","/dashboard/content/technician","content.technician"],["Contact","/dashboard/content/contact","content.contact"],["Photos","/dashboard/content/photos","content.media"],["Videos","/dashboard/content/videos","content.media"],["Icons","/dashboard/content/icons","content.media"]]},
+ {title:"Content",links:[["Relation","/dashboard/content/relation","content.relation"],["What We Do","/dashboard/content/what-we-do","content.what_we_do"],["Related Products","/dashboard/content/related-products","content.related_products"],["Our Services","/dashboard/content/our-services","content.our_services"],["Our Products","/dashboard/content/our-products","content.our_products"],["Workshops","/dashboard/content/workshop","content.workshop"],["Technicians","/dashboard/content/technician","content.technician"],["Contacts","/dashboard/content/contact","content.contact"],["Photos","/dashboard/content/photos","content.media"],["Videos","/dashboard/content/videos","content.media"],["Icons","/dashboard/content/icons","content.media"]]},
  {title:"Administration",links:[["User","/dashboard/administration/user","users"],["Role","/dashboard/administration/role","roles"],["Permission","/dashboard/administration/permission","permissions"]]}
 ];
 export function Navigation(){
@@ -25,12 +25,7 @@ export function Navigation(){
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/home/overview"><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
    <NavLink to={user?"/account/profile":"/account/login"}><span>{t("Account")}</span><Icon name="nav-account"/></NavLink>
-   <NavLink to="/services"><span>{t("Services")}</span><Icon name="nav-services"/></NavLink>
-   <NavLink to="/products"><span>{t("Products")}</span><Icon name="nav-products"/></NavLink>
-   <NavLink to="/workshop"><span>{t("Workshop")}</span><Icon name="nav-workshop"/></NavLink>
-   <NavLink to="/technicians"><span>{t("Technicians")}</span><Icon name="nav-technicians"/></NavLink>
-   <NavLink to="/contacts"><span>{t("Contacts")}</span><Icon name="nav-contacts"/></NavLink>
-   <NavLink to="/gallery"><span>{t("Gallery")}</span><Icon name="nav-gallery"/></NavLink>
+
    {showDashboard&&<NavLink to="/dashboard/general/overview"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
    <label className="navigation-setting-field"><span className="navigation-setting-label"><span>{t("Region")}</span><Icon name="nav-region" size={16}/></span><select aria-label={t("Select region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
    <label className="navigation-setting-field"><span className="navigation-setting-label"><span>{t("Language")}</span><Icon name="nav-language" size={16}/></span><select aria-label={t("Select Language")} value={language} onChange={event=>setLanguage(event.target.value)}><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option></select></label>
