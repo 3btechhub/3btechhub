@@ -47,7 +47,7 @@ export default function ContentDetail() {
  const supporting=[record?.location,record?.skill].filter(value=>String(value||"").trim());
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
-  <PageHeader to="/home/list" label="Back to directory" className="detail-page-header" linkClassName="detail-back-link"/>
+  <PageHeader to={type==="media"?"/home/list?type=gallery":"/home/list?type="+encodeURIComponent(type||"")} label="Back to list" className="detail-page-header" linkClassName="detail-back-link"/>
   {error?<Card className="detail-state"><p className="muted">{error}</p><Link className="button button-quiet button-medium" to="/home/overview">{t("Home")}</Link></Card>:record&&<>
    <Card size="large" className={"detail-card detail-card-rich detail-card-"+record.entity_type}>
     <div className={"detail-identity detail-identity-"+record.entity_type}>
