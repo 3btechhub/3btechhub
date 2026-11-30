@@ -24,12 +24,20 @@ const sections=[
  {type:"gallery",key:"gallery",title:"Gallery"}
 ];
 function itemSummary(item,type){if(type==="workshop")return item.location||"";if(type==="technician")return item.skill||"";return "";}
-function RecordTile({item,type}){
+const relationSectionLabels={related_products:"Related Products",our_services:"Our Services",media:"Gallery"};
+function RecordTile({item,type,relatedItems=[]}){
  const{t}=useLanguage();
- return <Link className={"content-tile home-card home-card-"+type} to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
-  {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
- </Link>;
+ const groups=type==="what_we_do"?Object.entries(relatedItems.reduce((all,related)=>{(all[related.entity_type]||(all[related.entity_type]=[])).push(related);return all;},{})):[];
+ return <article className={"content-tile home-card home-card-"+type}>
+  <Link className="home-category-main" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
+   <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
+   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
+  </Link>
+  {groups.length>0&&<div className="home-category-related">{groups.map(([targetType,targets])=><div className="home-category-related-group" key={targetType}>
+   <span className="home-category-related-label">{t(relationSectionLabels[targetType]||targetType)}</span>
+   <div className="home-category-related-links">{targets.map(target=><Link className="home-related-link" key={target.id} to={"/home/detail?type="+target.entity_type+"&id="+target.id}>{target.name}</Link>)}</div>
+  </div>)}</div>}
+ </article>;
 }
 function GalleryTile({item}){
  const{t}=useLanguage();
@@ -56,13 +64,16 @@ export function HomeOverview(){
   setLoading(true);setError("");
   async function loadHome(){
    try{
-    const [contentResult,settingResult]=await Promise.allSettled([
+    const [contentResult,settingResult,relationResult]=await Promise.allSettled([
      fetchVisibleContent(region.slug),
-     supabase?supabase.from("settings").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null})
+     supabase?supabase.from("settings").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null}),
+     fetchVisibleHomeRelations(region.slug)
     ]);
     if(!active)return;
     if(contentResult.status==="rejected")throw contentResult.reason;
     setRows(contentResult.value||[]);
+    if(relationResult.status==="fulfilled")setHomeRelations(relationResult.value||[]);
+    else{setHomeRelations([]);console.warn("[3B TECH HUB] Homepage relationships could not be loaded.",relationResult.reason);}
     // Home section preferences are optional. A settings outage must not
     // replace the entire homepage with a content-loading error.
     if(settingResult.status==="fulfilled"){
@@ -82,7 +93,9 @@ export function HomeOverview(){
   loadHome();
   return()=>{active=false;};
  },[region.slug,region.loading,t]);
- const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);\n const relatedByCategory=useMemo(()=>{const byKey=new Map(rows.map(item=>[item.entity_type+"|"+item.id,item]));const grouped={};homeRelations.forEach(relation=>{const item=byKey.get(relation.target_type+"|"+relation.target_id);if(!item)return;(grouped[relation.category_id]||(grouped[relation.category_id]=[])).push({...item,display_order:relation.display_order});});Object.values(grouped).forEach(items=>items.sort((a,b)=>(a.display_order??0)-(b.display_order??0)||String(a.name||"").localeCompare(String(b.name||""))));return grouped;},[homeRelations,rows]);
+ const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);
+ const relatedByCategory=useMemo(()=>{const byKey=new Map(rows.map(item=>[item.entity_type+"|"+item.id,item]));const grouped={};homeRelations.forEach(relation=>{const item=byKey.get(relation.target_type+"|"+relation.target_id);if(!item)return;(grouped[relation.category_id]||(grouped[relation.category_id]=[])).push({...item,display_order:relation.display_order});});Object.values(grouped).forEach(items=>items.sort((a,b)=>(a.display_order??0)-(b.display_order??0)||String(a.name||"").localeCompare(String(b.name||""))));return grouped;},[homeRelations,rows]);
+ const relatedByCategory=useMemo(()=>{const byKey=new Map(rows.map(item=>[item.entity_type+"|"+item.id,item]));const grouped={};homeRelations.forEach(relation=>{const item=byKey.get(relation.target_type+"|"+relation.target_id);if(!item)return;(grouped[relation.category_id]||(grouped[relation.category_id]=[])).push({...item,display_order:relation.display_order});});Object.values(grouped).forEach(items=>items.sort((a,b)=>(a.display_order??0)-(b.display_order??0)||String(a.name||"").localeCompare(String(b.name||""))));return grouped;},[homeRelations,rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
   {sectionVisibility.intro&&<section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
