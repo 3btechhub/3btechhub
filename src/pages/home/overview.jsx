@@ -7,6 +7,7 @@ import {useLanguage} from "../../services/language.js";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 import {supabase} from "../../database/client.js";
+import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
 
 const HOME_SECTION_PREVIEW_LIMIT=4;
 const defaultHomeSections={intro:true,what_we_do:true,related_products:true,our_services:false,our_products:false,workshop:false,technician:false,contact:true,gallery:true};
@@ -26,11 +27,17 @@ const sections=[
 function itemSummary(item,type){if(type==="workshop")return item.location||"";if(type==="technician")return item.skill||"";return "";}
 function RecordTile({item,type}){
  const{t}=useLanguage();
+ const detailPath="/home/detail?type="+type+"&id="+item.id;
+ const content=<>
+  <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
+  {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
+ </>;
+ if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}>
+  <Link className="profile-card-main" to={detailPath} aria-label={t("Open")+" "+item.name}>{content}</Link>
+  <ProfileCardActions record={item}/>
+ </article>;
  return <article className={"content-tile home-card home-card-"+type}>
-  <Link className="home-category-main" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
-   <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
-   {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
-  </Link>
+  <Link className="home-category-main" to={detailPath} aria-label={t("Open")+" "+item.name}>{content}</Link>
  </article>;
 }
 function GalleryTile({item}){
