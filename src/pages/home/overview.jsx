@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Link} from "react-router-dom";
-import {fetchVisibleContent} from "../../services/records.js";
+import {fetchVisibleContent,fetchVisibleHomeRelations} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -48,7 +48,7 @@ function ContactTile({group}){
  </article>;
 }
 export function HomeOverview(){
- const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[sectionVisibility,setSectionVisibility]=useState(defaultHomeSections);
+ const[rows,setRows]=useState([]),[homeRelations,setHomeRelations]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[sectionVisibility,setSectionVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;
@@ -82,7 +82,7 @@ export function HomeOverview(){
   loadHome();
   return()=>{active=false;};
  },[region.slug,region.loading,t]);
- const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);
+ const contactGroups=useMemo(()=>{const groups=new Map();rows.filter(row=>row.entity_type==="contact").forEach(item=>{const key=item.name||"Contact";if(!groups.has(key))groups.set(key,{name:key,items:[]});groups.get(key).items.push(item);});return [...groups.values()];},[rows]);\n const relatedByCategory=useMemo(()=>{const byKey=new Map(rows.map(item=>[item.entity_type+"|"+item.id,item]));const grouped={};homeRelations.forEach(relation=>{const item=byKey.get(relation.target_type+"|"+relation.target_id);if(!item)return;(grouped[relation.category_id]||(grouped[relation.category_id]=[])).push({...item,display_order:relation.display_order});});Object.values(grouped).forEach(items=>items.sort((a,b)=>(a.display_order??0)-(b.display_order??0)||String(a.name||"").localeCompare(String(b.name||""))));return grouped;},[homeRelations,rows]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
   {sectionVisibility.intro&&<section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
@@ -100,7 +100,7 @@ export function HomeOverview(){
      <h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={iconKey} size={22}/></Link></h2>
      {source.length>HOME_SECTION_PREVIEW_LIMIT&&<Link className="button button-quiet button-small home-view-all" to={target}>{t("View All")}</Link>}
     </div>
-    <div className={"content-grid content-grid-"+section.type}>{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
+    <div className={"content-grid content-grid-"+section.type}>{contactSection?visible.map(group=><ContactTile key={group.name} group={group}/>):gallerySection?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type} relatedItems={relatedByCategory[item.id]||[]}/>)}</div>
    </section>;
   })}
  </main>;
