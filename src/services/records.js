@@ -130,7 +130,7 @@ export async function fetchVisibleContent(regionSlug="global"){
  return withMediaUrls.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
- const client=createRegionClient(regionSlug)||requireSupabase();
+ const client=requireSupabase();
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;
  if(!data)return null;
@@ -280,7 +280,7 @@ export function useRelationManager(){
 }
 
 export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="global"){
- const client=createRegionClient(regionSlug)||requireSupabase();
+ const client=requireSupabase();
  const {data,error}=await client.rpc("get_visible_record_context",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;
  if(!data)return null;
