@@ -15,6 +15,18 @@ function DetailLink({record,className,children}) {
   return <Link className={className} to={to}>{children}</Link>;
 }
 
+function ProfileCardActions({record}) {
+  const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
+  const whatsappNumber=String(record.whatsapp||"").replace(/[^0-9]/g,"");
+  return <div className="profile-card-actions">
+    <Link className="button button-quiet button-small" to={to}><Icon name="action-open" size={16}/>View Details</Link>
+    {record.entity_type==="workshop"&&record.map_url&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open map</a>}
+    {record.entity_type==="technician"&&record.phone_number&&<a className="button button-success button-small" href={"tel:"+record.phone_number}><Icon name="action-detail-call" size={16}/>Call</a>}
+    {record.entity_type==="technician"&&whatsappNumber&&<a className="button button-success button-small" href={"https://wa.me/"+whatsappNumber} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp" size={16}/>WhatsApp</a>}
+    {record.entity_type==="technician"&&record.email&&<a className="button button-quiet button-small" href={"mailto:"+record.email}>Email</a>}
+  </div>;
+}
+
 export default function ContentCard({record,displayFields=null,compact=false}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
@@ -24,18 +36,23 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
     const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
     const showMedia=!Array.isArray(displayFields)||displayFields.includes("Media");
-    return <DetailLink record={record} className={"content-tile detail-tile home-list-card home-list-card-"+type}>
+    const compactContent=<>
       {type==="media"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
           ?<video src={record.signed_url} muted playsInline preload="metadata"/>
           :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>}</span>
         :showIcon&&<span className="detail-tile-mark">{productImage?<img className="product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>}
       {showName&&title}
-    </DetailLink>;
+    </>;
+    if(type==="workshop"||type==="technician")return <article className={"content-tile detail-tile home-list-card home-list-card-"+type+" profile-card-shell"}>
+      <DetailLink record={record} className="profile-card-main">{compactContent}</DetailLink>
+      <ProfileCardActions record={record}/>
+    </article>;
+    return <DetailLink record={record} className={"content-tile detail-tile home-list-card home-list-card-"+type}>{compactContent}</DetailLink>;
   }
   if(Array.isArray(displayFields)){
     const extra=displayFields.filter(field=>field!=="Name");
-    return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>
+    const displayContent=<>
       {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
         ?<video src={record.signed_url} muted playsInline preload="metadata"/>
         :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>)}
@@ -50,7 +67,12 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
           :null;
         return value?<span className="content-tile-summary" key={field}>{value}</span>:null;
       })}
-    </DetailLink>;
+    </>;
+    if(type==="workshop"||type==="technician")return <article className={"content-tile home-list-card home-list-card-"+type+" profile-card-shell"}>
+      <DetailLink record={record} className="profile-card-main">{displayContent}</DetailLink>
+      <ProfileCardActions record={record}/>
+    </article>;
+    return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>{displayContent}</DetailLink>;
   }
 
   if(type==="media") {
@@ -95,19 +117,25 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   }
 
   if(type==="workshop") {
-    return <DetailLink record={record} className="content-tile home-list-card home-list-card-workshop">
-      <span className="home-list-card-heading"><RecordMark record={record} size={28}/>{title}</span>
-      {record.location&&<span className="home-list-meta"><Icon name="Location" size={15}/>{record.location}</span>}
-      {record.description&&<span className="content-tile-summary">{record.description}</span>}
-    </DetailLink>;
+    return <article className="content-tile home-list-card home-list-card-workshop profile-card-shell">
+      <DetailLink record={record} className="profile-card-main">
+        <span className="home-list-card-heading"><RecordMark record={record} size={28}/>{title}</span>
+        {record.location&&<span className="home-list-meta"><Icon name="Location" size={15}/>{record.location}</span>}
+        {record.description&&<span className="content-tile-summary">{record.description}</span>}
+      </DetailLink>
+      <ProfileCardActions record={record}/>
+    </article>;
   }
 
   if(type==="technician") {
-    return <DetailLink record={record} className="content-tile home-list-card home-list-card-technician">
-      <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
-      {record.skill&&<span className="home-list-meta"><Icon name="Skills" size={15}/>{record.skill}</span>}
-      {record.description&&<span className="content-tile-summary">{record.description}</span>}
-    </DetailLink>;
+    return <article className="content-tile home-list-card home-list-card-technician profile-card-shell">
+      <DetailLink record={record} className="profile-card-main">
+        <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
+        {record.skill&&<span className="home-list-meta"><Icon name="Skills" size={15}/>{record.skill}</span>}
+        {record.description&&<span className="content-tile-summary">{record.description}</span>}
+      </DetailLink>
+      <ProfileCardActions record={record}/>
+    </article>;
   }
 
   return <DetailLink record={record} className="content-tile content-tile-minimal home-list-card">
