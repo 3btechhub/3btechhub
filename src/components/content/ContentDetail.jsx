@@ -2,7 +2,7 @@ import React,{useEffect,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
-import {fetchVisibleRecordContext} from "../../services/records.js";
+import {detailRelationRules,fetchVisibleRecordContext} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -40,7 +40,8 @@ export default function ContentDetail() {
  const hasRelationConfig=relationConfig.length>0;
  const configFor=targetType=>relationConfig.find(item=>item.target_type===targetType);
  const targetVisible=targetType=>!hasRelationConfig||(Boolean(configFor(targetType))&&configFor(targetType).is_visible!==false);
- const otherRelated=related.filter(item=>targetVisible(item.entity_type));
+ const allowedRelatedTypes=detailRelationRules[record?.entity_type]||[];
+ const otherRelated=related.filter(item=>allowedRelatedTypes.includes(item.entity_type)&&targetVisible(item.entity_type));
  const contactItems=record?.entity_type==="contact"?[record]:[];
  const mediaRecord=record?.entity_type==="media";
  const productIllustration=getProductIllustrationUrl(record);
@@ -59,7 +60,7 @@ export default function ContentDetail() {
     {supporting.length>0&&<div className="detail-supporting">{supporting.map((value,index)=><span key={index}>{value}</span>)}</div>}
     {contactItems.length>0&&<div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
    </Card>
-   {otherRelated.length>0&&<RelatedRecords records={otherRelated} relationConfig={relationConfig}/>}
+   {otherRelated.length>0&&<RelatedRecords records={otherRelated} relationConfig={relationConfig} sourceType={record.entity_type}/>}
   </>}
  </main>;
 }
