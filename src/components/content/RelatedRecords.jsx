@@ -3,9 +3,18 @@ import {useLanguage} from "../../services/language.js";
 import ContentCard,{ContactGroupCard} from "./ContentCard.jsx";
 import ContentGrid from "./ContentGrid.jsx";
 
-const groupLabels={what_we_do:"What We Do",related_products:"Related Products",our_services:"Our Services",our_products:"Our Products",workshop:"Workshops",technician:"Technicians",contact:"Contacts",media:"Gallery"};
+const groupLabels={
+ what_we_do:"Related What We Do",
+ related_products:"Related Products",
+ our_services:"Related Services",
+ our_products:"Related Products",
+ workshop:"Related Workshops",
+ technician:"Related Technicians",
+ contact:"Contact Actions",
+ media:"Related Gallery Media"
+};
 
-export default function RelatedRecords({records=[],relationConfig=[]}) {
+export default function RelatedRecords({records=[],relationConfig=[],sourceType=""}) {
  const {t}=useLanguage();
  const configMap=new Map((relationConfig||[]).map(item=>[item.target_type,item]));
  const visible=(records||[]).filter(entry=>entry?.item?.id)
@@ -19,7 +28,7 @@ export default function RelatedRecords({records=[],relationConfig=[]}) {
   {ordered.map(([type,items])=>{
    const fields=configMap.get(type)?.display_fields||null;
    return <section className="detail-related-group" key={type}>
-    <h3>{t(groupLabels[type]||"Related records")}</h3>
+    <h3>{t(type==="media"&&sourceType==="media"?"Related Media":groupLabels[type]||"Related records")}</h3>
     <ContentGrid className="detail-related">{type==="contact"?[...items.reduce((map,item)=>{const key=item.name||"Contact";if(!map.has(key))map.set(key,{name:key,items:[]});map.get(key).items.push(item);return map;},new Map()).values()].map(group=><ContactGroupCard key={group.name} group={group} displayFields={fields}/>):items.map(record=><ContentCard key={record.entity_type+record.id} record={record} displayFields={fields} compact/>)}</ContentGrid>
    </section>;
   })}
