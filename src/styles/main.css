@@ -619,12 +619,8 @@ body{
 .role-permission-resource .checklist label{min-height:32px}
 @media(max-width:640px){.role-permission-group{padding:10px}.role-permission-resource{padding:10px}.role-permission-resource .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 
-/* Category cards expose their configured relationships on the homepage. */
-.home-card-what_we_do{display:grid;gap:12px}
-.home-category-main{display:grid;gap:8px;color:inherit;text-decoration:none}
-.home-category-related{display:grid;gap:9px;padding-top:10px;border-top:1px solid var(--border)}
-.home-category-related-group{display:grid;gap:6px}
-.home-category-related-label{font-size:var(--font-xs);font-weight:650;color:var(--text-muted)}
-.home-category-related-links{display:flex;flex-wrap:wrap;gap:6px}
-.home-related-link{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font-size:var(--font-small);text-decoration:none}
-.home-related-link:hover{background:var(--surface-hover);border-color:var(--surface-outline)}
+/* Related records are displayed only within category List cards. */
+.home-list-category-group{display:grid;gap:10px;align-content:start;min-width:0}
+.home-list-category-relations{display:grid;gap:7px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface)}
+.home-list-category-relations-label{font-size:var(--font-xs);font-weight:650;color:var(--text-muted)}
+.home-list-category-relations-links{display:flex;flex-wrap:wrap;gap:6px}
