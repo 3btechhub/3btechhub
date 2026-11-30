@@ -11,6 +11,17 @@ import {getProductIllustrationUrl} from "./product-illustration.js";
 import PageHeader from "./PageHeader.jsx";
 import RelatedRecords from "./RelatedRecords.jsx";
 
+function ProfileActions({record}) {
+ const {t}=useLanguage();
+ if(record.entity_type==="workshop"&&record.map_url)return <div className="detail-actions" aria-label={t("Workshop map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a></div>;
+ if(record.entity_type!=="technician")return null;
+ const actions=[];
+ if(record.phone_number)actions.push(<a key="phone" className="button button-success button-medium" href={"tel:"+record.phone_number}><Icon name="action-detail-call"/>{t("Call")}</a>);
+ if(record.whatsapp)actions.push(<a key="whatsapp" className="button button-success button-medium" href={"https://wa.me/"+record.whatsapp.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>);
+ if(record.email)actions.push(<a key="email" className="button button-quiet button-medium" href={"mailto:"+record.email}>{t("Email")}</a>);
+ return actions.length?<div className="detail-actions" aria-label={t("Technician contact actions")}>{actions}</div>:null;
+}
+
 function ContactAction({item}) {
  const {t}=useLanguage();
  if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a>;
@@ -59,6 +70,7 @@ export default function ContentDetail() {
     </div>
     {supporting.length>0&&<div className="detail-supporting">{supporting.map((value,index)=><span key={index}>{value}</span>)}</div>}
     {contactItems.length>0&&<div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
+    <ProfileActions record={record}/>
    </Card>
    {otherRelated.length>0&&<RelatedRecords records={otherRelated} relationConfig={relationConfig} sourceType={record.entity_type}/>}
   </>}
