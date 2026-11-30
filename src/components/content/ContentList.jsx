@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
-import {fetchVisibleContent,entityTypes} from "../../services/records.js";
+import {fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -17,7 +17,6 @@ export default function ContentList({fixedType=null}){
  const[rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const[search,setSearch]=useState(""),[filter,setFilter]=useState("all"),[sort,setSort]=useState("newest");
  const region=useRegion(),{t}=useLanguage(),controls=usePublicListControls();
- const pageTitle=selectedType==="gallery"?"Gallery":entityTypes.find(x=>x.type===selectedType)?.label;
  useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);setError("");fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data||[]);}).catch(error=>{console.error("[3B TECH HUB] List content could not be loaded.",error);if(active)setError(t("Content could not be loaded. Please try again later."));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading,t]);
  useEffect(()=>{setSearch("");setFilter("all");setSort("newest");},[selectedType]);
  const scopedRows=useMemo(()=>rows.filter(record=>selectedType==="all"?true:selectedType==="gallery"?record.entity_type==="media"&&["Image","Video"].includes(record.file_type)&&Boolean(record.signed_url):record.entity_type===selectedType),[rows,selectedType]);
@@ -37,7 +36,7 @@ export default function ContentList({fixedType=null}){
  if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
  const gridType=selectedType==="gallery"?"gallery":selectedType==="all"?"all":selectedType;
  const sortOptions=[{value:"newest",label:"Newest"},{value:"oldest",label:"Oldest"},{value:"name",label:"Name A–Z"},{value:"name-desc",label:"Name Z–A"}];
- return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{t(pageTitle||"Explore 3B TECH HUB")}</h1></PageHeader><Card className="directory-card">
+ return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{t("Explore 3B TECH HUB")}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
    {(controls.search||controls.sort||(controls.filter&&filterField))&&<div className="directory-controls">
     {controls.search&&<label className="directory-search"><span className="directory-control-label">{t("Search")}</span><input className="input input-medium" type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder={t("Search this list")} aria-label={t("Search this list")}/></label>}
