@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
-import {fetchVisibleContent} from "../../services/records.js";
+import {entityTypes,fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -34,9 +34,10 @@ export default function ContentList({fixedType=null}){
   return [...filtered].sort((a,b)=>!controls.sort?0:sort==="name"?compareByName(a,b):sort==="name-desc"?compareByName(b,a):sort==="oldest"?new Date(a.created_at||0)-new Date(b.created_at||0):new Date(b.created_at||0)-new Date(a.created_at||0));
  },[scopedRows,filter,filterField,search,selectedType,sort,controls.search,controls.filter,controls.sort]);
  if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
+ const pageTitle=selectedType==="gallery"?"Gallery":entityTypes.find(item=>item.type===selectedType)?.label;
  const gridType=selectedType==="gallery"?"gallery":selectedType==="all"?"all":selectedType;
  const sortOptions=[{value:"newest",label:"Newest"},{value:"oldest",label:"Oldest"},{value:"name",label:"Name A–Z"},{value:"name-desc",label:"Name Z–A"}];
- return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{t("Explore 3B TECH HUB")}</h1></PageHeader><Card className="directory-card">
+ return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{t(pageTitle||"Explore 3B TECH HUB")}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
    {(controls.search||controls.sort||(controls.filter&&filterField))&&<div className="directory-controls">
     {controls.search&&<label className="directory-search"><span className="directory-control-label">{t("Search")}</span><input className="input input-medium" type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder={t("Search this list")} aria-label={t("Search this list")}/></label>}
