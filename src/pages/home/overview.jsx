@@ -24,19 +24,13 @@ const sections=[
  {type:"gallery",key:"gallery",title:"Gallery"}
 ];
 function itemSummary(item,type){if(type==="workshop")return item.location||"";if(type==="technician")return item.skill||"";return "";}
-const relationSectionLabels={related_products:"Related Products",our_services:"Our Services",media:"Gallery"};
-function RecordTile({item,type,relatedItems=[]}){
+function RecordTile({item,type}){
  const{t}=useLanguage();
- const groups=type==="what_we_do"?Object.entries(relatedItems.reduce((all,related)=>{(all[related.entity_type]||(all[related.entity_type]=[])).push(related);return all;},{})):[];
  return <article className={"content-tile home-card home-card-"+type}>
   <Link className="home-category-main" to={"/home/detail?type="+type+"&id="+item.id} aria-label={t("Open")+" "+item.name}>
    <span className="content-tile-title">{(type==="what_we_do"||type==="related_products"||type==="our_products")&&<RecordIcon item={item} type={type} size={type==="what_we_do"?32:26}/>}<strong>{item.name}</strong>{type!=="what_we_do"&&type!=="related_products"&&type!=="our_products"&&<RecordIcon item={item} type={type}/>}</span>
    {itemSummary(item,type)&&<span className="content-tile-summary">{itemSummary(item,type)}</span>}
   </Link>
-  {groups.length>0&&<div className="home-category-related">{groups.map(([targetType,targets])=><div className="home-category-related-group" key={targetType}>
-   <span className="home-category-related-label">{t(relationSectionLabels[targetType]||targetType)}</span>
-   <div className="home-category-related-links">{targets.map(target=><Link className="home-related-link" key={target.id} to={"/home/detail?type="+target.entity_type+"&id="+target.id}>{target.name}</Link>)}</div>
-  </div>)}</div>}
  </article>;
 }
 function GalleryTile({item}){
