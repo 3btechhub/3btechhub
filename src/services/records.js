@@ -129,6 +129,17 @@ export async function fetchVisibleContent(regionSlug="global"){
  const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="media"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
  return withMediaUrls.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
+export async function fetchVisibleHomeRelations(regionSlug="global"){
+ const client=supabase||requireSupabase();
+ let {data,error}=await client.rpc("get_visible_home_relations",{p_region_slug:regionSlug});
+ if(error&&regionSlug!=="global"){
+  console.warn("[3B TECH HUB] Regional homepage relationships request failed; retrying globally.",{regionSlug,error});
+  const fallback=await client.rpc("get_visible_home_relations",{p_region_slug:"global"});
+  if(fallback.error)throw new Error("Homepage relationships request failed for both the selected region and Global: "+fallback.error.message);
+  data=fallback.data;
+ }else if(error)throw error;
+ return data||[];
+}
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
  const client=requireSupabase();
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
