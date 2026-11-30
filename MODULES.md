@@ -196,8 +196,8 @@ The canonical base values live in `src/themes/standard-style.css`: spacing scale
 - Related Products: product-family identity, description, and related Products/Services.
 - Our Services: service identity, description, related What We Do categories and Product Families.
 - Our Products: product identity, description, related Product Family/Services, and linked uploaded media when available. Price, condition, stock and purchase actions appear only if already present in authorized data.
-- Workshops: business identity, description, location, related Technicians/Services, and linked uploaded photos/videos when available.
-- Technicians: professional identity, description, skills, related Workshop/Services, and linked uploaded photos/videos when available. No qualifications are inferred.
+- Workshops: business identity, description, location, Map link and Open map action, related Technicians/Services, and linked uploaded photos/videos when available.
+- Technicians: professional identity, description, skills, Phone Number (Call), Whatsapp (WhatsApp), Email (Email action), related Workshop/Services, and linked uploaded photos/videos when available. No qualifications are inferred.
 - Contacts: available Call, WhatsApp and Map actions are shown without printing raw contact values.
 - Gallery: a large image viewer or playable video, media title/description and media type; related records appear only when existing relations are available.
 - All types use the existing visibility-aware record-context RPC, active Region, Role visibility, Theme tokens, Standard Gap, shared typography and minimum touch-target rules.
@@ -301,8 +301,8 @@ Relations are undirected links; both linked records can discover each other from
 - Related Products — Name, Icon, Description.
 - Our Services — Name, Icon, Description.
 - Our Products — Name, Icon, Description.
-- Workshops — Name, Icon, Description, Location.
-- Technicians — Name, Icon, Description, Skills / Expertise.
+- Workshops — Name, Icon, Description, Location, Map (Open map action).
+- Technicians — Name, Icon, Description, Skills / Expertise, Phone Number (Call action), Whatsapp (WhatsApp action), Email (Email action).
 - Contacts — Name, Contact Type, Contact Action.
 - Gallery — Name, Media, Media Type, Description.
 
