@@ -6,20 +6,31 @@ export const entityTypes=[{type:"what_we_do",table:"what_we_do",label:"What We D
 
 // Allowed public content relationships. Links are bidirectional.
 export const relationRules={
- what_we_do:["related_products","our_services","media"],
- related_products:["what_we_do","our_services","our_products","workshop","media"],
- our_services:["what_we_do","related_products","our_products","workshop","technician","media"],
- our_products:["related_products","our_services","workshop","media"],
- workshop:["related_products","our_services","our_products","technician","contact","media"],
+ what_we_do:["related_products","workshop","technician","media"],
+ related_products:["what_we_do","workshop","technician","media"],
+ our_services:["workshop","technician","media"],
+ our_products:["workshop","technician","media"],
+ workshop:["related_products","our_services","technician","contact","media"],
  technician:["our_services","workshop","media"],
  contact:["workshop"],
- media:["what_we_do","related_products","our_services","our_products","workshop","technician"]
+ media:["what_we_do","related_products","our_products","workshop","technician","media"]
+};
+export const detailRelationRules={
+ what_we_do:["related_products","workshop","technician","media"],
+ related_products:["what_we_do","workshop","technician","media"],
+ our_products:["workshop","technician","media"],
+ workshop:["related_products","our_services","technician","contact","media"],
+ technician:["our_services","workshop","media"],
+ media:["media"],
+ our_services:["workshop","technician","media"],
+ contact:["workshop"]
 };
 export function generateSlug(value){
  return String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
 }
 export function canRelateEntities(sourceType,targetType){
- return Boolean(sourceType&&targetType&&sourceType!==targetType&&(relationRules[sourceType]||[]).includes(targetType));
+ const sameTypeMedia=sourceType==="media"&&targetType==="media";
+ return Boolean(sourceType&&targetType&&(sameTypeMedia||sourceType!==targetType)&&(relationRules[sourceType]||[]).includes(targetType));
 }
 export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
@@ -217,7 +228,7 @@ export function useRelationManager(){
 
  }
  function canSelectTarget(type,id){
-  if(!sourceId||!id||sourceType===type)return false;
+  if(!sourceId||!id||(sourceType===type&&(sourceType!=="media"||sourceId===id)))return false;
   const alreadySelected=selectedTargets.includes(type+"|"+id);
   return alreadySelected||canRelateEntities(sourceType,type);
  }
@@ -252,7 +263,8 @@ export function useRelationManager(){
    const additions=[...desired].filter(value=>!existingByKey.has(value)).map(value=>{
     const [target_type,target_id]=value.split("|");
     if(!canRelateEntities(sourceType,target_type))throw new Error("One or more selected relations are not supported.");
-    return sourceType<target_type
+    const sourceFirst=sourceType<target_type||(sourceType===target_type&&sourceId<target_id);
+    return sourceFirst
      ?{source_type:sourceType,source_id:sourceId,target_type,target_id}
      :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:sourceId};
    });
