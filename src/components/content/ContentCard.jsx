@@ -15,7 +15,7 @@ function DetailLink({record,className,children}) {
   return <Link className={className} to={to}>{children}</Link>;
 }
 
-function ProfileCardActions({record}) {
+export function ProfileCardActions({record}) {
   const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   const whatsappNumber=String(record.whatsapp||"").replace(/[^0-9]/g,"");
   return <div className="profile-card-actions">
