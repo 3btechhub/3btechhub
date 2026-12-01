@@ -10,6 +10,7 @@ import ContentGrid from "./ContentGrid.jsx";
 import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
 import {supabase} from "../../database/client.js";
+const canonicalWhatWeDo=["Buy","Sell","Repair","Install"];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount"],
  phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
@@ -35,6 +36,7 @@ export default function ContentList({fixedType=null}){
  const scopedRows=useMemo(()=>{
   if(selectedType==="product_category")return categories.map(item=>({...item,entity_type:"product_category"}));
   let list=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
+  if(selectedType==="service")list=list.filter(record=>canonicalWhatWeDo.includes(record.name));
   if(selectedType==="media"||selectedType==="gallery")list=list.filter(record=>record.entity_type==="media"&&["Image","Video"].includes(record.file_type)&&record.signed_url);
   if(selectedType==="product"&&category)list=list.filter(record=>(categoryProducts[category]||[]).includes(record.name));
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
