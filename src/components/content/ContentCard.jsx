@@ -74,7 +74,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
       {extra.map(field=>{
         const value=field==="Description"?record.description
           :field==="Location"?record.location
-          :field==="Skills / Expertise"?record.skill
+          :field==="Skill"?record.skill
           :field==="Contact Type"?record.type
           :field==="Media Type"?record.file_type
           :null;
