@@ -3,6 +3,8 @@ import {Link} from "react-router-dom";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {getProductIllustrationUrl} from "./product-illustration.js";
+import {ImagePreviewer} from "../image-previewer/index.jsx";
+import {VideoPlayer} from "../video-player/index.jsx";
 
 function RecordMark({record,size=28}) {
   return record.icon_url
@@ -50,9 +52,9 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const compactContent=<>
       {type==="media"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
-          ?<video src={record.signed_url} muted playsInline preload="metadata"/>
-          :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>}</span>
-        :showIcon&&<span className="detail-tile-mark">{productImage?<img className="product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>}
+          ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
+          :<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
+        :showIcon&&<span className="detail-tile-mark">{productImage?<ImagePreviewer className="product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={34}/>}</span>}
       {showName&&title}
     </>;
     if(type==="workshop"||type==="technician")return <article className={"content-tile detail-tile home-list-card home-list-card-"+type+" profile-card-shell"}>
@@ -65,7 +67,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const extra=displayFields.filter(field=>field!=="Name");
     const displayContent=<>
       {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
-        ?<video src={record.signed_url} muted playsInline preload="metadata"/>
+        ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
         :record.file_type==="Document"?<Icon name="file" size={30}/>:<img src={record.signed_url} alt={record.name||""} loading="lazy"/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
       {displayFields.includes("Name")&&title}
@@ -107,7 +109,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
 
   if(type==="product") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
-      {productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={32}/>}
+      {productImage?<ImagePreviewer className="content-product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={32}/>}
       {title}
     </DetailLink>;
   }
