@@ -78,7 +78,6 @@ export function useContentManager(entityType,fields){
  async function save(event){
   event?.preventDefault();if(!config||!supabase)return;
   if(!String(form.name||"").trim()||!String(form.slug||"").trim()){setError("Name and Slug are required.");return;}
-  if(!selectedRoles.length){setError("Select at least one visible Role.");return;}
   setBusy(true);setError("");setNotice("");
   const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);
   let iconMediaId=form.icon_media_id||"";
