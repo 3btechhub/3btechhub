@@ -1,0 +1,1 @@
+import {requireSupabase} from "../client.js";export const settingTable="Setting";export async function listSetting(){const{data,error}=await requireSupabase().from(settingTable).select("*").order("name");if(error)throw error;return data;}
