@@ -9,7 +9,7 @@ export function RelationForm({sourceType,sourceId}){
  useEffect(()=>{if(!m.loading&&sourceId)m.selectSource(sourceType,sourceId);},[m.loading,sourceType,sourceId]);
  if(!sourceId)return null;
  if(m.loading)return <PageSkeleton variant="form"/>;
- return <Card title="Relation Form" iconName="content-relation">
+ return <Card title="Relation Form" iconName="relation-editor">
   <div className="field-stack">
    {relationGroups.filter(group=>canRelateEntities(sourceType,group.type)).map((group,index)=>{
     const items=m.targetGroups[group.type]||[];
