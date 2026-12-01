@@ -11,6 +11,7 @@ import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
 import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
+const canonicalWhatWeDo=["Buy","Sell","Repair","Install"];
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,our_workshops:true,our_technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
@@ -53,6 +54,7 @@ export function HomeOverview(){
   {error&&<p className="error-message" role="alert">{error}</p>}
   {!error&&sections.filter(section=>visibility[section.key]).map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
+   if(section.type==="service")items=items.filter(row=>canonicalWhatWeDo.includes(row.name));
    if(section.type==="media")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
    if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
