@@ -13,12 +13,21 @@ import RelatedRecords from "./RelatedRecords.jsx";
 
 function ProfileActions({record}) {
  const {t}=useLanguage();
- if(record.entity_type==="workshop"&&record.map_url)return <div className="detail-actions" aria-label={t("Workshop Map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open Map")}</a></div>;
+ if(record.entity_type==="workshop"){
+  let valid=false;try{const url=new URL(record.map_url);valid=url.protocol==="https:"||url.protocol==="http:";}catch{}
+  return valid?<div className="detail-actions" aria-label={t("Workshop Map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open Map")}</a></div>:null;
+ }
  if(record.entity_type!=="technician")return null;
+ const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
+ const phoneValid=/^\\+?[1-9]\\d{7,14}$/.test(phone);
+ const whatsapp=String(record.whatsapp||"").replace(/[^0-9]/g,"");
+ const whatsappValid=whatsapp.length>=8&&whatsapp.length<=15;
+ const email=String(record.email||"").trim();
+ const emailValid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
  const actions=[];
- if(record.phone_number)actions.push(<a key="phone" className="button button-success button-medium" href={"tel:"+record.phone_number}><Icon name="action-detail-call"/>{t("Call")}</a>);
- if(record.whatsapp)actions.push(<a key="whatsapp" className="button button-success button-medium" href={"https://wa.me/"+record.whatsapp.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>);
- if(record.email)actions.push(<a key="email" className="button button-quiet button-medium" href={"mailto:"+record.email}>{t("Email")}</a>);
+ if(phoneValid)actions.push(<a key="phone" className="button button-success button-medium" href={"tel:"+phone}><Icon name="action-detail-call"/>{t("Call")}</a>);
+ if(whatsappValid)actions.push(<a key="whatsapp" className="button button-success button-medium" href={"https://wa.me/"+whatsapp} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>);
+ if(emailValid)actions.push(<a key="email" className="button button-quiet button-medium" href={"mailto:"+email}>{t("Email")}</a>);
  return actions.length?<div className="detail-actions" aria-label={t("Technician contact actions")}>{actions}</div>:null;
 }
 
