@@ -11,7 +11,7 @@ import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
 import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
-const canonicalWhatWeDo=["Buy","Sell","Repair","Install"];
+const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,our_workshops:true,our_technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
