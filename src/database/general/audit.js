@@ -1,0 +1,1 @@
+import {requireSupabase} from "../client.js";export const auditTable="Audit";export async function listAudit(limit=200){const{data,error}=await requireSupabase().from(auditTable).select("*").order("timestamp",{ascending:false}).limit(limit);if(error)throw error;return data;}
