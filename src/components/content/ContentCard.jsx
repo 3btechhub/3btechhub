@@ -68,7 +68,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const displayContent=<>
       {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
         ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-        :record.file_type==="Document"?<Icon name="file" size={30}/>:<img src={record.signed_url} alt={record.name||""} loading="lazy"/>)}
+        :record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
       {displayFields.includes("Name")&&title}
       {extra.map(field=>{
@@ -91,8 +91,8 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if(type==="media") {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
-        ? <video src={record.signed_url} muted playsInline preload="metadata"/>
-        : record.file_type==="Document"?<Icon name="file" size={34}/>:<img src={record.signed_url} alt={record.name||"Gallery image"} loading="lazy"/>}
+        ? <VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
+        : record.file_type==="Document"?<Icon name="file" size={34}/>:<ImagePreviewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
       <span className="gallery-media-caption">
         {title}
         {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}
