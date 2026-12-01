@@ -79,7 +79,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
         ? <video src={record.signed_url} muted playsInline preload="metadata"/>
-        : record.file_type==="Document"?<Icon name="file-text" size={34}/>:<img src={record.signed_url} alt={record.name||"Gallery image"} loading="lazy"/>}
+        : record.file_type==="Document"?<Icon name="file" size={34}/>:<img src={record.signed_url} alt={record.name||"Gallery image"} loading="lazy"/>}
       <span className="gallery-media-caption">
         {title}
         {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}
