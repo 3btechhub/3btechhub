@@ -10,7 +10,7 @@ import {supabase} from "../../../database/client.js";
 const resourceLabels={
  "account.profile":"Profile","audit":"Audit","content.icon":"Icon","content.photo":"Photo","content.video":"Video","content.gallery":"Gallery",
  "content.media":"Gallery","content.product":"Our Products","content.product_category":"Product Category","content.service":"What We Do",
- "content.contact":"Contact","content.technician":"Our Technicians","content.visibility":"Content Visibility","content.workshop":"Our Workshops",
+ "content.contact":"Contact","content.technician":"Technicians","content.visibility":"Content Visibility","content.workshop":"Workshops",
  "dashboard":"Dashboard","language":"Language","theme":"Theme","permission":"Permission","public.home":"Home","region":"Region","role":"Role","setting":"Setting","user":"User"
 };
 const actionLabels={View:"View",Create:"Create",Update:"Edit / Update",Delete:"Delete",Assign:"Assign Permissions / Roles",AssignMember:"Assign Members",Upload:"Upload Media",Deactivate:"Activate / Deactivate",ManageSecurity:"Manage Security"};
