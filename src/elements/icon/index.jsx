@@ -131,7 +131,7 @@ export function getContentIconName(item={},entityType=""){
  const type=entityType||item.entity_type||"";
  const slug=String(item.slug||"");
  if(itemIconMap[type]?.[slug])return itemIconMap[type][slug];
- if(type==="related_products"){
+ if(type==="product"){
   const related={phone:"smartphone","satellite-dish":"satellite-dish",television:"television"};
   if(related[slug])return related[slug];
  }
@@ -140,15 +140,15 @@ export function getContentIconName(item={},entityType=""){
   if(contactIcon)return contactIcon;
  }
  const label=(String(item.name||"")+" "+slug).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
- if(type==="what_we_do"){
+ if(type==="service"){
   if(slug==="buy")return "item-buy";
   if(slug==="sell")return "item-sell";
   if(slug==="repair")return "item-repair";
   if(slug==="install")return "item-install";
  }
  for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
- if(type==="what_we_do")return "tools";
- if(type==="related_products"||type==="our_products")return "products";
+ if(type==="service")return "tools";
+ if(type==="product"||type==="our_products")return "products";
  if(type==="our_services")return "repair-maintenance";
  if(type==="workshop")return "workshop";
  if(type==="technician")return "technician";
