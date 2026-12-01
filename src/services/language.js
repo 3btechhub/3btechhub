@@ -1,5 +1,6 @@
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from "react";
 import {supabase} from "../database/client.js";
+import {getDirection} from "../components/direction/index.js";
 
 const LanguageContext=createContext({language:"en",direction:"ltr",setLanguage:async()=>{},t:value=>value});
 const dictionaries={
@@ -46,7 +47,7 @@ export function LanguageProvider({children}){
   setLanguageState(next);
   try{localStorage.setItem("3b-language",next);}catch{}
  },[availableLanguages]);
- const direction=language==="ar"?"rtl":"ltr";
+ const direction=getDirection(language);
  useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=direction;document.documentElement.dataset.language=language;},[language,direction]);
  const value=useMemo(()=>({language,direction,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,setLanguage]);
  return React.createElement(LanguageContext.Provider,{value},children);
