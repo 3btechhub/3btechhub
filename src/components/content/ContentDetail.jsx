@@ -13,7 +13,7 @@ import RelatedRecords from "./RelatedRecords.jsx";
 
 function ProfileActions({record}) {
  const {t}=useLanguage();
- if(record.entity_type==="workshop"&&record.map_url)return <div className="detail-actions" aria-label={t("Workshop map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a></div>;
+ if(record.entity_type==="workshop"&&record.map_url)return <div className="detail-actions" aria-label={t("Workshop Map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open Map")}</a></div>;
  if(record.entity_type!=="technician")return null;
  const actions=[];
  if(record.phone_number)actions.push(<a key="phone" className="button button-success button-medium" href={"tel:"+record.phone_number}><Icon name="action-detail-call"/>{t("Call")}</a>);
