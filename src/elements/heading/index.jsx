@@ -1,4 +1,8 @@
 import React from "react";
 import {useLanguage} from "../../services/language.js";
-import {Icon} from "../icon/index.jsx";
-export function Heading({ level=2, children }) { const Tag = `h${Math.min(6, Math.max(1, level))}`;const{t}=useLanguage();return <Tag className="ui-heading"><span>{typeof children==="string"?t(children):children}</span>{typeof children==="string"&&<Icon name={children} size={20}/>}</Tag>; }
+export function Heading({level=2,children,align="start",size,weight}){
+ const Tag="h"+Math.min(6,Math.max(1,Number(level)||2));
+ const{t}=useLanguage();
+ const style={textAlign:align,...(size?{fontSize:size}:{}),...(weight?{fontWeight:weight}:{})};
+ return <Tag className="ui-heading" style={style}>{typeof children==="string"?t(children):children}</Tag>;
+}
