@@ -30,6 +30,7 @@ const aliases={
   "Skill":"field-skill",
   "Icon":"field-icon",
   "Existing Icon":"field-icon-library","Existing Roles":"role-list-viewer","Existing Users":"user-list-viewer",
+  "Region List":"list-existing","Language List":"list-existing","Theme List":"list-existing",
 };
 const available=new Set([
   "buy-and-sell","item-buy","item-sell","item-repair","item-install","item-television-repair","item-phone-repair","item-satellite-dish-repair","item-satellite-dish-installation","item-coaxial-cable","item-display-protector","item-earphone","item-hdmi-cable","item-phone-battery","item-phone-charger","item-phone-cover","item-phone-display","item-receiver-charger","item-receiver-remote","item-remote-battery","item-satellite-lnb","item-satellite-receiver","item-tv-led","item-tv-remote","item-tv-stand","item-tv-wall-mount","item-all-servicing-center","item-aynul-tv-servicing-center","item-faruk-phone-servicing-center","item-aynul-haque","item-omor-faruk","item-roni-mia","item-all-center-phone","item-all-center-map","item-aynul-center-phone","item-aynul-center-map","item-faruk-center-phone","item-faruk-center-map","item-related-phone","item-related-satellite-dish","item-related-television", "battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
