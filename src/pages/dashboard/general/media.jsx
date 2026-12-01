@@ -43,7 +43,7 @@ export function MediaPage(){
     <div className="field-stack"><span className="field-label">Role</span><Checklist options={roles.map(x=>x.name)} value={selectedRoles} onChange={setSelectedRoles}/></div>
     <div className="field-stack"><span className="field-label">Region</span><Checklist options={regions.map(x=>x.name)} value={selectedRegions} onChange={setSelectedRegions}/></div>
     {error&&<p className="error-message" role="alert">{error}</p>}{notice&&<p className="success-message" role="status">{notice}</p>}
-    <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?(file&&category==="Icons"?"Replace Icon":"Save"):"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
+    <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?(file?"Replace":"Save"):"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
    </form>
   </Card>
   <Card title={title} iconName={category==="Photo"?"dash-photos":category==="Video"?"dash-videos":"dash-icons"}>
