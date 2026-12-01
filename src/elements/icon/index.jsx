@@ -123,15 +123,14 @@ const itemIconMap={
  service:{buy:"item-buy",sell:"item-sell",repair:"item-repair",install:"item-install",maintenance:"item-repair","home-delivery":"item-install"},
 product:{"coaxial-cable":"item-coaxial-cable","display-protector":"item-display-protector",earphone:"item-earphone","hdmi-cable":"item-hdmi-cable","phone-battery":"item-phone-battery","phone-charger":"item-phone-charger","phone-cover":"item-phone-cover","phone-display":"item-phone-display","receiver-charger":"item-receiver-charger","receiver-remote":"item-receiver-remote","remote-battery":"item-remote-battery","satellite-lnb":"item-satellite-lnb","satellite-receiver":"item-satellite-receiver","tv-led":"item-tv-led","tv-remote":"item-tv-remote","tv-stand":"item-tv-stand","tv-wall-mount":"item-tv-wall-mount"},
  workshop:{"all-servicing-center":"item-all-servicing-center","aynul-tv-servicing-center":"item-aynul-tv-servicing-center","faruk-phone-servicing-center":"item-faruk-phone-servicing-center"},
- technician:{"aynul-haque":"item-aynul-haque","omor-faruk":"item-omor-faruk","roni-mia":"item-roni-mia"},
- contact:{"All Servicing Center:Phone Number":"item-all-center-phone","All Servicing Center:Map":"item-all-center-map","Aynul TV Servicing Center:Phone Number":"item-aynul-center-phone","Aynul TV Servicing Center:Map":"item-aynul-center-map","Faruk Phone Servicing Center:Phone Number":"item-faruk-center-phone","Faruk Phone Servicing Center:Map":"item-faruk-center-map"}
+ technician:{"aynul-haque":"item-aynul-haque","omor-faruk":"item-omor-faruk","roni-mia":"item-roni-mia"}
 };
 export function getContentIconName(item={},entityType=""){
  const type=entityType||item.entity_type||"";
  const slug=String(item.slug||"");
  if(itemIconMap[type]?.[slug])return itemIconMap[type][slug];
  if(type==="product"){
-  const related={phone:"smartphone","satellite-dish":"satellite-dish",television:"television"};
+  const related={phone:"smartphone","satellite-dish":"satellite-dish",television:"television","security-camera":"camera"};
   if(related[slug])return related[slug];
  }
  const label=(String(item.name||"")+" "+slug).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
