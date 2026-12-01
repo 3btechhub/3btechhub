@@ -8,7 +8,7 @@ export function IconMediaField({value="",file=null,options=[],onChange,onFileCha
  const uploadOption="__upload_new_icon__";
  const selected=options.find(item=>item.id===value);
  return <div className="field-stack icon-media-field">
-  <span className="field-label">Icon</span>
+  <span className="field-label">Icon · Icon Selector</span>
   <Selector label="Existing Icon" options={[{value:uploadOption,label:"Upload a new Icon"},...options.map(item=>({value:item.id,label:item.name}))]} value={file?uploadOption:value||uploadOption} onChange={event=>{onChange?.(event.target.value===uploadOption?"":event.target.value);onFileChange?.(null);}} disabled={disabled}/>
   {selected?.signed_url&&!file&&<MediaIcon className="icon-media-preview" src={selected.signed_url} size={48}/>}
   {!selected?.signed_url&&!file&&fallbackIcon&&<Icon name={fallbackIcon} className="icon-media-preview" size={48}/>}
