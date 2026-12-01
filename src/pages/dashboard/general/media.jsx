@@ -48,7 +48,7 @@ export function MediaPage(){
     <div className="action-row"><Button type="submit" disabled={busy}>{busy?"Uploading…":selected?(file?"Replace":"Save"):"Upload"}</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!selected||busy} onClick={remove}>Delete</Button></div>
    </form>
   </Card>
-  <Card title={title} iconName={category==="Photo"?"dash-photos":category==="Video"?"dash-videos":category==="Icon"?"dash-icons":"dash-gallery"}>
+  <Card title={title} iconName={category==="Photo"?"dash-photos":category==="Video"?"dash-videos":category==="Icon"?"dash-icons":"section-gallery"}>
    {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}{x.signed_url&&x.file_type==="Video"&&<VideoPlayer className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
   </Card>
  </main>;
