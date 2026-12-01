@@ -10,17 +10,17 @@ const dictionaries={
 Object.assign(dictionaries.en,{
  Profile:"Profile","What We Do":"What We Do","Product Category":"Product Category","Our Products":"Our Products",
  "Our Workshops":"Our Workshops","Our Technicians":"Our Technicians",Photo:"Photo",Video:"Video",Icon:"Icon",
- "Light / Dark":"Light / Dark","Select region":"Select region",Contact:"Contact"
+ "Light / Dark":"Light / Dark","Select region":"Select region",Contact:"Contact",Television:"Television",Phone:"Phone","Satellite Dish":"Satellite Dish","Security Camera":"Security Camera"
 });
 Object.assign(dictionaries.bn,{
  Profile:"প্রোফাইল","What We Do":"আমরা যেসব সেবা দেই","Product Category":"পণ্যের বিভাগ",
  "Our Products":"আমাদের পণ্য","Our Workshops":"আমাদের প্রতিষ্ঠানসমূহ","Our Technicians":"আমাদের টেকনিশিয়ানসমূহ",
- Photo:"ছবি",Video:"ভিডিও",Icon:"আইকন","Light / Dark":"লাইট / ডার্ক","Select region":"অঞ্চল নির্বাচন করুন",Contact:"যোগাযোগ"
+ Photo:"ছবি",Video:"ভিডিও",Icon:"আইকন","Light / Dark":"লাইট / ডার্ক","Select region":"অঞ্চল নির্বাচন করুন",Contact:"যোগাযোগ",Television:"টেলিভিশন",Phone:"ফোন","Satellite Dish":"স্যাটেলাইট ডিশ","Security Camera":"নিরাপত্তা ক্যামেরা"
 });
 Object.assign(dictionaries.ar,{
  Profile:"الملف الشخصي","What We Do":"ما نقدمه","Product Category":"فئات المنتجات",
  "Our Products":"منتجاتنا","Our Workshops":"مراكزنا","Our Technicians":"فنيونا",
- Photo:"الصور",Video:"الفيديو","Icon":"الأيقونات","Light / Dark":"فاتح / داكن","Select region":"اختر المنطقة",Contact:"جهة الاتصال"
+ Photo:"الصور",Video:"الفيديو","Icon":"الأيقونات","Light / Dark":"فاتح / داكن","Select region":"اختر المنطقة",Contact:"جهة الاتصال",Television:"التلفزيون",Phone:"الهاتف","Satellite Dish":"طبق الأقمار الصناعية","Security Camera":"كاميرا مراقبة"
 });
 export function LanguageProvider({children}){
  const [language,setLanguageState]=useState(()=>{try{return localStorage.getItem("3b-language")||"en";}catch{return "en";}});
