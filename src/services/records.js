@@ -44,8 +44,8 @@ export function useContentManager(entityType,fields){
   const client=supabase;
   const [a,b,c,d]=await Promise.all([
    client.from(config.table).select("*").order("created_at",{ascending:false}),
-   client.from("roles").select("id,name").order("name"),
-   client.from("regions").select("id,name,slug").order("name"),
+   client.from("Role").select("id,name").order("name"),
+   client.from("Region").select("id,name,slug").order("name"),
    client.from("Icon").select("id,name,file_path,url").order("name")
   ]);
   if(a.error)setError(a.error.message);else setRows(a.data||[]);
