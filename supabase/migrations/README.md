@@ -1,6 +1,8 @@
 # Supabase migrations
 
-The migration files are retained in remote execution order and mirror the connected Supabase project's applied schema and security changes.
+Migration files are ordered by the exact version recorded in the connected Supabase project. The locked Notion **New Structure** page is authoritative; it must not be edited.
+
+## Applied migration order
 
 - 20261125122019 create_service_categories (historical, superseded)
 - 20261126225223 drop_empty_public_schema (historical cleanup)
@@ -16,5 +18,46 @@ The migration files are retained in remote execution order and mirror the connec
 - 20261127235225 correct_owner_permission_guard_update_return
 - 20261127235553 seed_configured_regions
 - 20261127235708 fix_media_storage_object_read_scope
+- 20261128004832 region_header_visibility
+- 20261128171507 align_permissions_and_public_content_visibility
+- 20261128171554 honor_detected_region_without_profile_override
+- 20261128172336 refresh_page_skeleton_templates_every_minute
+- 20261128172733 use_invoker_for_public_skeleton_template_read
+- 20261128202708 fix_public_content_rpc_rls_reads
+- 20261128204232 global_region_show_all_countries
+- 20261128220544 add_unique_icon_media_references
+- 20261128221003 enforce_atomic_unique_icon_assignments
+- 20261128221059 deny_direct_icon_assignment_ledger_access
+- 20261128221708 add_video_media_support
+- 20261129125711 add_canonical_content_entities
+- 20261129125902 expand_entity_type_constraints
+- 20261129125909 seed_related_and_sellable_products
+- 20261129125925 route_canonical_entity_reads
+- 20261129125932 remap_visibility_and_relations
+- 20261129130107 remap_content_permissions_and_links
+- 20261129130330 protect_canonical_entity_references
+- 20261129130722 grant_canonical_content_table_access
+- 20261129130846 remove_replaced_content_tables
+- 20261129131824 update_canonical_skeleton_routes
+- 20261129132248 fix_skeleton_refresh_routes
+- 20261129174650 relation_display_configuration
+- 20261129174902 cleanup_relation_display_configs
+- 20261129175202 seed_default_relation_display_configs
+- 20261129182618 add_public_list_control_settings
+- 20261129210547 owner_permission_bypass_and_grants
+- 20261129214338 restore_public_visitor_reads_and_complete_content_categories
+- 20261129215157 expand_icon_ledger_and_populate_media_library
+- 20261129215336 add_initial_public_content_descriptions
+- 20261129215446 align_buy_description_with_separate_sell_category
+- 20261130003722 homepage_relation_rendering
+- 20261130075258 align_detail_page_relation_layouts
+- 20261201072904 align_new_structure_canonical_module_views
+- 20261201073515 include_all_media_types_in_gallery_module
+- 20261201074538 prepare_relation_migration_for_canonical_product
+- 20261201074801 merge_product_relation_display_config_rows
+- 20261201074841 canonicalize_service_product_and_remove_obsolete_content
+- 20261201075405 set_global_visibility_for_new_service_and_product_list_items
+- 20261201075929 align_general_and_administration_permission_names
+- 20261201080017 refresh_canonical_singular_module_routes
 
-The first two versions are intentionally no-op historical placeholders; the legacy schema was superseded by the approved baseline. The connected project has all listed versions applied.
+The initial two versions are historical placeholders. All versions listed above are applied in the connected project. Migration source files mirror the applied changes and are committed on the main branch.
