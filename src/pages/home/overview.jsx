@@ -12,17 +12,17 @@ import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
-const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,our_workshops:true,our_technicians:true,gallery:true};
+const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,workshops:true,technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
  {key:"product_category",type:"product_category",title:"Product Category",to:"/product-category"},
  {key:"our_products",type:"product",title:"Our Products",to:"/our-products"},
- {key:"our_workshops",type:"workshop",title:"Our Workshops",to:"/our-workshops"},
- {key:"our_technicians",type:"technician",title:"Our Technicians",to:"/our-technicians"},
+ {key:"workshops",type:"workshop",title:"Workshops",to:"/our-workshops"},
+ {key:"technicians",type:"technician",title:"Technicians",to:"/our-technicians"},
  {key:"gallery",type:"media",title:"Gallery",to:"/gallery"}
 ];
 const categoryProducts={
- television:["LED TV","TV Remote","TV Stand","TV Wall Mount"],
+ television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
  phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
  "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
  "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
