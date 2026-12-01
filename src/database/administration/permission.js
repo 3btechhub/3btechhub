@@ -1,1 +1,1 @@
-import {requireSupabase} from "../client.js";export const permissionTable="permissions";export async function listPermissions(){const{data,error}=await requireSupabase().from(permissionTable).select("*").order("name").order("action");if(error)throw error;return data;}
+import {requireSupabase} from "../client.js";export const permissionTable="Permission";export async function listPermission(){const{data,error}=await requireSupabase().from(permissionTable).select("*").order("name").order("action");if(error)throw error;return data;}
