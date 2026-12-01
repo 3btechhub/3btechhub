@@ -28,7 +28,7 @@ export function PermissionPage() {
     setLoading(true);
     setError("");
     const [permissionResult, roleResult, assignmentResult] = await Promise.all([
-      supabase.from("permissions").select("*").order("name").order("action"),
+      supabase.from("Permission").select("*").order("name").order("action"),
       supabase.from("roles").select("id,name,is_system").order("name"),
       supabase.from("role_permissions").select("role_id,permission_id")
     ]);
@@ -90,8 +90,8 @@ export function PermissionPage() {
     setBusy(true);
     setError("");
     const result = selected
-      ? await supabase.from("permissions").update({ name: name.trim(), action }).eq("id", selected.id)
-      : await supabase.from("permissions").insert({ name: name.trim(), action });
+      ? await supabase.from("Permission").update({ name: name.trim(), action }).eq("id", selected.id)
+      : await supabase.from("Permission").insert({ name: name.trim(), action });
     if (result.error) setError(result.error.message);
     else {
       setNotice("Permission saved.");
@@ -105,7 +105,7 @@ export function PermissionPage() {
     if (!selected || !owner || busy || !window.confirm("Delete this Permission? Existing Role assignments must permit deletion.")) return;
     setBusy(true);
     setError("");
-    const { error: deleteError } = await supabase.from("permissions").delete().eq("id", selected.id);
+    const { error: deleteError } = await supabase.from("Permission").delete().eq("id", selected.id);
     if (deleteError) setError(deleteError.message);
     else {
       setNotice("Permission deleted.");
