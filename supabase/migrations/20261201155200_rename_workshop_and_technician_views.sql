@@ -27,4 +27,9 @@ set value = (coalesce(value,'{}'::jsonb) - 'our_workshops' - 'our_technicians')
 where name = 'home_section_visibility'
   and (value ? 'our_workshops' or value ? 'our_technicians');
 
+-- Align stored Relation Display field labels with the canonical Technician field name.
+update public.relation_display_configs
+set display_fields = array_replace(display_fields,'Skills / Expertise','Skill')
+where 'Skills / Expertise' = any(display_fields);
+
 commit;
