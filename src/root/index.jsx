@@ -72,10 +72,10 @@ export function AppRoutes(){
   <Route path="/dashboard" element={<Navigate to="/dashboard/overview" replace/>}/>
   <Route path="/dashboard/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
   <Route path="/dashboard/general/audit" element={<DashboardRoute permission="audit"><AuditPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/photo" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/video" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.icon"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/photo" element={<DashboardRoute permission="content.photo"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/video" element={<DashboardRoute permission="content.video"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/gallery" element={<DashboardRoute permission="content.gallery"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/media" element={<Navigate to="/dashboard/general/gallery" replace/>}/>
   <Route path="/dashboard/general/region" element={<DashboardRoute permission="region"><RegionPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/language" element={<DashboardRoute permission="language"><LanguagePage/></DashboardRoute>}/>
@@ -87,7 +87,7 @@ export function AppRoutes(){
   <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.product"><ContentEntityPage entityType="product" title="Our Products"/></DashboardRoute>}/>
   <Route path="/dashboard/content/workshop" element={<DashboardRoute permission="content.workshop"><WorkshopPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/technician" element={<DashboardRoute permission="content.technician"><TechnicianPage/></DashboardRoute>}/>
-  <Route path="/dashboard/content/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/content/gallery" element={<DashboardRoute permission="content.gallery"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/contact" element={<DashboardRoute permission="content.contact"><ContactPage/></DashboardRoute>}/>
 
   <Route path="/dashboard/administration/permission" element={<DashboardRoute permission="permission"><PermissionPage/></DashboardRoute>}/>
