@@ -9,9 +9,9 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 const dashboardLinks=[
  ["Audit","/dashboard/general/audit","audit","dash-audits"],
- ["Icon","/dashboard/general/icon","content.media","dash-icons"],
- ["Photo","/dashboard/general/photo","content.media","dash-photos"],
- ["Video","/dashboard/general/video","content.media","dash-videos"],
+ ["Icon","/dashboard/general/icon","content.icon","dash-icons"],
+ ["Photo","/dashboard/general/photo","content.photo","dash-photos"],
+ ["Video","/dashboard/general/video","content.video","dash-videos"],
  ["Region","/dashboard/general/region","region","dash-region"],
  ["Language","/dashboard/general/language","language","dash-language"],
  ["Theme","/dashboard/general/theme","theme","dash-theme"],
@@ -21,7 +21,7 @@ const dashboardLinks=[
  ["Our Products","/dashboard/content/product","content.product","dash-product"],
  ["Our Workshops","/dashboard/content/workshop","content.workshop","dash-workshop"],
  ["Our Technicians","/dashboard/content/technician","content.technician","dash-technician"],
- ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"],
+ ["Gallery","/dashboard/content/gallery","content.gallery","dash-gallery"],
  ["Contact","/dashboard/content/contact","content.contact","dash-contact"],
  ["User","/dashboard/administration/user","user","dash-users"],
  ["Role","/dashboard/administration/role","role","dash-roles"],
