@@ -10,7 +10,7 @@ import ContentGrid from "./ContentGrid.jsx";
 import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
 import {supabase} from "../../database/client.js";
-const canonicalWhatWeDo=["Buy","Sell","Repair","Install"];
+const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount"],
  phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
