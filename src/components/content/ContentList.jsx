@@ -12,7 +12,7 @@ import ContentCard from "./ContentCard.jsx";
 import {supabase} from "../../database/client.js";
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const categoryProducts={
- television:["LED TV","TV Remote","TV Stand","TV Wall Mount"],
+ television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
  phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
  "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
  "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
@@ -53,7 +53,7 @@ export default function ContentList({fixedType=null}){
  },[scopedRows,filter,filterField,search,controls.search,controls.filter]);
  if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
- const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Our Workshops",technician:"Our Technicians",gallery:"Gallery"};
+ const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
  return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
