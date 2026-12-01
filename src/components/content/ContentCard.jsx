@@ -87,32 +87,17 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     </DetailLink>;
   }
 
-  if(type==="what_we_do") {
+  if(type==="service") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-category">
       <RecordMark record={record} size={36}/>
       {title}
     </DetailLink>;
   }
 
-  if(type==="related_products") {
+  if(type==="product") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
       {productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={32}/>}
       {title}
-    </DetailLink>;
-  }
-
-  if(type==="our_services") {
-    return <DetailLink record={record} className="content-tile home-list-card home-list-card-service">
-      <span className="home-list-card-heading">{title}<RecordMark record={record} size={24}/></span>
-      {record.description&&<span className="content-tile-summary">{record.description}</span>}
-    </DetailLink>;
-  }
-
-  if(type==="our_products") {
-    return <DetailLink record={record} className="content-tile home-list-card home-list-card-product">
-      <span className="home-list-product-mark">{productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>
-      <span className="home-list-card-heading">{title}</span>
-      {record.description&&<span className="content-tile-summary">{record.description}</span>}
     </DetailLink>;
   }
 
@@ -143,28 +128,3 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   </DetailLink>;
 }
 
-export function ContactGroupCard({group,displayFields=null}) {
-  const items=group.items||[];
-  const phone=items.find(item=>item.type==="Phone Number");
-  const whatsapp=items.find(item=>item.type==="WhatsApp");
-  const map=items.find(item=>item.type==="Map");
-  const primary=phone||whatsapp||map||items[0];
-  if(!primary?.id)return null;
-  const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
-  const showType=!Array.isArray(displayFields)||displayFields.includes("Contact Type");
-  const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
-  const showActions=!Array.isArray(displayFields)||displayFields.includes("Contact Action");
-  return <article className="content-tile home-list-card home-list-card-contact">
-    {showName&&<Link className="home-list-card-heading home-list-contact-heading" to={"/home/detail?type=contact&id="+encodeURIComponent(primary.id)}>
-      <strong>{group.name}</strong>
-      {showIcon&&<RecordMark record={{...primary,entity_type:"contact"}} size={24}/>}
-    </Link>}
-    {!showName&&showIcon&&<RecordMark record={{...primary,entity_type:"contact"}} size={24}/>}
-    {showType&&<div className="home-list-meta">{items.map(item=><span key={item.id}>{item.type}</span>)}</div>}
-    {showActions&&<div className="contact-shortcuts">
-      {phone&&<a className="button button-success button-small" href={"tel:"+phone.value}>Call</a>}
-      {whatsapp&&<a className="button button-success button-small" href={"https://wa.me/"+whatsapp.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer">WhatsApp</a>}
-      {map&&<a className="button button-quiet button-small" href={map.value} target="_blank" rel="noreferrer">Open map</a>}
-    </div>}
-  </article>;
-}
