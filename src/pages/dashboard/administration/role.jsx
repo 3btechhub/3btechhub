@@ -8,13 +8,13 @@ import {useAuth} from "../../../services/authentication.js";
 import {supabase} from "../../../database/client.js";
 
 const resourceLabels={
- "account.profile":"Account Profile","audits":"Audit","content.media":"Media","content.product":"Product",
+ "account.profile":"Account Profile","audit":"Audit","content.media":"Media","content.product":"Product",
  "content.relation":"Relationship","content.service":"Service","content.technician":"Technician",
  "content.visibility":"Content Visibility","content.workshop":"Workshop","dashboard":"Dashboard",
- "permissions":"Permission","public.home":"Public Home","regions":"Region","roles":"Role","settings":"Setting","users":"User"
+ "permission":"Permission","public.home":"Public Home","region":"Region","role":"Role","setting":"Setting","user":"User"
 };
 const actionLabels={View:"View",Create:"Create",Update:"Edit / Update",Delete:"Delete",Assign:"Assign Permissions / Roles",AssignMember:"Assign Members",Upload:"Upload Media",Deactivate:"Activate / Deactivate",ManageSecurity:"Manage Security"};
-const categoryFor=name=>name.startsWith("content.")?"Content Management":name.startsWith("account.")?"Account":name==="public.home"?"Public Website":["dashboard","audits"].includes(name)?"Dashboard & Monitoring":["users","roles","permissions"].includes(name)?"User & Access Management":["settings","regions"].includes(name)?"General Management":"Other Permissions";
+const categoryFor=name=>name.startsWith("content.")?"Content Management":name.startsWith("account.")?"Account":name==="public.home"?"Public Website":["dashboard","audit"].includes(name)?"Dashboard & Monitoring":["user","role","permission"].includes(name)?"User & Access Management":["setting","region"].includes(name)?"General Management":"Other Permissions";
 export function RolePage(){
  const{role:currentRole}=useAuth();
  const[roles,setRoles]=useState([]),[permissions,setPermissions]=useState([]),[selected,setSelected]=useState(null),[name,setName]=useState(""),[selectedPermissions,setSelectedPermissions]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
