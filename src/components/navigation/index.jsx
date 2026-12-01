@@ -37,7 +37,7 @@ export function Navigation(){
  const[open,setOpen]=useState(false),[regions,setRegions]=useState([]),menuRef=useRef(null);
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
  useEffect(()=>{setOpen(false)},[location.pathname]);
- useEffect(()=>{let active=true;if(supabase)supabase.from("regions").select("name,slug").order("name").then(({data})=>{if(active)setRegions(data||[]);});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;if(supabase)supabase.from("Region").select("name,slug").order("name").then(({data})=>{if(active)setRegions(data||[]);});return()=>{active=false;};},[]);
  useEffect(()=>{if(!open)return;const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false)};const closeEscape=e=>{if(e.key==="Escape")setOpen(false)};document.addEventListener("pointerdown",closeOutside);document.addEventListener("keydown",closeEscape);return()=>{document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape)};},[open]);
  return <div className="floating-navigation" ref={menuRef}>
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
