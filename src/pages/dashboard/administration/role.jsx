@@ -8,15 +8,13 @@ import {useAuth} from "../../../services/authentication.js";
 import {supabase} from "../../../database/client.js";
 
 const resourceLabels={
- "account.profile":"Account Profile","audits":"Audit Logs","content.contact":"Contacts",
- "content.media":"Media Library","content.our_products":"Our Products","content.our_services":"Our Services",
- "content.related_products":"Related Products","content.relation":"Relations","content.technician":"Technicians",
- "content.visibility":"Content Visibility","content.what_we_do":"What We Do","content.workshop":"Workshops",
- "customizations":"Customizations","dashboard":"Dashboard","permissions":"Permissions","preferences":"Preferences",
- "public.home":"Public Home","regions":"Regions","roles":"Roles","settings":"Settings","users":"Users"
+ "account.profile":"Account Profile","audits":"Audit","content.media":"Media","content.product":"Product",
+ "content.relation":"Relationship","content.service":"Service","content.technician":"Technician",
+ "content.visibility":"Content Visibility","content.workshop":"Workshop","dashboard":"Dashboard",
+ "permissions":"Permission","public.home":"Public Home","regions":"Region","roles":"Role","settings":"Setting","users":"User"
 };
 const actionLabels={View:"View",Create:"Create",Update:"Edit / Update",Delete:"Delete",Assign:"Assign Permissions / Roles",AssignMember:"Assign Members",Upload:"Upload Media",Deactivate:"Activate / Deactivate",ManageSecurity:"Manage Security"};
-const categoryFor=name=>name.startsWith("content.")?"Content Management":name.startsWith("account.")?"Account":name==="public.home"?"Public Website":["dashboard","audits"].includes(name)?"Dashboard & Monitoring":["users","roles","permissions"].includes(name)?"User & Access Management":["settings","preferences","customizations","regions"].includes(name)?"Website Configuration":"Other Permissions";
+const categoryFor=name=>name.startsWith("content.")?"Content Management":name.startsWith("account.")?"Account":name==="public.home"?"Public Website":["dashboard","audits"].includes(name)?"Dashboard & Monitoring":["users","roles","permissions"].includes(name)?"User & Access Management":["settings","regions"].includes(name)?"General Management":"Other Permissions";
 export function RolePage(){
  const{role:currentRole}=useAuth();
  const[roles,setRoles]=useState([]),[permissions,setPermissions]=useState([]),[selected,setSelected]=useState(null),[name,setName]=useState(""),[selectedPermissions,setSelectedPermissions]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
