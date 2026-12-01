@@ -9,21 +9,27 @@ import {supabase} from "../../database/client.js";
 import {Icon} from "../../elements/icon/index.jsx";
 
 const groups=[
- {title:"General",links:[["Overview","/dashboard/general/overview","dashboard"],["Customization","/dashboard/general/customization","customizations"],["Preference","/dashboard/general/preference","preferences"],["Settings","/dashboard/general/settings","settings"],["Audits","/dashboard/general/audits","audits"]]},
- {title:"Content",links:[
-  ["What We Do","/dashboard/content/what-we-do","content.what_we_do","dash-what-we-do"],
-  ["Related Products","/dashboard/content/related-products","content.related_products","dash-related-products"],
-  ["Our Services","/dashboard/content/our-services","content.our_services","dash-our-services"],
-  ["Our Products","/dashboard/content/our-products","content.our_products","dash-our-products"],
-  ["Contact","/dashboard/content/contact","content.contact","dash-contact"],
-  ["Photo","/dashboard/content/photos","content.media","dash-photos"],
-  ["Video","/dashboard/content/videos","content.media","dash-videos"],
-  ["Icon","/dashboard/content/icons","content.media","dash-icons"],
-  ["Relation","/dashboard/content/relation","content.relation","dash-relation"],
-  ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
-  ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"]
+ {title:"General",links:[
+  ["Audit","/dashboard/general/audits","audits","dash-audits"],
+  ["Media","/dashboard/general/media","content.media","dash-media"],
+  ["Icon","/dashboard/general/icon","content.media","dash-icons"],
+  ["Region","/dashboard/general/region","regions","dash-region"],
+  ["Language","/dashboard/general/language","settings","dash-language"],
+  ["Theme","/dashboard/general/theme","settings","dash-theme"],
+  ["Setting","/dashboard/general/settings","settings","dash-settings"]
  ]},
- {title:"Administration",links:[["Permission","/dashboard/administration/permission","permissions"],["Role","/dashboard/administration/role","roles"],["User","/dashboard/administration/user","users"]]}
+ {title:"Content",links:[
+  ["Service","/dashboard/content/service","content.what_we_do","dash-service"],
+  ["Product","/dashboard/content/product","content.related_products","dash-product"],
+  ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"],
+  ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
+  ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"]
+ ]},
+ {title:"Administration",links:[
+  ["User","/dashboard/administration/user","users","dash-users"],
+  ["Role","/dashboard/administration/role","roles","dash-roles"],
+  ["Permission","/dashboard/administration/permission","permissions","dash-permissions"]
+ ]}
 ];
 export function Navigation(){
  const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation();
