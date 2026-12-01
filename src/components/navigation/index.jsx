@@ -10,13 +10,13 @@ import {Icon} from "../../elements/icon/index.jsx";
 
 const groups=[
  {title:"General",links:[
-  ["Audit","/dashboard/general/audits","audits","dash-audits"],
+  ["Audit","/dashboard/general/audit","audit","dash-audits"],
   ["Media","/dashboard/general/media","content.media","dash-media"],
   ["Icon","/dashboard/general/icon","content.media","dash-icons"],
-  ["Region","/dashboard/general/region","regions","dash-region"],
-  ["Language","/dashboard/general/language","settings","dash-language"],
+  ["Region","/dashboard/general/region","region","dash-region"],
+  ["Language","/dashboard/general/language","setting","dash-language"],
   ["Theme","/dashboard/general/theme","settings","dash-theme"],
-  ["Setting","/dashboard/general/settings","settings","dash-settings"]
+  ["Setting","/dashboard/general/setting","settings","dash-settings"]
  ]},
  {title:"Content",links:[
   ["Service","/dashboard/content/service","content.service","dash-service"],
@@ -26,9 +26,9 @@ const groups=[
   ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"]
  ]},
  {title:"Administration",links:[
-  ["User","/dashboard/administration/user","users","dash-users"],
-  ["Role","/dashboard/administration/role","roles","dash-roles"],
-  ["Permission","/dashboard/administration/permission","permissions","dash-permissions"]
+  ["User","/dashboard/administration/user","user","dash-users"],
+  ["Role","/dashboard/administration/role","role","dash-roles"],
+  ["Permission","/dashboard/administration/permission","permission","dash-permissions"]
  ]}
 ];
 export function Navigation(){
