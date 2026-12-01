@@ -14,7 +14,7 @@ const groups=[
   ["Media","/dashboard/general/media","content.media","dash-media"],
   ["Icon","/dashboard/general/icon","content.media","dash-icons"],
   ["Region","/dashboard/general/region","region","dash-region"],
-  ["Language","/dashboard/general/language","setting","dash-language"],
+  ["Language","/dashboard/general/language","language","dash-language"],
   ["Theme","/dashboard/general/theme","settings","dash-theme"],
   ["Setting","/dashboard/general/setting","settings","dash-settings"]
  ]},
