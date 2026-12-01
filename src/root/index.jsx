@@ -65,8 +65,8 @@ export function AppRoutes(){
   <Route path="/dashboard/general/theme" element={<DashboardRoute permission="settings"><ThemePage/></DashboardRoute>}/>
   <Route path="/dashboard/general/settings" element={<DashboardRoute permission="settings"><Settings/></DashboardRoute>}/>
 
-  <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.what_we_do"><ContentEntityPage entityType="what_we_do" title="Service"/></DashboardRoute>}/>
-  <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.related_products"><ContentEntityPage entityType="related_products" title="Product"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.service"><ContentEntityPage entityType="service" title="Service"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.product"><ContentEntityPage entityType="product" title="Product"/></DashboardRoute>}/>
   <Route path="/dashboard/content/workshop" element={<DashboardRoute permission="content.workshop"><WorkshopPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/technician" element={<DashboardRoute permission="content.technician"><TechnicianPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
