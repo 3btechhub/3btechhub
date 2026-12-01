@@ -135,10 +135,6 @@ export function getContentIconName(item={},entityType=""){
   const related={phone:"smartphone","satellite-dish":"satellite-dish",television:"television"};
   if(related[slug])return related[slug];
  }
- if(type==="contact"){
-  const contactIcon=itemIconMap.contact[String(item.name||"")+":"+String(item.type||"")];
-  if(contactIcon)return contactIcon;
- }
  const label=(String(item.name||"")+" "+slug).normalize("NFKD").toLowerCase().replace(/[-_]+/g," ");
  if(type==="service"){
   if(slug==="buy")return "item-buy";
@@ -148,11 +144,9 @@ export function getContentIconName(item={},entityType=""){
  }
  for(const [pattern,icon] of contentIconRules)if(pattern.test(label))return icon;
  if(type==="service")return "tools";
- if(type==="product"||type==="our_products")return "products";
- if(type==="our_services")return "repair-maintenance";
+ if(type==="product")return "products";
  if(type==="workshop")return "workshop";
  if(type==="technician")return "technician";
- if(type==="contact")return "contact";
  return "content-browser";
 }
 export function Icon({name,size=18,className=""}){
