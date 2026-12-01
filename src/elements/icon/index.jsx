@@ -12,8 +12,6 @@ const aliases={
   "Contact":"dash-contact","Contact List Viewer":"contact-list-viewer","Relation Form":"relation-editor",
   "What We Do Editor":"what-we-do-editor","What We Do List Viewer":"what-we-do-list-viewer",
   "Our Products Editor":"our-products-editor","Our Products List Viewer":"our-products-list-viewer",
-  "Our Workshops":"section-workshop","Our Workshops Editor":"workshop-editor","Our Workshops List Viewer":"workshop-list-viewer",
-  "Our Technicians":"section-technicians","Our Technicians Editor":"technician-editor","Our Technicians List Viewer":"technician-list-viewer",
   "Photo Editor":"media-editor","Photo List Viewer":"media-list-viewer",
   "Video Editor":"media-editor","Video List Viewer":"media-list-viewer",
   "Icon Editor":"media-editor","Icon List Viewer":"media-list-viewer",
