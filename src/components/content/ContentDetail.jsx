@@ -19,11 +19,11 @@ function ProfileActions({record}) {
  }
  if(record.entity_type!=="technician")return null;
  const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
- const phoneValid=/^\\+?[1-9]\\d{7,14}$/.test(phone);
+ const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
  const whatsapp=String(record.whatsapp||"").replace(/[^0-9]/g,"");
  const whatsappValid=whatsapp.length>=8&&whatsapp.length<=15;
  const email=String(record.email||"").trim();
- const emailValid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+ const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
  const actions=[];
  if(phoneValid)actions.push(<a key="phone" className="button button-success button-medium" href={"tel:"+phone}><Icon name="action-detail-call"/>{t("Call")}</a>);
  if(whatsappValid)actions.push(<a key="whatsapp" className="button button-success button-medium" href={"https://wa.me/"+whatsapp} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>);
