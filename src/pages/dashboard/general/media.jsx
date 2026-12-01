@@ -12,6 +12,7 @@ import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} f
 import {generateSlug} from "../../../services/records.js";
 import {ImagePreviewer} from "../../../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../../../components/video-player/index.jsx";
+import {RelationForm} from "../../../components/relation-form/index.jsx";
 
 const categories={Photo:"Image",Video:"Video",Icon:"Icon",Gallery:""};
 export function MediaPage(){
