@@ -18,9 +18,12 @@ function DetailLink({record,className,children}) {
 export function ProfileCardActions({record}) {
   const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   const whatsappNumber=String(record.whatsapp||"").replace(/[^0-9]/g,"");
+  const isWorkshop=record.entity_type==="workshop";
+  const hasTechnicianActions=record.entity_type==="technician"&&Boolean(record.phone_number||whatsappNumber||record.email);
+  if(!isWorkshop&&!hasTechnicianActions)return null;
   return <div className="profile-card-actions">
-    <Link className="button button-quiet button-small" to={to}><Icon name="action-open" size={16}/>View Details</Link>
-    {record.entity_type==="workshop"&&record.map_url&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open map</a>}
+    {isWorkshop&&<Link className="button button-quiet button-small" to={to}><Icon name="action-open" size={16}/>View Details</Link>}
+    {isWorkshop&&record.map_url&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open Map</a>}
     {record.entity_type==="technician"&&record.phone_number&&<a className="button button-success button-small" href={"tel:"+record.phone_number}><Icon name="action-detail-call" size={16}/>Call</a>}
     {record.entity_type==="technician"&&whatsappNumber&&<a className="button button-success button-small" href={"https://wa.me/"+whatsappNumber} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp" size={16}/>WhatsApp</a>}
     {record.entity_type==="technician"&&record.email&&<a className="button button-quiet button-small" href={"mailto:"+record.email}>Email</a>}
