@@ -14,8 +14,8 @@ export const entityTypes=[
 export const relationRules={
  service:["product","workshop","technician","media"],
  product:["service","product","workshop","technician","media"],
- workshop:["product","technician","media"],
- technician:["service","product","workshop","media"],
+ workshop:[],
+ technician:[],
  media:["service","product","workshop","technician","media"]
 };
 export const detailRelationRules={
