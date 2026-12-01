@@ -1,0 +1,17 @@
+import React,{useCallback,useEffect,useState} from "react";
+import {Card} from "../../../elements/card/index.jsx";
+import {Input} from "../../../elements/input/index.jsx";
+import {Button} from "../../../elements/button/index.jsx";
+import {Selector} from "../../../elements/selector/index.jsx";
+import {PageSkeleton} from "../../../components/page-skeleton/index.jsx";
+import {supabase} from "../../../database/client.js";
+export function LanguagePage(){
+ const[rows,setRows]=useState([]),[id,setId]=useState(null),[name,setName]=useState(""),[code,setCode]=useState(""),[nativeName,setNativeName]=useState(""),[isDefault,setIsDefault]=useState("false"),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const load=useCallback(async()=>{setLoading(true);const{data,error}=await supabase.from("Language").select("*").order("name");if(error)setError(error.message);else setRows(data||[]);setLoading(false);},[]);
+ useEffect(()=>{load();},[load]);
+ function reset(){setId(null);setName("");setCode("");setNativeName("");setIsDefault("false");setError("");setNotice("");}
+ async function save(e){e.preventDefault();setBusy(true);setError("");try{if(!name.trim()||!code.trim()||!nativeName.trim())throw new Error("Name, Code and Native Name are required.");if(isDefault==="true"){const{error}=await supabase.from("Language").update({is_default:false}).neq("id",id||"00000000-0000-0000-0000-000000000000");if(error)throw error;}const payload={name,code,native_name:nativeName,is_default:isDefault==="true"};const result=id?await supabase.from("Language").update(payload).eq("id",id).select().single():await supabase.from("Language").insert(payload).select().single();if(result.error)throw result.error;setNotice("Language saved.");reset();await load();}catch(e){setError(e.message||"Language could not be saved.");}setBusy(false);}
+ async function remove(){if(!id||!window.confirm("Delete this Language?"))return;setBusy(true);const{error}=await supabase.from("Language").delete().eq("id",id);if(error)setError(error.message);else{setNotice("Language deleted.");reset();await load();}setBusy(false);}
+ if(loading)return <PageSkeleton variant="form"/>;
+ return <main className="page-shell"><Card size="large" title="Language"><form className="field-stack" onSubmit={save}><Input label="Name" value={name} onChange={e=>setName(e.target.value)} required/><Input label="Code" value={code} onChange={e=>setCode(e.target.value)} required/><Input label="Native Name" value={nativeName} onChange={e=>setNativeName(e.target.value)} required/><Selector label="Default Language" options={[{value:"true",label:"Yes"},{value:"false",label:"No"}]} value={isDefault} onChange={e=>setIsDefault(e.target.value)}/>{error&&<p className="error-message">{error}</p>}{notice&&<p className="success-message">{notice}</p>}<div className="action-row"><Button type="submit" disabled={busy}>Save</Button><Button type="button" variant="quiet" onClick={reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!id||busy} onClick={remove}>Delete</Button></div></form></Card><Card title="Language List">{rows.map(x=><button className="record-row" key={x.id} type="button" onClick={()=>{setId(x.id);setName(x.name);setCode(x.code);setNativeName(x.native_name);setIsDefault(String(x.is_default));setNotice("");setError("");}}><strong>{x.name}</strong><span>{x.code} · {x.native_name}{x.is_default?" · Default":""}</span></button>)}</Card></main>;
+}
