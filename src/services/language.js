@@ -12,16 +12,19 @@ export function LanguageProvider({children}){
  const [availableLanguages,setAvailableLanguages]=useState(["en","bn","ar"]);
  useEffect(()=>{
   let active=true;
-  if(!supabase)return()=>{active=false;};
-  supabase.from("Language").select("code,is_default").order("name").then(({data,error})=>{
+  const load=async()=>{
+   if(!supabase)return;
+   const{data,error}=await supabase.from("Language").select("code,is_default").order("name");
    if(!active||error||!data?.length)return;
    const codes=data.map(item=>item.code).filter(code=>["en","bn","ar"].includes(code));
    if(codes.length)setAvailableLanguages(codes);
    let stored=null;try{stored=localStorage.getItem("3b-language");}catch{}
    const fallback=data.find(item=>item.is_default)?.code||"en";
    setLanguageState(codes.includes(stored)?stored:(codes.includes(fallback)?fallback:(codes[0]||"en")));
-  }).catch(()=>{});
-  return()=>{active=false;};
+  };
+  load();
+  window.addEventListener("3b-language-change",load);
+  return()=>{active=false;window.removeEventListener("3b-language-change",load);};
  },[]);
  const setLanguage=useCallback(async next=>{
   if(!availableLanguages.includes(next))return;
