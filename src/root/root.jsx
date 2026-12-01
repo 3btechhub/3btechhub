@@ -13,5 +13,5 @@ function ReleaseBootSkeleton(){
 }
 
 export default function Root() {
-  return <ErrorBoundary><ThemeProvider><LanguageProvider><HashRouter><ReleaseBootSkeleton/><AppRoutes /></HashRouter></LanguageProvider></ThemeProvider></ErrorBoundary>;
+  return <ErrorBoundary><FeedbackProvider><ThemeProvider><LanguageProvider><HashRouter><ReleaseBootSkeleton/><AppRoutes /></HashRouter></LanguageProvider></ThemeProvider></FeedbackProvider></ErrorBoundary>;
 }
