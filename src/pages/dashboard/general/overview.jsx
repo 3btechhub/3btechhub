@@ -4,7 +4,7 @@ import {Card} from "../../../elements/card/index.jsx";
 import {supabase} from "../../../database/client.js";
 import {entityTypes} from "../../../services/records.js";
 import {Icon} from "../../../elements/icon/index.jsx";
-const metricIcons={"Audit":"metric-audits","Media":"metric-media","Icon":"metric-icons","Region":"metric-region","Language":"metric-language","Theme":"metric-theme","Setting":"metric-settings","Service":"metric-service","Product":"metric-product","Workshop":"metric-workshop","Technician":"metric-technician","Gallery":"metric-gallery","User":"metric-users","Role":"metric-roles","Permission":"metric-permissions"};
+const metricIcons={"Audit":"audit-history","Media":"metric-media","Icon":"metric-icons","Region":"field-region","Language":"card-language","Theme":"nav-theme","Setting":"dash-settings","Service":"metric-what-we-do","Product":"metric-related-products","Workshop":"metric-workshop","Technician":"metric-technician","Gallery":"metric-media","User":"metric-users","Role":"metric-roles","Permission":"metric-permissions"};
 const tables=[
  {label:"Audit",table:"Audit"},
  {label:"Media",table:"Media"},
