@@ -8,10 +8,10 @@ import {useAuth} from "../../../services/authentication.js";
 import {supabase} from "../../../database/client.js";
 
 const resourceLabels={
- "account.profile":"Account Profile","audit":"Audit","content.media":"Media","content.product":"Product",
- "content.relation":"Relationship","content.service":"Service","content.technician":"Technician",
- "content.visibility":"Content Visibility","content.workshop":"Workshop","dashboard":"Dashboard","language":"Language","theme":"Theme",
- "permission":"Permission","public.home":"Public Home","region":"Region","role":"Role","setting":"Setting","user":"User"
+ "account.profile":"Profile","audit":"Audit","content.icon":"Icon","content.photo":"Photo","content.video":"Video","content.gallery":"Gallery",
+ "content.media":"Gallery","content.product":"Our Products","content.product_category":"Product Category","content.service":"What We Do",
+ "content.contact":"Contact","content.technician":"Our Technicians","content.visibility":"Content Visibility","content.workshop":"Our Workshops",
+ "dashboard":"Dashboard","language":"Language","theme":"Theme","permission":"Permission","public.home":"Home","region":"Region","role":"Role","setting":"Setting","user":"User"
 };
 const actionLabels={View:"View",Create:"Create",Update:"Edit / Update",Delete:"Delete",Assign:"Assign Permissions / Roles",AssignMember:"Assign Members",Upload:"Upload Media",Deactivate:"Activate / Deactivate",ManageSecurity:"Manage Security"};
 const categoryFor=name=>name.startsWith("content.")?"Content Management":name.startsWith("account.")?"Account":name==="public.home"?"Public Website":["dashboard","audit"].includes(name)?"Dashboard & Monitoring":["user","role","permission"].includes(name)?"User & Access Management":["setting","region","language","theme"].includes(name)?"General Management":"Other Permissions";

@@ -3,11 +3,11 @@ import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
- {type:"service",table:"Service",label:"Service"},
- {type:"product",table:"Product",label:"Product"},
- {type:"workshop",table:"Workshop",label:"Workshop"},
- {type:"technician",table:"Technician",label:"Technician"},
- {type:"media",table:"Media",label:"Media"}
+ {type:"service",table:"What We Do",label:"What We Do"},
+ {type:"product",table:"Our Products",label:"Our Products"},
+ {type:"workshop",table:"Our Workshops",label:"Our Workshops"},
+ {type:"technician",table:"Our Technicians",label:"Our Technicians"},
+ {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
 // Allowed public content relationships. Product family and sellable Product records can relate to each other.
@@ -21,8 +21,8 @@ export const relationRules={
 export const detailRelationRules={
  service:["product","workshop","technician","media"],
  product:["service","product","workshop","technician","media"],
- workshop:["product","technician","media"],
- technician:["service","product","workshop","media"],
+ workshop:[],
+ technician:[],
  media:["media"]
 };
 export function generateSlug(value){
@@ -78,7 +78,6 @@ export function useContentManager(entityType,fields){
  async function save(event){
   event?.preventDefault();if(!config||!supabase)return;
   if(!String(form.name||"").trim()||!String(form.slug||"").trim()){setError("Name and Slug are required.");return;}
-  if(!selectedRoles.length){setError("Select at least one visible Role.");return;}
   setBusy(true);setError("");setNotice("");
   const roleIds=roles.filter(x=>selectedRoles.includes(x.name)).map(x=>x.id),regionIds=regions.filter(x=>selectedRegions.includes(x.name)).map(x=>x.id);
   let iconMediaId=form.icon_media_id||"";
@@ -110,7 +109,7 @@ async function attachIconUrls(items,client,regionSlug){
  if(!ids.length)return rows.map(item=>({...item,icon_url:""}));
  // Icons are optional presentation data. A failed icon lookup must never hide
  // otherwise valid public content on Home, Lists, or Detail pages.
- const {data,error}=await client.from("media").select("id,file_path,url").in("id",ids);
+ const {data,error}=await client.from("Icon").select("id,file_path,url").in("id",ids);
  if(error){
   console.warn("[3B TECH HUB] Icon metadata could not be loaded; showing content without icons.",error);
   return rows.map(item=>({...item,icon_url:""}));
@@ -171,10 +170,10 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  return item;
 }
 export const relationGroups=[
- {type:"service",label:"Service"},
- {type:"product",label:"Product"},
- {type:"workshop",label:"Workshop"},
- {type:"technician",label:"Technician"},
+ {type:"service",label:"What We Do"},
+ {type:"product",label:"Our Products"},
+ {type:"workshop",label:"Our Workshops"},
+ {type:"technician",label:"Our Technicians"},
  {type:"media",label:"Gallery"}
 ];
 export const relationFieldOptions={
@@ -193,7 +192,7 @@ export function useRelationManager(){
   try{
    const lists=await Promise.all(entityTypes.map(async item=>{
     const query=item.type==="media"
-     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video","Icon","Document"]).order("name")
+     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video"]).order("name")
      :item.type==="contact"
       ?supabase.from(item.table).select("id,name,type").order("name")
       :supabase.from(item.table).select("id,name").order("name");

@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from "react";
 import {Link} from "react-router-dom";
-import {fetchVisibleContent,fetchVisibleHomeRelations,fetchVisibleHomeProductRelations} from "../../services/records.js";
+import {fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -8,97 +8,60 @@ import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 import {supabase} from "../../database/client.js";
 import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
-
-const HOME_SECTION_PREVIEW_LIMIT=4;
-const defaultHomeSections={intro:true,what_we_do:true,products_we_service:true,products_we_sell:false,workshop:true,technician:true,gallery:true};
-const sectionIcons={service:"section-what-we-do",products_we_service:"section-related-products",products_we_sell:"section-related-products",workshop:"section-workshop",technician:"section-technicians",gallery:"section-gallery"};
-const recordIcons={service:"what-we-do-navigation",product:"related-products-navigation",workshop:"record-workshop",technician:"record-technician"};
+import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
+import {VideoPlayer} from "../../components/video-player/index.jsx";
+const PREVIEW_LIMIT=4;
+const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
+const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,our_workshops:true,our_technicians:true,gallery:true};
 const sections=[
- {type:"service",key:"what_we_do",title:"What We Do"},
- {type:"products_we_service",key:"products_we_service",title:"Products We Service"},
- {type:"products_we_sell",key:"products_we_sell",title:"Products We Sell"},
- {type:"workshop",key:"workshop",title:"Our Establishments"},
- {type:"technician",key:"technician",title:"Our Technicians"},
- {type:"gallery",key:"gallery",title:"Gallery"}
+ {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
+ {key:"product_category",type:"product_category",title:"Product Category",to:"/product-category"},
+ {key:"our_products",type:"product",title:"Our Products",to:"/our-products"},
+ {key:"our_workshops",type:"workshop",title:"Our Workshops",to:"/our-workshops"},
+ {key:"our_technicians",type:"technician",title:"Our Technicians",to:"/our-technicians"},
+ {key:"gallery",type:"media",title:"Gallery",to:"/gallery"}
 ];
-function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||recordIcons[type]||"content-browser"} size={size} className="home-default-icon"/>;}
+const categoryProducts={
+ television:["LED TV","TV Remote","TV Stand","TV Wall Mount"],
+ phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
+ "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
+ "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
+};
+function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||"content-browser"} size={size}/>;}
 function RecordTile({item,type}){
  const{t}=useLanguage();
  const detailPath="/home/detail?type="+type+"&id="+item.id;
- const content=<>
-  <span className="content-tile-title">{(type==="service"||type==="product")&&<RecordIcon item={item} type={type} size={type==="service"?32:26}/>}<strong>{item.name}</strong>{type!=="service"&&type!=="product"&&<RecordIcon item={item} type={type}/>}</span>
-  {(type==="workshop"&&item.location||type==="technician"&&item.skill)&&<span className="content-tile-summary">{type==="workshop"?item.location:item.skill}</span>}
- </>;
- if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}>
-  <Link className="profile-card-main" to={detailPath} aria-label={t("Open")+" "+item.name}>{content}</Link>
-  <ProfileCardActions record={item}/>
- </article>;
- return <article className={"content-tile home-card home-card-"+type}>
-  <Link className="home-category-main" to={detailPath} aria-label={t("Open")+" "+item.name}>{content}</Link>
- </article>;
+ const content=<><span className="content-tile-title"><RecordIcon item={item} type={type} size={28}/><strong>{type==="service"?t(item.name):item.name}</strong></span>{type==="workshop"&&item.location&&<span className="content-tile-summary">{item.location}</span>}{type==="technician"&&item.skill&&<span className="content-tile-summary">{item.skill}</span>}</>;
+ if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}><Link className="profile-card-main" to={detailPath}>{content}</Link><ProfileCardActions record={item}/></article>;
+ return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
-function GalleryTile({item}){
- const{t}=useLanguage();
- return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}
-  <strong>{item.name}</strong>
- </Link>;
-}
+function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><Icon name={getContentIconName(item,"product")||"category"} size={28}/><strong>{t(item.name)}</strong></span></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function HomeOverview(){
- const[rows,setRows]=useState([]),[homeRelations,setHomeRelations]=useState([]),[productRelations,setProductRelations]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[sectionVisibility,setSectionVisibility]=useState(defaultHomeSections);
+ const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
-  let active=true;
-  if(region.loading)return;
-  setLoading(true);setError("");
-  async function loadHome(){
-   try{
-    const [contentResult,serviceRelationsResult,productRelationsResult,settingResult]=await Promise.allSettled([
-     fetchVisibleContent(region.slug),
-     fetchVisibleHomeRelations(region.slug),
-     fetchVisibleHomeProductRelations(region.slug),
-     supabase?supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle():Promise.resolve({data:null,error:null})
-    ]);
-    if(!active)return;
-    if(contentResult.status==="rejected")throw contentResult.reason;
-    setRows(contentResult.value||[]);
-    setHomeRelations(serviceRelationsResult.status==="fulfilled"?serviceRelationsResult.value||[]:[]);
-    setProductRelations(productRelationsResult.status==="fulfilled"?productRelationsResult.value||[]:[]);
-    if(serviceRelationsResult.status==="rejected")console.warn("[3B TECH HUB] Products We Service relations could not be loaded.",serviceRelationsResult.reason);
-    if(productRelationsResult.status==="rejected")console.warn("[3B TECH HUB] Products We Sell relations could not be loaded.",productRelationsResult.reason);
-    if(settingResult.status==="fulfilled"){
-     const setting=settingResult.value;
-     if(!setting.error&&setting.data?.value)setSectionVisibility({...defaultHomeSections,...setting.data.value});
-     else if(setting.error)console.warn("[3B TECH HUB] Home section settings could not be loaded; using defaults.",setting.error);
-    }else console.warn("[3B TECH HUB] Home section settings request failed; using defaults.",settingResult.reason);
-   }catch(error){
-    console.error("[3B TECH HUB] Homepage content request failed.",error);
-    if(active)setError(t("Content could not be loaded. Please try again later."));
-   }finally{if(active)setLoading(false);}
-  }
-  loadHome();
+  let active=true;if(region.loading)return;setLoading(true);setError("");
+  Promise.all([fetchVisibleContent(region.slug),supabase.from("Product Category").select("id,name,slug").order("name"),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
+   .then(([content,categoryResult,settingResult])=>{if(!active)return;setRows(content||[]);if(categoryResult.error)throw categoryResult.error;setCategories(categoryResult.data||[]);if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
+   .catch(err=>{console.error("[3B TECH HUB] Home content could not be loaded.",err);if(active)setError("Content could not be loaded. Please try again later.");})
+   .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
- },[region.slug,region.loading,t]);
+ },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
- const serviceProductIds=new Set(homeRelations.filter(x=>x.target_type==="product").map(x=>x.target_id));
- const sellableProductIds=new Set(productRelations.map(x=>x.product_id));
  return <main className="page-shell home-page">
-  {sectionVisibility.intro&&<section className="home-hero home-hero-premium" aria-labelledby="home-intro-title"><div className="home-hero-copy"><h1 id="home-intro-title"><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
+  {visibility.intro&&<section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
   {error&&<p className="error-message" role="alert">{error}</p>}
-  {!error&&sections.filter(section=>sectionVisibility[section.key]).map(section=>{
-   let items=[];
-   if(section.type==="service")items=rows.filter(row=>row.entity_type==="service");
-   else if(section.type==="products_we_service")items=rows.filter(row=>row.entity_type==="product"&&serviceProductIds.has(row.id));
-   else if(section.type==="products_we_sell")items=rows.filter(row=>row.entity_type==="product"&&sellableProductIds.has(row.id));
-   else if(section.type==="gallery")items=rows.filter(row=>row.entity_type==="media"&&["Image","Video"].includes(row.file_type)&&row.signed_url);
-   else items=rows.filter(row=>row.entity_type===section.type);
+  {!error&&sections.filter(section=>visibility[section.key]).map(section=>{
+   let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
+   if(section.type==="service")items=items.filter(row=>canonicalWhatWeDo.includes(row.name));
+   if(section.type==="media")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
+   if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
-   const visible=items.slice(0,HOME_SECTION_PREVIEW_LIMIT);
-   const listType=section.type==="products_we_service"||section.type==="products_we_sell"?"product":section.type;
-   const target="/home/list?type="+section.type;
-   return <section className={"home-section home-section-"+section.type} key={section.type}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={target}><span>{t(section.title)}</span><Icon name={sectionIcons[section.type]} size={22}/></Link></h2></div>
-    <div className={"content-grid content-grid-"+section.type}>{section.type==="gallery"?visible.map(item=><GalleryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={listType}/>)}</div>
+   const visible=items.slice(0,PREVIEW_LIMIT);
+   return <section className={"home-section home-section-"+section.type} key={section.key}>
+    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-related-products"} size={22}/></Link></h2></div>
+    <div className={"content-grid content-grid-"+section.type}>{section.type==="media"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
  </main>;

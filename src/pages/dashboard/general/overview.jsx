@@ -2,29 +2,31 @@ import {PageSkeleton} from "../../../components/page-skeleton/index.jsx";
 import React,{useEffect,useState} from "react";
 import {Card} from "../../../elements/card/index.jsx";
 import {supabase} from "../../../database/client.js";
-import {entityTypes} from "../../../services/records.js";
 import {Icon} from "../../../elements/icon/index.jsx";
-const metricIcons={"Audit":"Audit","Media":"Media","Icon":"Icon","Region":"Region","Language":"Language","Theme":"Theme","Setting":"Setting","Service":"Service","Product":"Product","Workshop":"Workshop","Technician":"Technician","Gallery":"Gallery","User":"User","Role":"Role","Permission":"Permission"};
+import {useLanguage} from "../../../services/language.js";
 const tables=[
- {label:"Audit",table:"Audit"},
- {label:"Media",table:"Media"},
- {label:"Icon",table:"Icon"},
- {label:"Region",table:"Region"},
- {label:"Language",table:"Language"},
- {label:"Theme",table:"Theme"},
- {label:"Setting",table:"Setting"},
- {label:"Service",table:"Service"},
- {label:"Product",table:"Product"},
- {label:"Workshop",table:"Workshop"},
- {label:"Technician",table:"Technician"},
- {label:"Gallery",table:"Gallery"},
- {label:"User",table:"User"},
- {label:"Role",table:"Role"},
- {label:"Permission",table:"Permission"}
+ {label:"Audit",table:"Audit",icon:"audit-history"},
+ {label:"Icon",table:"Icon",icon:"dash-icons"},
+ {label:"Photo",table:"Photo",icon:"dash-photos"},
+ {label:"Video",table:"Video",icon:"dash-videos"},
+ {label:"Region",table:"Region",icon:"field-region"},
+ {label:"Language",table:"Language",icon:"card-language"},
+ {label:"Theme",table:"Theme",icon:"nav-theme"},
+ {label:"Setting",table:"Setting",icon:"dash-settings"},
+ {label:"What We Do",table:"What We Do",icon:"section-what-we-do"},
+ {label:"Product Category",table:"Product Category",icon:"section-related-products"},
+ {label:"Our Products",table:"Our Products",icon:"section-related-products"},
+ {label:"Our Workshops",table:"Our Workshops",icon:"section-workshop"},
+ {label:"Our Technicians",table:"Our Technicians",icon:"section-technicians"},
+ {label:"Gallery",table:"Gallery",icon:"section-gallery"},
+ {label:"Contact",table:"Contact",icon:"dash-contact"},
+ {label:"User",table:"User",icon:"dash-user"},
+ {label:"Role",table:"Role",icon:"dash-role"},
+ {label:"Permission",table:"Permission",icon:"dash-permission"}
 ];
 export function DashboardOverview(){
- const[counts,setCounts]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState("");
- useEffect(()=>{let active=true;Promise.all(tables.map(async x=>{let query=supabase.from(x.table).select("id",{count:"exact",head:true});if(x.fileType)query=query.eq("file_type",x.fileType);const{count,error}=await query;if(error)throw error;return[x.label,count||0];})).then(v=>{if(active)setCounts(Object.fromEntries(v));}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[]);
+ const[counts,setCounts]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState(""),{t}=useLanguage();
+ useEffect(()=>{let active=true;Promise.all(tables.map(async item=>{const{count,error}=await supabase.from(item.table).select("id",{count:"exact",head:true});if(error)throw error;return[item.label,count||0];})).then(values=>{if(active)setCounts(Object.fromEntries(values));}).catch(err=>{if(active)setError(err.message||"Dashboard data could not be loaded.");}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[]);
  if(loading)return <PageSkeleton variant="dashboard"/>;
- return <main className="page-shell"><h1>Dashboard Overview</h1>{error&&<p className="error-message" role="alert">{error}</p>}<div className="page-grid">{Object.entries(counts).map(([label,count])=><Card key={label}><h2 className="card-title"><span>{label}</span><Icon name={metricIcons[label]||"metric-media"} size={20}/></h2><p className="metric-value">{count}</p></Card>)}</div></main>;
+ return <main className="page-shell"><h1>{t("Dashboard")}</h1>{error&&<p className="error-message" role="alert">{error}</p>}<div className="page-grid">{tables.map(item=><Card key={item.label}><h2 className="card-title"><span>{t(item.label)}</span><Icon name={item.icon} size={20}/></h2><p className="metric-value">{counts[item.label]??0}</p></Card>)}</div></main>;
 }

@@ -1,8 +1,37 @@
 import React,{createContext,useCallback,useContext,useEffect,useState} from "react";
-import { watchColorScheme } from "../components/device-preference-collector/index.js";
-import { supabase } from "../database/client.js";
+import {watchColorScheme} from "../components/device-preference-collector/index.js";
+import {supabase} from "../database/client.js";
 
 const ThemeContext=createContext({variant:"light",setVariant:()=>{}});
+let appliedVariables=new Set();
+const aliases={
+ background:"--background",surface:"--surface",elevatedSurface:"--surface-elevated",
+ primaryColor:"--primary",secondaryColor:"--secondary",accentColor:"--accent",
+ textColor:"--text",mutedTextColor:"--text-muted",borderColor:"--border",
+ successColor:"--success",warningColor:"--warning",errorColor:"--danger",
+ fontFamily:"--font-family",standardGap:"--standard-gap",borderStyle:"--border-style",
+ transition:"--transition-normal"
+};
+function cssName(value){return value.startsWith("--")?value:"--"+value.replace(/[A-Z]/g,char=>"-"+char.toLowerCase());}
+function applyConfiguration(root,configuration){
+ for(const name of appliedVariables)root.style.removeProperty(name);
+ appliedVariables=new Set();
+ const set=(name,value)=>{
+  if(typeof value!=="string"&&typeof value!=="number")return;
+  const property=cssName(name);
+  if(!/^--[a-z0-9-]+$/.test(property))return;
+  root.style.setProperty(property,String(value));appliedVariables.add(property);
+ };
+ for(const[key,value]of Object.entries(configuration||{})){
+  if(key==="transition"&&value&&typeof value==="object"){
+   for(const[subKey,subValue]of Object.entries(value))set("--transition-"+subKey,subValue);
+  }else if(aliases[key])set(aliases[key],value);
+  else if(["typographyScale","componentSizeScale","spacingScale","radiusScale","shadowElevation"].includes(key)&&value&&typeof value==="object"){
+   const prefix={typographyScale:"font",componentSizeScale:"component",spacingScale:"space",radiusScale:"radius",shadowElevation:"shadow"}[key];
+   for(const[subKey,subValue]of Object.entries(value)){const normalized=subKey.replace(/[A-Z]/g,char=>"-"+char.toLowerCase());set("--"+prefix+"-"+normalized,subValue);}
+  }else if(typeof value==="string"||typeof value==="number")set(key,value);
+ }
+}
 function getInitialVariant(){
  try{const saved=window.localStorage.getItem("3b-theme");if(saved==="light"||saved==="dark")return saved;}catch{}
  if(typeof window==="undefined"||typeof window.matchMedia!=="function")return "light";
@@ -41,12 +70,8 @@ export function ThemeProvider({children}){
   const root=document.documentElement;
   root.dataset.theme=variant;
   root.dataset.themeName=String(themeName||"Classic").toLowerCase().replace(/[^a-z0-9-]+/g,"-");
-  const variables=configuration?.[variant]||{};
-  for(const[key,value]of Object.entries(variables)){
-   const cssName=key.startsWith("--")?key:"--"+key.replace(/[A-Z]/g,char=>"-"+char.toLowerCase());
-   if(/^--[a-z0-9-]+$/.test(cssName)&&(typeof value==="string"||typeof value==="number"))root.style.setProperty(cssName,String(value));
-  }
+  applyConfiguration(root,configuration?.[variant]||{});
  },[variant,themeName,configuration]);
- return <ThemeContext.Provider value={{variant,setVariant}}>{children}</ThemeContext.Provider>;
+ return <ThemeContext.Provider value={{variant,setVariant,themeName}}>{children}</ThemeContext.Provider>;
 }
 export const useTheme=()=>useContext(ThemeContext);

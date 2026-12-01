@@ -3,6 +3,8 @@ import {Link} from "react-router-dom";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {getProductIllustrationUrl} from "./product-illustration.js";
+import {ImagePreviewer} from "../image-previewer/index.jsx";
+import {VideoPlayer} from "../video-player/index.jsx";
 
 function RecordMark({record,size=28}) {
   return record.icon_url
@@ -17,16 +19,24 @@ function DetailLink({record,className,children}) {
 
 export function ProfileCardActions({record}) {
   const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
-  const whatsappNumber=String(record.whatsapp||"").replace(/[^0-9]/g,"");
+  const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
+  const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
+  let whatsappDigits="";
+  try{const url=new URL(record.whatsapp);if(url.protocol==="https:"&&url.hostname==="wa.me"){const number=url.pathname.replace(/[^0-9]/g,"");if(number.length>=8&&number.length<=15)whatsappDigits=number;}}catch{}
+  const whatsappValid=Boolean(whatsappDigits);
+  const email=String(record.email||"").trim();
+  const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  let mapValid=false;
+  try{const map=new URL(record.map_url);mapValid=map.protocol==="https:"||map.protocol==="http:";}catch{}
   const isWorkshop=record.entity_type==="workshop";
-  const hasTechnicianActions=record.entity_type==="technician"&&Boolean(record.phone_number||whatsappNumber||record.email);
+  const hasTechnicianActions=record.entity_type==="technician"&&(phoneValid||whatsappValid||emailValid);
   if(!isWorkshop&&!hasTechnicianActions)return null;
   return <div className="profile-card-actions">
     {isWorkshop&&<Link className="button button-quiet button-small" to={to}><Icon name="action-open" size={16}/>View Details</Link>}
-    {isWorkshop&&record.map_url&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open Map</a>}
-    {record.entity_type==="technician"&&record.phone_number&&<a className="button button-success button-small" href={"tel:"+record.phone_number}><Icon name="action-detail-call" size={16}/>Call</a>}
-    {record.entity_type==="technician"&&whatsappNumber&&<a className="button button-success button-small" href={"https://wa.me/"+whatsappNumber} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp" size={16}/>WhatsApp</a>}
-    {record.entity_type==="technician"&&record.email&&<a className="button button-quiet button-small" href={"mailto:"+record.email}>Email</a>}
+    {isWorkshop&&mapValid&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open Map</a>}
+    {record.entity_type==="technician"&&phoneValid&&<a className="button button-success button-small" href={"tel:"+phone}><Icon name="action-detail-call" size={16}/>Call</a>}
+    {record.entity_type==="technician"&&whatsappValid&&<a className="button button-success button-small" href={"https://wa.me/"+whatsappDigits} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp" size={16}/>WhatsApp</a>}
+    {record.entity_type==="technician"&&emailValid&&<a className="button button-quiet button-small" href={"mailto:"+email}>Email</a>}
   </div>;
 }
 
@@ -42,9 +52,9 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const compactContent=<>
       {type==="media"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
-          ?<video src={record.signed_url} muted playsInline preload="metadata"/>
-          :<img src={record.signed_url} alt={record.name||""} loading="lazy"/>}</span>
-        :showIcon&&<span className="detail-tile-mark">{productImage?<img className="product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={34}/>}</span>}
+          ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
+          :<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
+        :showIcon&&<span className="detail-tile-mark">{productImage?<ImagePreviewer className="product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={34}/>}</span>}
       {showName&&title}
     </>;
     if(type==="workshop"||type==="technician")return <article className={"content-tile detail-tile home-list-card home-list-card-"+type+" profile-card-shell"}>
@@ -57,8 +67,8 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const extra=displayFields.filter(field=>field!=="Name");
     const displayContent=<>
       {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
-        ?<video src={record.signed_url} muted playsInline preload="metadata"/>
-        :record.file_type==="Document"?<Icon name="file" size={30}/>:<img src={record.signed_url} alt={record.name||""} loading="lazy"/>)}
+        ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
+        :record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
       {displayFields.includes("Name")&&title}
       {extra.map(field=>{
@@ -81,8 +91,8 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if(type==="media") {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
-        ? <video src={record.signed_url} muted playsInline preload="metadata"/>
-        : record.file_type==="Document"?<Icon name="file" size={34}/>:<img src={record.signed_url} alt={record.name||"Gallery image"} loading="lazy"/>}
+        ? <VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
+        : record.file_type==="Document"?<Icon name="file" size={34}/>:<ImagePreviewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
       <span className="gallery-media-caption">
         {title}
         {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}
@@ -99,7 +109,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
 
   if(type==="product") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
-      {productImage?<img className="content-product-illustration" src={productImage} alt={record.name||""} loading="lazy"/>:<RecordMark record={record} size={32}/>}
+      {productImage?<ImagePreviewer className="content-product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={32}/>}
       {title}
     </DetailLink>;
   }

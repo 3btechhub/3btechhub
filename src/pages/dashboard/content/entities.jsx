@@ -8,6 +8,7 @@ import {useContentManager} from "../../../services/records.js";
 import {IconMediaField} from "../../../components/media-uploader/icon-field.jsx";
 import {MediaIcon} from "../../../components/media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../../elements/icon/index.jsx";
+import {RelationForm} from "../../../components/relation-form/index.jsx";
 
 export function ContentEntityPage({entityType,title}) {
  const m=useContentManager(entityType,["name","slug","description"]);
@@ -26,6 +27,7 @@ export function ContentEntityPage({entityType,title}) {
     <div className="action-row"><Button type="submit" disabled={m.busy}>Save</Button><Button type="button" variant="quiet" onClick={m.reset}>Cancel</Button><Button type="button" variant="quiet" disabled={!m.recordId||m.busy} onClick={m.remove}>Delete</Button></div>
    </form>
   </Card>
+  {m.recordId&&<RelationForm sourceType={entityType} sourceId={m.recordId}/>}
   <Card title={title+" List Viewer"}>
    {m.rows.length?<div className="record-list">{m.rows.map(row=><button className="record-row" type="button" key={row.id} onClick={()=>m.selectRecord(row)}><span className="record-row-main">{m.iconOptions.find(x=>x.id===row.icon_media_id)?.signed_url?<MediaIcon src={m.iconOptions.find(x=>x.id===row.icon_media_id).signed_url}/>:<Icon name={getContentIconName(row,entityType)} size={24}/>}<strong>{row.name}</strong></span><span>{row.slug}</span></button>)}</div>:<p>No records yet.</p>}
   </Card>
