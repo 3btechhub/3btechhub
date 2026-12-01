@@ -12,12 +12,12 @@ import {HomeDetail} from "../pages/home/detail.jsx";
 import {Login} from "../pages/account/login.jsx";
 import {Profile} from "../pages/account/profile.jsx";
 import {DashboardOverview} from "../pages/dashboard/general/overview.jsx";
-import {Settings} from "../pages/dashboard/general/settings.jsx";
-import {Audits} from "../pages/dashboard/general/audits.jsx";
+import {SettingPage} from "../pages/dashboard/general/setting.jsx";
+import {AuditPage} from "../pages/dashboard/general/audit.jsx";
 import {ContentEntityPage} from "../pages/dashboard/content/entities.jsx";
 import {WorkshopPage} from "../pages/dashboard/content/workshop.jsx";
 import {TechnicianPage} from "../pages/dashboard/content/technician.jsx";
-import {MediaPage} from "../pages/dashboard/content/media.jsx";
+import {MediaPage} from "../pages/dashboard/general/media.jsx";
 import {RegionPage} from "../pages/dashboard/general/region.jsx";
 import {LanguagePage} from "../pages/dashboard/general/language.jsx";
 import {ThemePage} from "../pages/dashboard/general/theme.jsx";
@@ -57,13 +57,13 @@ export function AppRoutes(){
 
   <Route path="/dashboard" element={<Navigate to="/dashboard/general/overview" replace/>}/>
   <Route path="/dashboard/general/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
-  <Route path="/dashboard/general/audits" element={<DashboardRoute permission="audits"><Audits/></DashboardRoute>}/>
+  <Route path="/dashboard/general/audit" element={<DashboardRoute permission="audit"><AuditPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/media" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/region" element={<DashboardRoute permission="regions"><RegionPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/language" element={<DashboardRoute permission="settings"><LanguagePage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/theme" element={<DashboardRoute permission="settings"><ThemePage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/settings" element={<DashboardRoute permission="settings"><Settings/></DashboardRoute>}/>
+  <Route path="/dashboard/general/region" element={<DashboardRoute permission="region"><RegionPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/language" element={<DashboardRoute permission="setting"><LanguagePage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/theme" element={<DashboardRoute permission="setting"><ThemePage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/setting" element={<DashboardRoute permission="setting"><SettingPage/></DashboardRoute>}/>
 
   <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.service"><ContentEntityPage entityType="service" title="Service"/></DashboardRoute>}/>
   <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.product"><ContentEntityPage entityType="product" title="Product"/></DashboardRoute>}/>
@@ -71,9 +71,9 @@ export function AppRoutes(){
   <Route path="/dashboard/content/technician" element={<DashboardRoute permission="content.technician"><TechnicianPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
 
-  <Route path="/dashboard/administration/permission" element={<DashboardRoute permission="permissions"><PermissionPage/></DashboardRoute>}/>
-  <Route path="/dashboard/administration/role" element={<DashboardRoute permission="roles"><RolePage/></DashboardRoute>}/>
-  <Route path="/dashboard/administration/user" element={<DashboardRoute permission="users"><UserPage/></DashboardRoute>}/>
+  <Route path="/dashboard/administration/permission" element={<DashboardRoute permission="permission"><PermissionPage/></DashboardRoute>}/>
+  <Route path="/dashboard/administration/role" element={<DashboardRoute permission="role"><RolePage/></DashboardRoute>}/>
+  <Route path="/dashboard/administration/user" element={<DashboardRoute permission="user"><UserPage/></DashboardRoute>}/>
   <Route path="*" element={<main className="page-shell"><section className="card"><h1>Not found</h1><p>The requested page does not exist.</p></section></main>}/>
  </Routes></>;
 }
