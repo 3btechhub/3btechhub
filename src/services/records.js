@@ -5,8 +5,8 @@ import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
  {type:"service",table:"What We Do",label:"What We Do"},
  {type:"product",table:"Our Products",label:"Our Products"},
- {type:"workshop",table:"Workshops",label:"Workshops"},
- {type:"technician",table:"Technicians",label:"Technicians"},
+ {type:"workshop",table:"Workshops",legacyTable:"Our Workshops",label:"Workshops"},
+ {type:"technician",table:"Technicians",legacyTable:"Our Technicians",label:"Technicians"},
  {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
@@ -36,18 +36,25 @@ export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
  const managedFields=[...new Set([...fields,"icon_media_id"])];
  const region=useRegion();
+ const [resolvedTable,setResolvedTable]=useState(config?.table||"");
  const slugManuallyEdited=useRef(false);
  const [rows,setRows]=useState([]),[roles,setRoles]=useState([]),[regions,setRegions]=useState([]),[iconOptions,setIconOptions]=useState([]),[iconFile,setIconFileState]=useState(null),[recordId,setRecordId]=useState(null),[form,setForm]=useState({}),[selectedRoles,setSelectedRoles]=useState([]),[selectedRegions,setSelectedRegions]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{
   if(!supabase||!config){setLoading(false);return;}
   setLoading(true);setError("");
   const client=supabase;
-  const [a,b,c,d]=await Promise.all([
+  const [primary,b,c,d]=await Promise.all([
    client.from(config.table).select("*").order("created_at",{ascending:false}),
    client.from("Role").select("id,name").order("name"),
    client.from("Region").select("id,name,slug").order("name"),
    client.from("Icon").select("id,name,file_path,url").order("name")
   ]);
+  let a=primary,tableName=config.table;
+  if(a.error&&config.legacyTable){
+   const fallback=await client.from(config.legacyTable).select("*").order("created_at",{ascending:false});
+   if(!fallback.error){a=fallback;tableName=config.legacyTable;}
+  }
+  setResolvedTable(tableName);
   if(a.error)setError(a.error.message);else setRows(a.data||[]);
   if(b.error)setError(old=>old||b.error.message);else setRoles(b.data||[]);
   if(c.error)setError(old=>old||c.error.message);else setRegions(c.data||[]);
@@ -55,7 +62,7 @@ export function useContentManager(entityType,fields){
   const options=await Promise.all((d.data||[]).map(async item=>{try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,region.slug)};}catch{return{...item,signed_url:""};}}));
   setIconOptions(options);
   setLoading(false);
- },[config?.table,region.slug]);
+ },[config?.table,config?.legacyTable,region.slug]);
  useEffect(()=>{load();},[load]);
  function setField(name,value){
   if(name==="slug")slugManuallyEdited.current=Boolean(String(value??"").trim());
@@ -88,7 +95,7 @@ export function useContentManager(entityType,fields){
     if(!iconMediaId)throw new Error("Icon upload completed without a Media reference.");
    }
    const payload=Object.fromEntries(managedFields.map(f=>[f,f==="icon_media_id"?iconMediaId:(form[f]===""?null:form[f])]));
-   const result=recordId?await supabase.from(config.table).update(payload).eq("id",recordId).select().single():await supabase.from(config.table).insert(payload).select().single();
+   const result=recordId?await supabase.from(resolvedTable||config.table).update(payload).eq("id",recordId).select().single():await supabase.from(resolvedTable||config.table).insert(payload).select().single();
    if(result.error||!result.data)throw new Error(result.error?.message||"Record could not be saved.");
    const visibility=await supabase.rpc("replace_content_visibility",{p_entity_type:entityType,p_entity_id:result.data.id,p_role_ids:roleIds,p_region_ids:regionIds});
    if(visibility.error)throw new Error("Record saved, but visibility was not updated: "+visibility.error.message);
@@ -100,7 +107,7 @@ export function useContentManager(entityType,fields){
   }catch(err){setError(err.message||"Record could not be saved.");}
   setBusy(false);
  }
- async function remove(){if(!recordId||!window.confirm("Delete this record? Linked Relations must be removed first."))return;setBusy(true);setError("");const client=supabase;const {error:e}=await client.from(config.table).delete().eq("id",recordId);if(e)setError(e.message);else{setNotice("Record deleted.");reset();await load();}setBusy(false);}
+ async function remove(){if(!recordId||!window.confirm("Delete this record? Linked Relations must be removed first."))return;setBusy(true);setError("");const client=supabase;const {error:e}=await client.from(resolvedTable||config.table).delete().eq("id",recordId);if(e)setError(e.message);else{setNotice("Record deleted.");reset();await load();}setBusy(false);}
  return {rows,roles,regions,iconOptions,iconFile,setIconFile,recordId,form,setField,selectedRoles,setSelectedRoles,selectedRegions,setSelectedRegions,loading,busy,error,notice,selectRecord,reset,save,remove,reload:load};
 }
 async function attachIconUrls(items,client,regionSlug){
