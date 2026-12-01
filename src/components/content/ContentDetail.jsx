@@ -20,8 +20,9 @@ function ProfileActions({record}) {
  if(record.entity_type!=="technician")return null;
  const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
  const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
- const whatsapp=String(record.whatsapp||"").replace(/[^0-9]/g,"");
- const whatsappValid=whatsapp.length>=8&&whatsapp.length<=15;
+ let whatsapp="";
+ try{const url=new URL(record.whatsapp);if(url.protocol==="https:"&&url.hostname==="wa.me"){const number=url.pathname.replace(/[^0-9]/g,"");if(number.length>=8&&number.length<=15)whatsapp=number;}}catch{}
+ const whatsappValid=Boolean(whatsapp);
  const email=String(record.email||"").trim();
  const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
  const actions=[];
