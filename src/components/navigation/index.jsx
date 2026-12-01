@@ -20,8 +20,8 @@ const dashboardLinks=[
  ["What We Do","/dashboard/content/service","content.service","dash-service"],
  ["Product Category","/dashboard/content/product-category","content.product_category","dash-product"],
  ["Our Products","/dashboard/content/product","content.product","dash-product"],
- ["Our Workshops","/dashboard/content/workshop","content.workshop","dash-workshop"],
- ["Our Technicians","/dashboard/content/technician","content.technician","dash-technician"],
+ ["Workshops","/dashboard/content/workshop","content.workshop","dash-workshop"],
+ ["Technicians","/dashboard/content/technician","content.technician","dash-technician"],
  ["Gallery","/dashboard/content/gallery","content.gallery","section-gallery"],
  ["Contact","/dashboard/content/contact","content.contact","dash-contact"],
  ["User","/dashboard/administration/user","user","dash-user"],
@@ -43,8 +43,8 @@ export function Navigation(){
    <NavLink to="/what-we-do"><span>{t("What We Do")}</span><Icon name="section-what-we-do"/></NavLink>
    <NavLink to="/product-category"><span>{t("Product Category")}</span><Icon name="section-related-products"/></NavLink>
    <NavLink to="/our-products"><span>{t("Our Products")}</span><Icon name="section-related-products"/></NavLink>
-   <NavLink to="/our-workshops"><span>{t("Our Workshops")}</span><Icon name="section-workshop"/></NavLink>
-   <NavLink to="/our-technicians"><span>{t("Our Technicians")}</span><Icon name="section-technicians"/></NavLink>
+   <NavLink to="/workshops"><span>{t("Workshops")}</span><Icon name="section-workshop"/></NavLink>
+   <NavLink to="/technicians"><span>{t("Technicians")}</span><Icon name="section-technicians"/></NavLink>
    <NavLink to="/gallery"><span>{t("Gallery")}</span><Icon name="section-gallery"/></NavLink>
    {showDashboard&&<NavLink to="/dashboard/overview"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
    <label className="navigation-setting-field"><span className="navigation-setting-label"><span>{t("Region")}</span><Icon name="nav-region" size={16}/></span><select aria-label="Region" value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}><option value="" disabled>{t("Select region")}</option>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
