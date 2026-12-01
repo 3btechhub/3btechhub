@@ -39,7 +39,7 @@ export function Navigation(){
  return <div className="floating-navigation" ref={menuRef}>
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/home/overview"><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
-   <NavLink to={user?"/account/profile":"/account/login"}><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>
+   <NavLink to={user&&role!=="Visitor"?"/account/profile":"/account/login"}><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>
    <NavLink to="/what-we-do"><span>{t("What We Do")}</span><Icon name="section-what-we-do"/></NavLink>
    <NavLink to="/product-category"><span>{t("Product Category")}</span><Icon name="section-related-products"/></NavLink>
    <NavLink to="/our-products"><span>{t("Our Products")}</span><Icon name="section-related-products"/></NavLink>
