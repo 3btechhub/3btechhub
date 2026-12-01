@@ -4,16 +4,23 @@ import {Card} from "../../../elements/card/index.jsx";
 import {supabase} from "../../../database/client.js";
 import {entityTypes} from "../../../services/records.js";
 import {Icon} from "../../../elements/icon/index.jsx";
-const metricIcons={"What We Do":"metric-what-we-do","Related Products":"metric-related-products","Our Services":"editor-service","Our Products":"product-editor","Workshops":"metric-workshop","Technicians":"metric-technician","Contacts":"metric-contact","Photos":"metric-photos","Videos":"metric-videos","Icons":"metric-icons","Users":"metric-users","Roles":"metric-roles","Permissions":"metric-permissions","Relations":"metric-relations"};
+const metricIcons={"Audit":"metric-audits","Media":"metric-media","Icon":"metric-icons","Region":"metric-region","Language":"metric-language","Theme":"metric-theme","Setting":"metric-settings","Service":"metric-service","Product":"metric-product","Workshop":"metric-workshop","Technician":"metric-technician","Gallery":"metric-gallery","User":"metric-users","Role":"metric-roles","Permission":"metric-permissions"};
 const tables=[
- ...entityTypes.filter(x=>x.type!=="media").map(x=>({label:x.label,table:x.table})),
- {label:"Photos",table:"media",fileType:"Image"},
- {label:"Videos",table:"media",fileType:"Video"},
- {label:"Icons",table:"media",fileType:"Icon"},
- {label:"Users",table:"profiles"},
- {label:"Roles",table:"roles"},
- {label:"Permissions",table:"permissions"},
- {label:"Relations",table:"relations"}
+ {label:"Audit",table:"Audit"},
+ {label:"Media",table:"Media"},
+ {label:"Icon",table:"Icon"},
+ {label:"Region",table:"Region"},
+ {label:"Language",table:"Language"},
+ {label:"Theme",table:"Theme"},
+ {label:"Setting",table:"Setting"},
+ {label:"Service",table:"Service"},
+ {label:"Product",table:"Product"},
+ {label:"Workshop",table:"Workshop"},
+ {label:"Technician",table:"Technician"},
+ {label:"Gallery",table:"Gallery"},
+ {label:"User",table:"User"},
+ {label:"Role",table:"Role"},
+ {label:"Permission",table:"Permission"}
 ];
 export function DashboardOverview(){
  const[counts,setCounts]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState("");
