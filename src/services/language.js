@@ -9,10 +9,25 @@ const dictionaries={
 };
 export function LanguageProvider({children}){
  const [language,setLanguageState]=useState(()=>{try{return localStorage.getItem("3b-language")||"en";}catch{return "en";}});
- const [userId,setUserId]=useState(null);
- useEffect(()=>{if(!supabase)return;let active=true;supabase.auth.getSession().then(({data})=>{if(active)setUserId(data.session?.user?.id||null);});const{data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{if(active)setUserId(session?.user?.id||null);});return()=>{active=false;listener.subscription.unsubscribe();};},[]);
- useEffect(()=>{let active=true;if(!supabase||!userId)return()=>{active=false;};supabase.from("preferences").select("value").eq("user_id",userId).eq("name","language").maybeSingle().then(({data})=>{const stored=typeof data?.value==="string"?data.value:data?.value?.language;if(active&&["en","bn","ar"].includes(stored))setLanguageState(stored);});return()=>{active=false;};},[userId]);
- const setLanguage=useCallback(async next=>{if(!["en","bn","ar"].includes(next))return;setLanguageState(next);try{localStorage.setItem("3b-language",next);}catch{}if(supabase){const{data:{user}}=await supabase.auth.getUser();if(user){const{data:existing,error:readError}=await supabase.from("preferences").select("id").eq("user_id",user.id).eq("name","language").maybeSingle();if(readError)throw readError;const result=existing?await supabase.from("preferences").update({value:next}).eq("id",existing.id):await supabase.from("preferences").insert({user_id:user.id,name:"language",value:next});if(result.error)throw result.error;}}},[]);
+ const [availableLanguages,setAvailableLanguages]=useState(["en","bn","ar"]);
+ useEffect(()=>{
+  let active=true;
+  if(!supabase)return()=>{active=false;};
+  supabase.from("Language").select("code,is_default").order("name").then(({data,error})=>{
+   if(!active||error||!data?.length)return;
+   const codes=data.map(item=>item.code).filter(code=>["en","bn","ar"].includes(code));
+   if(codes.length)setAvailableLanguages(codes);
+   let stored=null;try{stored=localStorage.getItem("3b-language");}catch{}
+   const fallback=data.find(item=>item.is_default)?.code||"en";
+   setLanguageState(codes.includes(stored)?stored:(codes.includes(fallback)?fallback:(codes[0]||"en")));
+  }).catch(()=>{});
+  return()=>{active=false;};
+ },[]);
+ const setLanguage=useCallback(async next=>{
+  if(!availableLanguages.includes(next))return;
+  setLanguageState(next);
+  try{localStorage.setItem("3b-language",next);}catch{}
+ },[availableLanguages]);
  const direction=language==="ar"?"rtl":"ltr";
  useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=direction;document.documentElement.dataset.language=language;},[language,direction]);
  const value=useMemo(()=>({language,direction,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,setLanguage]);
