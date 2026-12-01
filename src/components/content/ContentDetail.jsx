@@ -22,14 +22,6 @@ function ProfileActions({record}) {
  return actions.length?<div className="detail-actions" aria-label={t("Technician contact actions")}>{actions}</div>:null;
 }
 
-function ContactAction({item}) {
- const {t}=useLanguage();
- if(item.type==="Map")return <a className="button button-quiet button-medium" href={item.value} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open map")}</a>;
- if(item.type==="Phone Number")return <a className="button button-success button-medium" href={"tel:"+item.value}><Icon name="action-detail-call"/>{t("Call")}</a>;
- if(item.type==="WhatsApp")return <a className="button button-success button-medium" href={"https://wa.me/"+item.value.replace(/[^0-9]/g,"")} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp"/>{t("WhatsApp")}</a>;
- return null;
-}
-
 export default function ContentDetail() {
  const [params]=useSearchParams(),type=params.get("type"),id=params.get("id");
  const [context,setContext]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
@@ -53,7 +45,6 @@ export default function ContentDetail() {
  const targetVisible=targetType=>!hasRelationConfig||(Boolean(configFor(targetType))&&configFor(targetType).is_visible!==false);
  const allowedRelatedTypes=detailRelationRules[record?.entity_type]||[];
  const otherRelated=related.filter(item=>allowedRelatedTypes.includes(item.entity_type)&&targetVisible(item.entity_type));
- const contactItems=record?.entity_type==="contact"?[record]:[];
  const mediaRecord=record?.entity_type==="media";
  const productIllustration=getProductIllustrationUrl(record);
  const supporting=[record?.location,record?.skill].filter(value=>String(value||"").trim());
@@ -64,12 +55,11 @@ export default function ContentDetail() {
    <Card size="large" className={"detail-card detail-card-rich detail-card-"+record.entity_type}>
     <div className={"detail-identity detail-identity-"+record.entity_type}>
      {mediaRecord&&record.signed_url
-      ?record.file_type==="Video"?<video className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:<img className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
+      ?record.file_type==="Video"?<video className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:record.file_type==="Document"?<Icon className="detail-item-icon" name="file" size={52}/>:<img className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
       :productIllustration?<img className="detail-product-illustration" src={productIllustration} alt={record.name||""}/>:record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
      <div className="detail-identity-copy"><h1 className="ui-heading">{record.name}</h1>{record.description&&<p className="detail-description">{record.description}</p>}</div>
     </div>
     {supporting.length>0&&<div className="detail-supporting">{supporting.map((value,index)=><span key={index}>{value}</span>)}</div>}
-    {contactItems.length>0&&<div className="detail-actions" aria-label={t("Contact actions")}>{contactItems.map(item=><ContactAction key={item.id} item={item}/>)}</div>}
     <ProfileActions record={record}/>
    </Card>
    {otherRelated.length>0&&<RelatedRecords records={otherRelated} relationConfig={relationConfig} sourceType={record.entity_type}/>}
