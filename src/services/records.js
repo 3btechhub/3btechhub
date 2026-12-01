@@ -2,7 +2,7 @@ import {useCallback,useEffect,useRef,useState} from "react";
 import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
-export const entityTypes=[{type:"what_we_do",table:"what_we_do",label:"What We Do"},{type:"related_products",table:"related_products",label:"Related Products"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"workshops",label:"Workshops"},{type:"technician",table:"technicians",label:"Technicians"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"media",label:"Media"}];
+export const entityTypes=[{type:"what_we_do",table:"Service",label:"Service"},{type:"related_products",table:"Product",label:"Product"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"Workshop",label:"Workshop"},{type:"technician",table:"Technician",label:"Technician"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"Media",label:"Media"}];
 
 // Allowed public content relationships. Links are bidirectional.
 export const relationRules={
