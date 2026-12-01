@@ -19,7 +19,7 @@ export default function ContentList({fixedType=null}){
  const region=useRegion(),{t}=useLanguage(),controls=usePublicListControls();
  useEffect(()=>{let active=true;if(region.loading)return;setLoading(true);setError("");fetchVisibleContent(region.slug).then(data=>{if(active)setRows(data||[]);}).catch(error=>{console.error("[3B TECH HUB] List content could not be loaded.",error);if(active)setError(t("Content could not be loaded. Please try again later."));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[region.slug,region.loading,t]);
  useEffect(()=>{setSearch("");setFilter("all");setSort("newest");},[selectedType]);
- const scopedRows=useMemo(()=>rows.filter(record=>selectedType==="all"?true:selectedType==="gallery"?record.entity_type==="media"&&["Image","Video"].includes(record.file_type)&&Boolean(record.signed_url):record.entity_type===selectedType),[rows,selectedType]);
+ const scopedRows=useMemo(()=>rows.filter(record=>selectedType==="all"?true:selectedType==="gallery"?record.entity_type==="media"&&["Image","Video","Icon","Document"].includes(record.file_type)&&Boolean(record.signed_url):record.entity_type===selectedType),[rows,selectedType]);
  const filterField=selectedType==="workshop"?"location":selectedType==="technician"?"skill":selectedType==="contact"?"type":selectedType==="gallery"?"file_type":null;
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
