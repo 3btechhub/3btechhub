@@ -8,6 +8,8 @@ import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 import {supabase} from "../../database/client.js";
 import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
+import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
+import {VideoPlayer} from "../../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,our_workshops:true,our_technicians:true,gallery:true};
 const sections=[
@@ -33,7 +35,7 @@ function RecordTile({item,type}){
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
 function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><Icon name={getContentIconName(item,"product")||"category"} size={28}/><strong>{t(item.name)}</strong></span></Link>;}
-function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}<strong>{item.name}</strong></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function HomeOverview(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
