@@ -30,14 +30,15 @@ import {RolePage} from "../pages/dashboard/administration/role.jsx";
 import {PermissionPage} from "../pages/dashboard/administration/permission.jsx";
 
 function AccountDefault(){
- const{user,loading}=useAuth();
+ const{user,role,loading}=useAuth();
  if(loading)return <main className="page-shell"><div className="skeleton-card"/></main>;
- return <Navigate to={user?"/account/profile":"/account/login"} replace/>;
+ return <Navigate to={user?(role==="Visitor"?"/home/overview":"/account/profile"):"/account/login"} replace/>;
 }
 function LoginRoute(){
  const{user,role,loading}=useAuth(),location=useLocation();
  if(loading)return <PageSkeleton variant="profile"/>;
  if(user){
+  if(role==="Visitor")return <Navigate to="/home/overview" replace/>;
   const requested=location.state?.from;
   const destination=requested?.startsWith("/dashboard")&&![ "Owner","Admin"].includes(role)?"/account/profile":requested||"/account/profile";
   return <Navigate to={destination} replace/>;
@@ -64,10 +65,10 @@ export function AppRoutes(){
   <Route path="/account" element={<AccountDefault/>}/>
   <Route path="/account/login" element={<LoginRoute/>}/>
   <Route path="/account/create" element={<CreateAccount/>}/>
-  <Route path="/account/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
+  <Route path="/account/profile" element={<AuthenticationGuard><PermissionGuard permission="account.profile"><Profile/></PermissionGuard></AuthenticationGuard>}/>
   <Route path="/login" element={<LoginRoute/>}/>
   <Route path="/create-account" element={<CreateAccount/>}/>
-  <Route path="/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
+  <Route path="/profile" element={<AuthenticationGuard><PermissionGuard permission="account.profile"><Profile/></PermissionGuard></AuthenticationGuard>}/>
 
   <Route path="/dashboard" element={<Navigate to="/dashboard/overview" replace/>}/>
   <Route path="/dashboard/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
