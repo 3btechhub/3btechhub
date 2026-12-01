@@ -2,35 +2,35 @@ import {useCallback,useEffect,useRef,useState} from "react";
 import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
-export const entityTypes=[{type:"what_we_do",table:"Service",label:"Service"},{type:"related_products",table:"Product",label:"Product"},{type:"our_services",table:"our_services",label:"Our Services"},{type:"our_products",table:"our_products",label:"Our Products"},{type:"workshop",table:"Workshop",label:"Workshop"},{type:"technician",table:"Technician",label:"Technician"},{type:"contact",table:"contacts",label:"Contacts"},{type:"media",table:"Media",label:"Media"}];
+export const entityTypes=[
+ {type:"service",table:"Service",label:"Service"},
+ {type:"product",table:"Product",label:"Product"},
+ {type:"workshop",table:"Workshop",label:"Workshop"},
+ {type:"technician",table:"Technician",label:"Technician"},
+ {type:"media",table:"Media",label:"Media"}
+];
 
-// Allowed public content relationships. Links are bidirectional.
+// Allowed public content relationships. Product family and sellable Product records can relate to each other.
 export const relationRules={
- what_we_do:["related_products","workshop","technician","media"],
- related_products:["what_we_do","workshop","technician","media"],
- our_services:["workshop","technician","media"],
- our_products:["workshop","technician","media"],
- workshop:["related_products","our_services","technician","contact","media"],
- technician:["our_services","workshop","media"],
- contact:["workshop"],
- media:["what_we_do","related_products","our_products","workshop","technician","media"]
+ service:["product","workshop","technician","media"],
+ product:["service","product","workshop","technician","media"],
+ workshop:["product","technician","media"],
+ technician:["service","product","workshop","media"],
+ media:["service","product","workshop","technician","media"]
 };
 export const detailRelationRules={
- what_we_do:["related_products","workshop","technician","media"],
- related_products:["what_we_do","workshop","technician","media"],
- our_products:["workshop","technician","media"],
- workshop:["related_products","our_services","technician","contact","media"],
- technician:["our_services","workshop","media"],
- media:["media"],
- our_services:["workshop","technician","media"],
- contact:["workshop"]
+ service:["product","workshop","technician","media"],
+ product:["service","product","workshop","technician","media"],
+ workshop:["product","technician","media"],
+ technician:["service","product","workshop","media"],
+ media:["media"]
 };
 export function generateSlug(value){
  return String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
 }
 export function canRelateEntities(sourceType,targetType){
- const sameTypeMedia=sourceType==="media"&&targetType==="media";
- return Boolean(sourceType&&targetType&&(sameTypeMedia||sourceType!==targetType)&&(relationRules[sourceType]||[]).includes(targetType));
+ const sameTypeAllowed=sourceType===targetType&&["media","product"].includes(sourceType);
+ return Boolean(sourceType&&targetType&&(sameTypeAllowed||sourceType!==targetType)&&(relationRules[sourceType]||[]).includes(targetType));
 }
 export function useContentManager(entityType,fields){
  const config=entityTypes.find(x=>x.type===entityType);
@@ -46,7 +46,7 @@ export function useContentManager(entityType,fields){
    client.from(config.table).select("*").order("created_at",{ascending:false}),
    client.from("roles").select("id,name").order("name"),
    client.from("regions").select("id,name,slug").order("name"),
-   client.from("media").select("id,name,file_path,url").eq("file_type","Icon").order("name")
+   client.from("Icon").select("id,name,file_path,url").order("name")
   ]);
   if(a.error)setError(a.error.message);else setRows(a.data||[]);
   if(b.error)setError(old=>old||b.error.message);else setRoles(b.data||[]);
@@ -151,6 +151,16 @@ export async function fetchVisibleHomeRelations(regionSlug="global"){
  }else if(error)throw error;
  return data||[];
 }
+export async function fetchVisibleHomeProductRelations(regionSlug="global"){
+ const client=supabase||requireSupabase();
+ let {data,error}=await client.rpc("get_visible_home_product_relations",{p_region_slug:regionSlug});
+ if(error&&regionSlug!=="global"){
+  const fallback=await client.rpc("get_visible_home_product_relations",{p_region_slug:"global"});
+  if(fallback.error)throw new Error("Homepage Product relationships request failed for both the selected region and Global: "+fallback.error.message);
+  data=fallback.data;
+ }else if(error)throw error;
+ return data||[];
+}
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
  const client=requireSupabase();
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
@@ -161,27 +171,21 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  return item;
 }
 export const relationGroups=[
- {type:"what_we_do",label:"What We Do"},
- {type:"related_products",label:"Related Products"},
- {type:"our_services",label:"Our Services"},
- {type:"our_products",label:"Our Products"},
- {type:"workshop",label:"Workshops"},
- {type:"technician",label:"Technicians"},
- {type:"contact",label:"Contacts"},
+ {type:"service",label:"Service"},
+ {type:"product",label:"Product"},
+ {type:"workshop",label:"Workshop"},
+ {type:"technician",label:"Technician"},
  {type:"media",label:"Gallery"}
 ];
 export const relationFieldOptions={
- what_we_do:["Name","Icon","Description"],
- related_products:["Name","Icon","Description"],
- our_services:["Name","Icon","Description"],
- our_products:["Name","Icon","Description"],
+ service:["Name","Icon","Description"],
+ product:["Name","Icon","Description"],
  workshop:["Name","Icon","Description","Location"],
- technician:["Name","Icon","Description","Skills / Expertise"],
- contact:["Name","Icon","Contact Type","Contact Action"],
+ technician:["Name","Icon","Description","Skill"],
  media:["Name","Media","Media Type","Description"]
 };
 export function useRelationManager(){
- const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[relationDisplayConfigs,setRelationDisplayConfigs]=useState([]),[displayConfigs,setDisplayConfigs]=useState({}),[sourceType,setSourceTypeState]=useState("what_we_do"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[relationDisplayConfigs,setRelationDisplayConfigs]=useState([]),[displayConfigs,setDisplayConfigs]=useState({}),[sourceType,setSourceTypeState]=useState("service"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const managedTypes=relationGroups.map(group=>group.type);
  const load=useCallback(async()=>{
   if(!supabase){setLoading(false);return;}
@@ -189,7 +193,7 @@ export function useRelationManager(){
   try{
    const lists=await Promise.all(entityTypes.map(async item=>{
     const query=item.type==="media"
-     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video"]).order("name")
+     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video","Icon","Document"]).order("name")
      :item.type==="contact"
       ?supabase.from(item.table).select("id,name,type").order("name")
       :supabase.from(item.table).select("id,name").order("name");
@@ -228,7 +232,7 @@ export function useRelationManager(){
 
  }
  function canSelectTarget(type,id){
-  if(!sourceId||!id||(sourceType===type&&(sourceType!=="media"||sourceId===id)))return false;
+  if(!sourceId||!id||(sourceType===type&&sourceType!=="media"&&sourceType!=="product"))return false;
   const alreadySelected=selectedTargets.includes(type+"|"+id);
   return alreadySelected||canRelateEntities(sourceType,type);
  }
@@ -263,7 +267,7 @@ export function useRelationManager(){
    const additions=[...desired].filter(value=>!existingByKey.has(value)).map(value=>{
     const [target_type,target_id]=value.split("|");
     if(!canRelateEntities(sourceType,target_type))throw new Error("One or more selected relations are not supported.");
-    const sourceFirst=sourceType<target_type||(sourceType===target_type&&sourceId<target_id);
+    const sourceFirst=sourceType===target_type?true:sourceType<target_type;
     return sourceFirst
      ?{source_type:sourceType,source_id:sourceId,target_type,target_id}
      :{source_type:target_type,source_id:target_id,target_type:sourceType,target_id:sourceId};
