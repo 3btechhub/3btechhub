@@ -29,7 +29,7 @@ export function PermissionPage() {
     setError("");
     const [permissionResult, roleResult, assignmentResult] = await Promise.all([
       supabase.from("Permission").select("*").order("name").order("action"),
-      supabase.from("roles").select("id,name,is_system").order("name"),
+      supabase.from("Role").select("id,name,is_system").order("name"),
       supabase.from("role_permissions").select("role_id,permission_id")
     ]);
     const failure = permissionResult.error || roleResult.error || assignmentResult.error;
