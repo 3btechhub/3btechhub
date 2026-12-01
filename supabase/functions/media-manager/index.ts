@@ -134,11 +134,8 @@ Deno.serve(async(req:Request)=>{
   const iconReferenceChecks=await Promise.all([
    admin.from("what_we_do").select("id").eq("icon_media_id",mediaId).limit(1),
    admin.from("related_products").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("our_services").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("our_products").select("id").eq("icon_media_id",mediaId).limit(1),
    admin.from("workshops").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("technicians").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("contacts").select("id").eq("icon_media_id",mediaId).limit(1)
+   admin.from("technicians").select("id").eq("icon_media_id",mediaId).limit(1)
   ]);
   const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
   if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
