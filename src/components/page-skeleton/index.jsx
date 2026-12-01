@@ -7,20 +7,19 @@ const fallback={
   "/home/detail":["heading","paragraph","paragraph","action"],
   "/account/login":["heading","field","field","action"],
   "/account/profile":["heading","avatar","field","field","action"],
-  "/dashboard/general/overview":["heading","nav","metric","metric","metric"],
-  "/dashboard/general/customization":["heading","field","field","action","list"],
-  "/dashboard/general/preference":["heading","field","field","action","list"],
-  "/dashboard/general/settings":["heading","field","field","action","list"],
-  "/dashboard/general/audits":["heading","row","row","row"],
-  "/dashboard/content/relation":["heading","selector","selector","selector","action","list"],
-  "/dashboard/content/what-we-do":["heading","field","field","field","visibility","action","list"],
-  "/dashboard/content/related-products":["heading","field","field","field","visibility","action","list"],
-  "/dashboard/content/our-services":["heading","field","field","field","visibility","action","list"],
-  "/dashboard/content/our-products":["heading","field","field","field","visibility","action","list"],
+  "/dashboard/overview":["heading","nav","metric","metric","metric"],
+  "/dashboard/general/audit":["heading","row","row","row"],
+  "/dashboard/general/media":["heading","field","field","field","selector","upload","visibility","action","list"],
+  "/dashboard/general/icon":["heading","field","field","field","selector","upload","visibility","action","list"],
+  "/dashboard/general/region":["heading","field","field","action","list"],
+  "/dashboard/general/language":["heading","field","field","action","list"],
+  "/dashboard/general/theme":["heading","field","field","action","list"],
+  "/dashboard/general/setting":["heading","field","field","action","list"],
+  "/dashboard/content/service":["heading","field","field","field","visibility","action","list"],
+  "/dashboard/content/product":["heading","field","field","field","visibility","action","list"],
   "/dashboard/content/workshop":["heading","field","field","field","field","field","visibility","action","list"],
   "/dashboard/content/technician":["heading","field","field","field","field","field","field","field","visibility","action","list"],
-  "/dashboard/content/contact":["heading","selector","field","field","visibility","action","list"],
-  "/dashboard/content/media":["heading","field","field","field","selector","upload","visibility","action","list"],
+  "/dashboard/content/gallery":["heading","field","field","field","selector","upload","visibility","action","list"],
   "/dashboard/administration/user":["heading","field","field","field","selector","action","list"],
   "/dashboard/administration/role":["heading","field","permissions","action","list"],
   "/dashboard/administration/permission":["heading","field","selector","action","list"]
@@ -51,7 +50,7 @@ export function PageSkeleton({variant="generic",route}) {
    variant==="home-detail"?fallback["/home/detail"]:
    variant==="login"?fallback["/account/login"]:
    variant==="profile"?fallback["/account/profile"]:
-   variant==="dashboard"?fallback["/dashboard/general/overview"]:
+   variant==="dashboard"?fallback["/dashboard/overview"]:
    ["heading","field","field","field","action","list"]
  );
  return <main className={"page-shell page-skeleton page-skeleton-"+variant+" skeleton-route-"+currentRoute.split("/").filter(Boolean).join("-")} aria-label="Loading page" aria-busy="true">
