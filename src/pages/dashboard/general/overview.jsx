@@ -20,9 +20,9 @@ const tables=[
  {label:"Our Technicians",table:"Our Technicians",icon:"section-technicians"},
  {label:"Gallery",table:"Gallery",icon:"section-gallery"},
  {label:"Contact",table:"Contact",icon:"dash-contact"},
- {label:"User",table:"User",icon:"dash-users"},
- {label:"Role",table:"Role",icon:"dash-roles"},
- {label:"Permission",table:"Permission",icon:"dash-permissions"}
+ {label:"User",table:"User",icon:"dash-user"},
+ {label:"Role",table:"Role",icon:"dash-role"},
+ {label:"Permission",table:"Permission",icon:"dash-permission"}
 ];
 export function DashboardOverview(){
  const[counts,setCounts]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState(""),{t}=useLanguage();
