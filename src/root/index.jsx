@@ -61,8 +61,8 @@ export function AppRoutes(){
   <Route path="/dashboard/general/media" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/region" element={<DashboardRoute permission="region"><RegionPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/language" element={<DashboardRoute permission="setting"><LanguagePage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/theme" element={<DashboardRoute permission="setting"><ThemePage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/language" element={<DashboardRoute permission="language"><LanguagePage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/theme" element={<DashboardRoute permission="theme"><ThemePage/></DashboardRoute>}/>
   <Route path="/dashboard/general/setting" element={<DashboardRoute permission="setting"><SettingPage/></DashboardRoute>}/>
 
   <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.service"><ContentEntityPage entityType="service" title="Service"/></DashboardRoute>}/>
