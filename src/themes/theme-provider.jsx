@@ -47,8 +47,8 @@ export function ThemeProvider({children}){
    if(!supabase){setThemeName("");setConfiguration({light:{},dark:{}});return;}
    const{data,error}=await supabase.from("Theme").select("name,configuration").eq("is_active",true).maybeSingle();
    if(!active)return;
-   if(!error&&data){setThemeName(data.name||"Classic");setConfiguration(data.configuration||{light:{},dark:{}});}
-   else if(!data){setThemeName("Classic");setConfiguration({light:{},dark:{}});}
+   if(!error&&data){setThemeName(data.name||"");setConfiguration(data.configuration||{light:{},dark:{}});}
+   else if(!data){setThemeName("");setConfiguration({light:{},dark:{}});}
   };
   load();
   window.addEventListener("3b-theme-change",load);
