@@ -19,8 +19,9 @@ export function ProfileCardActions({record}) {
   const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
   const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
-  const whatsappDigits=String(record.whatsapp||"").replace(/[^0-9]/g,"");
-  const whatsappValid=whatsappDigits.length>=8&&whatsappDigits.length<=15;
+  let whatsappDigits="";
+  try{const url=new URL(record.whatsapp);if(url.protocol==="https:"&&url.hostname==="wa.me"){const number=url.pathname.replace(/[^0-9]/g,"");if(number.length>=8&&number.length<=15)whatsappDigits=number;}}catch{}
+  const whatsappValid=Boolean(whatsappDigits);
   const email=String(record.email||"").trim();
   const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   let mapValid=false;
