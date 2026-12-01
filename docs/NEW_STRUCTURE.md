@@ -1,106 +1,153 @@
-# New Structure
+# মূল তথ্য — 3B TECH HUB
+
+এই ডকুমেন্টটি Notion-এর 🧭 **মুল তথ্য** পেজের GitHub implementation reference। Notion page remains the canonical source and must not be edited as part of implementation.
 
 ## Page List
 
 - Home
-  - Overview
-  - List
-  - Detail
-- Account
-  - Login
-  - Profile
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+- Login
+- Create Account
+- Profile
 - Dashboard
-  - Overview
+
+## Home Page Section List
+
+- Intro
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+
+## Navigation Menu List
+
+- Home
+- Profile
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+- Dashboard
+- Region
+- Light / Dark
 
 ## Module List
 
 - Audit
-- Media
 - Icon
+- Photo
+- Video
 - Region
 - Language
 - Theme
 - Setting
-- Service
-- Product
-- Workshop
-- Technician
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
 - Gallery
+- Contact
 - User
 - Role
 - Permission
 
-## Component List
+## Table List
 
-- Navigation
-- Media Uploader
-- Role Based View
-- Region Based View
-- Supabase Client
-- Authentication Guard
-- Direction
-- Slug
-- Routing
-- Error Handler
-- Device Info Collector
-- Location Detection
-- Device Preference Collector
-- Content List
-- Content Detail
-- Content Card
-- Content Grid
-- Related Records
-- Page Header
+- Audit
+- Icon
+- Photo
+- Video
+- Region
+- Language
+- Theme
+- Setting
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+- Contact
+- User
+- Role
+- Permission
 
 ## Element List
 
-- Card: Small, Medium, Large
-- Form: Small, Medium, Large
-- Heading: Small, Medium
-- Input: Small, Medium, Large
-- Button: Small, Medium, Large
+- Card
+- Form
+- Heading
+- Input
+- Button
 - Tab
 - Checklist
 - Toggle
 - Selector
 - Statement
 
-## Database Table List
+## User Interface List
 
-- Audit
-- Media
-- Icon
-- Region
-- Language
-- Theme
-- Setting
-- Service
-- Product
-- Workshop
-- Technician
-- Gallery
-- User
-- Role
-- Permission
+- Normal Button
+- Small Button
+- Action Button
+- Dashboard Tab
+- Intro Card
+- Section Card
+- Content List
+- Content Grid
+- Content Card
+- Content Detail
+- Content Header
+- Login Form
+- Account Card
+- Create Form
+- Relation Form
+- List Viewer Card
+
+## Component List
+
+- Supabase Client
+- Authentication Guard
+- Device Info Collector
+- Location Detection
+- Device Preference Collector
+- Filter
+- Search
+- Role-Based View
+- Region-Based View
+- Error Handler
+- Icon Controller
+- Region Controller
+- Language Controller
+- Relation Controller
+- Navigation
+- Slug Controller
+- Direction Controller
+- Routing Controller
+- Theme Controller
+- Media Controller
+- Skeleton Loading UI
+- Image Previewer
+- Video Player
 
 ## Other Feature List
 
 - Database Schema
 - Table Schema
-- Relationship
-- Relation Display
-- Multi Theme
-- Light Theme
-- Dark Theme
-- Standard Style
-- SVG Icon Registry
-- Icon Validation
 - Authentication
 - Session
 - Row Level Security (RLS)
-- Routing
 - Root / Index
-- Error Handling
 - Shared Feedback State
 - GitHub
 - Source Code
@@ -113,8 +160,6 @@
 - Global Naming Convention
 - Platform Responsibility
 - Change Flow
-- Search
-- Filter
 
 ## Language List
 
@@ -145,9 +190,8 @@
 - Standard Gap
 - Border
 - Radius
-- Shadow / Elevation
+- Shadow and Elevation
 - Transition
-- Shared State
 
 ### Standard Spacing
 
@@ -156,19 +200,17 @@
 - Standard Gap: 16px
 - Compact inline gap: 8px
 
-## Theme
+## Theme List
 
-- Active Theme
-- Theme Configuration
 - Classic
-  - Light Theme
-  - Dark Theme
+  - Light Mode
+  - Dark Mode
 - Modern
-  - Light Theme
-  - Dark Theme
+  - Light Mode
+  - Dark Mode
 - Future
-  - Light Theme
-  - Dark Theme
+  - Light Mode
+  - Dark Mode
 
 ## Common Field List
 
@@ -186,7 +228,7 @@
 - Cancel
 - Delete
 
-## Service List
+## What We Do List
 
 - Buy
 - Sell
@@ -195,30 +237,68 @@
 - Maintenance
 - Home Delivery
 
-## Products List
+## Product Category List
 
 - Television
 - Phone
 - Satellite Dish
 - Security Camera
 
-## Workshop Profile
+## Our Products List
+
+- LED TV
+- TV Remote
+- TV Stand
+- TV Wall Mount
+- Remote Battery
+- Feature Phone
+- Smartphone
+- Phone Cover
+- Phone Display
+- Satellite Dish
+- Satellite LNB
+- Satellite Receiver
+- Coaxial Cable
+- HDMI Cable
+- Receiver Charger
+- Receiver Remote
+- Security Camera
+- Camera DVR
+- Camera Adapter
+
+## Workshop List
+
+- Aynul TV Servicing Center
+- Faruk Phone Servicing Center
+- All Servicing Center
+
+## Technician List
+
+- Aynul Haque
+- Omor Faruk
+- Roni Mia
+
+## Workshop Profile Details
+
+Canonical fields: Name, Slug, Description, Location, Map, Icon, Role, Region.
 
 ### Aynul TV Servicing Center
 
 - Name: Aynul TV Servicing Center
 - Slug: aynul-tv-servicing-center
-- Description: TV servicing in Kamdia, Gobindagonj, Gaibandha.
+- Description: TV repair and servicing in Kamdia, Gobindagonj, Gaibandha.
 - Location: Kamdia, Gobindagonj, Gaibandha
-- Map: [Google Maps](https://maps.app.goo.gl/NfBogqiSamXrJTQe8)
+- Map: https://maps.app.goo.gl/NfBogqiSamXrJTQe8
+- Region: Bangladesh
 
 ### Faruk Phone Servicing Center
 
 - Name: Faruk Phone Servicing Center
 - Slug: faruk-phone-servicing-center
-- Description: Phone servicing in Kamdia, Gobindagonj, Gaibandha.
+- Description: Mobile phone repair and servicing in Kamdia, Gobindagonj, Gaibandha.
 - Location: Kamdia, Gobindagonj, Gaibandha
-- Map: [Google Maps](https://maps.app.goo.gl/MaLRF6Fay4qQ4bkWA)
+- Map: https://maps.app.goo.gl/MaLRF6Fay4qQ4bkWA
+- Region: Bangladesh
 
 ### All Servicing Center
 
@@ -226,45 +306,61 @@
 - Slug: all-servicing-center
 - Description: Multi-service center in Souk Douli, Dakhel 1, Tabuk.
 - Location: Souk Douli, Dakhel 1, Tabuk
-- Map: [Google Maps](https://maps.app.goo.gl/SDRHKSLLLsHMN4n68)
+- Map: https://maps.app.goo.gl/SDRHKSLLLsHMN4n68
+- Region: Saudi Arabia
 
-## Technician Profile
+## Technician Profile Details
+
+Canonical fields: Name, Slug, Description, Skill, Phone Number, Whatsapp, Email, Icon, Role, Region.
 
 ### Aynul Haque
 
 - Name: Aynul Haque
 - Slug: aynul-haque
 - Description: TV and general electrical technician at Aynul TV Servicing Center.
-- Skills: TV, General Electricity
+- Skill: TV, General Electrical Work
 - Phone Number: +8801713760878
-- WhatsApp: [https://wa.me/8801713760878](https://wa.me/8801713760878)
+- Whatsapp: https://wa.me/8801713760878
+- Region: Bangladesh
 
 ### Omor Faruk
 
 - Name: Omor Faruk
 - Slug: omor-faruk
-- Description: Phone and general electrical technician at Faruk Phone Servicing Center.
-- Skills: Phone, General Electricity
-- Phone Number: +01767285959
-- WhatsApp: [https://wa.me/8801767285959](https://wa.me/8801767285959)
+- Description: Mobile phone and general electrical technician at Faruk Phone Servicing Center.
+- Skill: Phone, General Electrical Work
+- Phone Number: +8801767285959
+- Whatsapp: https://wa.me/8801767285959
+- Region: Bangladesh
 
 ### Roni Mia
 
 - Name: Roni Mia
 - Slug: roni-mia
-- Description: Satellite, computer, phone and general electrical technician at All Servicing Center.
-- Skills: Satellite, Computer, Phone, General Electricity
+- Description: Satellite, computer, mobile phone and general electrical technician at All Servicing Center.
+- Skill: Satellite, Computer, Phone, General Electrical Work
 - Phone Number: +966569695270
-- WhatsApp: [https://wa.me/966569695270](https://wa.me/966569695270)
+- Whatsapp: https://wa.me/966569695270
 - Email: ronimia@disroot.org
+- Region: Saudi Arabia
 
-## Implementation
+## Implementation Rules
 
-এই কাঠামোটি বাস্তবায়নের পদ্ধতি:
+- This is the final website structure reference.
+- The Notion source page must remain unchanged.
+- Its information takes priority over conflicting older specifications.
+- Implement the listed information as specified.
+- Modify existing data when it is the same type; create it when it does not exist.
+- Remove existing implementation data that does not match this structure, while preserving required migration history and user data.
+- For additional requirements not described here, use supporting Notion detail pages. If the required decision is still unspecified or conflicts with another authoritative instruction, ask before making a destructive or irreversible change.
+- Keep names consistent across Notion, interface code, and database objects.
 
-- এই কাঠামোতে যা কিছু আছে সবকিছুই চুড়ান্ত। আর এটি বাস্তবায়নে যদি অতিরিক্ত কোনো তথ্য দরকার হয় তাহলে সেটি Old Structure অনুযায়ী বাস্তবায়ন করতে হবে। যদি Old Structure এও সেই বিষয়টি না থাকে তাহলে New Structure এর সাথে সামঞ্জস্য হবে এমন প্রস্তাব গুলো দেখিয়ে সম্মতিক্রমে বাস্তবায়ন করতে হবে।
+## Supporting Notion Detail Pages
 
-1. If same type data exist modify it
-2. If same type data not exist create it
-3. If the existed data not matching with new structure delete it
-4. Update everything ( Notion, Github, Supabase etc) except this page.
+- [Element Details](https://app.notion.com/p/429ad32e35748169b42eeaff569fd28e)
+- [User Interface Details](https://app.notion.com/p/429ad32e3574816784d9e5375289522b)
+- [Component Details](https://app.notion.com/p/429ad32e357481a4a451f6e8436bd3be)
+- [Standard Style Details](https://app.notion.com/p/429ad32e35748122aa18e291aac99916)
+- [Theme Configuration Details](https://app.notion.com/p/429ad32e357481ad9537e0489fa2e33d)
+- [Workshop Profile Details](https://app.notion.com/p/429ad32e3574813b9cfec4430505c3a8)
+- [Technician Profile Details](https://app.notion.com/p/429ad32e3574814b91cddc2a01351106)
