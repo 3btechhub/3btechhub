@@ -49,7 +49,7 @@ export function MediaPage(){
    </form>
   </Card>
   <Card title={title} iconName={category==="Photo"?"dash-photos":category==="Video"?"dash-videos":category==="Icon"?"dash-icons":"dash-gallery"}>
-   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}{x.signed_url&&x.file_type==="Video"&&<VideoPlayer className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<img className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
+   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}{x.signed_url&&x.file_type==="Video"&&<VideoPlayer className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
   </Card>
  </main>;
 }
