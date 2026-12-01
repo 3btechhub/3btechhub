@@ -19,8 +19,8 @@ const groups=[
   ["Setting","/dashboard/general/settings","settings","dash-settings"]
  ]},
  {title:"Content",links:[
-  ["Service","/dashboard/content/service","content.what_we_do","dash-service"],
-  ["Product","/dashboard/content/product","content.related_products","dash-product"],
+  ["Service","/dashboard/content/service","content.service","dash-service"],
+  ["Product","/dashboard/content/product","content.product","dash-product"],
   ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"],
   ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
   ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"]
