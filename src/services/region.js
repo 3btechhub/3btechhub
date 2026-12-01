@@ -44,7 +44,7 @@ export function useRegion() {
       }
       const savedSlug = readSavedRegion();
       if (savedSlug) {
-        const { data: saved } = await supabase.from("regions").select("name,slug").eq("slug", savedSlug).maybeSingle();
+        const { data: saved } = await supabase.from("Region").select("name,slug").eq("slug", savedSlug).maybeSingle();
         if (saved?.slug) result = { region: saved.name, slug: saved.slug, source: "manual" };
       }
       if (active) { setRegionState(result); setLoading(false); }
