@@ -39,12 +39,12 @@ function getInitialVariant(){
 }
 export function ThemeProvider({children}){
  const[variant,setVariantState]=useState(getInitialVariant);
- const[themeName,setThemeName]=useState("Classic");
+ const[themeName,setThemeName]=useState("");
  const[configuration,setConfiguration]=useState({light:{},dark:{}});
  useEffect(()=>{
   let active=true;
   const load=async()=>{
-   if(!supabase){setThemeName("Classic");setConfiguration({light:{},dark:{}});return;}
+   if(!supabase){setThemeName("");setConfiguration({light:{},dark:{}});return;}
    const{data,error}=await supabase.from("Theme").select("name,configuration").eq("is_active",true).maybeSingle();
    if(!active)return;
    if(!error&&data){setThemeName(data.name||"Classic");setConfiguration(data.configuration||{light:{},dark:{}});}
@@ -69,7 +69,7 @@ export function ThemeProvider({children}){
  useEffect(()=>{
   const root=document.documentElement;
   root.dataset.theme=variant;
-  root.dataset.themeName=String(themeName||"Classic").toLowerCase().replace(/[^a-z0-9-]+/g,"-");
+  if(themeName)root.dataset.themeName=String(themeName).toLowerCase().replace(/[^a-z0-9-]+/g,"-");else delete root.dataset.themeName;
   applyConfiguration(root,configuration?.[variant]||{});
  },[variant,themeName,configuration]);
  return <ThemeContext.Provider value={{variant,setVariant,themeName}}>{children}</ThemeContext.Provider>;
