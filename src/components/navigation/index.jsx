@@ -8,28 +8,22 @@ import {useTheme} from "../../themes/theme-provider.jsx";
 import {supabase} from "../../database/client.js";
 import {Icon} from "../../elements/icon/index.jsx";
 
-const groups=[
- {title:"General",links:[
-  ["Audit","/dashboard/general/audit","audit","dash-audits"],
-  ["Media","/dashboard/general/media","content.media","dash-media"],
-  ["Icon","/dashboard/general/icon","content.media","dash-icons"],
-  ["Region","/dashboard/general/region","region","dash-region"],
-  ["Language","/dashboard/general/language","language","dash-language"],
-  ["Theme","/dashboard/general/theme","theme","dash-theme"],
-  ["Setting","/dashboard/general/setting","setting","dash-settings"]
- ]},
- {title:"Content",links:[
-  ["Service","/dashboard/content/service","content.service","dash-service"],
-  ["Product","/dashboard/content/product","content.product","dash-product"],
-  ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"],
-  ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
-  ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"]
- ]},
- {title:"Administration",links:[
-  ["User","/dashboard/administration/user","user","dash-users"],
-  ["Role","/dashboard/administration/role","role","dash-roles"],
-  ["Permission","/dashboard/administration/permission","permission","dash-permissions"]
- ]}
+const dashboardLinks=[
+ ["Audit","/dashboard/general/audit","audit","dash-audits"],
+ ["Media","/dashboard/general/media","content.media","dash-media"],
+ ["Icon","/dashboard/general/icon","content.media","dash-icons"],
+ ["Region","/dashboard/general/region","region","dash-region"],
+ ["Language","/dashboard/general/language","language","dash-language"],
+ ["Theme","/dashboard/general/theme","theme","dash-theme"],
+ ["Setting","/dashboard/general/setting","setting","dash-settings"],
+ ["Service","/dashboard/content/service","content.service","dash-service"],
+ ["Product","/dashboard/content/product","content.product","dash-product"],
+ ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"],
+ ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
+ ["Gallery","/dashboard/content/gallery","content.media","dash-gallery"],
+ ["User","/dashboard/administration/user","user","dash-users"],
+ ["Role","/dashboard/administration/role","role","dash-roles"],
+ ["Permission","/dashboard/administration/permission","permission","dash-permissions"]
 ];
 export function Navigation(){
  const{user,role,signOut}=useAuth(),{can,loading}=usePermissions(),location=useLocation();
@@ -54,6 +48,6 @@ export function Navigation(){
 }
 export function DashboardNavigation(){
  const{can,loading}=usePermissions(),{t}=useLanguage();
- if(loading)return <nav className="dashboard-nav" aria-label="Dashboard sections" aria-busy="true"><div className="skeleton-shape skeleton-nav"/></nav>;
- return <nav className="dashboard-nav" aria-label="Dashboard sections">{groups.map(group=>{const links=group.links.filter(([, ,permission])=>can(permission,"View"));if(!links.length)return null;return <section className="dashboard-nav-group" key={group.title}><strong>{t(group.title)}</strong><div>{links.map(([label,to,,iconName])=><NavLink key={to} to={to}><span>{t(label)}</span><Icon name={iconName||`dash-${label.toLowerCase()}`} size={17}/></NavLink>)}</div></section>;})}</nav>;
+ if(loading)return <nav className="dashboard-nav" aria-label="Dashboard modules" aria-busy="true"><div className="skeleton-shape skeleton-nav"/></nav>;
+ return <nav className="dashboard-nav" aria-label="Dashboard modules"><div className="dashboard-nav-links">{dashboardLinks.filter(([, ,permission])=>can(permission,"View")).map(([label,to,,iconName])=><NavLink key={to} to={to}><span>{t(label)}</span><Icon name={iconName} size={17}/></NavLink>)}</div></nav>;
 }
