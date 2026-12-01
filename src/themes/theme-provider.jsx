@@ -28,7 +28,7 @@ function applyConfiguration(root,configuration){
   }else if(aliases[key])set(aliases[key],value);
   else if(["typographyScale","componentSizeScale","spacingScale","radiusScale","shadowElevation"].includes(key)&&value&&typeof value==="object"){
    const prefix={typographyScale:"font",componentSizeScale:"component",spacingScale:"space",radiusScale:"radius",shadowElevation:"shadow"}[key];
-   for(const[subKey,subValue]of Object.entries(value))set("--"+prefix+"-"+subKey,subValue);
+   for(const[subKey,subValue]of Object.entries(value)){const normalized=subKey.replace(/[A-Z]/g,char=>"-"+char.toLowerCase());set("--"+prefix+"-"+normalized,subValue);}
   }else if(typeof value==="string"||typeof value==="number")set(key,value);
  }
 }
