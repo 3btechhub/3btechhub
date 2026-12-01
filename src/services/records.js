@@ -5,8 +5,8 @@ import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
  {type:"service",table:"What We Do",label:"What We Do"},
  {type:"product",table:"Our Products",label:"Our Products"},
- {type:"workshop",table:"Workshop",label:"Workshop"},
- {type:"technician",table:"Technician",label:"Technician"},
+ {type:"workshop",table:"Our Workshops",label:"Our Workshops"},
+ {type:"technician",table:"Our Technicians",label:"Our Technicians"},
  {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
