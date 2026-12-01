@@ -23,6 +23,9 @@ Object.assign(dictionaries.ar,{
  "Our Products":"منتجاتنا","Our Workshops":"مراكزنا","Our Technicians":"فنيونا",
  Photo:"الصور",Video:"الفيديو","Icon":"الأيقونات","Light / Dark":"فاتح / داكن","Select region":"اختر المنطقة",Contact:"جهة الاتصال",Television:"التلفزيون",Phone:"الهاتف","Satellite Dish":"طبق الأقمار الصناعية","Security Camera":"كاميرا مراقبة"
 });
+Object.assign(dictionaries.en,{"Create Account":"Create Account","Confirm Password":"Confirm Password","Already have an account?":"Already have an account?","Signing in…":"Signing in…","Creating…":"Creating…","Automatic (detected)":"Automatic (detected)","Saving…":"Saving…"});
+Object.assign(dictionaries.bn,{"Create Account":"অ্যাকাউন্ট তৈরি করুন","Confirm Password":"পাসওয়ার্ড নিশ্চিত করুন","Already have an account?":"আগে থেকেই অ্যাকাউন্ট আছে?","Signing in…":"লগইন হচ্ছে…","Creating…":"তৈরি হচ্ছে…","Automatic (detected)":"স্বয়ংক্রিয়ভাবে শনাক্ত","Saving…":"সংরক্ষণ হচ্ছে…"});
+Object.assign(dictionaries.ar,{"Create Account":"إنشاء حساب","Confirm Password":"تأكيد كلمة المرور","Already have an account?":"هل لديك حساب بالفعل؟","Signing in…":"جارٍ تسجيل الدخول…","Creating…":"جارٍ الإنشاء…","Automatic (detected)":"تم الكشف تلقائيًا","Saving…":"جارٍ الحفظ…"});
 export function LanguageProvider({children}){
  const [language,setLanguageState]=useState(()=>{try{return localStorage.getItem("3b-language")||"en";}catch{return "en";}});
  const [availableLanguages,setAvailableLanguages]=useState(["en","bn","ar"]);
