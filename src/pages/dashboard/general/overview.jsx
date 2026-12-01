@@ -4,7 +4,7 @@ import {Card} from "../../../elements/card/index.jsx";
 import {supabase} from "../../../database/client.js";
 import {entityTypes} from "../../../services/records.js";
 import {Icon} from "../../../elements/icon/index.jsx";
-const metricIcons={"Audit":"Audit History","Media":"Media","Icon":"Icons","Region":"Region","Language":"Language","Theme":"Theme","Setting":"Settings","Service":"What We Do","Product":"Related Products","Workshop":"Workshops","Technician":"Technicians","Gallery":"Gallery","User":"Users","Role":"Roles","Permission":"Permissions"};
+const metricIcons={"Audit":"Audit","Media":"Media","Icon":"Icon","Region":"Region","Language":"Language","Theme":"Theme","Setting":"Setting","Service":"Service","Product":"Product","Workshop":"Workshop","Technician":"Technician","Gallery":"Gallery","User":"User","Role":"Role","Permission":"Permission"};
 const tables=[
  {label:"Audit",table:"Audit"},
  {label:"Media",table:"Media"},
