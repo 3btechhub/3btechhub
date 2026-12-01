@@ -20,8 +20,8 @@ drop view if exists public."Our Technicians";
 update public.settings
 set value = (coalesce(value,'{}'::jsonb) - 'our_workshops' - 'our_technicians')
   || jsonb_build_object(
-    'workshops', coalesce(value->'our_workshops','true'::jsonb),
-    'technicians', coalesce(value->'our_technicians','true'::jsonb)
+    'workshops', coalesce(value->'our_workshops',value->'workshops','true'::jsonb),
+    'technicians', coalesce(value->'our_technicians',value->'technicians','true'::jsonb)
   ),
   updated_at = now()
 where name = 'home_section_visibility'
