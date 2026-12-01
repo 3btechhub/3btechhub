@@ -9,7 +9,9 @@ import {useAuth} from "../services/authentication.js";
 import {HomeOverview} from "../pages/home/overview.jsx";
 import {HomeList} from "../pages/home/list.jsx";
 import {HomeDetail} from "../pages/home/detail.jsx";
+import {GalleryPage} from "../pages/home/gallery.jsx";
 import {Login} from "../pages/account/login.jsx";
+import {CreateAccount} from "../pages/account/create-account.jsx";
 import {Profile} from "../pages/account/profile.jsx";
 import {DashboardOverview} from "../pages/dashboard/general/overview.jsx";
 import {SettingPage} from "../pages/dashboard/general/setting.jsx";
@@ -17,6 +19,8 @@ import {AuditPage} from "../pages/dashboard/general/audit.jsx";
 import {ContentEntityPage} from "../pages/dashboard/content/entities.jsx";
 import {WorkshopPage} from "../pages/dashboard/content/workshop.jsx";
 import {TechnicianPage} from "../pages/dashboard/content/technician.jsx";
+import {ProductCategoryPage} from "../pages/dashboard/content/product-category.jsx";
+import {ContactPage} from "../pages/dashboard/content/contact.jsx";
 import {MediaPage} from "../pages/dashboard/general/media.jsx";
 import {RegionPage} from "../pages/dashboard/general/region.jsx";
 import {LanguagePage} from "../pages/dashboard/general/language.jsx";
@@ -35,7 +39,7 @@ function LoginRoute(){
  if(loading)return <PageSkeleton variant="profile"/>;
  if(user){
   const requested=location.state?.from;
-  const destination=requested?.startsWith("/dashboard")&&!["Owner","Admin"].includes(role)?"/account/profile":requested||"/account/profile";
+  const destination=requested?.startsWith("/dashboard")&&![ "Owner","Admin"].includes(role)?"/account/profile":requested||"/account/profile";
   return <Navigate to={destination} replace/>;
  }
  return <Login/>;
@@ -50,26 +54,41 @@ export function AppRoutes(){
   <Route path="/home/overview" element={<HomeOverview/>}/>
   <Route path="/home/list" element={<HomeList/>}/>
   <Route path="/home/detail" element={<HomeDetail/>}/>
+  <Route path="/what-we-do" element={<HomeList fixedType="service"/>}/>
+  <Route path="/product-category" element={<HomeList fixedType="product_category"/>}/>
+  <Route path="/our-products" element={<HomeList fixedType="product"/>}/>
+  <Route path="/our-workshops" element={<HomeList fixedType="workshop"/>}/>
+  <Route path="/our-technicians" element={<HomeList fixedType="technician"/>}/>
+  <Route path="/gallery" element={<GalleryPage/>}/>
 
   <Route path="/account" element={<AccountDefault/>}/>
   <Route path="/account/login" element={<LoginRoute/>}/>
+  <Route path="/account/create" element={<CreateAccount/>}/>
   <Route path="/account/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
+  <Route path="/login" element={<LoginRoute/>}/>
+  <Route path="/create-account" element={<CreateAccount/>}/>
+  <Route path="/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
 
   <Route path="/dashboard" element={<Navigate to="/dashboard/overview" replace/>}/>
   <Route path="/dashboard/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
   <Route path="/dashboard/general/audit" element={<DashboardRoute permission="audit"><AuditPage/></DashboardRoute>}/>
-  <Route path="/dashboard/general/media" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/photo" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/video" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/general/media" element={<Navigate to="/dashboard/general/gallery" replace/>}/>
   <Route path="/dashboard/general/region" element={<DashboardRoute permission="region"><RegionPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/language" element={<DashboardRoute permission="language"><LanguagePage/></DashboardRoute>}/>
   <Route path="/dashboard/general/theme" element={<DashboardRoute permission="theme"><ThemePage/></DashboardRoute>}/>
   <Route path="/dashboard/general/setting" element={<DashboardRoute permission="setting"><SettingPage/></DashboardRoute>}/>
 
-  <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.service"><ContentEntityPage entityType="service" title="Service"/></DashboardRoute>}/>
-  <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.product"><ContentEntityPage entityType="product" title="Product"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/service" element={<DashboardRoute permission="content.service"><ContentEntityPage entityType="service" title="What We Do"/></DashboardRoute>}/>
+  <Route path="/dashboard/content/product-category" element={<DashboardRoute permission="content.product_category"><ProductCategoryPage/></DashboardRoute>}/>
+  <Route path="/dashboard/content/product" element={<DashboardRoute permission="content.product"><ContentEntityPage entityType="product" title="Our Products"/></DashboardRoute>}/>
   <Route path="/dashboard/content/workshop" element={<DashboardRoute permission="content.workshop"><WorkshopPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/technician" element={<DashboardRoute permission="content.technician"><TechnicianPage/></DashboardRoute>}/>
   <Route path="/dashboard/content/gallery" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
+  <Route path="/dashboard/content/contact" element={<DashboardRoute permission="content.contact"><ContactPage/></DashboardRoute>}/>
 
   <Route path="/dashboard/administration/permission" element={<DashboardRoute permission="permission"><PermissionPage/></DashboardRoute>}/>
   <Route path="/dashboard/administration/role" element={<DashboardRoute permission="role"><RolePage/></DashboardRoute>}/>
