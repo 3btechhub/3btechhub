@@ -11,7 +11,7 @@ import {HomeList} from "../pages/home/list.jsx";
 import {HomeDetail} from "../pages/home/detail.jsx";
 import {Login} from "../pages/account/login.jsx";
 import {Profile} from "../pages/account/profile.jsx";
-import {DashboardOverview} from "../pages/dashboard/general/overview.jsx";
+import {DashboardOverview} from "../pages/dashboard/overview.jsx";
 import {SettingPage} from "../pages/dashboard/general/setting.jsx";
 import {AuditPage} from "../pages/dashboard/general/audit.jsx";
 import {ContentEntityPage} from "../pages/dashboard/content/entities.jsx";
@@ -55,8 +55,8 @@ export function AppRoutes(){
   <Route path="/account/login" element={<LoginRoute/>}/>
   <Route path="/account/profile" element={<AuthenticationGuard><Profile/></AuthenticationGuard>}/>
 
-  <Route path="/dashboard" element={<Navigate to="/dashboard/general/overview" replace/>}/>
-  <Route path="/dashboard/general/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
+  <Route path="/dashboard" element={<Navigate to="/dashboard/overview" replace/>}/>
+  <Route path="/dashboard/overview" element={<DashboardRoute permission="dashboard"><DashboardOverview/></DashboardRoute>}/>
   <Route path="/dashboard/general/audit" element={<DashboardRoute permission="audit"><AuditPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/media" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
   <Route path="/dashboard/general/icon" element={<DashboardRoute permission="content.media"><MediaPage/></DashboardRoute>}/>
