@@ -18,11 +18,11 @@ function DetailLink({record,className,children}) {
 export function ProfileCardActions({record}) {
   const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
-  const phoneValid=/^\\+?[1-9]\\d{7,14}$/.test(phone);
+  const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
   const whatsappDigits=String(record.whatsapp||"").replace(/[^0-9]/g,"");
   const whatsappValid=whatsappDigits.length>=8&&whatsappDigits.length<=15;
   const email=String(record.email||"").trim();
-  const emailValid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   let mapValid=false;
   try{const map=new URL(record.map_url);mapValid=map.protocol==="https:"||map.protocol==="http:";}catch{}
   const isWorkshop=record.entity_type==="workshop";
