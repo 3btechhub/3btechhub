@@ -58,8 +58,8 @@ export function AppRoutes(){
   <Route path="/what-we-do" element={<HomeList fixedType="service"/>}/>
   <Route path="/product-category" element={<HomeList fixedType="product_category"/>}/>
   <Route path="/our-products" element={<HomeList fixedType="product"/>}/>
-  <Route path="/our-workshops" element={<HomeList fixedType="workshop"/>}/>
-  <Route path="/our-technicians" element={<HomeList fixedType="technician"/>}/>
+  <Route path="/workshops" element={<HomeList fixedType="workshop"/>}/>
+  <Route path="/technicians" element={<HomeList fixedType="technician"/>}/>
   <Route path="/gallery" element={<GalleryPage/>}/>
 
   <Route path="/account" element={<AccountDefault/>}/>
