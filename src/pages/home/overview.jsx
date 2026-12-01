@@ -40,7 +40,7 @@ function RecordTile({item,type}){
 function GalleryTile({item}){
  const{t}=useLanguage();
  return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={t("Open")+" "+item.name}>
-  {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}
+  {item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Document"?<span className="gallery-document-icon"><Icon name="file-text" size={30}/></span>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}
   <strong>{item.name}</strong>
  </Link>;
 }
