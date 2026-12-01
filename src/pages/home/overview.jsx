@@ -3,6 +3,7 @@ import {Link} from "react-router-dom";
 import {fetchVisibleContent} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
+import {useLanguage} from "../../services/language.js";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
 import {supabase} from "../../database/client.js";
@@ -30,11 +31,11 @@ function RecordTile({item,type}){
  if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}><Link className="profile-card-main" to={detailPath}>{content}</Link><ProfileCardActions record={item}/></article>;
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
-function CategoryTile({item}){return <Link className="content-tile home-card home-card-product-category" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><Icon name={getContentIconName(item,"product")||"category"} size={28}/><strong>{item.name}</strong></span></Link>;}
+function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><Icon name={getContentIconName(item,"product")||"category"} size={28}/><strong>{t(item.name)}</strong></span></Link>;}
 function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<video src={item.signed_url} muted playsInline preload="metadata"/>:<img src={item.signed_url} alt={item.name} loading="lazy"/>}<strong>{item.name}</strong></Link>;}
 export function HomeOverview(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
- const region=useRegion();
+ const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
   Promise.all([fetchVisibleContent(region.slug),supabase.from("Product Category").select("id,name,slug").order("name"),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
@@ -45,7 +46,7 @@ export function HomeOverview(){
  },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
  return <main className="page-shell home-page">
-  {visibility.intro&&<section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">Technology Services & Marketplace</p></div></section>}
+  {visibility.intro&&<section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
   {error&&<p className="error-message" role="alert">{error}</p>}
   {!error&&sections.filter(section=>visibility[section.key]).map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
@@ -54,7 +55,7 @@ export function HomeOverview(){
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
    return <section className={"home-section home-section-"+section.type} key={section.key}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{section.title}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-related-products"} size={22}/></Link></h2></div>
+    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-related-products"} size={22}/></Link></h2></div>
     <div className={"content-grid content-grid-"+section.type}>{section.type==="media"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
