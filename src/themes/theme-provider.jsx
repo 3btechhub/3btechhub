@@ -23,12 +23,12 @@ function applyConfiguration(root,configuration){
   root.style.setProperty(property,String(value));appliedVariables.add(property);
  };
  for(const[key,value]of Object.entries(configuration||{})){
-  if(aliases[key])set(aliases[key],value);
+  if(key==="transition"&&value&&typeof value==="object"){
+   for(const[subKey,subValue]of Object.entries(value))set("--transition-"+subKey,subValue);
+  }else if(aliases[key])set(aliases[key],value);
   else if(["typographyScale","componentSizeScale","spacingScale","radiusScale","shadowElevation"].includes(key)&&value&&typeof value==="object"){
    const prefix={typographyScale:"font",componentSizeScale:"component",spacingScale:"space",radiusScale:"radius",shadowElevation:"shadow"}[key];
    for(const[subKey,subValue]of Object.entries(value))set("--"+prefix+"-"+subKey,subValue);
-  }else if(key==="transition"&&value&&typeof value==="object"){
-   for(const[subKey,subValue]of Object.entries(value))set("--transition-"+subKey,subValue);
   }else if(typeof value==="string"||typeof value==="number")set(key,value);
  }
 }
