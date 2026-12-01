@@ -10,6 +10,8 @@ import {MediaUploader} from "../../../components/media-uploader/index.jsx";
 import {supabase} from "../../../database/client.js";
 import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../../services/storage.js";
 import {generateSlug} from "../../../services/records.js";
+import {ImagePreviewer} from "../../../components/image-previewer/index.jsx";
+import {VideoPlayer} from "../../../components/video-player/index.jsx";
 
 const categories={Photo:"Image",Video:"Video",Icon:"Icon",Gallery:""};
 export function MediaPage(){
@@ -47,7 +49,7 @@ export function MediaPage(){
    </form>
   </Card>
   <Card title={title} iconName={category==="Photo"?"dash-photos":category==="Video"?"dash-videos":"dash-icons"}>
-   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<img className="media-preview" src={x.signed_url} alt={x.name}/ >}{x.signed_url&&x.file_type==="Video"&&<video className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<img className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
+   {visibleRows.length?<div className="record-list">{visibleRows.map(x=><div className="record-entry" key={x.id}><button className="record-row" type="button" onClick={()=>choose(x)}><strong>{x.name}</strong><span>{x.file_type} · {(x.file_size/1024).toFixed(1)} KB</span></button>{x.signed_url&&x.file_type==="Image"&&<ImagePreviewer className="media-preview" src={x.signed_url} alt={x.name}/>}{x.signed_url&&x.file_type==="Video"&&<VideoPlayer className="media-preview" src={x.signed_url} controls preload="metadata"/>}{x.signed_url&&x.file_type==="Icon"&&<img className="media-preview" src={x.signed_url} alt={x.name}/>}</div>)}</div>:<p>No {category} records yet.</p>}
   </Card>
  </main>;
 }
