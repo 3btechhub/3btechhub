@@ -5,8 +5,8 @@ import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
  {type:"service",table:"What We Do",label:"What We Do"},
  {type:"product",table:"Our Products",label:"Our Products"},
- {type:"workshop",table:"Our Workshops",label:"Our Workshops"},
- {type:"technician",table:"Our Technicians",label:"Our Technicians"},
+ {type:"workshop",table:"Workshops",label:"Workshops"},
+ {type:"technician",table:"Technicians",label:"Technicians"},
  {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
@@ -172,8 +172,8 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
 export const relationGroups=[
  {type:"service",label:"What We Do"},
  {type:"product",label:"Our Products"},
- {type:"workshop",label:"Our Workshops"},
- {type:"technician",label:"Our Technicians"},
+ {type:"workshop",label:"Workshops"},
+ {type:"technician",label:"Technicians"},
  {type:"media",label:"Gallery"}
 ];
 export const relationFieldOptions={
