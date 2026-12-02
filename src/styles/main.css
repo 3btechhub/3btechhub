@@ -646,3 +646,10 @@ body{
 .profile-card-actions{display:flex;flex-wrap:wrap;gap:var(--standard-gap);margin-top:auto}
 .profile-card-actions .button{min-height:var(--standard-touch-target)}
 @media(max-width:640px){.profile-card-actions .button{flex:1 1 auto}}
+
+/* Canonical Standard Style: content labels precede their icons in LTR and mirror in RTL. */
+.content-tile-title{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:var(--standard-gap)}
+.home-card-what_we_do .content-tile-title{display:flex;flex-direction:row-reverse;justify-items:initial;align-items:center;justify-content:space-between;gap:var(--standard-gap)}
+.dashboard-nav{grid-template-columns:1fr}
+.dashboard-nav-group{padding-block:var(--space-2)}
+.dashboard-summary{display:grid;gap:var(--standard-gap)}
