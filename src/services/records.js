@@ -5,8 +5,8 @@ import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
  {type:"service",table:"What We Do",label:"What We Do"},
  {type:"product",table:"Our Products",label:"Our Products"},
- {type:"workshop",table:"Workshops",legacyTable:"Our Workshops",label:"Workshops"},
- {type:"technician",table:"Technicians",legacyTable:"Our Technicians",label:"Technicians"},
+ {type:"workshop",table:"Workshops",label:"Workshops"},
+ {type:"technician",table:"Technicians",label:"Technicians"},
  {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
@@ -49,20 +49,15 @@ export function useContentManager(entityType,fields){
    client.from("Region").select("id,name,slug").order("name"),
    client.from("Icon").select("id,name,file_path,url").order("name")
   ]);
-  let a=primary,tableName=config.table;
-  if(a.error&&config.legacyTable){
-   const fallback=await client.from(config.legacyTable).select("*").order("created_at",{ascending:false});
-   if(!fallback.error){a=fallback;tableName=config.legacyTable;}
-  }
-  setResolvedTable(tableName);
-  if(a.error)setError(a.error.message);else setRows(a.data||[]);
+  setResolvedTable(config.table);
+  if(primary.error)setError(primary.error.message);else setRows(primary.data||[]);
   if(b.error)setError(old=>old||b.error.message);else setRoles(b.data||[]);
   if(c.error)setError(old=>old||c.error.message);else setRegions(c.data||[]);
   if(d.error)setError(old=>old||d.error.message);
   const options=await Promise.all((d.data||[]).map(async item=>{try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,region.slug)};}catch{return{...item,signed_url:""};}}));
   setIconOptions(options);
   setLoading(false);
- },[config?.table,config?.legacyTable,region.slug]);
+ },[config?.table,region.slug]);
  useEffect(()=>{load();},[load]);
  function setField(name,value){
   if(name==="slug")slugManuallyEdited.current=Boolean(String(value??"").trim());
