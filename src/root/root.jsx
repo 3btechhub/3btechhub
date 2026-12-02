@@ -2,6 +2,7 @@ import React,{useLayoutEffect} from "react";
 import { HashRouter } from "react-router-dom";
 import { ThemeProvider } from "../themes/theme-provider.jsx";
 import { LanguageProvider } from "../services/language.js";
+import { FeedbackProvider } from "../services/feedback.js";
 import { AppRoutes } from "./index.jsx";
 import { ErrorBoundary } from "../components/error-handler/index.jsx";
 
