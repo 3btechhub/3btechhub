@@ -55,7 +55,7 @@ export function LanguageProvider({children}){
  },[availableLanguages]);
  const direction=getDirection(language);
  useLayoutEffect(()=>{const root=document.documentElement;root.lang=language;root.dir=direction;root.dataset.language=language;},[language,direction]);
- const value=useMemo(()=>({language,direction,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,setLanguage]);
+ const value=useMemo(()=>({language,direction,availableLanguages,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,availableLanguages,setLanguage]);
  return React.createElement(LanguageContext.Provider,{value},children);
 }
 export const useLanguage=()=>useContext(LanguageContext);

@@ -653,3 +653,7 @@ body{
 .dashboard-nav{grid-template-columns:1fr}
 .dashboard-nav-group{padding-block:var(--space-2)}
 .dashboard-summary{display:grid;gap:var(--standard-gap)}
+
+.navigation-preferences{display:grid;gap:var(--standard-gap);padding-top:var(--space-3);border-top:1px solid var(--border)}
+.navigation-preferences label{display:grid;gap:var(--space-1);font-size:var(--font-small);font-weight:var(--font-weight-semibold)}
+.navigation-preferences .button{width:100%}
