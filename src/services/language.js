@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from "react";
+import React,{createContext,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useState} from "react";
 import {supabase} from "../database/client.js";
 import {getDirection} from "../components/direction/index.js";
 
@@ -54,7 +54,7 @@ export function LanguageProvider({children}){
   try{localStorage.setItem("3b-language",next);}catch{}
  },[availableLanguages]);
  const direction=getDirection(language);
- useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=direction;document.documentElement.dataset.language=language;},[language,direction]);
+ useLayoutEffect(()=>{const root=document.documentElement;root.lang=language;root.dir=direction;root.dataset.language=language;},[language,direction]);
  const value=useMemo(()=>({language,direction,setLanguage,t:(text)=>typeof text==="string"?(dictionaries[language]?.[text]||text):text}),[language,direction,setLanguage]);
  return React.createElement(LanguageContext.Provider,{value},children);
 }
