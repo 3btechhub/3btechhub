@@ -22,9 +22,8 @@ h1,h2,h3,p{margin:0}h1{font-size:var(--font-h1);line-height:1.25}h2{font-size:va
 @media(max-width:640px){.permission-matrix th,.permission-matrix td{padding:9px 10px}}
 
 /* One document-wide direction: English/Bangla LTR, Arabic RTL. */
-html[dir="ltr"],html[dir="rtl"]{direction:inherit}
 html[dir="ltr"] body,html[dir="rtl"] body{direction:inherit}
-html[dir="rtl"] .main-nav,html[dir="rtl"] .action-row,html[dir="rtl"] .dashboard-nav-group>div{direction:inherit}
+html[dir="rtl"] .main-nav,html[dir="rtl"] .action-row,html[dir="rtl"] .dashboard-nav-group>div,
 html[dir="ltr"] .main-nav,html[dir="ltr"] .action-row,html[dir="ltr"] .dashboard-nav-group>div{direction:inherit}
 .record-row,.field-stack,.permission-matrix th,.permission-matrix td{text-align:start}
 .skeleton-avatar{width:72px;height:72px;border-radius:50%}
