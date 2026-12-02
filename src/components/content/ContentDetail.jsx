@@ -60,7 +60,7 @@ export default function ContentDetail() {
  const otherRelated=related.filter(item=>allowedRelatedTypes.includes(item.entity_type)&&targetVisible(item.entity_type));
  const mediaRecord=record?.entity_type==="media";
  const productIllustration=getProductIllustrationUrl(record);
- const supporting=[record?.location,record?.skill].filter(value=>String(value||"").trim());
+ const supporting=[record?.location,Array.isArray(record?.skill)?record.skill.join(", "):record?.skill].filter(value=>String(value||"").trim());
  if(loading||region.loading)return <PageSkeleton variant="home-detail"/>;
  return <main className="page-shell home-page home-detail-page">
   <PageHeader to={type==="media"?"/home/list?type=media":"/home/list?type="+encodeURIComponent(type||"")} label="Back to list" className="detail-page-header" linkClassName="detail-back-link"/>

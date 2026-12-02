@@ -31,7 +31,7 @@ function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={it
 function RecordTile({item,type}){
  const{t}=useLanguage();
  const detailPath="/home/detail?type="+type+"&id="+item.id;
- const content=<><span className="content-tile-title"><strong>{type==="service"?t(item.name):item.name}</strong><RecordIcon item={item} type={type} size={28}/></span>{type==="workshop"&&item.location&&<span className="content-tile-summary">{item.location}</span>}{type==="technician"&&item.skill&&<span className="content-tile-summary">{item.skill}</span>}</>;
+ const content=<><span className="content-tile-title"><strong>{type==="service"?t(item.name):item.name}</strong><RecordIcon item={item} type={type} size={28}/></span>{type==="workshop"&&item.location&&<span className="content-tile-summary">{item.location}</span>}{type==="technician"&&item.skill&&<span className="content-tile-summary">{Array.isArray(item.skill)?item.skill.join(", "):item.skill}</span>}</>;
  if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}><Link className="profile-card-main" to={detailPath}>{content}</Link><ProfileCardActions record={item}/></article>;
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }

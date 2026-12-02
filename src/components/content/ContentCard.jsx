@@ -44,6 +44,7 @@ export function ProfileCardActions({record}) {
 export default function ContentCard({record,displayFields=null,compact=false}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
+  const skillText=Array.isArray(record.skill)?record.skill.join(", "):record.skill;
   const title=<strong>{record.name}</strong>;
   const productImage=getProductIllustrationUrl(record);
   if(compact){
@@ -75,7 +76,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
       {extra.map(field=>{
         const value=field==="Description"?record.description
           :field==="Location"?record.location
-          :(field==="Skill"||field==="Skills / Expertise")?record.skill
+          :(field==="Skill"||field==="Skills / Expertise")?skillText
           :field==="Contact Type"?record.type
           :field==="Media Type"?record.file_type
           :null;
@@ -130,7 +131,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     return <article className="content-tile home-list-card home-list-card-technician profile-card-shell">
       <DetailLink record={record} className="profile-card-main">
         <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
-        {record.skill&&<span className="home-list-meta"><Icon name="Skills" size={15}/>{record.skill}</span>}
+        {skillText&&<span className="home-list-meta"><Icon name="Skills" size={15}/>{skillText}</span>}
         {record.description&&<span className="content-tile-summary">{record.description}</span>}
       </DetailLink>
       <ProfileCardActions record={record}/>
