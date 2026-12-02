@@ -13,18 +13,20 @@ h1,h2,h3,p{margin:0}h1{font-size:var(--font-h1);line-height:1.25}h2{font-size:va
 
 .permission-matrix-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 .permission-matrix{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
-.permission-matrix th,.permission-matrix td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.permission-matrix th,.permission-matrix td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:start;vertical-align:middle}
 .permission-matrix thead th{position:sticky;top:0;background:var(--surface);font-weight:600;white-space:nowrap}
 .permission-matrix td:not(:nth-child(1)):not(:nth-child(2)),.permission-matrix thead th:nth-child(n+3){text-align:center}
-.permission-matrix .permission-resource-row th{background:var(--surface-muted);font-weight:700;text-align:left}
+.permission-matrix .permission-resource-row th{background:var(--surface-muted);font-weight:700;text-align:start}
 .permission-matrix input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
 .permission-matrix input[type=checkbox]:disabled{cursor:not-allowed;opacity:.65}
 @media(max-width:640px){.permission-matrix th,.permission-matrix td{padding:9px 10px}}
 
-/* Logical layout support for Arabic RTL and LTR locales */
-html[dir="rtl"] .main-nav,html[dir="rtl"] .action-row,html[dir="rtl"] .dashboard-nav-group>div{direction:rtl}
-html[dir="rtl"] .record-row{text-align:start}
-html[dir="rtl"] .field-stack{text-align:start}
+/* One document-wide direction: English/Bangla LTR, Arabic RTL. */
+html[dir="ltr"],html[dir="rtl"]{direction:inherit}
+html[dir="ltr"] body,html[dir="rtl"] body{direction:inherit}
+html[dir="rtl"] .main-nav,html[dir="rtl"] .action-row,html[dir="rtl"] .dashboard-nav-group>div{direction:inherit}
+html[dir="ltr"] .main-nav,html[dir="ltr"] .action-row,html[dir="ltr"] .dashboard-nav-group>div{direction:inherit}
+.record-row,.field-stack,.permission-matrix th,.permission-matrix td{text-align:start}
 .skeleton-avatar{width:72px;height:72px;border-radius:50%}
 .skeleton-metric{height:112px;border-radius:var(--radius-card)}
 .skeleton-selector{height:44px;border-radius:var(--radius-control)}
@@ -214,12 +216,12 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 @media(prefers-reduced-motion:reduce){.content-tile-minimal{transition:none}}
 
 /* Homepage section actions */
-.home-section-heading{position:relative;display:flex;justify-content:flex-start;align-items:center;text-align:left;min-height:40px}
+.home-section-heading{position:relative;display:flex;justify-content:flex-start;align-items:center;text-align:start;min-height:40px}
 .home-section-heading h2{margin:0}
-.home-section-heading .home-view-all{position:absolute;right:0;top:50%;transform:translateY(-50%);white-space:nowrap;text-decoration:none}
+.home-section-heading .home-view-all{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);white-space:nowrap;text-decoration:none}
 @media(max-width:640px){
- .home-section-heading{padding-right:88px;min-height:40px}
- .home-section-heading .home-view-all{right:0}
+ .home-section-heading{padding-inline-end:88px;min-height:40px}
+ .home-section-heading .home-view-all{inset-inline-end:0}
 }
 
 
