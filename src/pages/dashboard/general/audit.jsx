@@ -22,11 +22,11 @@ export function AuditPage(){
  if(loading)return <PageSkeleton variant="form"/>;
  function resourceLabel(row){
   if(["service","services","what_we_do"].includes(row.module))return "Service";
-  if(["product","products","related_products","our_products"].includes(row.resource_type))return "Product";
-  return row.resource_type;
+  if(["product","products","related_products","our_products"].includes(row.module))return "Product";
+  return row.module;
  }
  function displaySummary(row){
-  if(["service","services","what_we_do","product","products","related_products","our_products"].includes(row.resource_type))return row.action+" · "+resourceLabel(row);
+  if(["service","services","what_we_do","product","products","related_products","our_products"].includes(row.module))return row.action+" · "+resourceLabel(row);
   return row.summary||row.action+" · "+resourceLabel(row);
  }
  return <main className="page-shell"><Card title="Audit History"><p className="muted">Read-only record of system changes and privileged actions.</p>{error?<p className="error-message">{error}</p>:rows.length?<div className="record-list">{rows.map(x=><article className="record-entry" key={x.id}><strong>{displaySummary(x)}</strong><span>{new Date(x.event_at).toLocaleString()} · {x.result} · {x.actor_id||"System"}</span><small>{x.resource_id||""} {x.source||""}</small></article>)}</div>:<p>No Audit records yet.</p>}</Card></main>;

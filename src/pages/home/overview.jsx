@@ -15,8 +15,8 @@ const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Del
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,workshops:true,technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
- {key:"product_category",type:"product_category",title:"Product Category",to:"/product-category"},
- {key:"our_products",type:"product",title:"Our Products",to:"/our-products"},
+ {key:"product_category",type:"product_category",title:"Products We Service",to:"/product-category"},
+ {key:"our_products",type:"product",title:"Products We Sell",to:"/our-products"},
  {key:"workshops",type:"workshop",title:"Workshops",to:"/workshops"},
  {key:"technicians",type:"technician",title:"Technicians",to:"/technicians"},
  {key:"gallery",type:"media",title:"Gallery",to:"/gallery"}
