@@ -42,8 +42,8 @@ export function HomeOverview(){
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),supabase.from("Product Category").select("id,name,slug").order("name"),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
-   .then(([content,categoryResult,settingResult])=>{if(!active)return;setRows(content||[]);if(categoryResult.error)throw categoryResult.error;setCategories(categoryResult.data||[]);if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
+  Promise.all([fetchVisibleContent(region.slug),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
+   .then(([content,settingResult])=>{if(!active)return;setRows(content||[]);setCategories((content||[]).filter(item=>item.entity_type==="product"&&Object.prototype.hasOwnProperty.call(categoryProducts,item.slug)));if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
    .catch(err=>{console.error("[3B TECH HUB] Home content could not be loaded.",err);if(active)setError("Content could not be loaded. Please try again later.");})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};

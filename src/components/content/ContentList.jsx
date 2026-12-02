@@ -9,7 +9,6 @@ import {usePublicListControls} from "../../services/public-list-controls.js";
 import ContentGrid from "./ContentGrid.jsx";
 import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
-import {supabase} from "../../database/client.js";
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
@@ -26,8 +25,8 @@ export default function ContentList({fixedType=null}){
  const region=useRegion(),{t}=useLanguage(),controls=usePublicListControls();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),supabase.from("Product Category").select("id,name,slug").order("name")])
-   .then(([content,categoryResult])=>{if(!active)return;if(categoryResult.error)throw categoryResult.error;setRows(content||[]);setCategories(categoryResult.data||[]);})
+  fetchVisibleContent(region.slug)
+   .then(content=>{if(!active)return;const available=content||[];setRows(available);setCategories(available.filter(record=>record.entity_type==="product"&&Object.prototype.hasOwnProperty.call(categoryProducts,record.slug)));})
    .catch(err=>{console.error("[3B TECH HUB] List content could not be loaded.",err);if(active)setError(t("Content could not be loaded. Please try again later."));})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
@@ -42,7 +41,7 @@ export default function ContentList({fixedType=null}){
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
   return list;
  },[rows,categories,selectedType,category]);
- const filterField=selectedType==="workshop"?"location":selectedType==="technician"?"skill":selectedType==="gallery"?"file_type":null;
+ const filterField=selectedType==="workshop"?"location":selectedType==="technician"?"skill":(selectedType==="gallery"||selectedType==="media")?"file_type":null;
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
   let filtered=scopedRows;
@@ -53,7 +52,7 @@ export default function ContentList({fixedType=null}){
  },[scopedRows,filter,filterField,search,controls.search,controls.filter]);
  if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
- const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery"};
+ const titles={service:"What We Do",product_category:"Products We Service",product:categoryName?"Products We Sell · "+categoryName:"Products We Sell",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
  return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
