@@ -169,6 +169,18 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .detail-item-icon{width:40px;height:40px}
 .icon-media-preview{padding:6px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);box-sizing:content-box}
 .record-row-main{display:inline-flex;align-items:center;gap:12px;min-width:0}
+
+/* Standard icon-label order: LTR = label then icon; RTL mirrors naturally. */
+.button,
+.record-row-main,
+.home-list-card-heading,
+.home-list-meta{flex-direction:row-reverse}
+.detail-identity:has(>.detail-item-icon){flex-direction:row-reverse}
+.button{justify-content:center}
+.record-row-main{justify-content:flex-start}
+.home-list-card-heading{justify-content:flex-start}
+.home-list-meta{justify-content:flex-start}
+
 .record-row-main strong{overflow-wrap:anywhere}
 .icon-media-field{padding-top:2px}
 
