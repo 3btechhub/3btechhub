@@ -16,8 +16,9 @@ import {VideoPlayer} from "../video-player/index.jsx";
 function ProfileActions({record}) {
  const {t}=useLanguage();
  if(record.entity_type==="workshop"){
-  let valid=false;try{const url=new URL(record.map_url);valid=url.protocol==="https:"||url.protocol==="http:";}catch{}
-  return valid?<div className="detail-actions" aria-label={t("Workshop Map")}><a className="button button-quiet button-medium" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open Map")}</a></div>:null;
+  const mapUrl=record.map||record.map_url||"";
+  let valid=false;try{const url=new URL(mapUrl);valid=url.protocol==="https:"||url.protocol==="http:";}catch{}
+  return valid?<div className="detail-actions" aria-label={t("Workshop Map")}><a className="button button-quiet button-medium" href={mapUrl} target="_blank" rel="noreferrer"><Icon name="action-detail-map"/>{t("Open Map")}</a></div>:null;
  }
  if(record.entity_type!=="technician")return null;
  const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");

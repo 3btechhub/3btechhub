@@ -26,14 +26,15 @@ export function ProfileCardActions({record}) {
   const whatsappValid=Boolean(whatsappDigits);
   const email=String(record.email||"").trim();
   const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const mapUrl=record.map||record.map_url||"";
   let mapValid=false;
-  try{const map=new URL(record.map_url);mapValid=map.protocol==="https:"||map.protocol==="http:";}catch{}
+  try{const map=new URL(mapUrl);mapValid=map.protocol==="https:"||map.protocol==="http:";}catch{}
   const isWorkshop=record.entity_type==="workshop";
   const hasTechnicianActions=record.entity_type==="technician"&&(phoneValid||whatsappValid||emailValid);
   if(!isWorkshop&&!hasTechnicianActions)return null;
   return <div className="profile-card-actions">
     {isWorkshop&&<Link className="button button-quiet button-small" to={to}><Icon name="action-open" size={16}/>View Details</Link>}
-    {isWorkshop&&mapValid&&<a className="button button-quiet button-small" href={record.map_url} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open Map</a>}
+    {isWorkshop&&mapValid&&<a className="button button-quiet button-small" href={mapUrl} target="_blank" rel="noreferrer"><Icon name="action-detail-map" size={16}/>Open Map</a>}
     {record.entity_type==="technician"&&phoneValid&&<a className="button button-success button-small" href={"tel:"+phone}><Icon name="action-detail-call" size={16}/>Call</a>}
     {record.entity_type==="technician"&&whatsappValid&&<a className="button button-success button-small" href={"https://wa.me/"+whatsappDigits} target="_blank" rel="noreferrer"><Icon name="action-detail-whatsapp" size={16}/>WhatsApp</a>}
     {record.entity_type==="technician"&&emailValid&&<a className="button button-quiet button-small" href={"mailto:"+email}>Email</a>}
