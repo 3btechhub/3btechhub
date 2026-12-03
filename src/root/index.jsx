@@ -55,7 +55,7 @@ export function AppRoutes(){
   <Route path="/home/list" element={<HomeList/>}/>
   <Route path="/home/detail" element={<HomeDetail/>}/>
   <Route path="/what-we-do" element={<Navigate to="/home/list?type=service" replace/>}/>
-  <Route path="/product-category" element={<Navigate to="/home/list?type=product" replace/>}/>
+  <Route path="/product-category" element={<Navigate to="/home/list?type=product_category" replace/>}/>
   <Route path="/our-products" element={<Navigate to="/home/list?type=product" replace/>}/>
   <Route path="/workshops" element={<Navigate to="/home/list?type=workshop" replace/>}/>
   <Route path="/technicians" element={<Navigate to="/home/list?type=technician" replace/>}/>
