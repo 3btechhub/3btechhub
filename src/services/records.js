@@ -3,8 +3,8 @@ import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
- {type:"service",table:"Service",label:"Service"},
- {type:"product",table:"Product",label:"Product"},
+ {type:"service",table:"What We Do",label:"What We Do"},
+ {type:"product",table:"Our Products",label:"Our Products"},
  {type:"workshop",table:"Workshop",label:"Workshop"},
  {type:"technician",table:"Technician",label:"Technician"},
  {type:"media",table:"Gallery",label:"Gallery"}
@@ -303,4 +303,10 @@ export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="
  const record=await withMediaUrl(recordWithIcon);
  const mediaRelated=await Promise.all(relatedItems.map(withMediaUrl));
  return {...data,record,related:related.map((x,i)=>({...x,item:mediaRelated[i]}))};
+}
+
+export async function fetchProductCategories(){
+ const {data,error}=await requireSupabase().from("Product Category").select("*").order("name");
+ if(error)throw error;
+ return data||[];
 }

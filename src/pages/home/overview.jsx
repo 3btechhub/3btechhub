@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from "react";
 import {Link} from "react-router-dom";
-import {fetchVisibleContent} from "../../services/records.js";
+import {fetchVisibleContent,fetchProductCategories} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -15,8 +15,8 @@ const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Del
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,workshops:true,technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
- {key:"product_category",type:"product_category",title:"Products We Service",to:"/product-category"},
- {key:"our_products",type:"product",title:"Products We Sell",to:"/our-products"},
+ {key:"product_category",type:"product_category",title:"Product Category",to:"/product-category"},
+ {key:"our_products",type:"product",title:"Our Products",to:"/our-products"},
  {key:"workshops",type:"workshop",title:"Workshops",to:"/workshops"},
  {key:"technicians",type:"technician",title:"Technicians",to:"/technicians"},
  {key:"gallery",type:"media",title:"Gallery",to:"/gallery"}
@@ -42,8 +42,8 @@ export function HomeOverview(){
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
-   .then(([content,settingResult])=>{if(!active)return;setRows(content||[]);setCategories((content||[]).filter(item=>item.entity_type==="product"&&Object.prototype.hasOwnProperty.call(categoryProducts,item.slug)));if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
+   .then(([content,categoryRows,settingResult])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
    .catch(err=>{console.error("[3B TECH HUB] Home content could not be loaded.",err);if(active)setError("Content could not be loaded. Please try again later.");})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};

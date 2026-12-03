@@ -11,19 +11,22 @@ import {Icon} from "../../elements/icon/index.jsx";
 const dashboardGroups=[
  {label:"General",links:[
   ["Audit","/dashboard/general/audit","audit","dash-audits"],
-  ["Media","/dashboard/general/media","content.media","dash-media"],
   ["Icon","/dashboard/general/icon","content.icon","dash-icons"],
+  ["Photo","/dashboard/general/photo","content.photo","dash-photos"],
+  ["Video","/dashboard/general/video","content.video","dash-videos"],
   ["Region","/dashboard/general/region","region","field-region"],
   ["Language","/dashboard/general/language","language","card-language"],
   ["Theme","/dashboard/general/theme","theme","nav-theme"],
   ["Setting","/dashboard/general/setting","setting","dash-settings"]
  ]},
- {label:"Content",links:[
-  ["Service","/dashboard/content/service","content.service","dash-service"],
-  ["Product","/dashboard/content/product","content.product","dash-product"],
-  ["Workshop","/dashboard/content/workshop","content.workshop","dash-workshop"],
-  ["Technician","/dashboard/content/technician","content.technician","dash-technician"],
-  ["Gallery","/dashboard/content/gallery","content.gallery","section-gallery"]
+ {label:"Main Content",links:[
+  ["What We Do","/dashboard/content/what-we-do","content.service","what-we-do-editor"],
+  ["Product Category","/dashboard/content/product-category","content.product_category","field-category"],
+  ["Our Products","/dashboard/content/our-products","content.product","our-products-editor"],
+  ["Workshops","/dashboard/content/workshop","content.workshop","dash-workshop"],
+  ["Technicians","/dashboard/content/technician","content.technician","dash-technician"],
+  ["Gallery","/dashboard/content/gallery","content.gallery","section-gallery"],
+  ["Contact","/dashboard/content/contact","content.contact","contact"]
  ]},
  {label:"Administration",links:[
   ["User","/dashboard/administration/user","user","dash-user"],
@@ -31,8 +34,16 @@ const dashboardGroups=[
   ["Permission","/dashboard/administration/permission","permission","dash-permission"]
  ]}
 ];
+const publicLinks=[
+ ["What We Do","/what-we-do","section-what-we-do"],
+ ["Product Category","/product-category","field-category"],
+ ["Our Products","/our-products","our-products-editor"],
+ ["Workshops","/workshops","section-workshop"],
+ ["Technicians","/technicians","section-technicians"],
+ ["Gallery","/gallery","section-gallery"]
+];
 export function Navigation(){
- const{user,role}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t,language,setLanguage,availableLanguages}=useLanguage();
+ const{user,role}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
  const region=useRegion(),theme=useTheme();
  const[open,setOpen]=useState(false),[regions,setRegions]=useState([]),menuRef=useRef(null);
  const showDashboard=Boolean(user)&&["Owner","Admin"].includes(role)&&!loading&&can("dashboard","View");
@@ -42,12 +53,12 @@ export function Navigation(){
  return <div className="floating-navigation" ref={menuRef}>
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/home/overview"><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
-   <NavLink to="/account"><span>{t("Account")}</span><Icon name="nav-account"/></NavLink>
+   {user&&role!=="Visitor"&&<NavLink to="/account"><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>}
+   {publicLinks.map(([label,to,iconName])=><NavLink key={to} to={to}><span>{t(label)}</span><Icon name={iconName}/></NavLink>)}
    {showDashboard&&<NavLink to="/dashboard/overview"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
    <div className="navigation-preferences" aria-label="Preferences">
     <label><span>{t("Region")}</span><select className="input input-medium" aria-label={t("Region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
-    <label><span>{t("Language")}</span><select className="input input-medium" aria-label={t("Language")} value={language} onChange={event=>setLanguage(event.target.value)}>{availableLanguages.map(code=><option key={code} value={code}>{code==="bn"?"বাংলা":code==="ar"?"العربية":"English"}</option>)}</select></label>
-    <button className="button button-small button-quiet" type="button" onClick={()=>theme.setVariant(theme.variant==="dark"?"light":"dark")}><Icon name={theme.variant==="dark"?"sun":"moon"}/><span>{t(theme.variant==="dark"?"Dark":"Light")}</span></button>
+    <button className="button button-small button-quiet" type="button" onClick={()=>theme.setVariant(theme.variant==="dark"?"light":"dark")}><Icon name={theme.variant==="dark"?"sun":"moon"}/><span>{t("Light / Dark")}</span></button>
    </div>
   </nav>}
   <button className="floating-navigation-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><Icon name={open?"nav-close":"nav-open"} size={24}/></button>

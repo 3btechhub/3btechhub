@@ -1,6 +1,6 @@
-# মূল তথ্য — 3B TECH HUB
+# Structure — 3B TECH HUB
 
-এই ডকুমেন্টটি Notion-এর 🧭 **মুল তথ্য** পেজের GitHub implementation reference। Notion page remains the canonical source and must not be edited as part of implementation.
+এই ডকুমেন্টটি Notion-এর 🧭 [Structure](https://app.notion.com/p/429ad32e35748146843acc9eb1a8eb3d) পেজের GitHub implementation reference। Notion Structure page remains the canonical source and must not be edited as part of implementation.
 
 ## Page List
 

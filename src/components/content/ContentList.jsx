@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
-import {entityTypes,fetchVisibleContent} from "../../services/records.js";
+import {entityTypes,fetchVisibleContent,fetchProductCategories} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -25,8 +25,8 @@ export default function ContentList({fixedType=null}){
  const region=useRegion(),{t}=useLanguage(),controls=usePublicListControls();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  fetchVisibleContent(region.slug)
-   .then(content=>{if(!active)return;const available=content||[];setRows(available);setCategories(available.filter(record=>record.entity_type==="product"&&Object.prototype.hasOwnProperty.call(categoryProducts,record.slug)));})
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories()])
+   .then(([content,categoryRows])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);})
    .catch(err=>{console.error("[3B TECH HUB] List content could not be loaded.",err);if(active)setError(t("Content could not be loaded. Please try again later."));})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
@@ -52,7 +52,7 @@ export default function ContentList({fixedType=null}){
  },[scopedRows,filter,filterField,search,controls.search,controls.filter]);
  if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
- const titles={service:"What We Do",product_category:"Products We Service",product:categoryName?"Products We Sell · "+categoryName:"Products We Sell",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
+ const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
  return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>

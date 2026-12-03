@@ -8,22 +8,25 @@ import {useLanguage} from "../../../services/language.js";
 
 const modules=[
  {label:"Audit",table:"Audit",icon:"audit-history",to:"/dashboard/general/audit"},
- {label:"Media",table:"Media",icon:"dash-media",to:"/dashboard/general/media"},
  {label:"Icon",table:"Icon",icon:"dash-icons",to:"/dashboard/general/icon"},
+ {label:"Photo",table:"Photo",icon:"dash-photos",to:"/dashboard/general/photo"},
+ {label:"Video",table:"Video",icon:"dash-videos",to:"/dashboard/general/video"},
  {label:"Region",table:"Region",icon:"field-region",to:"/dashboard/general/region"},
  {label:"Language",table:"Language",icon:"card-language",to:"/dashboard/general/language"},
  {label:"Theme",table:"Theme",icon:"nav-theme",to:"/dashboard/general/theme"},
  {label:"Setting",table:"Setting",icon:"dash-settings",to:"/dashboard/general/setting"},
- {label:"Service",table:"Service",icon:"dash-service",to:"/dashboard/content/service"},
- {label:"Product",table:"Product",icon:"dash-product",to:"/dashboard/content/product"},
- {label:"Workshop",table:"Workshop",icon:"dash-workshop",to:"/dashboard/content/workshop"},
- {label:"Technician",table:"Technician",icon:"dash-technician",to:"/dashboard/content/technician"},
+ {label:"What We Do",table:"What We Do",icon:"what-we-do-editor",to:"/dashboard/content/what-we-do"},
+ {label:"Product Category",table:"Product Category",icon:"field-category",to:"/dashboard/content/product-category"},
+ {label:"Our Products",table:"Our Products",icon:"our-products-editor",to:"/dashboard/content/our-products"},
+ {label:"Workshops",table:"Workshop",icon:"dash-workshop",to:"/dashboard/content/workshop"},
+ {label:"Technicians",table:"Technician",icon:"dash-technician",to:"/dashboard/content/technician"},
  {label:"Gallery",table:"Gallery",icon:"section-gallery",to:"/dashboard/content/gallery"},
+ {label:"Contact",table:"Contact",icon:"contact",to:"/dashboard/content/contact"},
  {label:"User",table:"User",icon:"dash-user",to:"/dashboard/administration/user"},
  {label:"Role",table:"Role",icon:"dash-role",to:"/dashboard/administration/role"},
  {label:"Permission",table:"Permission",icon:"dash-permission",to:"/dashboard/administration/permission"}
 ];
-const quickActions=modules.filter(item=>["Service","Product","Workshop","Technician","Gallery","Media"].includes(item.label));
+const quickActions=modules.filter(item=>["What We Do","Product Category","Our Products","Workshops","Technicians","Gallery","Contact"].includes(item.label));
 export function DashboardOverview(){
  const[counts,setCounts]=useState({}),[activities,setActivities]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[health,setHealth]=useState("Checking"),{t}=useLanguage();
  useEffect(()=>{
