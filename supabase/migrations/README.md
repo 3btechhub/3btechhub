@@ -25,10 +25,9 @@ Migration files are append-only and correspond to the connected Supabase project
 - Role
 - Permission
 
-Normalized storage tables may retain internal names where they are implementation details. The public API must expose the exact canonical names above, with RLS/security-invoker behavior preserved.
+Normalized storage tables may retain internal names where they are implementation details. The public API exposes the exact canonical names above, with RLS/security-invoker behavior preserved.
 
 ## Latest alignment
 
-- `20261203114000_align_structure_workshops_technicians_views`
-  - Adds canonical `Workshops` and `Technicians` public views over existing normalized tables.
-  - Keeps existing data, RLS policies and compatibility views intact.
+- `20261203114050_align_structure_workshops_technicians_views`: Adds canonical `Workshops` and `Technicians` public views over existing normalized tables.
+- `20261203114113_align_structure_workshops_technicians_views`: Records the idempotent re-application; no additional schema changes.
