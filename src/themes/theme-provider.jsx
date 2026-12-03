@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useState} from "react";
+import React,{createContext,useCallback,useContext,useEffect,useLayoutEffect,useState} from "react";
 import {watchColorScheme} from "../components/device-preference-collector/index.js";
 import {supabase} from "../database/client.js";
 
