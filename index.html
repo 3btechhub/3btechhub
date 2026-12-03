@@ -26,11 +26,34 @@
           "/home/overview": ["home-overview", ["hero", "card", "card", "card"]],
           "/home/list": ["home-list", ["heading", "row", "row", "row", "row"]],
           "/home/detail": ["home-detail", ["heading", "paragraph", "paragraph", "action"]],
-          "/account/login": ["login", ["heading", "field", "field", "action"]],
+          "/account/login": ["profile", ["heading", "field", "field", "action"]],
           "/account/profile": ["profile", ["heading", "avatar", "field", "field", "action"]],
-          "/dashboard/overview": ["dashboard", ["heading", "nav", "metric", "metric", "metric"]]
+          "/login": ["profile", ["heading", "field", "field", "action"]],
+          "/dashboard/overview": ["dashboard", ["heading", "nav", "metric", "metric", "metric"]],
+          "/dashboard/general/audit": ["generic", ["heading", "row", "row", "row"]],
+          "/dashboard/general/media": ["generic", ["heading", "field", "field", "field", "selector", "upload", "visibility", "action", "list"]],
+          "/dashboard/general/icon": ["generic", ["heading", "field", "field", "field", "selector", "upload", "visibility", "action", "list"]],
+          "/dashboard/general/photo": ["generic", ["heading", "field", "field", "field", "upload", "visibility", "action", "list"]],
+          "/dashboard/general/video": ["generic", ["heading", "field", "field", "field", "upload", "visibility", "action", "list"]],
+          "/dashboard/general/gallery": ["generic", ["heading", "field", "field", "field", "selector", "upload", "visibility", "action", "list"]],
+          "/dashboard/general/region": ["generic", ["heading", "field", "field", "action", "list"]],
+          "/dashboard/general/language": ["generic", ["heading", "field", "field", "action", "list"]],
+          "/dashboard/general/theme": ["generic", ["heading", "field", "field", "action", "list"]],
+          "/dashboard/general/setting": ["generic", ["heading", "field", "field", "action", "list"]],
+          "/dashboard/content/service": ["generic", ["heading", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/what-we-do": ["generic", ["heading", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/product": ["generic", ["heading", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/our-products": ["generic", ["heading", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/product-category": ["generic", ["heading", "field", "field", "action", "list"]],
+          "/dashboard/content/workshop": ["generic", ["heading", "field", "field", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/technician": ["generic", ["heading", "field", "field", "field", "field", "field", "field", "field", "visibility", "action", "list"]],
+          "/dashboard/content/gallery": ["generic", ["heading", "field", "field", "field", "selector", "upload", "visibility", "action", "list"]],
+          "/dashboard/content/contact": ["generic", ["heading", "field", "field", "field", "action", "list"]],
+          "/dashboard/administration/user": ["generic", ["heading", "field", "field", "field", "selector", "action", "list"]],
+          "/dashboard/administration/role": ["generic", ["heading", "field", "permissions", "action", "list"]],
+          "/dashboard/administration/permission": ["generic", ["heading", "field", "selector", "action", "list"]]
         };
-        const match = variants[route] || (route.startsWith("/dashboard/") ? ["form", ["heading", "field", "field", "field", "action", "list"]] : ["home-overview", ["hero", "card", "card", "card"]]);
+        const match = variants[route] || (route.startsWith("/dashboard/") ? ["generic", ["heading", "field", "field", "field", "action", "list"]] : ["home-overview", ["hero", "card", "card", "card"]]);
         const skeleton = document.getElementById("boot-skeleton");
         if (skeleton) {
           skeleton.className = "page-shell page-skeleton page-skeleton-" + match[0] + " skeleton-route-" + route.split("/").filter(Boolean).join("-");
