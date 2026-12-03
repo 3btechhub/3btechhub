@@ -55,7 +55,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
       {type==="media"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
           ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-          :<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
+          :record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={34}/>:record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
         :showIcon&&<span className="detail-tile-mark">{productImage?<ImagePreviewer className="product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={34}/>}</span>}
       {showName&&title}
     </>;
@@ -70,7 +70,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const displayContent=<>
       {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
         ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-        :record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
+        :record.file_type==="Document"?<Icon name="file" size={30}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
       {displayFields.includes("Name")&&title}
       {extra.map(field=>{
@@ -94,7 +94,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
         ? <VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-        : record.file_type==="Document"?<Icon name="file" size={34}/>:<ImagePreviewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
+        : record.file_type==="Document"?<Icon name="file" size={34}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={40}/>:<ImagePreviewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
       <span className="gallery-media-caption">
         {title}
         {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}

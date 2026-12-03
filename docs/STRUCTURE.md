@@ -1,8 +1,8 @@
 # 🧭 Structure — 3B TECH HUB
 
-**Canonical source:** [Notion — Structure](https://app.notion.com/p/429ad32e35748146843acc9eb1a8eb3d)
+**Canonical source:** [Notion — Structure](https://app.notion.com/p/Structure-429ad32e35748146843acc9eb1a8eb3d?source=copy_link)
 
-This file mirrors the lists and Primary Rules on the canonical Notion page. Do not add inferred requirements or edit the Notion source.
+This document mirrors the immutable Notion Structure page. The Notion page is authoritative; do not edit it or add requirements that are not present there.
 
 ## Page List
 - Home
@@ -12,6 +12,24 @@ This file mirrors the lists and Primary Rules on the canonical Notion page. Do n
 - Create Account
 - Profile
 - Dashboard
+- Audit
+- Icon
+- Photo
+- Video
+- Region
+- Language
+- Theme
+- Setting
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+- Contact
+- User
+- Role
+- Permission
 
 ## Home Page Section List
 - Intro

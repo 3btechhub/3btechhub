@@ -660,3 +660,16 @@ body{
 
 /* Interactive small controls retain the standard 44px touch target. */
 .button-small,.input-small{min-height:var(--standard-touch-target)}
+
+/* Structure-aligned module editors and common profile field */
+.module-page-header,.module-editor-heading,.module-record-list-heading,.module-record-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--standard-gap);flex-wrap:wrap}
+.module-page-header h1{flex:1}
+.module-record-list{display:grid;gap:var(--standard-gap)}
+.module-record-list-heading{padding-inline:2px}
+.module-record-heading{justify-content:flex-start;align-items:flex-start}
+.module-record-field{overflow-wrap:anywhere}
+.module-record-thumbnail,.profile-picture-preview{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--border, currentColor)}
+.profile-picture-preview{width:96px;height:96px;border-radius:50%}
+.module-check-field{display:flex;align-items:center;gap:10px}
+.module-check-field input{width:18px;height:18px;accent-color:var(--primary)}
+.module-page .field-stack{min-width:0}

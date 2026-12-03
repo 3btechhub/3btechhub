@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from "react";
-const rules={Image:{accept:".jpg,.jpeg,.jpe,.png,.webp,.gif,.avif,.heic,.heif,.bmp,.tif,.tiff",max:5*1024*1024,label:"JPG, JPEG, PNG, WebP, GIF, AVIF, HEIC/HEIF, BMP or TIFF — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
+const rules={Image:{accept:".jpg,.jpeg,.png,.webp",max:5*1024*1024,label:"JPG, JPEG, PNG or WebP — max 5 MB"},Video:{accept:".mp4,.webm",max:25*1024*1024,label:"MP4 or WebM — max 25 MB"},Icon:{accept:".svg,.png,.webp",max:1024*1024,label:"SVG, PNG or WebP — max 1 MB"},Document:{accept:".pdf",max:10*1024*1024,label:"PDF — max 10 MB"}};
 function readFileIntoMemory(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();

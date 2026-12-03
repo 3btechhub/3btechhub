@@ -36,7 +36,7 @@ function RecordTile({item,type}){
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
 function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
-function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Icon"?<MediaIcon src={item.signed_url} size={48}/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function Home(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
@@ -55,7 +55,7 @@ export function Home(){
   {!error&&sections.filter(section=>visibility[section.key]).map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalWhatWeDo.includes(row.name));
-   if(section.type==="media")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
+   if(section.type==="media")items=items.filter(row=>["Image","Video","Icon","Document"].includes(row.file_type)&&row.signed_url);
    if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);

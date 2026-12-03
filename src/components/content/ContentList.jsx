@@ -9,6 +9,8 @@ import {usePublicListControls} from "../../services/public-list-controls.js";
 import ContentGrid from "./ContentGrid.jsx";
 import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
+import {Search} from "../search/index.jsx";
+import {Filter} from "../filter/index.jsx";
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
@@ -36,7 +38,7 @@ export default function ContentList({fixedType=null}){
   if(selectedType==="product_category")return categories.map(item=>({...item,entity_type:"product_category"}));
   let list=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
   if(selectedType==="service")list=list.filter(record=>canonicalWhatWeDo.includes(record.name));
-  if(selectedType==="media"||selectedType==="gallery")list=list.filter(record=>record.entity_type==="media"&&["Image","Video"].includes(record.file_type)&&record.signed_url);
+  if(selectedType==="media"||selectedType==="gallery")list=list.filter(record=>record.entity_type==="media"&&["Image","Video","Icon","Document"].includes(record.file_type)&&record.signed_url);
   if(selectedType==="product"&&category)list=list.filter(record=>(categoryProducts[category]||[]).includes(record.name));
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
   return list;
@@ -57,8 +59,8 @@ export default function ContentList({fixedType=null}){
  return <main className="page-shell home-page home-list-page"><PageHeader to="/" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
    {(controls.search||(controls.filter&&filterField))&&<div className="directory-controls">
-    {controls.search&&<label className="directory-search"><span className="directory-control-label">{t("Search")}</span><input className="input input-medium" type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder={t("Search this list")} aria-label={t("Search this list")}/></label>}
-    {controls.filter&&filterField&&<label className="directory-filter directory-filter-specific"><span className="directory-control-label">{t("Filter")}</span><select className="input input-medium" value={filter} onChange={event=>setFilter(event.target.value)} aria-label={t("Filter records")}><option value="all">{t("All")}</option>{filterOptions.map(option=><option key={option} value={option}>{t(option)}</option>)}</select></label>}
+    {controls.search&&<Search value={search} onChange={setSearch}/>}
+    {controls.filter&&filterField&&<Filter value={filter} onChange={setFilter} options={filterOptions}/>}
    </div>}
    {(controls.search||controls.filter)&&<div className="directory-summary" aria-live="polite"><span>{t("Showing")} {preparedRows.length} {t("of")} {scopedRows.length}</span>{(search||filter!=="all")&&<button className="directory-reset" type="button" onClick={()=>{setSearch("");setFilter("all");}}>{t("Clear search and filters")}</button>}</div>}
    {scopedRows.length===0?<p className="directory-state muted">{t("No public content is available yet.")}</p>:preparedRows.length===0?<p className="directory-state muted">{t("No matching records found.")}</p>:selectedType==="product_category"?<div className="content-grid home-list-grid">{preparedRows.map(item=><Link key={item.id} className="content-tile home-list-card" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><strong>{item.name}</strong></Link>)}</div>:<ContentGrid className={"home-list-grid home-list-grid-"+selectedType}>{preparedRows.map(record=><ContentCard key={record.entity_type+record.id} record={record}/>)}</ContentGrid>}
