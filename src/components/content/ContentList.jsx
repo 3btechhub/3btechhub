@@ -50,18 +50,18 @@ export default function ContentList({fixedType=null}){
   if(query)filtered=filtered.filter(record=>searchableFields.some(field=>String(record[field]||"").toLocaleLowerCase().includes(query)));
   return filtered;
  },[scopedRows,filter,filterField,search,controls.search,controls.filter]);
- if(loading||region.loading)return <PageSkeleton variant="home-list"/>;
+ if(loading||region.loading)return <PageSkeleton variant="list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
  const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
- return <main className="page-shell home-page home-list-page"><PageHeader to="/home/overview" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
+ return <main className="page-shell home-page home-list-page"><PageHeader to="/" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
    {(controls.search||(controls.filter&&filterField))&&<div className="directory-controls">
     {controls.search&&<label className="directory-search"><span className="directory-control-label">{t("Search")}</span><input className="input input-medium" type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder={t("Search this list")} aria-label={t("Search this list")}/></label>}
     {controls.filter&&filterField&&<label className="directory-filter directory-filter-specific"><span className="directory-control-label">{t("Filter")}</span><select className="input input-medium" value={filter} onChange={event=>setFilter(event.target.value)} aria-label={t("Filter records")}><option value="all">{t("All")}</option>{filterOptions.map(option=><option key={option} value={option}>{t(option)}</option>)}</select></label>}
    </div>}
    {(controls.search||controls.filter)&&<div className="directory-summary" aria-live="polite"><span>{t("Showing")} {preparedRows.length} {t("of")} {scopedRows.length}</span>{(search||filter!=="all")&&<button className="directory-reset" type="button" onClick={()=>{setSearch("");setFilter("all");}}>{t("Clear search and filters")}</button>}</div>}
-   {scopedRows.length===0?<p className="directory-state muted">{t("No public content is available yet.")}</p>:preparedRows.length===0?<p className="directory-state muted">{t("No matching records found.")}</p>:selectedType==="product_category"?<div className="content-grid home-list-grid">{preparedRows.map(item=><Link key={item.id} className="content-tile home-list-card" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><strong>{item.name}</strong></Link>)}</div>:<ContentGrid className={"home-list-grid home-list-grid-"+selectedType}>{preparedRows.map(record=><ContentCard key={record.entity_type+record.id} record={record}/>)}</ContentGrid>}
+   {scopedRows.length===0?<p className="directory-state muted">{t("No public content is available yet.")}</p>:preparedRows.length===0?<p className="directory-state muted">{t("No matching records found.")}</p>:selectedType==="product_category"?<div className="content-grid home-list-grid">{preparedRows.map(item=><Link key={item.id} className="content-tile home-list-card" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><strong>{item.name}</strong></Link>)}</div>:<ContentGrid className={"home-list-grid home-list-grid-"+selectedType}>{preparedRows.map(record=><ContentCard key={record.entity_type+record.id} record={record}/>)}</ContentGrid>}
   </>}
  </Card></main>;
 }

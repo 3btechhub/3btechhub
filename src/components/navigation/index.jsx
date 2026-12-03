@@ -8,40 +8,6 @@ import {useTheme} from "../../themes/theme-provider.jsx";
 import {supabase} from "../../database/client.js";
 import {Icon} from "../../elements/icon/index.jsx";
 
-const dashboardGroups=[
- {label:"General",links:[
-  ["Audit","/dashboard/general/audit","audit","dash-audits"],
-  ["Icon","/dashboard/general/icon","content.icon","dash-icons"],
-  ["Photo","/dashboard/general/photo","content.photo","dash-photos"],
-  ["Video","/dashboard/general/video","content.video","dash-videos"],
-  ["Region","/dashboard/general/region","region","field-region"],
-  ["Language","/dashboard/general/language","language","card-language"],
-  ["Theme","/dashboard/general/theme","theme","nav-theme"],
-  ["Setting","/dashboard/general/setting","setting","dash-settings"]
- ]},
- {label:"Main Content",links:[
-  ["What We Do","/dashboard/content/what-we-do","content.service","what-we-do-editor"],
-  ["Product Category","/dashboard/content/product-category","content.product_category","field-category"],
-  ["Our Products","/dashboard/content/our-products","content.product","our-products-editor"],
-  ["Workshops","/dashboard/content/workshop","content.workshop","dash-workshop"],
-  ["Technicians","/dashboard/content/technician","content.technician","dash-technician"],
-  ["Gallery","/dashboard/content/gallery","content.gallery","section-gallery"],
-  ["Contact","/dashboard/content/contact","content.contact","contact"]
- ]},
- {label:"Administration",links:[
-  ["User","/dashboard/administration/user","user","dash-user"],
-  ["Role","/dashboard/administration/role","role","dash-role"],
-  ["Permission","/dashboard/administration/permission","permission","dash-permission"]
- ]}
-];
-const publicLinks=[
- ["What We Do","/what-we-do","section-what-we-do"],
- ["Product Category","/product-category","field-category"],
- ["Our Products","/our-products","our-products-editor"],
- ["Workshops","/workshops","section-workshop"],
- ["Technicians","/technicians","section-technicians"],
- ["Gallery","/gallery","section-gallery"]
-];
 export function Navigation(){
  const{user,role}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
  const region=useRegion(),theme=useTheme();
@@ -52,10 +18,11 @@ export function Navigation(){
  useEffect(()=>{if(!open)return;const closeOutside=e=>{if(menuRef.current&&!menuRef.current.contains(e.target))setOpen(false);};const closeEscape=e=>{if(e.key==="Escape")setOpen(false);};document.addEventListener("pointerdown",closeOutside);document.addEventListener("keydown",closeEscape);return()=>{document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape);};},[open]);
  return <div className="floating-navigation" ref={menuRef}>
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
-   <NavLink to="/home/overview"><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
-   {user&&role!=="Visitor"&&<NavLink to="/account"><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>}
-   {publicLinks.map(([label,to,iconName])=><NavLink key={to} to={to}><span>{t(label)}</span><Icon name={iconName}/></NavLink>)}
-   {showDashboard&&<NavLink to="/dashboard/overview"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
+   <NavLink to="/"><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
+   <NavLink to="/list"><span>{t("List")}</span><Icon name="content-browser"/></NavLink>
+   {user&&role!=="Visitor"&&<NavLink to="/profile"><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>}
+   {showDashboard&&<NavLink to="/dashboard"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
+   {!user&&<><NavLink to="/login"><span>{t("Login")}</span><Icon name="nav-account"/></NavLink><NavLink to="/create-account"><span>{t("Create Account")}</span><Icon name="nav-account"/></NavLink></>}
    <div className="navigation-preferences" aria-label="Preferences">
     <label><span>{t("Region")}</span><select className="input input-medium" aria-label={t("Region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
     <button className="button button-small button-quiet" type="button" onClick={()=>theme.setVariant(theme.variant==="dark"?"light":"dark")}><Icon name={theme.variant==="dark"?"sun":"moon"}/><span>{t("Light / Dark")}</span></button>
@@ -63,12 +30,4 @@ export function Navigation(){
   </nav>}
   <button className="floating-navigation-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><Icon name={open?"nav-close":"nav-open"} size={24}/></button>
  </div>;
-}
-export function DashboardNavigation(){
- const{can,loading}=usePermissions(),{t}=useLanguage();
- if(loading)return <nav className="dashboard-nav" aria-label="Dashboard modules" aria-busy="true"><div className="skeleton-shape skeleton-nav"/></nav>;
- return <nav className="dashboard-nav" aria-label="Dashboard modules">{dashboardGroups.map(group=>{
-  const links=group.links.filter(([, ,permission])=>can(permission,"View"));
-  return links.length?<section className="dashboard-nav-group" key={group.label}><strong>{t(group.label)}</strong><div>{links.map(([label,to,,iconName])=><NavLink key={to} to={to}><span>{t(label)}</span><Icon name={iconName} size={17}/></NavLink>)}</div></section>:null;
- })}</nav>;
 }

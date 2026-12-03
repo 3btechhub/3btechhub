@@ -13,12 +13,12 @@ function RecordMark({record,size=28}) {
 }
 
 function DetailLink({record,className,children}) {
-  const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
+  const to="/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   return <Link className={className} to={to}>{children}</Link>;
 }
 
 export function ProfileCardActions({record}) {
-  const to="/home/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
+  const to="/detail?type="+encodeURIComponent(record.entity_type)+"&id="+encodeURIComponent(record.id);
   const phone=String(record.phone_number||"").replace(/[^0-9+]/g,"");
   const phoneValid=/^\+?[1-9]\d{7,14}$/.test(phone);
   let whatsappDigits="";

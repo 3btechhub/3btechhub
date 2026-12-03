@@ -1,25 +1,25 @@
 import React,{useEffect,useState} from "react";
 import {Link} from "react-router-dom";
-import {fetchVisibleContent,fetchProductCategories} from "../../services/records.js";
-import {useRegion} from "../../services/region.js";
-import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
-import {useLanguage} from "../../services/language.js";
-import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
-import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
-import {supabase} from "../../database/client.js";
-import {ProfileCardActions} from "../../components/content/ContentCard.jsx";
-import {ImagePreviewer} from "../../components/image-previewer/index.jsx";
-import {VideoPlayer} from "../../components/video-player/index.jsx";
+import {fetchVisibleContent,fetchProductCategories} from "../services/records.js";
+import {useRegion} from "../services/region.js";
+import {PageSkeleton} from "../components/page-skeleton/index.jsx";
+import {useLanguage} from "../services/language.js";
+import {Icon,getContentIconName} from "../elements/icon/index.jsx";
+import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
+import {supabase} from "../database/client.js";
+import {ProfileCardActions} from "../components/content/ContentCard.jsx";
+import {ImagePreviewer} from "../components/image-previewer/index.jsx";
+import {VideoPlayer} from "../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,workshops:true,technicians:true,gallery:true};
 const sections=[
- {key:"what_we_do",type:"service",title:"What We Do",to:"/what-we-do"},
- {key:"product_category",type:"product_category",title:"Product Category",to:"/product-category"},
- {key:"our_products",type:"product",title:"Our Products",to:"/our-products"},
- {key:"workshops",type:"workshop",title:"Workshops",to:"/workshops"},
- {key:"technicians",type:"technician",title:"Technicians",to:"/technicians"},
- {key:"gallery",type:"media",title:"Gallery",to:"/gallery"}
+ {key:"what_we_do",type:"service",title:"What We Do",to:"/list?type=service"},
+ {key:"product_category",type:"product_category",title:"Product Category",to:"/list?type=product_category"},
+ {key:"our_products",type:"product",title:"Our Products",to:"/list?type=product"},
+ {key:"workshops",type:"workshop",title:"Workshops",to:"/list?type=workshop"},
+ {key:"technicians",type:"technician",title:"Technicians",to:"/list?type=technician"},
+ {key:"gallery",type:"media",title:"Gallery",to:"/list?type=media"}
 ];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
@@ -30,14 +30,14 @@ const categoryProducts={
 function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||"content-browser"} size={size}/>;}
 function RecordTile({item,type}){
  const{t}=useLanguage();
- const detailPath="/home/detail?type="+type+"&id="+item.id;
+ const detailPath="/detail?type="+type+"&id="+item.id;
  const content=<><span className="content-tile-title"><strong>{type==="service"?t(item.name):item.name}</strong><RecordIcon item={item} type={type} size={28}/></span>{type==="workshop"&&item.location&&<span className="content-tile-summary">{item.location}</span>}{type==="technician"&&item.skill&&<span className="content-tile-summary">{Array.isArray(item.skill)?item.skill.join(", "):item.skill}</span>}</>;
  if(type==="workshop"||type==="technician")return <article className={"content-tile home-card home-card-"+type+" profile-card-shell"}><Link className="profile-card-main" to={detailPath}>{content}</Link><ProfileCardActions record={item}/></article>;
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
-function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/home/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
-function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/home/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
-export function HomeOverview(){
+function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
+export function Home(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
@@ -48,7 +48,7 @@ export function HomeOverview(){
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
  },[region.slug,region.loading]);
- if(loading||region.loading)return <PageSkeleton variant="home-overview"/>;
+ if(loading||region.loading)return <PageSkeleton variant="home"/>;
  return <main className="page-shell home-page">
   {visibility.intro&&<section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
   {error&&<p className="error-message" role="alert">{error}</p>}
