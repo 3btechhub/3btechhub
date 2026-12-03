@@ -66,7 +66,7 @@ export function ThemeProvider({children}){
   });
   return stop;
  },[]);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   const root=document.documentElement;
   root.dataset.theme=variant;
   if(themeName)root.dataset.themeName=String(themeName).toLowerCase().replace(/[^a-z0-9-]+/g,"-");else delete root.dataset.themeName;
