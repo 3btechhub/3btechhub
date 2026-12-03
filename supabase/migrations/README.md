@@ -1,63 +1,34 @@
 # Supabase migrations
 
-Migration files are ordered by the exact version recorded in the connected Supabase project. The locked Notion **New Structure** page is authoritative; it must not be edited.
+The canonical structure is [Notion — Structure](https://app.notion.com/p/429ad32e35748146843acc9eb1a8eb3d). Keep that source page unchanged.
 
-## Applied migration order
+Migration files are append-only and correspond to the connected Supabase project's migration history. Existing migrations and business data must be preserved. Apply schema changes through a new migration; do not edit an already-applied migration to rewrite history.
 
-- 20261125122019 create_service_categories (historical, superseded)
-- 20261126225223 drop_empty_public_schema (historical cleanup)
-- 20261127233734 create_approved_core_schema_and_security
-- 20261127233756 index_access_paths_and_optimize_rls
-- 20261127233834 tighten_role_reads_and_system_role_guards
-- 20261127233904 centralize_content_visibility_and_secure_media_storage
-- 20261127233921 grant_visibility_validation_helper
-- 20261127234018 protect_reserved_owner_email_for_admin_api
-- 20261127234551 enforce_owner_immutability_without_service_bypass
-- 20261127234810 protect_reserved_owner_auth_identity_before_bootstrap
-- 20261127235203 preserve_owner_permission_invariants
-- 20261127235225 correct_owner_permission_guard_update_return
-- 20261127235553 seed_configured_regions
-- 20261127235708 fix_media_storage_object_read_scope
-- 20261128004832 region_header_visibility
-- 20261128171507 align_permissions_and_public_content_visibility
-- 20261128171554 honor_detected_region_without_profile_override
-- 20261128172336 refresh_page_skeleton_templates_every_minute
-- 20261128172733 use_invoker_for_public_skeleton_template_read
-- 20261128202708 fix_public_content_rpc_rls_reads
-- 20261128204232 global_region_show_all_countries
-- 20261128220544 add_unique_icon_media_references
-- 20261128221003 enforce_atomic_unique_icon_assignments
-- 20261128221059 deny_direct_icon_assignment_ledger_access
-- 20261128221708 add_video_media_support
-- 20261129125711 add_canonical_content_entities
-- 20261129125902 expand_entity_type_constraints
-- 20261129125909 seed_related_and_sellable_products
-- 20261129125925 route_canonical_entity_reads
-- 20261129125932 remap_visibility_and_relations
-- 20261129130107 remap_content_permissions_and_links
-- 20261129130330 protect_canonical_entity_references
-- 20261129130722 grant_canonical_content_table_access
-- 20261129130846 remove_replaced_content_tables
-- 20261129131824 update_canonical_skeleton_routes
-- 20261129132248 fix_skeleton_refresh_routes
-- 20261129174650 relation_display_configuration
-- 20261129174902 cleanup_relation_display_configs
-- 20261129175202 seed_default_relation_display_configs
-- 20261129182618 add_public_list_control_settings
-- 20261129210547 owner_permission_bypass_and_grants
-- 20261129214338 restore_public_visitor_reads_and_complete_content_categories
-- 20261129215157 expand_icon_ledger_and_populate_media_library
-- 20261129215336 add_initial_public_content_descriptions
-- 20261129215446 align_buy_description_with_separate_sell_category
-- 20261130003722 homepage_relation_rendering
-- 20261130075258 align_detail_page_relation_layouts
-- 20261201072904 align_new_structure_canonical_module_views
-- 20261201073515 include_all_media_types_in_gallery_module
-- 20261201074538 prepare_relation_migration_for_canonical_product
-- 20261201074801 merge_product_relation_display_config_rows
-- 20261201074841 canonicalize_service_product_and_remove_obsolete_content
-- 20261201075405 set_global_visibility_for_new_service_and_product_list_items
-- 20261201075929 align_general_and_administration_permission_names
-- 20261201080017 refresh_canonical_singular_module_routes
+## Canonical public table/view names
 
-The initial two versions are historical placeholders. All versions listed above are applied in the connected project. Migration source files mirror the applied changes and are committed on the main branch.
+- Audit
+- Icon
+- Photo
+- Video
+- Region
+- Language
+- Theme
+- Setting
+- What We Do
+- Product Category
+- Our Products
+- Workshops
+- Technicians
+- Gallery
+- Contact
+- User
+- Role
+- Permission
+
+Normalized storage tables may retain internal names where they are implementation details. The public API must expose the exact canonical names above, with RLS/security-invoker behavior preserved.
+
+## Latest alignment
+
+- `20261203114000_align_structure_workshops_technicians_views`
+  - Adds canonical `Workshops` and `Technicians` public views over existing normalized tables.
+  - Keeps existing data, RLS policies and compatibility views intact.
