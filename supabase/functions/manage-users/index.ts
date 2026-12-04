@@ -13,14 +13,14 @@ Deno.serve(async(req:Request)=>{
  const caller=createClient(url,pub,{global:{headers:{Authorization:auth}},auth:{persistSession:false,autoRefreshToken:false}});
  const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:authData,error:authError}=await caller.auth.getUser(token);if(authError||!authData.user)return reply(req,{error:"Invalid session"},401);
- const {data:profile,error:profileError}=await caller.from("profiles").select("id,email,status,role:roles(name)").eq("id",authData.user.id).single();
+ const {data:profile,error:profileError}=await caller.from("User").select("id,email,status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||!profile||profile.status!=="active")return reply(req,{error:"Active profile required"},403);
  const callerRole=(profile.role as {name?:string}|null)?.name||"Visitor";
  const hasPermission=async(name:string,permissionAction:string)=>{
-  const {data:callerProfile,error:callerProfileError}=await caller.from("profiles").select("role_id,role:roles(name)").eq("id",authData.user.id).single();
+  const {data:callerProfile,error:callerProfileError}=await caller.from("User").select("role_id,role:Role(name)").eq("id",authData.user.id).single();
   if(callerProfileError||!callerProfile?.role_id)return false;
   if((callerProfile.role as {name?:string}|null)?.name==="Owner")return true;
-  const {data:grants,error}=await caller.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",callerProfile.role_id);
+  const {data:grants,error}=await caller.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",callerProfile.role_id);
   if(error)return false;
   return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===permissionAction);
  };
@@ -31,7 +31,7 @@ Deno.serve(async(req:Request)=>{
   if(!(await hasPermission("user","Create")))return reply(req,{error:"User creation permission required"},403);
   const email=String(body.email||"").trim().toLowerCase(),password=String(body.password||""),name=String(body.name||"").trim(),requestedRole=String(body.role||"Member");
   if(!email||!password||!name)return reply(req,{error:"Name, email and password are required"},400);
-  const {data:requestedRoleRow,error:requestedRoleError}=await admin.from("roles").select("id,name").eq("name",requestedRole).single();
+  const {data:requestedRoleRow,error:requestedRoleError}=await admin.from("Role").select("id,name").eq("name",requestedRole).single();
   if(requestedRoleError||!requestedRoleRow||requestedRole==="Owner")return reply(req,{error:"A valid non-Owner Role must be selected"},400);
   if(requestedRole==="Member"&&!(await hasPermission("role","AssignMember")))return reply(req,{error:"Member assignment permission required"},403);
   if(requestedRole!=="Member"&&(callerRole!=="Owner"||!(await hasPermission("role","Assign"))))return reply(req,{error:"Only Owner may assign elevated or custom Roles"},403);
@@ -42,38 +42,38 @@ Deno.serve(async(req:Request)=>{
   if(createError||!created.user)return reply(req,{error:createError?.message||"User creation failed"},400);
   {
    const roleRow=requestedRoleRow;
-   const {error:updateError}=await admin.from("profiles").update({role_id:roleRow.id}).eq("id",created.user.id);
+   const {error:updateError}=await admin.from("User").update({role_id:roleRow.id}).eq("id",created.user.id);
    if(updateError){await admin.auth.admin.deleteUser(created.user.id);return reply(req,{error:"Account created but role assignment failed"},500);}
   }
-  await admin.from("audits").insert({actor_id:authData.user.id,action:"CREATE",resource_type:"profiles",resource_id:created.user.id,result:"success",summary:"Created "+requestedRole+" account"});
+  await admin.from("Audit").insert({actor_id:authData.user.id,action:"CREATE",resource_type:"User",resource_id:created.user.id,result:"success",summary:"Created "+requestedRole+" account"});
   return reply(req,{id:created.user.id,email,role:requestedRole},201);
  }
  const targetId=String(body.user_id||"");if(!targetId)return reply(req,{error:"user_id is required"},400);
- const {data:target,error:targetError}=await caller.from("profiles").select("id,email,status,role:roles(name)").eq("id",targetId).single();
+ const {data:target,error:targetError}=await caller.from("User").select("id,email,status,role:Role(name)").eq("id",targetId).single();
  if(targetError||!target)return reply(req,{error:"User not found"},404);
  const targetRole=(target.role as {name?:string}|null)?.name||"Member";
  if(targetRole==="Owner")return reply(req,{error:"The permanent Owner account is immutable"},403);
  if(callerRole==="Admin"&&targetRole!=="Member")return reply(req,{error:"Admin can manage Member accounts only"},403);
  if(action==="assign-role"){
-  const nextRole=String(body.role||"");const {data:roleRow,error:roleError}=await admin.from("roles").select("id,name").eq("name",nextRole).single();
+  const nextRole=String(body.role||"");const {data:roleRow,error:roleError}=await admin.from("Role").select("id,name").eq("name",nextRole).single();
   if(roleError||!roleRow||nextRole==="Owner")return reply(req,{error:"A valid non-Owner Role must be selected"},404);
   if(nextRole==="Member"&&!(await hasPermission("role","AssignMember")))return reply(req,{error:"Member assignment permission required"},403);
   if(nextRole!=="Member"&&(callerRole!=="Owner"||!(await hasPermission("role","Assign"))))return reply(req,{error:"Only Owner may assign elevated or custom Roles"},403);
-  const {error}=await admin.from("profiles").update({role_id:roleRow.id}).eq("id",targetId);if(error)return reply(req,{error:error.message},400);
-  await admin.from("audits").insert({actor_id:authData.user.id,action:"ASSIGN_ROLE",resource_type:"profiles",resource_id:targetId,result:"success",summary:"Assigned "+nextRole});
+  const {error}=await admin.from("User").update({role_id:roleRow.id}).eq("id",targetId);if(error)return reply(req,{error:error.message},400);
+  await admin.from("Audit").insert({actor_id:authData.user.id,action:"ASSIGN_ROLE",resource_type:"User",resource_id:targetId,result:"success",summary:"Assigned "+nextRole});
   return reply(req,{success:true,role:nextRole});
  }
  if(action==="deactivate"||action==="activate"){
   if(!(await hasPermission("user","Deactivate")))return reply(req,{error:"User deactivation permission required"},403);
   const status=action==="deactivate"?"inactive":"active";
-  const {error}=await admin.from("profiles").update({status}).eq("id",targetId);if(error)return reply(req,{error:error.message},400);
-  await admin.from("audits").insert({actor_id:authData.user.id,action:action.toUpperCase(),resource_type:"profiles",resource_id:targetId,result:"success",summary:action+"d user"});
+  const {error}=await admin.from("User").update({status}).eq("id",targetId);if(error)return reply(req,{error:error.message},400);
+  await admin.from("Audit").insert({actor_id:authData.user.id,action:action.toUpperCase(),resource_type:"User",resource_id:targetId,result:"success",summary:action+"d user"});
   return reply(req,{success:true,status});
  }
  if(action==="delete"){
   if(callerRole!=="Owner"||!(await hasPermission("user","Delete")))return reply(req,{error:"Only Owner can delete user accounts"},403);
   const {error}=await admin.auth.admin.deleteUser(targetId);if(error)return reply(req,{error:error.message},400);
-  await admin.from("audits").insert({actor_id:authData.user.id,action:"DELETE",resource_type:"profiles",resource_id:targetId,result:"success",summary:"Deleted non-owner account"});
+  await admin.from("Audit").insert({actor_id:authData.user.id,action:"DELETE",resource_type:"User",resource_id:targetId,result:"success",summary:"Deleted non-owner account"});
   return reply(req,{success:true});
  }
  return reply(req,{error:"Unsupported action"},400);
