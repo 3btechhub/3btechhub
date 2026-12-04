@@ -40,5 +40,5 @@ export function Dashboard(){
   return()=>{active=false;};
  },[]);
  if(loading)return <PageSkeleton variant="dashboard"/>;
- return <main className="page-shell"><h1>{t("Dashboard")}</h1>{error&&<p className="error-message" role="alert">{error}</p>}<section className="dashboard-summary"><div className="page-grid">{modules.map(item=><Link key={item.label} to={item.path} className="dashboard-module-link"><Card><h3 className="card-title"><span>{t(item.label)}</span><Icon name={item.icon} size={20}/></h3><p className="metric-value">{counts[item.label]??0}</p></Card></Link>)}</div></section></main>;
+ return <main className="page-shell"><h1>{t("Overview")}</h1>{error&&<p className="error-message" role="alert">{error}</p>}<section className="dashboard-summary"><div className="page-grid">{modules.map(item=><Link key={item.label} to={item.path} className="dashboard-module-link"><Card><h3 className="card-title"><span>{t(item.label)}</span><Icon name={item.icon} size={20}/></h3><p className="metric-value">{counts[item.label]??0}</p></Card></Link>)}</div></section></main>;
 }
