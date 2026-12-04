@@ -29,7 +29,6 @@ const MODULES={
  workshops:{label:"Workshops",table:"Workshops",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map",label:"Map",type:"url"}]},
  technicians:{label:"Technicians",table:"Technicians",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery"},
- contact:{label:"Contact",table:"Contact",icon:"contact",permission:"content.contact",fields:[{key:"type",required:true,type:"select",options:["Phone Number","WhatsApp","Map"]},{key:"name",required:true},{key:"value"}]},
  user:{label:"User",table:"User",icon:"dash-user",permission:"user",special:"user"},
  role:{label:"Role",table:"Role",icon:"dash-role",permission:"role",fields:[{key:"name",required:true}]},
  permission:{label:"Permission",table:"Permission",icon:"dash-permission",permission:"permission",fields:[{key:"name",required:true},{key:"action",required:true,type:"select",options:["View","Create","Update","Delete","Upload","Assign","AssignMember","Deactivate","ManageSecurity"]}]}
@@ -233,7 +232,6 @@ export function OurProducts(){return <ModulePage moduleKey="our-products"/>;}
 export function Workshops(){return <ModulePage moduleKey="workshops"/>;}
 export function Technicians(){return <ModulePage moduleKey="technicians"/>;}
 export function Gallery(){return <ModulePage moduleKey="gallery"/>;}
-export function Contact(){return <ModulePage moduleKey="contact"/>;}
 export function User(){return <ModulePage moduleKey="user"/>;}
 export function Role(){return <ModulePage moduleKey="role"/>;}
 export function Permission(){return <ModulePage moduleKey="permission"/>;}
