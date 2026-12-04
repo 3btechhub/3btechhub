@@ -16,9 +16,9 @@ import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} f
 
 const MODULES={
  audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[{key:"action"},{key:"module"},{key:"summary"}],readOnly:true},
- icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon"},
- photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image"},
- video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video"},
+ icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon",mediaTable:"Icon"},
+ photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
+ video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
  region:{label:"Region",table:"Region",icon:"field-region",permission:"region",fields:[{key:"name",required:true},{key:"slug"}]},
  language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true},{key:"code",required:true},{key:"native_name",label:"Native Name",required:true},{key:"is_default",type:"checkbox"}]},
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true},{key:"configuration",type:"json"},{key:"is_active",type:"checkbox"}]},
@@ -28,7 +28,7 @@ const MODULES={
  "product":{label:"Product",table:"Product",icon:"our-products-editor",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
  workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map",label:"Map",type:"url"}]},
  technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
- gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery"},
+ gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery",mediaTable:"Gallery"},
  user:{label:"User",table:"User",icon:"dash-user",permission:"user",special:"user"},
  role:{label:"Role",table:"Role",icon:"dash-role",permission:"role",fields:[{key:"name",required:true}]},
  permission:{label:"Permission",table:"Permission",icon:"dash-permission",permission:"permission",fields:[{key:"name",required:true},{key:"action",required:true,type:"select",options:["View","Create","Update","Delete","Upload","Assign","AssignMember","Deactivate","ManageSecurity"]}]}
@@ -56,16 +56,16 @@ function ModulePage({moduleKey}){
   setLoading(true);setError("");
   try{
    if(config.special==="user"){
-    const{data,error}=await supabase.from("profiles").select("id,name,email,status,avatar_url,role_id,role:roles!profiles_role_id_fkey(name)").order("created_at",{ascending:false}).limit(200);
+    const{data,error}=await supabase.from("User").select("id,name,email,status,avatar_url,role_id,role:Role!profiles_role_id_fkey(name)").order("created_at",{ascending:false}).limit(200);
     if(error)throw error;setRows(data||[]);
-    const roleResult=await supabase.from("roles").select("id,name").order("name");if(!roleResult.error)setRoles(roleResult.data||[]);
+    const roleResult=await supabase.from("Role").select("id,name").order("name");if(!roleResult.error)setRoles(roleResult.data||[]);
    }else{
     const{data,error}=await supabase.from(config.table).select("*").limit(200);
     if(error)throw error;
     let next=data||[];
     if(config.mediaType)next=await Promise.all(next.map(async row=>({...row,signed_url:row.url||await getSignedMediaUrl(row.file_path)})));
     setRows(next.slice().sort((a,b)=>String(a.name||a.summary||a.action||"").localeCompare(String(b.name||b.summary||b.action||""))));
-    if(config.table==="Role"){const permissionResult=await supabase.from("Permission").select("id,name,action").order("name");if(!permissionResult.error)setPermissions(permissionResult.data||[]);}if(config.mediaType||config.visibilityType){const roleResult=await supabase.from("roles").select("id,name").order("name");if(!roleResult.error){setRoles(roleResult.data||[]);if(!editingId)setRoleIds(roleResult.data.map(item=>item.id));}if(config.visibilityType||config.mediaType==="Icon"){const regionResult=await supabase.from("Region").select("id,name").order("name");if(!regionResult.error)setRegions(regionResult.data||[]);}if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
+    if(config.table==="Role"){const permissionResult=await supabase.from("Permission").select("id,name,action").order("name");if(!permissionResult.error)setPermissions(permissionResult.data||[]);}if(config.mediaType||config.visibilityType){const roleResult=await supabase.from("Role").select("id,name").order("name");if(!roleResult.error){setRoles(roleResult.data||[]);if(!editingId)setRoleIds(roleResult.data.map(item=>item.id));}if(config.visibilityType||config.mediaType==="Icon"){const regionResult=await supabase.from("Region").select("id,name").order("name");if(!regionResult.error)setRegions(regionResult.data||[]);}if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
    }
   }catch(err){setError(err.message||"Module information could not be loaded.");}
   finally{setLoading(false);}
@@ -76,11 +76,11 @@ function ModulePage({moduleKey}){
  function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setPermissionIds([]);setRoleIds(roles.map(item=>item.id));setRegionIds([]);setIconMediaId("");setIconFile(null);setError("");setNotice("");}
  async function startEdit(row){
   setEditingId(row.id);setError("");setNotice("");
-  if(config.mediaType){setForm({name:row.name||"",slug:row.slug||"",description:row.description||""});setIconFile(null);if(config.mediaType==="Icon"){const [roleResult,regionResult]=await Promise.all([supabase.from("content_role_visibility").select("role_id").eq("entity_type","media").eq("entity_id",row.id),supabase.from("content_region_visibility").select("region_id").eq("entity_type","media").eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}return;}
+  if(config.mediaType){setForm({name:row.name||"",slug:row.slug||"",description:row.description||""});setIconFile(null);if(config.mediaType==="Icon"){const [roleResult,regionResult]=await Promise.all([supabase.from("Content Role Visibility").select("role_id").eq("entity_type","icon").eq("entity_id",row.id),supabase.from("Content Region Visibility").select("region_id").eq("entity_type","icon").eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}return;}
   if(config.special==="user"){setForm({name:row.name||"",email:row.email||"",role:row.role?.name||"Member"});return;}
   setForm(Object.fromEntries(config.fields.map(field=>[field.key,field.type==="json"?JSON.stringify(row[field.key]??(field.defaultValue==="[]"?[]:{}),null,2):field.type==="checkbox"?Boolean(row[field.key]):displayValue(row[field.key])] )));
-  setIconMediaId(row.icon_media_id||"");setIconFile(null);if(config.table==="Role"&&can("permission","Assign")){const permissionResult=await supabase.from("role_permissions").select("permission_id").eq("role_id",row.id);setPermissionIds((permissionResult.data||[]).map(item=>item.permission_id));}
-  if(config.visibilityType){const [roleResult,regionResult]=await Promise.all([supabase.from("content_role_visibility").select("role_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id),supabase.from("content_region_visibility").select("region_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}
+  setIconMediaId(row.icon_media_id||"");setIconFile(null);if(config.table==="Role"&&can("permission","Assign")){const permissionResult=await supabase.from("Role Permission").select("permission_id").eq("role_id",row.id);setPermissionIds((permissionResult.data||[]).map(item=>item.permission_id));}
+  if(config.visibilityType){const [roleResult,regionResult]=await Promise.all([supabase.from("Content Role Visibility").select("role_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id),supabase.from("Content Region Visibility").select("region_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}
  }
  async function save(event){
   event.preventDefault();setBusy(true);setError("");setNotice("");
@@ -88,7 +88,7 @@ function ModulePage({moduleKey}){
    if(config.mediaType){
     if(!editingId)throw new Error("Choose a media record to edit.");
     const payload={name:String(form.name||"").trim(),slug:String(form.slug||"").trim()||createSlug(form.name||"media"),description:String(form.description||"").trim()||null};
-    if(config.mediaType==="Icon"&&iconFile){await replaceMediaAsset({mediaId:editingId,file:iconFile,fileType:"Icon",name:payload.name,slug:payload.slug,description:payload.description,roleIds:roleIds.length?roleIds:roles.map(item=>item.id),regionIds});}
+    if(config.mediaType==="Icon"&&iconFile){await replaceMediaAsset({mediaId:editingId,file:iconFile,fileType:"Icon",tableName:"Icon",name:payload.name,slug:payload.slug,description:payload.description,roleIds:roleIds.length?roleIds:roles.map(item=>item.id),regionIds});}
     else{const{error}=await supabase.from(config.table).update(payload).eq("id",editingId);if(error)throw error;}
    }else if(config.special==="user"){
     if(!editingId){
@@ -108,7 +108,7 @@ function ModulePage({moduleKey}){
      if(field.key==="slug"&&!value)value=createSlug(form.name||"");
      payload[field.key]=value;
     }
-    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.media?.id||"";}payload.icon_media_id=assignedIconId||null;}
+    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.media?.id||"";}payload.icon_media_id=assignedIconId||null;}
     if(config.table==="Language"&&payload.is_default){const reset=await supabase.from("Language").update({is_default:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");if(reset.error)throw reset.error;}
     if(config.table==="Theme"&&payload.is_active) {
      const reset=await supabase.from("Theme").update({is_active:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");
@@ -116,8 +116,8 @@ function ModulePage({moduleKey}){
     }
     const result=editingId?await supabase.from(config.table).update(payload).eq("id",editingId).select("id").single():await supabase.from(config.table).insert(payload).select("id").single();
     if(result.error)throw result.error;
-    if(config.table==="Role"&&can("permission","Assign")){const roleId=result.data.id;const remove=await supabase.from("role_permissions").delete().eq("role_id",roleId);if(remove.error)throw remove.error;if(permissionIds.length){const add=await supabase.from("role_permissions").insert(permissionIds.map(permission_id=>({role_id:roleId,permission_id})));if(add.error)throw add.error;}}
-    if(config.visibilityType){if(!roleIds.length)throw new Error("Select at least one Role.");const recordId=result.data.id;const [roleDelete,regionDelete]=await Promise.all([supabase.from("content_role_visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId),supabase.from("content_region_visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId)]);if(roleDelete.error||regionDelete.error)throw roleDelete.error||regionDelete.error;const roleInsert=await supabase.from("content_role_visibility").insert(roleIds.map(role_id=>({entity_type:config.visibilityType,entity_id:recordId,role_id})));if(roleInsert.error)throw roleInsert.error;if(regionIds.length){const regionInsert=await supabase.from("content_region_visibility").insert(regionIds.map(region_id=>({entity_type:config.visibilityType,entity_id:recordId,region_id})));if(regionInsert.error)throw regionInsert.error;}}
+    if(config.table==="Role"&&can("permission","Assign")){const roleId=result.data.id;const remove=await supabase.from("Role Permission").delete().eq("role_id",roleId);if(remove.error)throw remove.error;if(permissionIds.length){const add=await supabase.from("Role Permission").insert(permissionIds.map(permission_id=>({role_id:roleId,permission_id})));if(add.error)throw add.error;}}
+    if(config.visibilityType){if(!roleIds.length)throw new Error("Select at least one Role.");const recordId=result.data.id;const [roleDelete,regionDelete]=await Promise.all([supabase.from("Content Role Visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId),supabase.from("Content Region Visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId)]);if(roleDelete.error||regionDelete.error)throw roleDelete.error||regionDelete.error;const roleInsert=await supabase.from("Content Role Visibility").insert(roleIds.map(role_id=>({entity_type:config.visibilityType,entity_id:recordId,role_id})));if(roleInsert.error)throw roleInsert.error;if(regionIds.length){const regionInsert=await supabase.from("Content Region Visibility").insert(regionIds.map(region_id=>({entity_type:config.visibilityType,entity_id:recordId,region_id})));if(regionInsert.error)throw regionInsert.error;}}
    }
    setNotice("Saved successfully.");if(config.table==="Theme")window.dispatchEvent(new Event("3b-theme-change"));if(config.table==="Language")window.dispatchEvent(new Event("3b-language-change"));startCreate();await load();
   }catch(err){setError(err.message||"The record could not be saved.");}
@@ -130,7 +130,7 @@ function ModulePage({moduleKey}){
    if(config.special==="user"){
     const{data,error}=await supabase.functions.invoke("manage-users",{body:{action:"delete",user_id:row.id}});
     if(error)throw error;if(data?.error)throw new Error(data.error);
-   }else if(config.mediaType){await deleteMediaAsset(row.id);}
+   }else if(config.mediaType){await deleteMediaAsset(row.id,config.mediaTable);}
    else{
     if(config.table==="Role"&&row.is_system)throw new Error("System Roles cannot be deleted.");
     if(config.table==="Region"&&row.slug==="global")throw new Error("The Global Region cannot be deleted.");
@@ -193,7 +193,7 @@ function ModulePage({moduleKey}){
   {canUpload&&<Card>
    <h2>{t("Upload")}</h2>
    <div className="field-stack">
-    {config.mediaType==="Gallery"&&<Field field={{key:"file_type",type:"select",options:["Image","Video","Icon","Document"]}} value={galleryType} onChange={setGalleryType} t={t}/>}
+    {config.mediaType==="Gallery"&&<Field field={{key:"file_type",type:"select",options:["Image","Video","Document"]}} value={galleryType} onChange={setGalleryType} t={t}/>}
     <Field field={{key:"name",required:true}} value={mediaName} onChange={setMediaName} t={t}/>
     <Field field={{key:"slug"}} value={mediaSlug} onChange={setMediaSlug} t={t}/>
     <Field field={{key:"description",type:"textarea"}} value={mediaDescription} onChange={setMediaDescription} t={t}/>
