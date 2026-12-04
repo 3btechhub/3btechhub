@@ -7,20 +7,20 @@ export const entityTypes=[
  {type:"product",table:"Product",label:"Product"},
  {type:"workshop",table:"Workshop",label:"Workshop"},
  {type:"technician",table:"Technician",label:"Technician"},
- {type:"media",table:"Gallery",label:"Gallery"}
+ {type:"gallery",table:"Gallery",label:"Gallery"}
 ];
 
 // Allowed public content relationships. Product family and sellable Product records can relate to each other.
 export const relationRules={
- service:["product","workshop","technician","media"],
- product:["service","product","workshop","technician","media"],
- workshop:["product","technician","media"],
- technician:["service","product","workshop","media"],
- media:["service","product","workshop","technician","media"]
+ service:["product","workshop","technician","gallery"],
+ product:["service","product","workshop","technician","gallery"],
+ workshop:["product","technician","gallery"],
+ technician:["service","product","workshop","gallery"],
+ gallery:["service","product","workshop","technician","gallery"]
 };
 export const detailRelationRules={
- service:["product","workshop","technician","media"],
- product:["service","product","workshop","technician","media"],
+ service:["product","workshop","technician","gallery"],
+ product:["service","product","workshop","technician","gallery"],
  workshop:[],
  technician:[],
  media:["media"]
@@ -29,7 +29,7 @@ export function generateSlug(value){
  return String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
 }
 export function canRelateEntities(sourceType,targetType){
- const sameTypeAllowed=sourceType===targetType&&["media","product"].includes(sourceType);
+ const sameTypeAllowed=sourceType===targetType&&["gallery","product"].includes(sourceType);
  return Boolean(sourceType&&targetType&&(sameTypeAllowed||sourceType!==targetType)&&(relationRules[sourceType]||[]).includes(targetType));
 }
 export function useContentManager(entityType,fields){
@@ -72,7 +72,7 @@ export function useContentManager(entityType,fields){
  async function selectRecord(row){
   slugManuallyEdited.current=false;setRecordId(row.id);setForm(Object.fromEntries(managedFields.map(f=>[f,row[f]??""])));setIconFileState(null);setError("");setNotice("");
   const client=supabase;
-  const [r,g]=await Promise.all([client.from("content_role_visibility").select("role:roles(name)").eq("entity_type",entityType).eq("entity_id",row.id),client.from("content_region_visibility").select("region:regions(name)").eq("entity_type",entityType).eq("entity_id",row.id)]);
+  const [r,g]=await Promise.all([client.from("Content Role Visibility").select("role:Role(name)").eq("entity_type",entityType).eq("entity_id",row.id),client.from("Content Region Visibility").select("region:Region(name)").eq("entity_type",entityType).eq("entity_id",row.id)]);
   if(r.error||g.error){setError(r.error?.message||g.error?.message||"Visibility could not be loaded.");return;}
   setSelectedRoles((r.data||[]).map(x=>x.role?.name).filter(Boolean));setSelectedRegions((g.data||[]).map(x=>x.region?.name).filter(Boolean));
  }
@@ -95,7 +95,7 @@ export function useContentManager(entityType,fields){
    const visibility=await supabase.rpc("replace_content_visibility",{p_entity_type:entityType,p_entity_id:result.data.id,p_role_ids:roleIds,p_region_ids:regionIds});
    if(visibility.error)throw new Error("Record saved, but visibility was not updated: "+visibility.error.message);
    if(iconMediaId){
-    const iconVisibility=await supabase.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:iconMediaId,p_role_ids:roleIds,p_region_ids:regionIds});
+    const iconVisibility=await supabase.rpc("replace_content_visibility",{p_entity_type:"icon",p_entity_id:iconMediaId,p_role_ids:roleIds,p_region_ids:regionIds});
     if(iconVisibility.error)throw new Error("Record saved, but Icon visibility was not updated: "+iconVisibility.error.message);
    }
    setNotice(recordId?"Changes saved.":"Record created.");reset();await load();
@@ -138,7 +138,7 @@ export async function fetchVisibleContent(regionSlug="global"){
   return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};
  });
  const withIcons=await attachIconUrls(items,client,regionSlug);
- const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="media"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
+ const withMediaUrls=await Promise.all(withIcons.map(async item=>{if(item.entity_type!=="gallery"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}));
  return withMediaUrls.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
@@ -155,14 +155,14 @@ export const relationGroups=[
  {type:"product",label:"Product"},
  {type:"workshop",label:"Workshop"},
  {type:"technician",label:"Technician"},
- {type:"media",label:"Gallery"}
+ {type:"gallery",label:"Gallery"}
 ];
 export const relationFieldOptions={
  service:["Name","Icon","Description"],
  product:["Name","Icon","Description"],
  workshop:["Name","Icon","Description","Location"],
  technician:["Name","Icon","Description","Skill"],
- media:["Name","Media","Media Type","Description"]
+ gallery:["Name","Gallery","Media Type","Description"]
 };
 export function useRelationManager(){
  const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[relationDisplayConfigs,setRelationDisplayConfigs]=useState([]),[displayConfigs,setDisplayConfigs]=useState({}),[sourceType,setSourceTypeState]=useState("service"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
@@ -172,8 +172,8 @@ export function useRelationManager(){
   setLoading(true);setError("");
   try{
    const lists=await Promise.all(entityTypes.map(async item=>{
-    const query=item.type==="media"
-     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video","Icon","Document"]).order("name")
+    const query=item.type==="gallery"
+     ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video","Document"]).order("name")
      :item.type==="contact"
       ?supabase.from(item.table).select("id,name,type").order("name")
       :supabase.from(item.table).select("id,name").order("name");
@@ -182,8 +182,8 @@ export function useRelationManager(){
     return[item.type,data||[]];
    }));
    const [{data:relationRows,error:relationError},{data:configRows,error:configError}]=await Promise.all([
-    supabase.from("relations").select("*").order("created_at",{ascending:false}),
-    supabase.from("relation_display_configs").select("*")
+    supabase.from("Relation").select("*").order("created_at",{ascending:false}),
+    supabase.from("Relation Display Config").select("*")
    ]);
    if(relationError)throw relationError;
    if(configError)throw configError;
@@ -212,7 +212,7 @@ export function useRelationManager(){
 
  }
  function canSelectTarget(type,id){
-  if(!sourceId||!id||(sourceType===type&&sourceType!=="media"&&sourceType!=="product"))return false;
+  if(!sourceId||!id||(sourceType===type&&sourceType!=="gallery"&&sourceType!=="product"))return false;
   const alreadySelected=selectedTargets.includes(type+"|"+id);
   return alreadySelected||canRelateEntities(sourceType,type);
  }
@@ -257,11 +257,11 @@ export function useRelationManager(){
     const {data:userData,error:userError}=await supabase.auth.getUser();
     if(userError)throw userError;
     const rows=additions.map(row=>({...row,created_by:userData.user?.id||null}));
-    const {error:insertError}=await supabase.from("relations").insert(rows);
+    const {error:insertError}=await supabase.from("Relation").insert(rows);
     if(insertError)throw insertError;
    }
    if(removals.length){
-    const {error:deleteError}=await supabase.from("relations").delete().in("id",removals);
+    const {error:deleteError}=await supabase.from("Relation").delete().in("id",removals);
     if(deleteError)throw new Error("New relations were saved, but some removed relations could not be deleted: "+deleteError.message);
    }
    const configRows=relationGroups.filter(group=>canRelateEntities(sourceType,group.type)).map((group,index)=>{
@@ -269,7 +269,7 @@ export function useRelationManager(){
     return{source_type:sourceType,source_id:sourceId,target_type:group.type,display_fields:config.display_fields||relationFieldOptions[group.type]||[],display_order:Number.isFinite(Number(config.display_order))?Number(config.display_order):index,is_visible:config.is_visible!==false};
    });
    if(configRows.length){
-    const {error:configError}=await supabase.from("relation_display_configs").upsert(configRows,{onConflict:"source_type,source_id,target_type"});
+    const {error:configError}=await supabase.from("Relation Display Config").upsert(configRows,{onConflict:"source_type,source_id,target_type"});
     if(configError)throw new Error("Relations saved, but display settings could not be saved: "+configError.message);
    }
    setNotice("Relations and detail display settings updated successfully.");
