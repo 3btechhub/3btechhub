@@ -1,1 +1,0 @@
-export function canAccessDashboard(role){return role==="Owner"||role==="Admin";} export function hasRole(role,allowed=[]){return allowed.includes(role);} export function canManageContent(role){return role==="Owner"||role==="Admin";} export function canManageRoles(role){return role==="Owner";}
