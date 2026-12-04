@@ -108,7 +108,7 @@ function ModulePage({moduleKey}){
      if(field.key==="slug"&&!value)value=createSlug(form.name||"");
      payload[field.key]=value;
     }
-    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.media?.id||"";}payload.icon_media_id=assignedIconId||null;}
+    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
     if(config.table==="Language"&&payload.is_default){const reset=await supabase.from("Language").update({is_default:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");if(reset.error)throw reset.error;}
     if(config.table==="Theme"&&payload.is_active) {
      const reset=await supabase.from("Theme").update({is_active:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");
@@ -153,7 +153,7 @@ function ModulePage({moduleKey}){
   setBusy(true);setError("");setNotice("");
   try{
    const fileType=config.mediaType==="Gallery"?galleryType:config.mediaType;
-   await uploadMediaAsset({file,fileType,name:mediaName.trim(),slug:mediaSlug||createSlug(mediaName),description:mediaDescription,roleIds:roles.map(role=>role.id),regionIds:[]});
+   await uploadMediaAsset({file,fileType,tableName:config.mediaTable,name:mediaName.trim(),slug:mediaSlug||createSlug(mediaName),description:mediaDescription,roleIds:roles.map(role=>role.id),regionIds:[]});
    setFile(null);setMediaName("");setMediaSlug("");setMediaDescription("");setNotice("Uploaded successfully.");await load();
   }catch(err){setError(err.message||"The file could not be uploaded.");}
   finally{setBusy(false);}
