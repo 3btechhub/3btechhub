@@ -20,7 +20,6 @@ const modules=[
  {label:"Workshops",table:"Workshops",icon:"dash-workshop",path:"/dashboard/workshops"},
  {label:"Technicians",table:"Technicians",icon:"dash-technician",path:"/dashboard/technicians"},
  {label:"Gallery",table:"Gallery",icon:"section-gallery",path:"/dashboard/gallery"},
- {label:"Contact",table:"Contact",icon:"contact",path:"/dashboard/contact"},
  {label:"User",table:"User",icon:"dash-user",path:"/dashboard/user"},
  {label:"Role",table:"Role",icon:"dash-role",path:"/dashboard/role"},
  {label:"Permission",table:"Permission",icon:"dash-permission",path:"/dashboard/permission"}
