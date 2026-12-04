@@ -12,7 +12,7 @@ import {Detail} from "../pages/detail.jsx";
 import {Login} from "../pages/login.jsx";
 import {Profile} from "../pages/profile.jsx";
 import {Dashboard} from "../pages/dashboard.jsx";
-import {Audit,Icon,Photo,Video,Region,Language,Theme,Setting,WhatWeDo,ProductCategory,OurProducts,Workshops,Technicians,Gallery,User,Role,Permission} from "../pages/modules/index.jsx";
+import {Audit,Icon,Photo,Video,Region,Language,Theme,Setting,ServiceCategory,ProductCategory,Product,Workshop,Technician,Gallery,User,Role,Permission} from "../pages/modules/index.jsx";
 function LoginRoute(){const{user,role,loading}=useAuth(),location=useLocation();if(loading)return <PageSkeleton variant="login"/>;if(user){if(role==="Visitor")return <Navigate to="/" replace/>;const requested=location.state?.from;const destination=requested?.startsWith("/dashboard")&&![ "Owner","Admin"].includes(role)?"/profile":requested||"/profile";return <Navigate to={destination} replace/>;}return <Login/>;}
 function DashboardRoute({children}){return <AuthenticationGuard><RoleBasedView allow={["Owner","Admin"]}><PermissionGuard permission="dashboard">{children}</PermissionGuard></RoleBasedView></AuthenticationGuard>;}
 export function AppRoutes(){return <><Navigation/><Routes>
@@ -25,11 +25,11 @@ export function AppRoutes(){return <><Navigation/><Routes>
 <Route path="/dashboard/language" element={<DashboardRoute><Language/></DashboardRoute>}/>
 <Route path="/dashboard/theme" element={<DashboardRoute><Theme/></DashboardRoute>}/>
 <Route path="/dashboard/setting" element={<DashboardRoute><Setting/></DashboardRoute>}/>
-<Route path="/dashboard/what-we-do" element={<DashboardRoute><WhatWeDo/></DashboardRoute>}/>
+<Route path="/dashboard/service-category" element={<DashboardRoute><ServiceCategory/></DashboardRoute>}/>
 <Route path="/dashboard/product-category" element={<DashboardRoute><ProductCategory/></DashboardRoute>}/>
-<Route path="/dashboard/our-products" element={<DashboardRoute><OurProducts/></DashboardRoute>}/>
-<Route path="/dashboard/workshops" element={<DashboardRoute><Workshops/></DashboardRoute>}/>
-<Route path="/dashboard/technicians" element={<DashboardRoute><Technicians/></DashboardRoute>}/>
+<Route path="/dashboard/product" element={<DashboardRoute><Product/></DashboardRoute>}/>
+<Route path="/dashboard/workshop" element={<DashboardRoute><Workshop/></DashboardRoute>}/>
+<Route path="/dashboard/technician" element={<DashboardRoute><Technician/></DashboardRoute>}/>
 <Route path="/dashboard/gallery" element={<DashboardRoute><Gallery/></DashboardRoute>}/>
 
 <Route path="/dashboard/user" element={<DashboardRoute><User/></DashboardRoute>}/>
