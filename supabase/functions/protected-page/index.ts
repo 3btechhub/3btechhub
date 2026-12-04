@@ -12,12 +12,12 @@ Deno.serve(async(req:Request)=>{
  const url=Deno.env.get("SUPABASE_URL")||"",key=envKey("SUPABASE_PUBLISHABLE_KEYS","SUPABASE_ANON_KEY");if(!url||!key)return json(req,{error:"Server configuration error"},500);
  const client=createClient(url,key,{global:{headers:{Authorization:authorization}},auth:{persistSession:false,autoRefreshToken:false}});
  const {data:authData,error:authError}=await client.auth.getUser(token);if(authError||!authData.user)return json(req,{error:"Invalid or expired session"},401);
- const {data:profile,error:profileError}=await client.from("profiles").select("id,role_id,name,email,status,role:roles(name)").eq("id",authData.user.id).single();
+ const {data:profile,error:profileError}=await client.from("User").select("id,role_id,name,email,status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||!profile||profile.status!=="active")return json(req,{error:"Active profile required"},403);
  const role=(profile.role as {name?:string}|null)?.name||"Visitor",page=new URL(req.url).searchParams.get("page");
  if(page==="visibility"){
   if(!["Owner","Admin"].includes(role))return json(req,{role,permissions:[]});
-  const {data:grants,error}=await client.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",profile.role_id);
+  const {data:grants,error}=await client.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",profile.role_id);
   if(error)return json(req,{error:"Unable to verify access"},500);
   return json(req,{role,permissions:(grants||[]).map(x=>x.permission)});
  }
