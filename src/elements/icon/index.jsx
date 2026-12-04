@@ -123,7 +123,7 @@ const contentIconRules=[
 ];
 const itemIconMap={
  service:{buy:"item-buy",sell:"item-sell",repair:"item-repair",install:"item-install",maintenance:"item-repair","home-delivery":"item-install"},
-product:{"coaxial-cable":"item-coaxial-cable","display-protector":"item-display-protector",earphone:"item-earphone","hdmi-cable":"item-hdmi-cable","phone-battery":"item-phone-battery","phone-charger":"item-phone-charger","phone-cover":"item-phone-cover","phone-display":"item-phone-display","receiver-charger":"item-receiver-charger","receiver-remote":"item-receiver-remote","remote-battery":"item-remote-battery","satellite-lnb":"item-satellite-lnb","satellite-receiver":"item-satellite-receiver","tv-led":"item-tv-led","tv-remote":"item-tv-remote","tv-stand":"item-tv-stand","tv-wall-mount":"item-tv-wall-mount"},
+product:{"coaxial-cable":"item-coaxial-cable","hdmi-cable":"item-hdmi-cable","phone-cover":"item-phone-cover","phone-display":"item-phone-display","receiver-charger":"item-receiver-charger","receiver-remote":"item-receiver-remote","remote-battery":"item-remote-battery","satellite-lnb":"item-satellite-lnb","satellite-receiver":"item-satellite-receiver","tv-led":"item-tv-led","tv-remote":"item-tv-remote","tv-stand":"item-tv-stand","tv-wall-mount":"item-tv-wall-mount"},
  workshop:{"all-servicing-center":"item-all-servicing-center","aynul-tv-servicing-center":"item-aynul-tv-servicing-center","faruk-phone-servicing-center":"item-faruk-phone-servicing-center"},
  technician:{"aynul-haque":"item-aynul-haque","omor-faruk":"item-omor-faruk","roni-mia":"item-roni-mia"}
 };
