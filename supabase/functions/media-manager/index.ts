@@ -36,19 +36,22 @@ Deno.serve(async(req:Request)=>{
  const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:authData,error:authError}=await userClient.auth.getUser(token);
  if(authError||!authData.user)return reply(req,{error:"Invalid session"},401);
- const {data:profile,error:profileError}=await userClient.from("profiles").select("status,role:roles(name)").eq("id",authData.user.id).single();
+ const {data:profile,error:profileError}=await userClient.from("User").select("status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||profile?.status!=="active")return reply(req,{error:"Active profile required"},403);
  const hasPermission=async(name:string,action:string)=>{
-  const {data:callerProfile,error:callerProfileError}=await userClient.from("profiles").select("role_id,role:roles(name)").eq("id",authData.user.id).single();
+  const {data:callerProfile,error:callerProfileError}=await userClient.from("User").select("role_id,role:Role(name)").eq("id",authData.user.id).single();
   if(callerProfileError||!callerProfile?.role_id)return false;
   if((callerProfile.role as {name?:string}|null)?.name==="Owner")return true;
-  const {data:grants,error}=await userClient.from("role_permissions").select("permission:permissions(name,action)").eq("role_id",callerProfile.role_id);
+  const {data:grants,error}=await userClient.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",callerProfile.role_id);
   if(error)return false;
   return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===action);
  };
 
  if((req.headers.get("content-type")||"").includes("multipart/form-data")){
-  const form=await req.formData(),file=form.get("file"),action=String(form.get("action")||"create"),replaceId=String(form.get("media_id")||"");
+  const form=await req.formData(),file=form.get("file"),action=String(form.get("action")||"create"),replaceId=String(form.get("media_id")||""),tableName=String(form.get("table_name")||"");
+  const allowedTables=["Icon","Photo","Video","Gallery"];
+  if(!allowedTables.includes(tableName))return reply(req,{error:"A valid target table is required"},400);
+  const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
   if(!["create","replace"].includes(action))return reply(req,{error:"Unsupported media upload action"},400);
   const requiredAction=action==="replace"?"Update":"Create";
   if(!(await hasPermission("content.media","Upload"))||!(await hasPermission("content.media",requiredAction)))return reply(req,{error:"Media upload permission required"},403);
@@ -56,14 +59,15 @@ Deno.serve(async(req:Request)=>{
   const kind=String(form.get("file_type")||""),name=String(form.get("name")||file.name).trim(),description=String(form.get("description")||"");
   let previousMedia:any=null;
   if(action==="replace"){
-   if(kind!=="Icon"||!replaceId)return reply(req,{error:"Only an existing Icon can be replaced"},400);
-   const {data,error}=await userClient.from("media").select("*").eq("id",replaceId).single();
+   if(tableName!=="Icon"||kind!=="Icon"||!replaceId)return reply(req,{error:"Only an existing Icon can be replaced"},400);
+   const {data,error}=await userClient.from(tableName).select("*").eq("id",replaceId).single();
    if(error||!data)return reply(req,{error:"Icon record not found"},404);
    if(data.file_type!=="Icon")return reply(req,{error:"Only Icon media can be replaced here"},400);
    previousMedia=data;
   }
   let roleIds:string[],regionIds:string[];try{roleIds=JSON.parse(String(form.get("role_ids")||"[]"));regionIds=JSON.parse(String(form.get("region_ids")||"[]"));}catch{return reply(req,{error:"Invalid visibility selection"},400);}
-  if(!["Image","Video","Icon","Document"].includes(kind))return reply(req,{error:"Unsupported media type"},400);
+  const allowedTypes=tableName==="Icon"?["Icon"]:tableName==="Photo"?["Image"]:tableName==="Video"?["Video"]:["Image","Video","Document"];
+  if(!allowedTypes.includes(kind))return reply(req,{error:"File type does not match the selected module"},400);
   if(!roleIds.length)return reply(req,{error:"Select at least one visible Role"},400);
   let bytes=new Uint8Array(await file.arrayBuffer()),mime=file.type||"",ext=file.name.split(".").pop()?.toLowerCase()||"";
   if(kind==="Image"){
@@ -88,32 +92,32 @@ Deno.serve(async(req:Request)=>{
   const slug=slugify(String(form.get("slug")||name));
   let media:any=null;
   if(action==="replace"){
-   const {data,error}=await userClient.from("media").update({name,slug,description,file_path:path,url:null,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).eq("id",replaceId).select().single();
+   const {data,error}=await userClient.from(tableName).update({name,slug,description,file_path:path,url:null,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).eq("id",replaceId).select().single();
    if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Icon could not be replaced"},400);}
    media=data;
   }else{
-   const {data,error}=await userClient.from("media").insert({name,slug,description,file_type:kind,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).select().single();
+   const {data,error}=await userClient.from(tableName).insert({name,slug,description,file_type:kind,file_path:path,original_filename:file.name,mime_type:mime,file_size:bytes.byteLength}).select().single();
    if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Media record could not be saved"},400);}
    media=data;
   }
-  const {error:visibilityError}=await userClient.rpc("replace_content_visibility",{p_entity_type:"media",p_entity_id:media.id,p_role_ids:roleIds,p_region_ids:regionIds});
+  const {error:visibilityError}=await userClient.rpc("replace_content_visibility",{p_entity_type:entityType,p_entity_id:media.id,p_role_ids:roleIds,p_region_ids:regionIds});
   if(visibilityError){
-   if(action==="replace")await userClient.from("media").update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,url:previousMedia.url,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
-   else await userClient.from("media").delete().eq("id",media.id);
+   if(action==="replace")await userClient.from(tableName).update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,url:previousMedia.url,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
+   else await userClient.from(tableName).delete().eq("id",media.id);
    await admin.storage.from("media").remove([path]);
    return reply(req,{error:visibilityError.message},400);
   }
   let cleanupWarning:string|null=null;
   if(action==="replace"&&!previousMedia.url){const {error}=await admin.storage.from("media").remove([previousMedia.file_path]);if(error)cleanupWarning=error.message;}
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(path,3600);
-  return reply(req,{media,signed_url:signed?.signedUrl||null,signed_url_error:signedError?.message||null,cleanup_warning:cleanupWarning},action==="replace"?200:201);
+  return reply(req,{record:media,signed_url:signed?.signedUrl||null,signed_url_error:signedError?.message||null,cleanup_warning:cleanupWarning},action==="replace"?200:201);
  }
 
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,{error:"Expected multipart upload or JSON action"},400);}
  if(body.action==="sign"){
   if(!(await hasPermission("content.media","View")))return reply(req,{error:"Media view permission required"},403);
-  const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
-  const {data:media,error:mediaError}=await userClient.rpc("get_visible_content_record",{p_entity_type:"media",p_entity_id:mediaId,p_region_slug:req.headers.get("x-region-slug")||"global"});
+  const mediaId=String(body.media_id||"");const tableName=String(body.table_name||"");if(!mediaId||!["Icon","Photo","Video","Gallery"].includes(tableName))return reply(req,{error:"media_id and valid table_name are required"},400);const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
+  const {data:media,error:mediaError}=await userClient.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:mediaId,p_region_slug:req.headers.get("x-region-slug")||"global"});
   if(mediaError||!media?.file_path)return reply(req,{error:"Media is not visible to this Role/Region"},404);
   if(media.url)return reply(req,{signed_url:media.url});
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(media.file_path,3600);
@@ -122,25 +126,25 @@ Deno.serve(async(req:Request)=>{
  }
  if(body.action==="delete"){
   if(!(await hasPermission("content.media","Delete")))return reply(req,{error:"Media delete permission required"},403);
-  const mediaId=String(body.media_id||"");if(!mediaId)return reply(req,{error:"media_id is required"},400);
-  const {data:media,error:mediaError}=await userClient.from("media").select("id,file_path,url").eq("id",mediaId).single();
+  const mediaId=String(body.media_id||"");const tableName=String(body.table_name||"");if(!mediaId||!["Icon","Photo","Video","Gallery"].includes(tableName))return reply(req,{error:"media_id and valid table_name are required"},400);const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
+  const {data:media,error:mediaError}=await userClient.from(tableName).select("id,file_path,url").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
   const [sourceLinks,targetLinks]=await Promise.all([
-   userClient.from("relations").select("id").eq("source_type","media").eq("source_id",mediaId).limit(1),
-   userClient.from("relations").select("id").eq("target_type","media").eq("target_id",mediaId).limit(1)
+   userClient.from("Relation").select("id").eq("source_type","gallery").eq("source_id",mediaId).limit(1),
+   userClient.from("Relation").select("id").eq("target_type","gallery").eq("target_id",mediaId).limit(1)
   ]);
   if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
   if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this media"},409);
   const iconReferenceChecks=await Promise.all([
-   admin.from("what_we_do").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("related_products").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("workshops").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("technicians").select("id").eq("icon_media_id",mediaId).limit(1)
+   admin.from("Service Category").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("Product").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("Workshop").select("id").eq("icon_media_id",mediaId).limit(1),
+   admin.from("Technician").select("id").eq("icon_media_id",mediaId).limit(1)
   ]);
   const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
   if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
   if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting this media."},409);
-  const {error:deleteError}=await userClient.from("media").delete().eq("id",mediaId);
+  const {error:deleteError}=await userClient.from(tableName).delete().eq("id",mediaId);
   if(deleteError)return reply(req,{error:deleteError.message},400);
   if(media.url)return reply(req,{success:true});
   const {error:storageError}=await admin.storage.from("media").remove([media.file_path]);
