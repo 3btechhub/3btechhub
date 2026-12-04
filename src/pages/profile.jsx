@@ -18,7 +18,7 @@ export function Profile(){
    if(!supabase||!user){setLoading(false);return;}
    const[{data:regionRows},{data:current,error:profileError}]=await Promise.all([
     supabase.from("Region").select("id,name").order("name"),
-    supabase.from("profiles").select("region_id,avatar_url").eq("id",user.id).maybeSingle()
+    supabase.from("User").select("region_id,avatar_url").eq("id",user.id).maybeSingle()
    ]);
    if(active){setRegions(regionRows||[]);if(!profileError){setRegionId(current?.region_id||"auto");setAvatarUrl(current?.avatar_url||"");}setLoading(false);}
   }
@@ -26,7 +26,7 @@ export function Profile(){
  },[user?.id]);
  async function save(e){
   e.preventDefault();setBusy(true);setError("");setNotice("");
-  const{error}=await supabase.from("profiles").update({name,avatar_url:avatarUrl.trim()||null,region_id:regionId==="auto"?null:regionId}).eq("id",user.id);
+  const{error}=await supabase.from("User").update({name,avatar_url:avatarUrl.trim()||null,region_id:regionId==="auto"?null:regionId}).eq("id",user.id);
   if(error)setError("Profile could not be updated.");else setNotice("Profile updated.");
   setBusy(false);
  }
