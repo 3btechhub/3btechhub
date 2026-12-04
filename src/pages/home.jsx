@@ -12,11 +12,11 @@ import {VideoPlayer} from "../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const sections=[
- {key:"what_we_do",type:"service",title:"What We Do",to:"/list?type=service"},
+ {key:"what_we_do",type:"service",title:"Service Category",to:"/list?type=service"},
  {key:"product_category",type:"product_category",title:"Product Category",to:"/list?type=product_category"},
- {key:"our_products",type:"product",title:"Our Products",to:"/list?type=product"},
- {key:"workshops",type:"workshop",title:"Workshops",to:"/list?type=workshop"},
- {key:"technicians",type:"technician",title:"Technicians",to:"/list?type=technician"},
+ {key:"our_products",type:"product",title:"Product",to:"/list?type=product"},
+ {key:"workshops",type:"workshop",title:"Workshop",to:"/list?type=workshop"},
+ {key:"technicians",type:"technician",title:"Technician",to:"/list?type=technician"},
  {key:"gallery",type:"media",title:"Gallery",to:"/list?type=media"}
 ];
 const categoryProducts={
