@@ -26,23 +26,20 @@ const modules=[
  {label:"Permission",table:"Permission",icon:"dash-permission",path:"/dashboard/permission"}
 ];
 export function Dashboard(){
- const[counts,setCounts]=useState({}),[activities,setActivities]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[health,setHealth]=useState("Checking"),{t}=useLanguage();
+ const[counts,setCounts]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState(""),{t}=useLanguage();
  useEffect(()=>{
   let active=true;
   async function load(){
    const results=await Promise.all(modules.map(async item=>{const result=await supabase.from(item.table).select("id",{count:"exact",head:true});return{label:item.label,count:result.count||0,error:result.error};}));
    const failed=results.filter(item=>item.error);
-   const audit=await supabase.from("Audit").select("id,action,module,event_at,summary").order("event_at",{ascending:false}).limit(5);
    if(!active)return;
    setCounts(Object.fromEntries(results.map(item=>[item.label,item.count])));
-   setActivities(audit.data||[]);
-   setHealth(failed.length===0&&!audit.error?"Connected":"Needs attention");
-   if(failed.length||audit.error)setError("Some Dashboard information could not be loaded: "+(failed[0]?.error?.message||audit.error?.message||"Unknown error"));
+   if(failed.length)setError("Some Dashboard information could not be loaded: "+(failed[0]?.error?.message||"Unknown error"));
    setLoading(false);
   }
-  load().catch(err=>{if(active){setError(err.message||"Dashboard data could not be loaded.");setHealth("Needs attention");setLoading(false);}});
+  load().catch(err=>{if(active){setError(err.message||"Dashboard data could not be loaded.");setLoading(false);}});
   return()=>{active=false;};
  },[]);
  if(loading)return <PageSkeleton variant="dashboard"/>;
- return <main className="page-shell"><h1>{t("Dashboard")}</h1><Card title="Website Health Status"><p className={health==="Connected"?"success-message":"error-message"}>{health}</p></Card>{error&&<p className="error-message" role="alert">{error}</p>}<section className="dashboard-summary"><h2>{t("Overview")}</h2><div className="page-grid">{modules.map(item=><Link key={item.label} to={item.path} className="dashboard-module-link"><Card><h3 className="card-title"><span>{t(item.label)}</span><Icon name={item.icon} size={20}/></h3><p className="metric-value">{counts[item.label]??0}</p></Card></Link>)}</div></section><Card title="Recent Activities">{activities.length?<div className="record-list">{activities.map(item=><div className="record-row" key={item.id}><strong>{item.summary||item.action}</strong><span>{item.module||"—"} · {item.event_at?new Date(item.event_at).toLocaleString():""}</span></div>)}</div>:<p className="muted">No recent activities recorded.</p>}</Card></main>;
+ return <main className="page-shell"><h1>{t("Dashboard")}</h1>{error&&<p className="error-message" role="alert">{error}</p>}<section className="dashboard-summary"><div className="page-grid">{modules.map(item=><Link key={item.label} to={item.path} className="dashboard-module-link"><Card><h3 className="card-title"><span>{t(item.label)}</span><Icon name={item.icon} size={20}/></h3><p className="metric-value">{counts[item.label]??0}</p></Card></Link>)}</div></section></main>;
 }

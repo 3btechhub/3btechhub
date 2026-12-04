@@ -3,8 +3,7 @@ import React from "react";
 const aliases={
   "Buy & Sell":"buy-and-sell","Battery":"battery","Charger":"battery","Cable":"cable","Remote":"remote-control","Buy and Sell":"buy-and-sell","Setup & Installation":"setup-installation","Setup and Installation":"setup-installation","Repair & Maintenance":"repair-maintenance","Repair and Maintenance":"repair-maintenance",
   "Television":"television","TV":"television","Phone":"smartphone","Smartphone":"smartphone","Mobile Phone":"smartphone","Satellite Dish":"satellite-dish","Computer":"computer","Desktop Computer":"computer","Laptop":"laptop","Air Conditioner":"air-conditioner","AC":"air-conditioner","Tools":"tools","Printer":"printer","Camera":"camera","Headphones":"headphones","Game Console":"game-console","Router":"router","Washing Machine":"washing-machine","Microwave":"microwave","Fan":"fan","Light":"lightbulb","Speaker":"speaker",
-  "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt","Overview":"dash-overview",
-  "Website Health Status":"dash-overview","Recent Activities":"audit-history",
+  "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt",
   "Audit":"audit-history","Service":"section-what-we-do","Product":"section-products","Workshop":"section-workshop","Technician":"section-technicians","Setting":"dash-settings","User":"dash-user","Role":"dash-role","Permission":"dash-permission","What We Do":"section-what-we-do",
   "Workshops":"section-workshop","Technicians":"section-technicians","Gallery":"section-gallery","Photos":"dash-photos","Videos":"dash-videos","Icons":"dash-icons",
   "Region":"field-region","Language":"card-language","Theme":"nav-theme",
@@ -46,7 +45,7 @@ const available=new Set([
   "home","account","dashboard","services","products","workshop","technician","contact","settings","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile","section-products","section-workshop","section-technicians","section-gallery",
   "record-service","record-product","record-workshop","record-technician",
   "nav-home","nav-account","nav-dashboard","nav-dashboard-alt","nav-region","nav-language","nav-theme","nav-open","nav-close",
-  "dash-overview","dash-settings","dash-workshop","dash-technician","dash-contact","dash-media","dash-photos","dash-videos","dash-icons","dash-user","dash-role","dash-permission",
+  "dash-settings","dash-workshop","dash-technician","dash-contact","dash-media","dash-photos","dash-videos","dash-icons","dash-user","dash-role","dash-permission",
   "detail-service","detail-product","detail-workshop","detail-technician","detail-contact","related-service","related-product","related-workshop","related-technician","action-detail-map","action-detail-call","action-detail-whatsapp",
   "back-home",
   "what-we-do-editor","what-we-do-list-viewer","product-editor","product-list-viewer","our-products-editor","content-browser","section-what-we-do","section-products",
