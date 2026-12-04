@@ -3,10 +3,10 @@ import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {uploadMediaAsset,getSignedMediaUrl} from "./storage.js";
 export const entityTypes=[
- {type:"service",table:"What We Do",label:"What We Do"},
- {type:"product",table:"Our Products",label:"Our Products"},
- {type:"workshop",table:"Workshops",label:"Workshops"},
- {type:"technician",table:"Technicians",label:"Technicians"},
+ {type:"service",table:"Service Category",label:"Service Category"},
+ {type:"product",table:"Product",label:"Product"},
+ {type:"workshop",table:"Workshop",label:"Workshop"},
+ {type:"technician",table:"Technician",label:"Technician"},
  {type:"media",table:"Gallery",label:"Gallery"}
 ];
 
