@@ -23,7 +23,7 @@ export const detailRelationRules={
  product:["service","product","workshop","technician","gallery"],
  workshop:[],
  technician:[],
- media:["media"]
+ gallery:["gallery"]
 };
 export function generateSlug(value){
  return String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
@@ -85,8 +85,8 @@ export function useContentManager(entityType,fields){
   let iconMediaId=form.icon_media_id||"";
   try{
    if(iconFile){
-    const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",name:String(form.name).trim()+" Icon",slug:(String(form.slug).trim()+"-icon-"+Date.now()).slice(0,80),description:"Unique Icon for "+String(form.name).trim(),roleIds,regionIds});
-    iconMediaId=uploaded?.media?.id||"";
+    const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:String(form.name).trim()+" Icon",slug:(String(form.slug).trim()+"-icon-"+Date.now()).slice(0,80),description:"Unique Icon for "+String(form.name).trim(),roleIds,regionIds});
+    iconMediaId=uploaded?.record?.id||"";
     if(!iconMediaId)throw new Error("Icon upload completed without a Media reference.");
    }
    const payload=Object.fromEntries(managedFields.map(f=>[f,f==="icon_media_id"?iconMediaId:(form[f]===""?null:form[f])]));
@@ -174,9 +174,7 @@ export function useRelationManager(){
    const lists=await Promise.all(entityTypes.map(async item=>{
     const query=item.type==="gallery"
      ?supabase.from(item.table).select("id,name,file_type").in("file_type",["Image","Video","Document"]).order("name")
-     :item.type==="contact"
-      ?supabase.from(item.table).select("id,name,type").order("name")
-      :supabase.from(item.table).select("id,name").order("name");
+     :supabase.from(item.table).select("id,name").order("name");
     const {data,error}=await query;
     if(error)throw error;
     return[item.type,data||[]];
@@ -296,7 +294,7 @@ export async function fetchVisibleRecordContext(entityType,entityId,regionSlug="
  const [recordWithIcon]=await attachIconUrls([{...data.record,entity_type:entityType,entity_label:label}],client,regionSlug);
  const relatedItems=await attachIconUrls(related.map(x=>x.item),client,regionSlug);
  async function withMediaUrl(item){
-  if(item?.entity_type!=="media"||!item.file_path)return item;
+  if(item?.entity_type!=="gallery"||!item.file_path)return item;
   try{return{...item,signed_url:await getSignedMediaUrl(item.file_path,3600,regionSlug)};}
   catch{return{...item,signed_url:""};}
  }
