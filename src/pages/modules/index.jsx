@@ -23,9 +23,9 @@ const MODULES={
  language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true},{key:"code",required:true},{key:"native_name",label:"Native Name",required:true},{key:"is_default",type:"checkbox"}]},
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true},{key:"configuration",type:"json"},{key:"is_active",type:"checkbox"}]},
  setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true},{key:"value",type:"json"},{key:"is_sensitive",type:"checkbox"}]},
- "service-category":{label:"Service Category",table:"Service Category",icon:"what-we-do-editor",permission:"content.service",visibilityType:"service",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
+ "service-category":{label:"Service Category",table:"Service Category",icon:"section-what-we-do",permission:"content.service",visibilityType:"service",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true,type:"select",options:["Television","Phone","Satellite Dish","Security Camera"]},{key:"slug"}]},
- "product":{label:"Product",table:"Product",icon:"our-products-editor",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
+ "product":{label:"Product",table:"Product",icon:"section-products",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
  workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map",label:"Map",type:"url"}]},
  technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery",mediaTable:"Gallery"},
@@ -56,7 +56,7 @@ function ModulePage({moduleKey}){
   setLoading(true);setError("");
   try{
    if(config.special==="user"){
-    const{data,error}=await supabase.from("User").select("id,name,email,status,avatar_url,role_id,role:Role!profiles_role_id_fkey(name)").order("created_at",{ascending:false}).limit(200);
+    const{data,error}=await supabase.from("User").select("id,name,email,status,avatar_url,role_id,role:Role!User_role_id_fkey(name)").order("created_at",{ascending:false}).limit(200);
     if(error)throw error;setRows(data||[]);
     const roleResult=await supabase.from("Role").select("id,name").order("name");if(!roleResult.error)setRoles(roleResult.data||[]);
    }else{
