@@ -36,7 +36,7 @@ export function useAuth(){
   if(!sessionReady){setProfileLoading(true);return()=>{active=false;};}
   if(!user){setProfile(null);setRole("Visitor");setProfileLoading(false);return()=>{active=false;};}
   setProfileLoading(true);
-  supabase.from("profiles").select("id,name,email,status,role_id,role:roles!profiles_role_id_fkey(name)").eq("id",user.id).maybeSingle().then(({data,error})=>{
+  supabase.from("User").select("id,name,email,status,role_id,role:Role!profiles_role_id_fkey(name)").eq("id",user.id).maybeSingle().then(({data,error})=>{
    if(!active)return;
    if(error||!data){setProfile(null);setRole("Visitor");}
    else{setProfile(data);setRole(resolveRole(user,data));}
@@ -58,7 +58,7 @@ export async function signIn(email,password){
  if(!supabase)throw new Error("Authentication is not configured.");
  const {data,error}=await supabase.auth.signInWithPassword({email,password});
  if(error)throw error;
- const {data:profile,error:profileError}=await supabase.from("profiles").select("status").eq("id",data.user.id).maybeSingle();
+ const {data:profile,error:profileError}=await supabase.from("User").select("status").eq("id",data.user.id).maybeSingle();
  if(profileError||!profile||profile.status!=="active"){
   await supabase.auth.signOut();
   throw new Error("This account is inactive or has no active profile.");
