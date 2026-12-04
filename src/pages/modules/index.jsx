@@ -23,11 +23,11 @@ const MODULES={
  language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true},{key:"code",required:true},{key:"native_name",label:"Native Name",required:true},{key:"is_default",type:"checkbox"}]},
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true},{key:"configuration",type:"json"},{key:"is_active",type:"checkbox"}]},
  setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true},{key:"value",type:"json"},{key:"is_sensitive",type:"checkbox"}]},
- "what-we-do":{label:"What We Do",table:"What We Do",icon:"what-we-do-editor",permission:"content.service",visibilityType:"service",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
+ "what-we-do":{label:"Service Category",table:"Service Category",icon:"what-we-do-editor",permission:"content.service",visibilityType:"service",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true},{key:"slug"}]},
- "our-products":{label:"Our Products",table:"Our Products",icon:"our-products-editor",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
- workshops:{label:"Workshops",table:"Workshops",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map",label:"Map",type:"url"}]},
- technicians:{label:"Technicians",table:"Technicians",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
+ "our-products":{label:"Product",table:"Product",icon:"our-products-editor",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
+ workshops:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map",label:"Map",type:"url"}]},
+ technicians:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery"},
  user:{label:"User",table:"User",icon:"dash-user",permission:"user",special:"user"},
  role:{label:"Role",table:"Role",icon:"dash-role",permission:"role",fields:[{key:"name",required:true}]},
@@ -89,7 +89,7 @@ function ModulePage({moduleKey}){
     if(!editingId)throw new Error("Choose a media record to edit.");
     const payload={name:String(form.name||"").trim(),slug:String(form.slug||"").trim()||createSlug(form.name||"media"),description:String(form.description||"").trim()||null};
     if(config.mediaType==="Icon"&&iconFile){await replaceMediaAsset({mediaId:editingId,file:iconFile,fileType:"Icon",name:payload.name,slug:payload.slug,description:payload.description,roleIds:roleIds.length?roleIds:roles.map(item=>item.id),regionIds});}
-    else{const{error}=await supabase.from("media").update(payload).eq("id",editingId);if(error)throw error;}
+    else{const{error}=await supabase.from(config.table).update(payload).eq("id",editingId);if(error)throw error;}
    }else if(config.special==="user"){
     if(!editingId){
      const{data,error}=await supabase.functions.invoke("manage-users",{body:{action:"create",name:form.name,email:form.email,password,role:form.role||"Member"}});
@@ -226,11 +226,11 @@ export function Region(){return <ModulePage moduleKey="region"/>;}
 export function Language(){return <ModulePage moduleKey="language"/>;}
 export function Theme(){return <ModulePage moduleKey="theme"/>;}
 export function Setting(){return <ModulePage moduleKey="setting"/>;}
-export function WhatWeDo(){return <ModulePage moduleKey="what-we-do"/>;}
+export function ServiceCategory(){return <ModulePage moduleKey="what-we-do"/>;}
 export function ProductCategory(){return <ModulePage moduleKey="product-category"/>;}
-export function OurProducts(){return <ModulePage moduleKey="our-products"/>;}
-export function Workshops(){return <ModulePage moduleKey="workshops"/>;}
-export function Technicians(){return <ModulePage moduleKey="technicians"/>;}
+export function Product(){return <ModulePage moduleKey="our-products"/>;}
+export function Workshop(){return <ModulePage moduleKey="workshops"/>;}
+export function Technician(){return <ModulePage moduleKey="technicians"/>;}
 export function Gallery(){return <ModulePage moduleKey="gallery"/>;}
 export function User(){return <ModulePage moduleKey="user"/>;}
 export function Role(){return <ModulePage moduleKey="role"/>;}
