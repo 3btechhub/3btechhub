@@ -36,7 +36,7 @@ export function useAuth(){
   if(!sessionReady){setProfileLoading(true);return()=>{active=false;};}
   if(!user){setProfile(null);setRole("Visitor");setProfileLoading(false);return()=>{active=false;};}
   setProfileLoading(true);
-  supabase.from("User").select("id,name,email,status,role_id,role:Role!profiles_role_id_fkey(name)").eq("id",user.id).maybeSingle().then(({data,error})=>{
+  supabase.from("User").select("id,name,email,status,role_id,role:Role!User_role_id_fkey(name)").eq("id",user.id).maybeSingle().then(({data,error})=>{
    if(!active)return;
    if(error||!data){setProfile(null);setRole("Visitor");}
    else{setProfile(data);setRole(resolveRole(user,data));}
