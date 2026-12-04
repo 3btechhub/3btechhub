@@ -58,7 +58,7 @@ export function Home(){
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
    return <section className={"home-section home-section-"+section.type} key={section.key}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-related-products"} size={22}/></Link></h2></div>
+    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-products"} size={22}/></Link></h2></div>
     <div className={"content-grid content-grid-"+section.type}>{section.type==="media"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
