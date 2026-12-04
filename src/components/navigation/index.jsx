@@ -8,15 +8,6 @@ import {useTheme} from "../../themes/theme-provider.jsx";
 import {supabase} from "../../database/client.js";
 import {Icon} from "../../elements/icon/index.jsx";
 
-const contentMenus=[
- {label:"What We Do",type:"service",icon:"section-what-we-do"},
- {label:"Product Category",type:"product_category",icon:"field-category"},
- {label:"Our Products",type:"product",icon:"section-products"},
- {label:"Workshops",type:"workshop",icon:"section-workshop"},
- {label:"Technicians",type:"technician",icon:"section-technicians"},
- {label:"Gallery",type:"media",icon:"section-gallery"}
-];
-
 export function Navigation(){
  const{user,role}=useAuth(),{can,loading}=usePermissions(),location=useLocation(),{t}=useLanguage();
  const region=useRegion(),theme=useTheme();
@@ -29,7 +20,6 @@ export function Navigation(){
   {open&&<nav className="floating-navigation-panel" aria-label="Main navigation">
    <NavLink to="/" end><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
    {user&&role!=="Visitor"&&<NavLink to="/profile"><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>}
-   {contentMenus.map(item=><Link key={item.type} to={"/list?type="+item.type}><span>{t(item.label)}</span><Icon name={item.icon}/></Link>)}
    {showDashboard&&<NavLink to="/dashboard"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
    <div className="navigation-preferences" aria-label="Preferences">
     <label><span>{t("Region")}</span><select className="input input-medium" aria-label={t("Region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
