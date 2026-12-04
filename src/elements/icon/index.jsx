@@ -1,6 +1,7 @@
 import React from "react";
 
 const aliases={
+  "section-service-category":"section-what-we-do","section-product":"section-products",
   "Buy & Sell":"buy-and-sell","Battery":"battery","Charger":"battery","Cable":"cable","Remote":"remote-control","Buy and Sell":"buy-and-sell","Setup & Installation":"setup-installation","Setup and Installation":"setup-installation","Repair & Maintenance":"repair-maintenance","Repair and Maintenance":"repair-maintenance",
   "Television":"television","TV":"television","Phone":"smartphone","Smartphone":"smartphone","Mobile Phone":"smartphone","Satellite Dish":"satellite-dish","Computer":"computer","Desktop Computer":"computer","Laptop":"laptop","Air Conditioner":"air-conditioner","AC":"air-conditioner","Tools":"tools","Printer":"printer","Camera":"camera","Headphones":"headphones","Game Console":"game-console","Router":"router","Washing Machine":"washing-machine","Microwave":"microwave","Fan":"fan","Light":"lightbulb","Speaker":"speaker",
   "Home":"nav-home","Account":"nav-account","Dashboard":"nav-dashboard-alt",
