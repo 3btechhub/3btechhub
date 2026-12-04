@@ -6,12 +6,20 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 
 ## Page List
 - Home
+- Account
+- Dashboard
+
+## Home Page Layout List
+- Overview
 - List
 - Detail
+
+## Account Page Layout List
 - Login
-- Create Account
 - Profile
-- Dashboard
+
+## Dashboard Page Layout List
+- Overview
 - Audit
 - Icon
 - Photo
@@ -26,7 +34,6 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Workshops
 - Technicians
 - Gallery
-- Contact
 - User
 - Role
 - Permission
@@ -43,12 +50,6 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 ## Navigation Menu List
 - Home
 - Profile
-- What We Do (Detail View)
-- Product Category (Detail View)
-- Our Products (Detail View)
-- Workshops (Detail View)
-- Technicians (Detail View)
-- Gallery (Detail View)
 - Dashboard
 - Region
 - Light / Dark
@@ -68,7 +69,6 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Workshops
 - Technicians
 - Gallery
-- Contact
 - User
 - Role
 - Permission
@@ -88,7 +88,6 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Workshops
 - Technicians
 - Gallery
-- Contact
 - User
 - Role
 - Permission
