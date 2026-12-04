@@ -36,8 +36,8 @@ export function useRegion() {
       if (supabase) {
         const { data: auth } = await supabase.auth.getUser();
         if (auth?.user) {
-          const { data } = await supabase.from("profiles")
-            .select("region:regions(name,slug)")
+          const { data } = await supabase.from("User")
+            .select("region:Region(name,slug)")
             .eq("id", auth.user.id).maybeSingle();
           if (data?.region?.slug) result = { region: data.region.name, slug: data.region.slug, source: "profile" };
         }
