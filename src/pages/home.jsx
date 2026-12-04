@@ -6,13 +6,11 @@ import {PageSkeleton} from "../components/page-skeleton/index.jsx";
 import {useLanguage} from "../services/language.js";
 import {Icon,getContentIconName} from "../elements/icon/index.jsx";
 import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
-import {supabase} from "../database/client.js";
 import {ProfileCardActions} from "../components/content/ContentCard.jsx";
 import {ImagePreviewer} from "../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
-const defaultHomeSections={intro:true,what_we_do:true,product_category:true,our_products:true,workshops:true,technicians:true,gallery:true};
 const sections=[
  {key:"what_we_do",type:"service",title:"What We Do",to:"/list?type=service"},
  {key:"product_category",type:"product_category",title:"Product Category",to:"/list?type=product_category"},
@@ -38,21 +36,21 @@ function RecordTile({item,type}){
 function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
 function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Icon"?<MediaIcon src={item.signed_url} size={48}/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function Home(){
- const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[visibility,setVisibility]=useState(defaultHomeSections);
+ const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(),supabase.from("Setting").select("value").eq("name","home_section_visibility").maybeSingle()])
-   .then(([content,categoryRows,settingResult])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);if(!settingResult.error&&settingResult.data?.value)setVisibility({...defaultHomeSections,...settingResult.data.value});})
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories()])
+   .then(([content,categoryRows])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);})
    .catch(err=>{console.error("[3B TECH HUB] Home content could not be loaded.",err);if(active)setError("Content could not be loaded. Please try again later.");})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
  },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home"/>;
  return <main className="page-shell home-page">
-  {visibility.intro&&<section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>}
+  <section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
   {error&&<p className="error-message" role="alert">{error}</p>}
-  {!error&&sections.filter(section=>visibility[section.key]).map(section=>{
+  {!error&&sections.map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalWhatWeDo.includes(row.name));
    if(section.type==="media")items=items.filter(row=>["Image","Video","Icon","Document"].includes(row.file_type)&&row.signed_url);
