@@ -2,12 +2,19 @@
 
 **Canonical source:** [Notion — Structure](https://app.notion.com/p/Structure-429ad32e35748146843acc9eb1a8eb3d?source=copy_link)
 
-This document mirrors the immutable Notion Structure page. The Notion page is authoritative; do not edit it or add requirements that are not present there.
+The Notion Structure page is authoritative and immutable. This file mirrors its lists; do not add requirements that are not present in Notion.
 
 ## Page List
 - Home
 - Account
 - Dashboard
+
+## Navigation Menu List
+- Home
+- Profile
+- Dashboard
+- Region
+- Light / Dark
 
 ## Home Page Layout List
 - Overview
@@ -19,69 +26,62 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Profile
 
 ## Dashboard Page Layout List
-- Overview
-- Audit
-- Icon
-- Photo
-- Video
-- Region
-- Language
-- Theme
-- Setting
-- What We Do
-- Product Category
-- Our Products
-- Workshops
-- Technicians
-- Gallery
-- User
-- Role
-- Permission
-
-## Navigation Menu List
-- Home
-- Profile
-- Dashboard
-- Region
-- Light / Dark
+1. Overview
+2. Audit
+3. Icon
+4. Photo
+5. Video
+6. Region
+7. Language
+8. Theme
+9. Setting
+10. Service Category
+11. Product Category
+12. Product
+13. Workshop
+14. Technician
+15. Gallery
+16. User
+17. Role
+18. Permission
 
 ## Module List
-- Audit
-- Icon
-- Photo
-- Video
-- Region
-- Language
-- Theme
-- Setting
-- What We Do
-- Product Category
-- Our Products
-- Workshops
-- Technicians
-- Gallery
-- User
-- Role
-- Permission
+1. Audit
+2. Icon
+3. Photo
+4. Video
+5. Region
+6. Language
+7. Theme
+8. Setting
+9. Service Category
+10. Product Category
+11. Product
+12. Workshop
+13. Technician
+14. Gallery
+15. User
+16. Role
+17. Permission
 
 ## Table List
-- Audit
-- Icon
-- Photo
-- Video
-- Region
-- Language
-- Theme
-- Setting
-- What We Do
-- Product Category
-- Our Products
-- Workshops
-- Technicians
-- Gallery
-- User
-- Role
-- Permission
+1. Audit
+2. Icon
+3. Photo
+4. Video
+5. Region
+6. Language
+7. Theme
+8. Setting
+9. Service Category
+10. Product Category
+11. Product
+12. Workshop
+13. Technician
+14. Gallery
+15. User
+16. Role
+17. Permission
 
 ## Element List
 - Card
@@ -205,7 +205,7 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Cancel
 - Delete
 
-## What We Do List
+## Service Category List
 - Buy
 - Sell
 - Repair
@@ -219,7 +219,7 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Satellite Dish
 - Security Camera
 
-## Our Products List
+## Product List
 - LED TV
 - TV Remote
 - TV Stand
@@ -256,3 +256,20 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - এই পেজে যেসব তথ্য আছে সেসব অন্য কিছুর উপরে প্রাধান্য পাবে।
 - প্রয়োজনে এই পেজের তথ্য অনুযায়ী গিটহাব, সুপাবেজ, নোশনের সবকিছু পরিবর্তন হবে।
 - এই পেজের তথ্য হুবুহু বাস্তবায়ন করতে হবে।
+
+## Home Page Overview Sections
+1. Intro
+2. Service Category
+3. Product Category
+4. Product
+5. Workshop
+6. Technician
+7. Gallery
+
+## Home Page List Interface
+- Module Name
+- Content Grid
+
+## Home Page Detail Interface
+- Content Profile
+- Related Info
