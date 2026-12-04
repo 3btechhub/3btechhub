@@ -5,7 +5,6 @@ import {entityTypes,fetchVisibleContent,fetchProductCategories} from "../../serv
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
-import {usePublicListControls} from "../../services/public-list-controls.js";
 import ContentGrid from "./ContentGrid.jsx";
 import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
@@ -24,7 +23,7 @@ export default function ContentList({fixedType=null}){
  const[params]=useSearchParams(),selectedType=fixedType||params.get("type")||"all",category=params.get("category")||"";
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const[search,setSearch]=useState(""),[filter,setFilter]=useState("all");
- const region=useRegion(),{t}=useLanguage(),controls=usePublicListControls();
+ const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
   Promise.all([fetchVisibleContent(region.slug),fetchProductCategories()])
@@ -47,22 +46,22 @@ export default function ContentList({fixedType=null}){
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
   let filtered=scopedRows;
-  if(controls.filter&&filter!=="all"&&filterField)filtered=filtered.filter(record=>String(record[filterField]||"").trim()===filter);
-  const query=controls.search?search.trim().toLocaleLowerCase():"";
+  if(filter!=="all"&&filterField)filtered=filtered.filter(record=>String(record[filterField]||"").trim()===filter);
+  const query=search.trim().toLocaleLowerCase();
   if(query)filtered=filtered.filter(record=>searchableFields.some(field=>String(record[field]||"").toLocaleLowerCase().includes(query)));
   return filtered;
- },[scopedRows,filter,filterField,search,controls.search,controls.filter]);
+ },[scopedRows,filter,filterField,search]);
  if(loading||region.loading)return <PageSkeleton variant="list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
  const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
  return <main className="page-shell home-page home-list-page"><PageHeader to="/" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
-   {(controls.search||(controls.filter&&filterField))&&<div className="directory-controls">
-    {controls.search&&<Search value={search} onChange={setSearch}/>}
-    {controls.filter&&filterField&&<Filter value={filter} onChange={setFilter} options={filterOptions}/>}
-   </div>}
-   {(controls.search||controls.filter)&&<div className="directory-summary" aria-live="polite"><span>{t("Showing")} {preparedRows.length} {t("of")} {scopedRows.length}</span>{(search||filter!=="all")&&<button className="directory-reset" type="button" onClick={()=>{setSearch("");setFilter("all");}}>{t("Clear search and filters")}</button>}</div>}
+   <div className="directory-controls">
+    <Search value={search} onChange={setSearch}/>
+    {filterField&&<Filter value={filter} onChange={setFilter} options={filterOptions}/>}
+   </div>
+   <div className="directory-summary" aria-live="polite"><span>{t("Showing")} {preparedRows.length} {t("of")} {scopedRows.length}</span>{(search||filter!=="all")&&<button className="directory-reset" type="button" onClick={()=>{setSearch("");setFilter("all");}}>{t("Clear search and filters")}</button>}</div>
    {scopedRows.length===0?<p className="directory-state muted">{t("No public content is available yet.")}</p>:preparedRows.length===0?<p className="directory-state muted">{t("No matching records found.")}</p>:selectedType==="product_category"?<div className="content-grid home-list-grid">{preparedRows.map(item=><Link key={item.id} className="content-tile home-list-card" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><strong>{item.name}</strong></Link>)}</div>:<ContentGrid className={"home-list-grid home-list-grid-"+selectedType}>{preparedRows.map(record=><ContentCard key={record.entity_type+record.id} record={record}/>)}</ContentGrid>}
   </>}
  </Card></main>;
