@@ -1,1 +1,0 @@
-update public.settings set value=value-'sort',updated_at=now() where name='public_list_controls';
