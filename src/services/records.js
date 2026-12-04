@@ -151,10 +151,10 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  return item;
 }
 export const relationGroups=[
- {type:"service",label:"What We Do"},
- {type:"product",label:"Our Products"},
- {type:"workshop",label:"Workshops"},
- {type:"technician",label:"Technicians"},
+ {type:"service",label:"Service Category"},
+ {type:"product",label:"Product"},
+ {type:"workshop",label:"Workshop"},
+ {type:"technician",label:"Technician"},
  {type:"media",label:"Gallery"}
 ];
 export const relationFieldOptions={
