@@ -14,7 +14,7 @@ export function usePermissions() {
       return () => { active = false; };
     }
     setLoading(true);
-    supabase.from("role_permissions").select("permission:permissions(name,action)").eq("role_id", profile.role_id)
+    supabase.from("Role Permission").select("permission:Permission(name,action)").eq("role_id", profile.role_id)
       .then(({ data, error: queryError }) => {
         if (!active) return;
         if (queryError) { setRows([]); setError(queryError.message); }
