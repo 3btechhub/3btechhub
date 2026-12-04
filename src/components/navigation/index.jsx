@@ -11,7 +11,7 @@ import {Icon} from "../../elements/icon/index.jsx";
 const contentMenus=[
  {label:"What We Do",type:"service",icon:"section-what-we-do"},
  {label:"Product Category",type:"product_category",icon:"field-category"},
- {label:"Our Products",type:"product",icon:"section-related-products"},
+ {label:"Our Products",type:"product",icon:"section-products"},
  {label:"Workshops",type:"workshop",icon:"section-workshop"},
  {label:"Technicians",type:"technician",icon:"section-technicians"},
  {label:"Gallery",type:"media",icon:"section-gallery"}
