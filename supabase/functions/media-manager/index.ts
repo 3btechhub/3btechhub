@@ -129,21 +129,25 @@ Deno.serve(async(req:Request)=>{
   const mediaId=String(body.media_id||"");const tableName=String(body.table_name||"");if(!mediaId||!["Icon","Photo","Video","Gallery"].includes(tableName))return reply(req,{error:"media_id and valid table_name are required"},400);const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
   const {data:media,error:mediaError}=await userClient.from(tableName).select("id,file_path,url").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
-  const [sourceLinks,targetLinks]=await Promise.all([
-   userClient.from("Relation").select("id").eq("source_type","gallery").eq("source_id",mediaId).limit(1),
-   userClient.from("Relation").select("id").eq("target_type","gallery").eq("target_id",mediaId).limit(1)
-  ]);
-  if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
-  if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this media"},409);
-  const iconReferenceChecks=await Promise.all([
-   admin.from("Service Category").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("Product").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("Workshop").select("id").eq("icon_media_id",mediaId).limit(1),
-   admin.from("Technician").select("id").eq("icon_media_id",mediaId).limit(1)
-  ]);
-  const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
-  if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
-  if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting this media."},409);
+  if(tableName==="Gallery"){
+   const [sourceLinks,targetLinks]=await Promise.all([
+    userClient.from("Relation").select("id").eq("source_type","gallery").eq("source_id",mediaId).limit(1),
+    userClient.from("Relation").select("id").eq("target_type","gallery").eq("target_id",mediaId).limit(1)
+   ]);
+   if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
+   if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this Gallery item"},409);
+  }
+  if(tableName==="Icon"){
+   const iconReferenceChecks=await Promise.all([
+    admin.from("Service Category").select("id").eq("icon_media_id",mediaId).limit(1),
+    admin.from("Product").select("id").eq("icon_media_id",mediaId).limit(1),
+    admin.from("Workshop").select("id").eq("icon_media_id",mediaId).limit(1),
+    admin.from("Technician").select("id").eq("icon_media_id",mediaId).limit(1)
+   ]);
+   const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
+   if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
+   if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting it."},409);
+  }
   const {error:deleteError}=await userClient.from(tableName).delete().eq("id",mediaId);
   if(deleteError)return reply(req,{error:deleteError.message},400);
   if(media.url)return reply(req,{success:true});
