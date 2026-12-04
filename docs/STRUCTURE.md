@@ -38,15 +38,6 @@ This document mirrors the immutable Notion Structure page. The Notion page is au
 - Role
 - Permission
 
-## Home Page Section List
-- Intro
-- What We Do
-- Product Category
-- Our Products
-- Workshops
-- Technicians
-- Gallery
-
 ## Navigation Menu List
 - Home
 - Profile
