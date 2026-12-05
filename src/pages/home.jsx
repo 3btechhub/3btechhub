@@ -6,7 +6,7 @@ import {PageSkeleton} from "../components/page-skeleton/index.jsx";
 import {useLanguage} from "../services/language.js";
 import {Icon,getContentIconName} from "../elements/icon/index.jsx";
 import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
-import {ImagePreviewer} from "../components/image-previewer/index.jsx";
+import {ImageViewer} from "../components/image-viewer/index.jsx";
 import {VideoPlayer} from "../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
@@ -27,7 +27,7 @@ function RecordTile({item,type}){
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
 function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
-function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=gallery&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=gallery&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImageViewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function Home(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const region=useRegion(),{t}=useLanguage();
