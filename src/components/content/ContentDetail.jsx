@@ -9,7 +9,7 @@ import {useLanguage} from "../../services/language.js";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {getProductIllustrationUrl} from "./product-illustration.js";
 import PageHeader from "./PageHeader.jsx";
-import {ImagePreviewer} from "../image-previewer/index.jsx";
+import {ImageViewer} from "../image-viewer/index.jsx";
 import {VideoPlayer} from "../video-player/index.jsx";
 import {useRelatedInfo} from "../relation-controller/index.js";
 
@@ -39,8 +39,8 @@ export default function ContentDetail() {
    <Card size="large" className={"detail-card detail-card-rich detail-card-"+record.entity_type}>
     <div className={"detail-identity detail-identity-"+record.entity_type}>
      {mediaRecord&&record.signed_url
-      ?record.file_type==="Video"?<VideoPlayer className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:record.file_type==="Document"?<Icon className="detail-item-icon" name="file" size={52}/>:record.file_type==="Icon"?<MediaIcon className="detail-item-icon" src={record.signed_url} size={52}/>:<ImagePreviewer className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
-      :productIllustration?<ImagePreviewer className="detail-product-illustration" src={productIllustration} alt={record.name||""}/>:record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
+      ?record.file_type==="Video"?<VideoPlayer className="detail-primary-media" src={record.signed_url} controls playsInline preload="metadata"/>:record.file_type==="Document"?<Icon className="detail-item-icon" name="file" size={52}/>:record.file_type==="Icon"?<MediaIcon className="detail-item-icon" src={record.signed_url} size={52}/>:<ImageViewer className="detail-primary-media" src={record.signed_url} alt={record.name||""}/>
+      :productIllustration?<ImageViewer className="detail-product-illustration" src={productIllustration} alt={record.name||""}/>:record.icon_url?<MediaIcon className="detail-item-icon" src={record.icon_url} size={52}/>:<Icon className="detail-item-icon" name={getContentIconName(record,record.entity_type)} size={52}/>}
      <div className="detail-identity-copy"><h1 className="ui-heading">{record.name}</h1>{record.description&&<p className="detail-description">{record.description}</p>}</div>
     </div>
    </Card>}
