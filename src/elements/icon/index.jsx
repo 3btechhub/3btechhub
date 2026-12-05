@@ -15,7 +15,7 @@ const aliases={
   "Gallery Editor":"media-editor","Gallery List Viewer":"media-list-viewer",
   "Workshop Editor":"workshop-editor","Workshop List Viewer":"workshop-list-viewer","Technician Editor":"technician-editor","Technician List Viewer":"technician-list-viewer",
   "Workshops Editor":"workshop-editor","Workshops List Viewer":"workshop-list-viewer","Technicians Editor":"technician-editor","Technicians List Viewer":"technician-list-viewer","Media":"dash-media","Users":"dash-user","Roles":"dash-role","Permissions":"dash-permission",
-  "Login":"login","Email":"email","Password":"password","Name":"field-name","Slug":"field-slug","Description":"field-description","Category Name":"field-category","Category Slug":"field-category-slug","Category Description":"field-category-description","File Type":"field-file-type","File Picker":"upload","Url":"field-url","Visibility":"role","Source Type":"source-type","Source Name":"source-name","Target":"relation-target","Location":"location","Skills":"technician","Reference":"file","All content":"filter","Back to Home":"back-home","Back to directory":"home","Search by name…":"search-name","Phone Number":"field-phone","WhatsApp":"whatsapp","Map":"map","Existed List":"list-existing","User Editor":"editor-user","Profile":"profile","Browse content":"content-browser",
+  "Login":"login","Email":"email","Password":"password","Name":"field-name","Slug":"field-slug","Description":"field-description","Category Name":"field-category","Category Slug":"field-category-slug","Category Description":"field-category-description","File Type":"field-file-type","File Picker":"upload","Url":"field-url","Visibility":"role","Location":"location","Skills":"technician","Reference":"file","All content":"filter","Back to Home":"back-home","Back to directory":"home","Search by name…":"search-name","Phone Number":"field-phone","WhatsApp":"whatsapp","Map":"map","Existed List":"list-existing","User Editor":"editor-user","Profile":"profile","Browse content":"content-browser",
   "Save":"save","Create":"create","Cancel":"cancel","Delete":"delete","Edit":"edit","Logout":"logout","Search":"search","Call":"call","Open map":"action-detail-map","Open":"action-open","Activate":"success","Deactivate":"warning",
   "Audit History":"audit-history",
   "Media Editor":"media-editor",
@@ -35,7 +35,7 @@ const aliases={
 };
 const available=new Set([
   "buy-and-sell","item-buy","item-sell","item-repair","item-install","item-coaxial-cable","item-hdmi-cable","item-phone-cover","item-phone-display","item-receiver-charger","item-receiver-remote","item-remote-battery","item-satellite-lnb","item-satellite-receiver","item-tv-led","item-tv-remote","item-tv-stand","item-tv-wall-mount","item-all-servicing-center","item-aynul-tv-servicing-center","item-faruk-phone-servicing-center","item-aynul-haque","item-omor-faruk","item-roni-mia","item-all-center-phone","item-all-center-map","item-aynul-center-phone","item-aynul-center-map","item-faruk-center-phone","item-faruk-center-map", "battery","cable","remote-control","setup-installation","repair-maintenance","television","smartphone","satellite-dish","computer","laptop","air-conditioner","tools","printer","camera","headphones","game-console","router","washing-machine","microwave","fan","lightbulb","speaker",
-  "home","account","dashboard","services","products","workshop","technician","settings","relation","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile","section-product","section-workshop","section-technician","section-gallery","section-service-category",
+  "home","account","dashboard","services","products","workshop","technician","settings","media","user","role","permission","search","save","cancel","delete","edit","create","logout","region","language","theme","login","email","password","location","phone","map","call","open","close","menu","filter","refresh","success","warning","info","list","upload","download","eye","calendar","clock","file","profile","section-product","section-workshop","section-technician","section-gallery","section-service-category",
   "record-service","record-product","record-workshop","record-technician",
   "nav-home","nav-account","nav-dashboard","nav-dashboard-alt","nav-region","nav-language","nav-theme","nav-open","nav-close",
   "dash-settings","dash-workshop","dash-technician","dash-media","dash-photos","dash-videos","dash-icons","dash-user","dash-role","dash-permission",
@@ -64,7 +64,6 @@ const available=new Set([
   "technician-list-viewer",
   "role-editor",
   "permission-editor",
-  "permission-matrix",
   "field-type",
   "field-value",
   "field-json",
