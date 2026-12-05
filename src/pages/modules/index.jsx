@@ -3,6 +3,7 @@ import {Link} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {MediaUploader} from "../../components/media-uploader/index.jsx";
+import {RelationForm,RELATION_MODULE_OPTIONS} from "../../components/relation-controller/RelationForm.jsx";
 import {usePermissions} from "../../services/permissions.js";
 import {useAuth} from "../../services/authentication.js";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
@@ -19,10 +20,10 @@ const MODULES={
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true}]},
  setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true}]},
  relation:{label:"Relation",table:"Relation",icon:"content-browser",permission:"relation",fields:[
-  {key:"source_module",label:"Source Module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
-  {key:"source_id",required:true,label:"Source ID"},
+  {key:"source_module",label:"Source Module",required:true,type:"select",options:RELATION_MODULE_OPTIONS},
+  {key:"source_id",required:true,label:"Source Record",type:"select"},
   {key:"target_module",label:"Target Module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
-  {key:"target_id",required:true,label:"Target ID"},
+  {key:"target_id",required:true,label:"Target Record",type:"select"},
   {key:"relation_type",required:true,label:"Relation Type"}
  ]},
  "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
@@ -51,7 +52,7 @@ function Field({field,value,onChange,t}){
 
 function ModulePage({moduleKey}){
  const config=MODULES[moduleKey],{t}=useLanguage(),{can}=usePermissions(),{role:currentRole}=useAuth();
- const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[iconFile,setIconFile]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[iconFile,setIconFile]=useState(null),[sourceOptions,setSourceOptions]=useState([]),[targetOptions,setTargetOptions]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const[editingId,setEditingId]=useState(""),[form,setForm]=useState(()=>config?emptyForm(config):{}),[busy,setBusy]=useState(false);
  const[file,setFile]=useState(null),[mediaName,setMediaName]=useState(""),[mediaSlug,setMediaSlug]=useState(""),[mediaDescription,setMediaDescription]=useState(""),[galleryType,setGalleryType]=useState("Image");
  const[password,setPassword]=useState("");
@@ -76,6 +77,25 @@ function ModulePage({moduleKey}){
  },[config]);
 
  useEffect(()=>{load();},[load]);
+
+ useEffect(()=>{
+  if(moduleKey!=="relation"||!supabase){setSourceOptions([]);setTargetOptions([]);return;}
+  let active=true;
+  async function loadOptions(moduleName,setOptions){
+   if(!moduleName){setOptions([]);return;}
+   const {data,error}=await supabase.from(moduleName).select("*").limit(200);
+   if(!active)return;
+   if(error){setOptions([]);setError(error.message||"Relation records could not be loaded.");return;}
+   setOptions((data||[]).map(row=>({value:row.id,label:row.name||row.slug||row.summary||row.action||row.relation_type||row.id})));
+  }
+  loadOptions(form.source_module,setSourceOptions);
+  loadOptions(form.target_module,setTargetOptions);
+  return()=>{active=false;};
+ },[moduleKey,form.source_module,form.target_module]);
+
+ function handleRelationFieldChange(key,value){
+  setForm(old=>({...old,[key]:value,...(key==="source_module"?{source_id:""}:{}),...(key==="target_module"?{target_id:""}:{})}));
+ }
 
  function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setError("");setNotice("");}
  async function startEdit(row){
@@ -174,7 +194,7 @@ function ModulePage({moduleKey}){
      <Field field={{key:"email",required:true,type:"email"}} value={form.email||""} onChange={value=>setForm(old=>({...old,email:value}))} t={t}/>
      <Field field={{key:"role",required:true,type:"select",options:currentRole==="Owner"?(roles.length?roles.map(item=>item.name):["Member"]).filter(name=>name!=="Owner"):["Member"]}} value={form.role||"Member"} onChange={value=>setForm(old=>({...old,role:value}))} t={t}/>
      {!editingId&&<Field field={{key:"password",required:true,type:"password"}} value={password} onChange={setPassword} t={t}/>}
-    </>:<>{config.fields.map(field=><Field key={field.key} field={field} value={form[field.key]} onChange={value=>setForm(old=>({...old,[field.key]:value}))} t={t}/>)}</>}
+    </>:moduleKey==="relation"?<RelationForm form={form} onChange={handleRelationFieldChange} sourceOptions={sourceOptions} targetOptions={targetOptions} moduleOptions={RELATION_MODULE_OPTIONS} t={t}/>:<>{config.fields.map(field=><Field key={field.key} field={field} value={form[field.key]} onChange={value=>setForm(old=>({...old,[field.key]:value}))} t={t}/>)}</>}
     <div className="action-row"><button className="button button-primary button-medium" type="submit" disabled={busy}>{t("Save")}</button>{editingId&&<button className="button button-quiet button-medium" type="button" onClick={startCreate} disabled={busy}>{t("Cancel")}</button>}</div>
    </form>
   </Card>}
