@@ -33,12 +33,7 @@ export function useRelatedInfo(entityType,entityId,regionSlug="global"){
      const id=forward?relation.target_id:relation.source_id;
      const type=MODULES[module];
      if(!type||!id)return null;
-     let record;
-     if(type==="product_category"){
-      const result=await supabase.from("Product Category").select("*").eq("id",id).maybeSingle();
-      if(result.error)throw result.error;
-      record=result.data?{...result.data,entity_type:type}:null;
-     }else record=await fetchVisibleRecord(type,id,regionSlug);
+     const record=await fetchVisibleRecord(type,id,regionSlug);
      return record?{...record,relation_type:relation.relation_type}:null;
     }));
     if(active)setItems(related.filter(Boolean));
