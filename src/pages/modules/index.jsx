@@ -27,9 +27,9 @@ const MODULES={
  ]},
  "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true,type:"select",options:["Television","Phone","Satellite Dish","Security Camera"]},{key:"slug"}]},
- "product":{label:"Product",table:"Product",icon:"section-product",permission:"content.product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
- workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
- technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
+ "product":{label:"Product",table:"Product",icon:"section-product",permission:"content.product",fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
+ workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
+ technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery",mediaTable:"Gallery"},
  photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
  video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
@@ -51,7 +51,7 @@ function Field({field,value,onChange,t}){
 
 function ModulePage({moduleKey}){
  const config=MODULES[moduleKey],{t}=useLanguage(),{can}=usePermissions(),{role:currentRole}=useAuth();
- const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[iconFile,setIconFile]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const[editingId,setEditingId]=useState(""),[form,setForm]=useState(()=>config?emptyForm(config):{}),[busy,setBusy]=useState(false);
  const[file,setFile]=useState(null),[mediaName,setMediaName]=useState(""),[mediaSlug,setMediaSlug]=useState(""),[mediaDescription,setMediaDescription]=useState(""),[galleryType,setGalleryType]=useState("Image");
  const[password,setPassword]=useState("");
