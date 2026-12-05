@@ -88,7 +88,6 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 .detail-actions{display:flex;flex-wrap:wrap;gap:var(--standard-gap)}
 @media(max-width:640px){.home-hero{grid-template-columns:1fr}.home-hero-mark{width:100px;height:100px;border-radius:22px}.home-hero-mark span{font-size:40px}.directory-controls{grid-template-columns:1fr}.home-section-heading{align-items:flex-start;flex-direction:column}}
 
-/* Home overview contact shortcuts */
 .content-tile-open{font-size:13px;font-weight:600;color:var(--primary);margin-top:auto}
 
 
@@ -292,12 +291,10 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
   .content-grid{gap:var(--standard-gap)}
   .content-grid-service{grid-template-columns:repeat(3,minmax(0,1fr))}
   .content-grid-product_category,.content-grid-product,.content-grid-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .content-grid-service,.content-grid-workshop,.content-grid-technician,{grid-template-columns:minmax(0,1fr)}
+  .content-grid-workshop,.content-grid-technician{grid-template-columns:minmax(0,1fr)}
   .home-card-service{min-height:92px;padding:12px 8px}
   .home-card-product_category,.home-card-product{padding:12px}
   .home-card-service,.home-card-workshop,.home-card-technician{padding:16px}
-  {padding:16px}
-  .contact-shortcuts .button{flex:1 1 auto}
 }
 @media(max-width:360px){
   .content-grid-service{grid-template-columns:repeat(2,minmax(0,1fr))}
