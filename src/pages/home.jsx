@@ -8,6 +8,7 @@ import {Icon,getContentIconName} from "../elements/icon/index.jsx";
 import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
 import {ImageViewer} from "../components/image-viewer/index.jsx";
 import {VideoPlayer} from "../components/video-player/index.jsx";
+import {Intro} from "../components/intro/index.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const sections=[
@@ -41,7 +42,7 @@ export function Home(){
  },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home"/>;
  return <main className="page-shell home-page">
-  <section className="home-intro home-intro-premium" aria-label="Intro"><div className="home-intro-copy"><h1><span className="home-intro-brand-mark">3B</span><span className="home-intro-brand-name">TECH HUB</span></h1><span className="home-intro-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
+  <Intro/>
   {error&&<p className="error-message" role="alert">{error}</p>}
   {!error&&sections.map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
