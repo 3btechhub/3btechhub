@@ -52,7 +52,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
     const showMedia=!Array.isArray(displayFields)||displayFields.includes("Media");
     const compactContent=<>
-      {type==="media"&&showMedia&&record.signed_url
+      {type==="gallery"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
           ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
           :record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={34}/>:record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
@@ -68,7 +68,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if(Array.isArray(displayFields)){
     const extra=displayFields.filter(field=>field!=="Name");
     const displayContent=<>
-      {displayFields.includes("Media")&&type==="media"&&record.signed_url&&(record.file_type==="Video"
+      {displayFields.includes("Media")&&type==="gallery"&&record.signed_url&&(record.file_type==="Video"
         ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
         :record.file_type==="Document"?<Icon name="file" size={30}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
@@ -90,7 +90,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
     return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>{displayContent}</DetailLink>;
   }
 
-  if(type==="media") {
+  if(type==="gallery") {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
         ? <VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
