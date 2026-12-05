@@ -41,7 +41,7 @@ export function Home(){
  },[region.slug,region.loading]);
  if(loading||region.loading)return <PageSkeleton variant="home"/>;
  return <main className="page-shell home-page">
-  <section className="home-hero home-hero-premium" aria-label="Intro"><div className="home-hero-copy"><h1><span className="home-hero-brand-mark">3B</span><span className="home-hero-brand-name">TECH HUB</span></h1><span className="home-hero-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
+  <section className="home-intro home-intro-premium" aria-label="Intro"><div className="home-intro-copy"><h1><span className="home-intro-brand-mark">3B</span><span className="home-intro-brand-name">TECH HUB</span></h1><span className="home-intro-rule" aria-hidden="true"/><p className="home-intro-tagline">{t("Technology Services & Marketplace")}</p></div></section>
   {error&&<p className="error-message" role="alert">{error}</p>}
   {!error&&sections.map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
