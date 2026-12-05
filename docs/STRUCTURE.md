@@ -110,7 +110,6 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 - Login Form
 - Account Card
 - Create Form
-- Relation Form
 - List Viewer Card
 
 ## Component List
@@ -122,12 +121,10 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 - Filter
 - Search
 - Role-Based View
-- Region-Based View
 - Error Handler
 - Icon Controller
 - Region Controller
 - Language Controller
-- Relation Controller
 - Navigation
 - Slug Controller
 - Direction Controller
@@ -272,4 +269,3 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 
 ## Home Page Detail Interface
 - Content Profile
-- Related Info
