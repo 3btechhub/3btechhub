@@ -17,42 +17,11 @@ function DetailLink({record,className,children}) {
   return <Link className={className} to={to}>{children}</Link>;
 }
 
-export default function ContentCard({record,displayFields=null,compact=false}) {
+export default function ContentCard({record}) {
   if (!record?.id || !record?.entity_type) return null;
   const type=record.entity_type;
   const title=<strong>{record.name}</strong>;
   const productImage=getProductIllustrationUrl(record);
-  if(compact){
-    const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
-    const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
-    const showMedia=type==="gallery";
-    const compactContent=<>
-      {type==="gallery"&&showMedia&&record.signed_url
-        ?<span className="detail-tile-mark">{record.file_type==="Video"
-          ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-          :record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={34}/>:record.file_type==="Document"?<Icon name="file" size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>}</span>
-        :showIcon&&<span className="detail-tile-mark">{productImage?<ImagePreviewer className="product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={34}/>}</span>}
-      {showName&&title}
-    </>;
-    return <DetailLink record={record} className={"content-tile detail-tile home-list-card home-list-card-"+type}>{compactContent}</DetailLink>;
-  }
-  if(Array.isArray(displayFields)){
-    const extra=displayFields.filter(field=>field!=="Name");
-    const displayContent=<>
-      {type==="gallery"&&record.signed_url&&(record.file_type==="Video"
-        ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-        :record.file_type==="Document"?<Icon name="file" size={30}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
-      {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
-      {displayFields.includes("Name")&&title}
-      {extra.map(field=>{
-        const value=field==="Description"?record.description:field==="Slug"?record.slug:field==="Region"?record.region?.name:field==="Role"?record.role?.name:null;
-        if(field==="Profile Picture"&&record.avatar_url)return <ImagePreviewer key={field} src={record.avatar_url} alt={record.name||""}/>;
-        return value?<span className="content-tile-summary" key={field}>{value}</span>:null;
-      })}
-    </>;
-    return <DetailLink record={record} className={"content-tile home-list-card home-list-card-"+type}>{displayContent}</DetailLink>;
-  }
-
   if(type==="gallery") {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
