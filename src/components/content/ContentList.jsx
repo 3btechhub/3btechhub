@@ -17,7 +17,7 @@ const categoryProducts={
  "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
  "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
 };
-const searchableFields=["name","slug","description","location","skill"];
+const searchableFields=["name","slug","description"];
 function compareByName(a,b){return String(a.name||"").localeCompare(String(b.name||""),undefined,{sensitivity:"base"});}
 export default function ContentList({fixedType=null}){
  const[params]=useSearchParams(),selectedType=fixedType||params.get("type")||"all",category=params.get("category")||"";
@@ -42,7 +42,7 @@ export default function ContentList({fixedType=null}){
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
   return list;
  },[rows,categories,selectedType,category]);
- const filterField=selectedType==="workshop"?"location":selectedType==="technician"?"skill":selectedType==="gallery"?"file_type":null;
+ const filterField=selectedType==="gallery"?"file_type":null;
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
   let filtered=scopedRows;
