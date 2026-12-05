@@ -86,6 +86,11 @@ export async function fetchVisibleContent(regionSlug="global"){
 
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
  const client=requireSupabase();
+ if(entityType==="product_category"){
+  const {data,error}=await client.from("Product Category").select("*").eq("id",entityId).maybeSingle();
+  if(error)throw error;
+  return data?{...data,entity_type:"product_category",entity_label:"Product Category"}:null;
+ }
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;if(!data)return null;
  const [item]=await attachIconUrls([{...data,entity_type:entityType,entity_label:entityTypes.find(x=>x.type===entityType)?.label||entityType}],client,regionSlug);
