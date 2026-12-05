@@ -21,7 +21,7 @@ export default function ContentList({fixedType=null}){
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(),selectedType==="product"&&category?fetchProductIdsForCategory(category):Promise.resolve([])])
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(region.slug),selectedType==="product"&&category?fetchProductIdsForCategory(category):Promise.resolve([])])
    .then(([content,categoryRows,productIds])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);setCategoryProductIds(productIds||[]);})
    .catch(err=>{console.error("[3B TECH HUB] List content could not be loaded.",err);if(active)setError(t("Content could not be loaded. Please try again later."));})
    .finally(()=>{if(active)setLoading(false);});
