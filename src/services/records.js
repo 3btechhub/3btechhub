@@ -162,7 +162,7 @@ export const relationFieldOptions={
  product:["Name","Icon","Description"],
  workshop:["Name","Icon","Description","Location"],
  technician:["Name","Icon","Description","Skill"],
- gallery:["Name","Gallery","Media Type","Description"]
+ gallery:["Name","Media","Media Type","Description"]
 };
 export function useRelationManager(){
  const [records,setRecords]=useState({}),[relations,setRelations]=useState([]),[relationDisplayConfigs,setRelationDisplayConfigs]=useState([]),[displayConfigs,setDisplayConfigs]=useState({}),[sourceType,setSourceTypeState]=useState("service"),[sourceId,setSourceIdState]=useState(""),[selectedTargets,setSelectedTargets]=useState([]),[loading,setLoading]=useState(Boolean(supabase)),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
