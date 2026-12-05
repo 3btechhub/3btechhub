@@ -1,2 +1,0 @@
-import React from "react";
-export function RegionBasedView({regions=[],detectedRegion,children}){if(!regions.length||regions.includes("Global"))return children;if(!detectedRegion)return null;return regions.includes(detectedRegion)?children:null;}
