@@ -5,6 +5,7 @@ import {getSignedMediaUrl} from "./storage.js";
 
 export const entityTypes=[
  {type:"service",table:"Service Category",label:"Service Category"},
+ {type:"product_category",table:"Product Category",label:"Product Category"},
  {type:"product",table:"Product",label:"Product"},
  {type:"workshop",table:"Workshop",label:"Workshop"},
  {type:"technician",table:"Technician",label:"Technician"},
@@ -86,11 +87,6 @@ export async function fetchVisibleContent(regionSlug="global"){
 
 export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"){
  const client=requireSupabase();
- if(entityType==="product_category"){
-  const {data,error}=await client.from("Product Category").select("*").eq("id",entityId).maybeSingle();
-  if(error)throw error;
-  return data?{...data,entity_type:"product_category",entity_label:"Product Category"}:null;
- }
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;if(!data)return null;
  const [item]=await attachIconUrls([{...data,entity_type:entityType,entity_label:entityTypes.find(x=>x.type===entityType)?.label||entityType}],client,regionSlug);
@@ -108,7 +104,21 @@ export async function fetchProductIdsForCategory(categorySlug){
  return (data||[]).map(item=>item.target_id);
 }
 
-export async function fetchProductCategories(){
- const {data,error}=await requireSupabase().from("Product Category").select("*").order("name");
- if(error)throw error;return data||[];
+export async function fetchProductCategories(regionSlug="global"){
+ const client=requireSupabase();
+ const {data,error}=await client.from("Product Category").select("*").order("name");
+ if(error)throw error;
+ const rows=data||[];
+ if(regionSlug==="global"||!rows.length)return rows;
+ const ids=rows.map(item=>item.id);
+ const {data:relations,error:relationError}=await client.from("Relation").select("source_id,target_id")
+  .eq("source_module","Product Category").eq("target_module","Region").eq("relation_type","Region").in("source_id",ids);
+ if(relationError)throw relationError;
+ const {data:region,error:regionError}=await client.from("Region").select("id").eq("slug",regionSlug).maybeSingle();
+ if(regionError)throw regionError;
+ const {data:globalRegion,error:globalError}=await client.from("Region").select("id").eq("slug","global").maybeSingle();
+ if(globalError)throw globalError;
+ const assigned=new Set((relations||[]).map(item=>item.source_id));
+ const visible=new Set((relations||[]).filter(item=>item.target_id===region?.id||item.target_id===globalRegion?.id).map(item=>item.source_id));
+ return rows.filter(item=>!assigned.has(item.id)||visible.has(item.id));
 }
