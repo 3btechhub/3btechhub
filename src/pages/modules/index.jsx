@@ -19,10 +19,10 @@ const MODULES={
  language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true}]},
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true}]},
  setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true}]},
- relation:{label:"Relation",table:"Relation",icon:"relation",permission:"relation",fields:[
-  {key:"source_module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
+ relation:{label:"Relation",table:"Relation",icon:"link",permission:"relation",fields:[
+  {key:"source_module",label:"Source Module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
   {key:"source_id",required:true,label:"Source ID"},
-  {key:"target_module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
+  {key:"target_module",label:"Target Module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
   {key:"target_id",required:true,label:"Target ID"},
   {key:"relation_type",required:true,label:"Relation Type"}
  ]},
