@@ -42,7 +42,7 @@ export default function ContentList({fixedType=null}){
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
   return list;
  },[rows,categories,selectedType,category]);
- const filterField=selectedType==="gallery"?"file_type":null;
+ const filterField=null;
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
   let filtered=scopedRows;

@@ -110,10 +110,6 @@ function ModulePage({moduleKey}){
     }
     if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
     
-    if(config.table==="Theme"&&payload.is_active) {
-     const reset=await supabase.from("Theme").update({is_active:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");
-     if(reset.error)throw reset.error;
-    }
     const result=editingId?await supabase.from(config.table).update(payload).eq("id",editingId).select("id").single():await supabase.from(config.table).insert(payload).select("id").single();
     if(result.error)throw result.error;
     if(config.table==="Role"&&can("permission","Assign")){const roleId=result.data.id;const remove=await supabase.from("Role Permission").delete().eq("role_id",roleId);if(remove.error)throw remove.error;if(permissionIds.length){const add=await supabase.from("Role Permission").insert(permissionIds.map(permission_id=>({role_id:roleId,permission_id})));if(add.error)throw add.error;}}
@@ -184,7 +180,7 @@ function ModulePage({moduleKey}){
      {!editingId&&<Field field={{key:"password",required:true,type:"password"}} value={password} onChange={setPassword} t={t}/>}
     </>:<>{config.fields.map(field=><Field key={field.key} field={field} value={form[field.key]} onChange={value=>setForm(old=>({...old,[field.key]:value}))} t={t}/>)}</>}
     {config.iconEnabled&&<IconMediaField value={iconMediaId} file={iconFile} options={iconOptions} onChange={setIconMediaId} onFileChange={setIconFile} disabled={busy}/>}
-    {config.table==="Role"&&canAssignPermissions&&<div><span className="field-label">{t("Permissions")}</span><Checklist options={permissions.map(item=>({value:item.id,label:item.name+" · "+item.action}))} value={permissionIds} onChange={setPermissionIds}/></div>}
+    {config.table==="Role"&&canAssignPermissions&&<div><span className="field-label">{t("Permissions")}</span><Checklist options={permissions.map(item=>({value:item.id,label:item.name}))} value={permissionIds} onChange={setPermissionIds}/></div>}
     {config.visibilityType&&<div className="field-stack"><div><span className="field-label">{t("Role")}</span><Checklist options={roles.map(item=>({value:item.id,label:item.name}))} value={roleIds} onChange={setRoleIds}/></div><div><span className="field-label">{t("Region")}</span><Checklist options={regions.map(item=>({value:item.id,label:item.name}))} value={regionIds} onChange={setRegionIds}/><small className="muted">Leave Region empty to make this record available in every Region.</small></div></div>}
     <div className="action-row"><button className="button button-primary button-medium" type="submit" disabled={busy}>{t("Save")}</button>{editingId&&<button className="button button-quiet button-medium" type="button" onClick={startCreate} disabled={busy}>{t("Cancel")}</button>}</div>
    </form>
