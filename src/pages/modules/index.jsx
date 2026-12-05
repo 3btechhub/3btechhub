@@ -3,7 +3,6 @@ import {Link} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {MediaUploader} from "../../components/media-uploader/index.jsx";
-import {IconMediaField} from "../../components/media-uploader/icon-field.jsx";
 import {usePermissions} from "../../services/permissions.js";
 import {useAuth} from "../../services/authentication.js";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
@@ -26,7 +25,7 @@ const MODULES={
   {key:"target_id",required:true,label:"Target ID"},
   {key:"relation_type",required:true,label:"Relation Type"}
  ]},
- "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
+ "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true,type:"select",options:["Television","Phone","Satellite Dish","Security Camera"]},{key:"slug"}]},
  "product":{label:"Product",table:"Product",icon:"section-product",permission:"content.product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
  workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
@@ -52,7 +51,7 @@ function Field({field,value,onChange,t}){
 
 function ModulePage({moduleKey}){
  const config=MODULES[moduleKey],{t}=useLanguage(),{can}=usePermissions(),{role:currentRole}=useAuth();
- const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[iconOptions,setIconOptions]=useState([]),[iconMediaId,setIconMediaId]=useState(""),[iconFile,setIconFile]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const[editingId,setEditingId]=useState(""),[form,setForm]=useState(()=>config?emptyForm(config):{}),[busy,setBusy]=useState(false);
  const[file,setFile]=useState(null),[mediaName,setMediaName]=useState(""),[mediaSlug,setMediaSlug]=useState(""),[mediaDescription,setMediaDescription]=useState(""),[galleryType,setGalleryType]=useState("Image");
  const[password,setPassword]=useState("");
@@ -71,20 +70,19 @@ function ModulePage({moduleKey}){
     let next=data||[];
     if(config.mediaType)next=await Promise.all(next.map(async row=>({...row,signed_url:row.url||await getSignedMediaUrl(row.file_path)})));
     setRows(next.slice().sort((a,b)=>String(a.name||a.summary||a.action||"").localeCompare(String(b.name||b.summary||b.action||""))));
-    if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
+   }
   }catch(err){setError(err.message||"Module information could not be loaded.");}
   finally{setLoading(false);}
  },[config]);
 
  useEffect(()=>{load();},[load]);
 
- function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setIconMediaId("");setIconFile(null);setError("");setNotice("");}
+ function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setError("");setNotice("");}
  async function startEdit(row){
   setEditingId(row.id);setError("");setNotice("");
   if(config.mediaType){setForm({name:row.name||"",slug:row.slug||"",description:row.description||""});setIconFile(null);return;}
   if(config.special==="user"){setForm({name:row.name||"",email:row.email||"",role:row.role?.name||"Member"});return;}
   setForm(Object.fromEntries(config.fields.map(field=>[field.key,field.type==="json"?JSON.stringify(row[field.key]??(field.defaultValue==="[]"?[]:{}),null,2):field.type==="checkbox"?Boolean(row[field.key]):displayValue(row[field.key])] )));
-  setIconMediaId(row.icon_media_id||"");setIconFile(null);
  }
  async function save(event){
   event.preventDefault();setBusy(true);setError("");setNotice("");
@@ -112,8 +110,6 @@ function ModulePage({moduleKey}){
      if(field.key==="slug"&&!value)value=createSlug(form.name||"");
      payload[field.key]=value;
     }
-    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:""});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
-    
     const result=editingId?await supabase.from(config.table).update(payload).eq("id",editingId).select("id").single():await supabase.from(config.table).insert(payload).select("id").single();
     if(result.error)throw result.error;
    }
@@ -179,7 +175,6 @@ function ModulePage({moduleKey}){
      <Field field={{key:"role",required:true,type:"select",options:currentRole==="Owner"?(roles.length?roles.map(item=>item.name):["Member"]).filter(name=>name!=="Owner"):["Member"]}} value={form.role||"Member"} onChange={value=>setForm(old=>({...old,role:value}))} t={t}/>
      {!editingId&&<Field field={{key:"password",required:true,type:"password"}} value={password} onChange={setPassword} t={t}/>}
     </>:<>{config.fields.map(field=><Field key={field.key} field={field} value={form[field.key]} onChange={value=>setForm(old=>({...old,[field.key]:value}))} t={t}/>)}</>}
-    {config.iconEnabled&&<IconMediaField value={iconMediaId} file={iconFile} options={iconOptions} onChange={setIconMediaId} onFileChange={setIconFile} disabled={busy}/>}
     <div className="action-row"><button className="button button-primary button-medium" type="submit" disabled={busy}>{t("Save")}</button>{editingId&&<button className="button button-quiet button-medium" type="button" onClick={startCreate} disabled={busy}>{t("Cancel")}</button>}</div>
    </form>
   </Card>}
