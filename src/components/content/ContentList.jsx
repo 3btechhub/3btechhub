@@ -37,7 +37,7 @@ export default function ContentList({fixedType=null}){
   if(selectedType==="product_category")return categories.map(item=>({...item,entity_type:"product_category"}));
   let list=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
   if(selectedType==="service")list=list.filter(record=>canonicalWhatWeDo.includes(record.name));
-  if(selectedType==="media"||selectedType==="gallery")list=list.filter(record=>record.entity_type==="media"&&["Image","Video","Icon","Document"].includes(record.file_type)&&record.signed_url);
+  if(selectedType==="gallery")list=list.filter(record=>record.entity_type==="gallery"&&["Image","Video","Document"].includes(record.file_type)&&record.signed_url);
   if(selectedType==="product"&&category)list=list.filter(record=>(categoryProducts[category]||[]).includes(record.name));
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
   return list;
@@ -53,7 +53,7 @@ export default function ContentList({fixedType=null}){
  },[scopedRows,filter,filterField,search]);
  if(loading||region.loading)return <PageSkeleton variant="list"/>;
  const categoryName=categories.find(x=>x.slug===category)?.name||"";
- const titles={service:"What We Do",product_category:"Product Category",product:categoryName?"Our Products · "+categoryName:"Our Products",workshop:"Workshops",technician:"Technicians",gallery:"Gallery",media:"Gallery"};
+ const titles={service:"Service Category",product_category:"Product Category",product:categoryName?"Product · "+categoryName:"Product",workshop:"Workshop",technician:"Technician",gallery:"Gallery"};
  const pageTitle=t(titles[selectedType]||entityTypes.find(item=>item.type===selectedType)?.label||"Explore 3B TECH HUB");
  return <main className="page-shell home-page home-list-page"><PageHeader to="/" label="Home"><h1>{pageTitle}</h1></PageHeader><Card className="directory-card">
   {error?<div className="directory-state" role="alert"><p>{error}</p></div>:<>
