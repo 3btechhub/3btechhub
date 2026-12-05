@@ -9,6 +9,7 @@ import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
 import {ImageViewer} from "../components/image-viewer/index.jsx";
 import {VideoPlayer} from "../components/video-player/index.jsx";
 import {Intro} from "../components/intro/index.jsx";
+import {RegionBasedView} from "../components/region-based-view/RegionBasedView.jsx";
 const PREVIEW_LIMIT=4;
 const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const sections=[
@@ -48,12 +49,11 @@ export function Home(){
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalServiceCategories.includes(row.name));
    if(section.type==="gallery")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
-   if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
-   return <section className={"home-section home-section-"+section.type} key={section.key}>
+   return <RegionBasedView key={section.key} visible={items.length>0}><section className={"home-section home-section-"+section.type}>
     <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-service-category":section.type==="product_category"?"field-category":section.type==="product"?"section-product":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technician":"section-gallery"} size={22}/></Link></h2></div>
     <div className={"content-grid content-grid-"+section.type}>{section.type==="gallery"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
-   </section>;
+   </section></RegionBasedView>;
   })}
  </main>;
 }
