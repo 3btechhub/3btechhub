@@ -15,12 +15,6 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await client.from("User").select("id,role_id,name,email,status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||!profile||profile.status!=="active")return json(req,{error:"Active profile required"},403);
  const role=(profile.role as {name?:string}|null)?.name||"Visitor",page=new URL(req.url).searchParams.get("page");
- if(page==="visibility"){
-  if(!["Owner","Admin"].includes(role))return json(req,{role,permissions:[]});
-  const {data:grants,error}=await client.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",profile.role_id);
-  if(error)return json(req,{error:"Unable to verify access"},500);
-  return json(req,{role,permissions:(grants||[]).map(x=>x.permission)});
- }
  if(page==="account"){
   const html=`<section class="ui-large-card ui-size-large ui-auth-section-card"><div class="ui-account-field"><span class="ui-account-field-label">Name</span><div class="ui-account-field-value">${esc(profile.name)}</div></div><div class="ui-account-field"><span class="ui-account-field-label">Email</span><div class="ui-account-field-value">${esc(profile.email)}</div></div><div class="ui-account-field"><span class="ui-account-field-label">Role</span><div class="ui-account-field-value">${esc(role)}</div></div><button class="ui-button ui-button-primary ui-button-block" id="logout-button" type="button">Logout</button><p class="ui-form-status" id="status" role="status" aria-live="polite"></p></section>`;
   return json(req,{html,role});
