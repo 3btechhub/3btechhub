@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import {MediaIcon} from "../media-uploader/media-icon.jsx";
 import {Icon,getContentIconName} from "../../elements/icon/index.jsx";
 import {getProductIllustrationUrl} from "./product-illustration.js";
-import {ImagePreviewer} from "../image-previewer/index.jsx";
+import {ImageViewer} from "../image-viewer/index.jsx";
 import {VideoPlayer} from "../video-player/index.jsx";
 
 function RecordMark({record,size=28}) {
@@ -26,7 +26,7 @@ export default function ContentCard({record}) {
     return <DetailLink record={record} className="gallery-tile home-list-card home-list-card-gallery">
       {record.file_type==="Video"
         ? <VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
-        : record.file_type==="Document"?<Icon name="file" size={34}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={40}/>:<ImagePreviewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
+        : record.file_type==="Document"?<Icon name="file" size={34}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={40}/>:<ImageViewer src={record.signed_url} alt={record.name||"Gallery image"}/>}
       <span className="gallery-media-caption">
         {title}
         {record.file_type==="Video"&&<span className="gallery-media-type">Video</span>}
@@ -43,7 +43,7 @@ export default function ContentCard({record}) {
 
   if(type==="product") {
     return <DetailLink record={record} className="content-tile home-list-card home-list-card-family">
-      {productImage?<ImagePreviewer className="content-product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={32}/>}
+      {productImage?<ImageViewer className="content-product-illustration" src={productImage} alt={record.name||""}/>:<RecordMark record={record} size={32}/>}
       {title}
     </DetailLink>;
   }
