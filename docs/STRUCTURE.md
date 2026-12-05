@@ -1,8 +1,8 @@
 # 🧭 Structure — 3B TECH HUB
 
-**Canonical source:** [Notion — Structure](https://app.notion.com/p/Structure-429ad32e35748146843acc9eb1a8eb3d?source=copy_link)
+**Canonical source:** [Notion — Structure](https://app.notion.com/p/429ad32e35748146843acc9eb1a8eb3d)
 
-The Notion Structure page is authoritative and immutable. This file mirrors its lists; do not add requirements that are not present in Notion.
+The Notion Structure page is authoritative and immutable. This document mirrors its lists; do not add requirements that are not present in Notion.
 
 ## Page List
 - Home
@@ -13,8 +13,10 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 - Home
 - Profile
 - Dashboard
-- Region
-- Light / Dark
+- Logout (Action Button)
+- Region (Switch)
+- Language (Switch)
+- Light / Dark (Switch)
 
 ## Home Page Layout List
 - Overview
@@ -28,60 +30,63 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 ## Dashboard Page Layout List
 1. Overview
 2. Audit
-3. Icon
-4. Photo
-5. Video
-6. Region
-7. Language
-8. Theme
-9. Setting
-10. Service Category
-11. Product Category
-12. Product
-13. Workshop
-14. Technician
-15. Gallery
+3. Region
+4. Language
+5. Theme
+6. Setting
+7. Relation
+8. Service Category
+9. Product Category
+10. Product
+11. Workshop
+12. Technician
+13. Gallery
+14. Photo
+15. Video
+16. Icon
+17. User
+18. Role
+19. Permission
+
+## Module List
+1. Audit
+2. Region
+3. Language
+4. Theme
+5. Setting
+6. Relation
+7. Service Category
+8. Product Category
+9. Product
+10. Workshop
+11. Technician
+12. Gallery
+13. Photo
+14. Video
+15. Icon
 16. User
 17. Role
 18. Permission
 
-## Module List
-1. Audit
-2. Icon
-3. Photo
-4. Video
-5. Region
-6. Language
-7. Theme
-8. Setting
-9. Service Category
-10. Product Category
-11. Product
-12. Workshop
-13. Technician
-14. Gallery
-15. User
-16. Role
-17. Permission
-
 ## Table List
 1. Audit
-2. Icon
-3. Photo
-4. Video
-5. Region
-6. Language
-7. Theme
-8. Setting
-9. Service Category
-10. Product Category
-11. Product
-12. Workshop
-13. Technician
-14. Gallery
-15. User
-16. Role
-17. Permission
+2. Region
+3. Language
+4. Theme
+5. Setting
+6. Relation
+7. Service Category
+8. Product Category
+9. Product
+10. Workshop
+11. Technician
+12. Gallery
+13. Photo
+14. Video
+15. Icon
+16. User
+17. Role
+18. Permission
 
 ## Element List
 - Card
@@ -110,6 +115,7 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 - Login Form
 - Account Card
 - Create Form
+- Relation Form
 - List Viewer Card
 
 ## Component List
@@ -121,18 +127,19 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 - Filter
 - Search
 - Role-Based View
+- Region-Based View
 - Error Handler
 - Icon Controller
 - Region Controller
 - Language Controller
+- Relation Controller
 - Navigation
 - Slug Controller
 - Direction Controller
 - Routing Controller
 - Theme Controller
-- Media Controller
 - Skeleton Loading UI
-- Image Previewer
+- Image Viewer
 - Video Player
 
 ## Other Feature List
@@ -269,3 +276,17 @@ The Notion Structure page is authoritative and immutable. This file mirrors its 
 
 ## Home Page Detail Interface
 - Content Profile
+- Related Info
+
+## Default Things
+- Home Page Layout: Overview
+- Account Page Layout: Profile
+- Dashboard Page Layout: Overview
+- এসব শুধুমাত্র ডিফল্ট হিসেবে চালু হবে।
+
+## Permanent Things
+- Role: Owner
+- User: 3btechhub@gmail.com
+- Language: English
+- Region: Global
+- এগুলো কখনোই ওয়েবসাইট থেকে ডিলেট করা যাবে না।
