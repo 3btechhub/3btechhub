@@ -22,7 +22,7 @@ export function Navigation(){
    <NavLink to="/" end><span>{t("Home")}</span><Icon name="nav-home"/></NavLink>
    {user&&role!=="Visitor"&&<NavLink to="/profile"><span>{t("Profile")}</span><Icon name="nav-account"/></NavLink>}
    {showDashboard&&<NavLink to="/dashboard"><span>{t("Dashboard")}</span><Icon name="nav-dashboard-alt"/></NavLink>}
-   {user&&<button className="navigation-action" type="button" onClick={async()=>{await signOut();navigate("/login");}}><span>{t("Logout")}</span><Icon name="log-out"/></button>}
+   {user&&<button className="button button-small button-quiet" type="button" onClick={async()=>{await signOut();navigate("/login");}}><span>{t("Logout")}</span><Icon name="log-out"/></button>}
    <div className="navigation-preferences" aria-label="Preferences">
     <label><span>{t("Region")}</span><select className="input input-medium" aria-label={t("Region")} value={region.slug} onChange={event=>{const selected=regions.find(item=>item.slug===event.target.value);if(selected)region.setRegion({region:selected.name,slug:selected.slug});}} disabled={!regions.length}>{regions.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
     <label><span>{t("Language")}</span><select className="input input-medium" aria-label={t("Language")} value={language} onChange={event=>setLanguage(event.target.value)}>{availableLanguages.map(code=><option key={code} value={code}>{code==="en"?"English":code==="bn"?"Bangla":"Arabic"}</option>)}</select></label>
