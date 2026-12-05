@@ -114,15 +114,9 @@ Deno.serve(async(req:Request)=>{
   const {data:media,error:mediaError}=await userClient.from(tableName).select("id,file_path,url").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
   if(tableName==="Icon"){
-   const iconReferenceChecks=await Promise.all([
-    admin.from("Service Category").select("id").eq("icon_media_id",mediaId).limit(1),
-    admin.from("Product").select("id").eq("icon_media_id",mediaId).limit(1),
-    admin.from("Workshop").select("id").eq("icon_media_id",mediaId).limit(1),
-    admin.from("Technician").select("id").eq("icon_media_id",mediaId).limit(1)
-   ]);
-   const iconReferenceError=iconReferenceChecks.find(result=>result.error)?.error;
-   if(iconReferenceError)return reply(req,{error:iconReferenceError.message},400);
-   if(iconReferenceChecks.some(result=>(result.data||[]).length))return reply(req,{error:"This Icon is assigned to a content record. Replace or clear the record Icon before deleting it."},409);
+   const {data:iconRelations,error:relationError}=await admin.from("Relation").select("id").eq("target_module","Icon").eq("target_id",mediaId).eq("relation_type","Icon").limit(1);
+   if(relationError)return reply(req,{error:relationError.message},400);
+   if((iconRelations||[]).length)return reply(req,{error:"This Icon is assigned through the Relation module. Remove its Relation record before deleting it."},409);
   }
   const {error:deleteError}=await userClient.from(tableName).delete().eq("id",mediaId);
   if(deleteError)return reply(req,{error:deleteError.message},400);
