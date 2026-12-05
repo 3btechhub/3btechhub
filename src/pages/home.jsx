@@ -9,13 +9,13 @@ import {MediaIcon} from "../components/media-uploader/media-icon.jsx";
 import {ImagePreviewer} from "../components/image-previewer/index.jsx";
 import {VideoPlayer} from "../components/video-player/index.jsx";
 const PREVIEW_LIMIT=4;
-const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
+const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const sections=[
- {key:"what_we_do",type:"service",title:"Service Category",to:"/list?type=service"},
+ {key:"service_category",type:"service",title:"Service Category",to:"/list?type=service"},
  {key:"product_category",type:"product_category",title:"Product Category",to:"/list?type=product_category"},
- {key:"our_products",type:"product",title:"Product",to:"/list?type=product"},
- {key:"workshops",type:"workshop",title:"Workshop",to:"/list?type=workshop"},
- {key:"technicians",type:"technician",title:"Technician",to:"/list?type=technician"},
+ {key:"product",type:"product",title:"Product",to:"/list?type=product"},
+ {key:"workshop",type:"workshop",title:"Workshop",to:"/list?type=workshop"},
+ {key:"technician",type:"technician",title:"Technician",to:"/list?type=technician"},
  {key:"gallery",type:"gallery",title:"Gallery",to:"/list?type=gallery"}
 ];
 const categoryProducts={
@@ -56,7 +56,7 @@ export function Home(){
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
    return <section className={"home-section home-section-"+section.type} key={section.key}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="gallery"?"section-gallery":"section-products"} size={22}/></Link></h2></div>
+    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technician":section.type==="gallery"?"section-gallery":"section-products"} size={22}/></Link></h2></div>
     <div className={"content-grid content-grid-"+section.type}>{section.type==="gallery"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
