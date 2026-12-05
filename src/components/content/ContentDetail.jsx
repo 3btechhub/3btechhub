@@ -58,12 +58,12 @@ export default function ContentDetail() {
  const targetVisible=targetType=>!hasRelationConfig||(Boolean(configFor(targetType))&&configFor(targetType).is_visible!==false);
  const allowedRelatedTypes=detailRelationRules[record?.entity_type]||[];
  const otherRelated=related.filter(item=>allowedRelatedTypes.includes(item.entity_type)&&targetVisible(item.entity_type));
- const mediaRecord=record?.entity_type==="media";
+ const mediaRecord=record?.entity_type==="gallery";
  const productIllustration=getProductIllustrationUrl(record);
  const supporting=[record?.location,Array.isArray(record?.skill)?record.skill.join(", "):record?.skill].filter(value=>String(value||"").trim());
  if(loading||region.loading)return <PageSkeleton variant="detail"/>;
  return <main className="page-shell home-page home-detail-page">
-  <PageHeader to={type==="media"?"/list?type=media":"/list?type="+encodeURIComponent(type||"")} label="Back to list" className="detail-page-header" linkClassName="detail-back-link"/>
+  <PageHeader to={type==="gallery"?"/list?type=gallery":"/list?type="+encodeURIComponent(type||"")} label="Back to list" className="detail-page-header" linkClassName="detail-back-link"/>
   {error?<Card className="detail-state"><p className="muted">{error}</p><Link className="button button-quiet button-medium" to="/">{t("Home")}</Link></Card>:record&&<>
    <Card size="large" className={"detail-card detail-card-rich detail-card-"+record.entity_type}>
     <div className={"detail-identity detail-identity-"+record.entity_type}>
