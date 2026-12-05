@@ -51,7 +51,7 @@ export function Home(){
   {!error&&sections.map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalServiceCategories.includes(row.name));
-   if(section.type==="gallery")items=items.filter(row=>["Image","Video","Document"].includes(row.file_type)&&row.signed_url);
+   if(section.type==="gallery")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
    if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
