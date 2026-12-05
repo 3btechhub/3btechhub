@@ -407,14 +407,7 @@ html[dir="rtl"] .floating-navigation-panel{direction:rtl}
 }
 
 
-/* Related Detail records are grouped by their destination content type */
-.detail-related-groups{display:grid;gap:var(--standard-gap)}
-.detail-related-group{display:grid;gap:var(--standard-gap);min-width:0}
-.detail-related-group h3{margin:0;font-size:var(--font-h3);line-height:1.35;color:var(--text)}
-.detail-related-group .detail-related{margin:0}
-
-
-/* Minimal, content-first Detail pages and compact related-item tiles */
+/* Minimal, content-first Detail pages */
 .detail-card-rich{gap:var(--standard-gap)}
 .detail-eyebrow,.detail-fact span,.detail-media-meta span{display:none}
 .detail-identity{align-items:center}
@@ -598,22 +591,6 @@ body{
 .home-hero-premium .home-hero-rule{background:var(--primary)}
 .home-hero-premium .home-hero-brand-mark,
 .home-hero-premium .home-hero-brand-name{color:var(--text)}
-
-/* Role Editor — readable permission groups and resource-level selection */
-.role-permission-group{display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
-.role-permission-group-heading,.role-permission-resource-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.role-permission-group-heading{padding-bottom:8px;border-bottom:1px solid var(--border)}
-.role-permission-resource{display:grid;gap:8px;padding:12px 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface-elevated)}
-.role-permission-resource-heading strong{font-size:14px}
-.role-permission-resource .checklist{gap:12px 16px}
-.role-permission-resource .checklist label{min-height:32px}
-@media(max-width:640px){.role-permission-group{padding:12px}.role-permission-resource{padding:12px}.role-permission-resource .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
-
-/* Related records are displayed only within category List cards. */
-.home-list-category-group{display:grid;gap:12px;align-content:start;min-width:0}
-.home-list-category-relations{display:grid;gap:8px;padding:12px 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface)}
-.home-list-category-relations-label{font-size:var(--font-xs);font-weight:650;color:var(--text-muted)}
-.home-list-category-relations-links{display:flex;flex-wrap:wrap;gap:8px}
 
 
 /* Workshop and technician profile shortcuts */
