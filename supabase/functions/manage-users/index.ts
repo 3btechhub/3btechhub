@@ -16,14 +16,7 @@ Deno.serve(async(req:Request)=>{
  const {data:profile,error:profileError}=await caller.from("User").select("id,email,status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||!profile||profile.status!=="active")return reply(req,{error:"Active profile required"},403);
  const callerRole=(profile.role as {name?:string}|null)?.name||"Visitor";
- const hasPermission=async(name:string,permissionAction:string)=>{
-  const {data:callerProfile,error:callerProfileError}=await caller.from("User").select("role_id,role:Role(name)").eq("id",authData.user.id).single();
-  if(callerProfileError||!callerProfile?.role_id)return false;
-  if((callerProfile.role as {name?:string}|null)?.name==="Owner")return true;
-  const {data:grants,error}=await caller.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",callerProfile.role_id);
-  if(error)return false;
-  return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===permissionAction);
- };
+ const hasPermission=async(_name:string,_permissionAction:string)=>callerRole==="Owner"||callerRole==="Admin";
  if(!(await hasPermission("dashboard","View")))return reply(req,{error:"Dashboard permission required"},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,{error:"Invalid JSON"},400);}
  const action=String(body.action||"");
