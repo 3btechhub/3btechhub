@@ -33,7 +33,7 @@ export function Home(){
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories()])
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(region.slug)])
    .then(([content,categoryRows])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);})
    .catch(err=>{console.error("[3B TECH HUB] Home content could not be loaded.",err);if(active)setError("Content could not be loaded. Please try again later.");})
    .finally(()=>{if(active)setLoading(false);});
