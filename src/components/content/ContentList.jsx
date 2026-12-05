@@ -10,7 +10,7 @@ import PageHeader from "./PageHeader.jsx";
 import ContentCard from "./ContentCard.jsx";
 import {Search} from "../search/index.jsx";
 import {Filter} from "../filter/index.jsx";
-const canonicalWhatWeDo=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
+const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
  phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
@@ -36,7 +36,7 @@ export default function ContentList({fixedType=null}){
  const scopedRows=useMemo(()=>{
   if(selectedType==="product_category")return categories.map(item=>({...item,entity_type:"product_category"}));
   let list=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
-  if(selectedType==="service")list=list.filter(record=>canonicalWhatWeDo.includes(record.name));
+  if(selectedType==="service")list=list.filter(record=>canonicalServiceCategories.includes(record.name));
   if(selectedType==="gallery")list=list.filter(record=>record.entity_type==="gallery"&&["Image","Video","Document"].includes(record.file_type)&&record.signed_url);
   if(selectedType==="product"&&category)list=list.filter(record=>(categoryProducts[category]||[]).includes(record.name));
   if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));

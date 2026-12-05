@@ -94,7 +94,6 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
         <span className="home-list-card-heading"><RecordMark record={record} size={30}/>{title}</span>
         {record.description&&<span className="content-tile-summary">{record.description}</span>}
       </DetailLink>
-      <ProfileCardActions record={record}/>
     </article>;
   }
 
