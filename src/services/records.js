@@ -2,6 +2,8 @@ import {useCallback,useEffect,useRef,useState} from "react";
 import {supabase,requireSupabase} from "../database/client.js";
 import {useRegion} from "./region.js";
 import {getSignedMediaUrl} from "./storage.js";
+import {attachContentIcons} from "../components/icon-controller/index.js";
+import {filterByRegion} from "../components/region-based-view/index.js";
 
 export const entityTypes=[
  {type:"service",table:"Service Category",label:"Service Category"},
@@ -56,32 +58,14 @@ export function useContentManager(entityType,fields){
  return {rows,recordId,form,setField,loading,busy,error,notice,selectRecord,reset,save,remove,reload:load};
 }
 
-async function attachIconUrls(items,client,regionSlug){
- const rows=(items||[]).filter(Boolean);
- const moduleTypes={service:"Service Category",product:"Product",workshop:"Workshop",technician:"Technician"};
- const relations=[];
- for(const [entityType,moduleName] of Object.entries(moduleTypes)){
-  const ids=rows.filter(item=>item.entity_type===entityType).map(item=>item.id).filter(Boolean);
-  if(!ids.length)continue;
-  const {data,error}=await client.from("Relation").select("source_id,target_id").eq("source_module",moduleName).eq("target_module","Icon").eq("relation_type","Icon").in("source_id",ids);
-  if(error){console.warn("[3B TECH HUB] Icon relations could not be loaded.",error);continue;}
-  relations.push(...(data||[]));
- }
- const iconIds=[...new Set(relations.map(item=>item.target_id).filter(Boolean))];
- if(!iconIds.length)return rows.map(item=>({...item,icon_url:""}));
- const {data,error}=await client.from("Icon").select("id,file_path,url").in("id",iconIds);
- if(error){console.warn("[3B TECH HUB] Icon metadata could not be loaded.",error);return rows.map(item=>({...item,icon_url:""}));}
- const urls=await Promise.all((data||[]).map(async item=>{try{return[item.id,await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)];}catch{return[item.id,""];}}));
- const iconUrlById=new Map(urls),iconBySource=new Map(relations.map(item=>[item.source_id,iconUrlById.get(item.target_id)||""]));
- return rows.map(item=>({...item,icon_url:iconBySource.get(item.id)||""}));
-}
+
 
 export async function fetchVisibleContent(regionSlug="global"){
  const client=supabase||requireSupabase();
  const {data,error}=await client.rpc("get_visible_content",{p_region_slug:regionSlug});
  if(error)throw new Error("Content request failed: "+error.message);
  const items=(data||[]).map(item=>{const config=entityTypes.find(x=>x.type===item.entity_type);return {...(item.item||{}),entity_type:item.entity_type,entity_label:config?.label||item.entity_type};});
- const withIcons=await attachIconUrls(items,client,regionSlug);
+ const withIcons=await attachContentIcons(items,client,regionSlug);
  return Promise.all(withIcons.map(async item=>{if(item.entity_type!=="gallery"||!item.file_path)return item;try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}})).then(rows=>rows.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)));
 }
 
@@ -89,7 +73,7 @@ export async function fetchVisibleRecord(entityType,entityId,regionSlug="global"
  const client=requireSupabase();
  const {data,error}=await client.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:entityId,p_region_slug:regionSlug});
  if(error)throw error;if(!data)return null;
- const [item]=await attachIconUrls([{...data,entity_type:entityType,entity_label:entityTypes.find(x=>x.type===entityType)?.label||entityType}],client,regionSlug);
+ const [item]=await attachContentIcons([{...data,entity_type:entityType,entity_label:entityTypes.find(x=>x.type===entityType)?.label||entityType}],client,regionSlug);
  if(item?.entity_type==="gallery"&&item.file_path){try{return{...item,signed_url:await getSignedMediaUrl(item.url||item.file_path,3600,regionSlug)};}catch{return{...item,signed_url:""};}}
  return item;
 }
@@ -110,15 +94,5 @@ export async function fetchProductCategories(regionSlug="global"){
  if(error)throw error;
  const rows=data||[];
  if(regionSlug==="global"||!rows.length)return rows;
- const ids=rows.map(item=>item.id);
- const {data:relations,error:relationError}=await client.from("Relation").select("source_id,target_id")
-  .eq("source_module","Product Category").eq("target_module","Region").eq("relation_type","Region").in("source_id",ids);
- if(relationError)throw relationError;
- const {data:region,error:regionError}=await client.from("Region").select("id").eq("slug",regionSlug).maybeSingle();
- if(regionError)throw regionError;
- const {data:globalRegion,error:globalError}=await client.from("Region").select("id").eq("slug","global").maybeSingle();
- if(globalError)throw globalError;
- const assigned=new Set((relations||[]).map(item=>item.source_id));
- const visible=new Set((relations||[]).filter(item=>item.target_id===region?.id||item.target_id===globalRegion?.id).map(item=>item.source_id));
- return rows.filter(item=>!assigned.has(item.id)||visible.has(item.id));
+ return filterByRegion("Product Category",rows,regionSlug,client);
 }
