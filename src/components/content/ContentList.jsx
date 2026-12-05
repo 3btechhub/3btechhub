@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {Card} from "../../elements/card/index.jsx";
-import {entityTypes,fetchVisibleContent,fetchProductCategories} from "../../services/records.js";
+import {entityTypes,fetchVisibleContent,fetchProductCategories,fetchProductIdsForCategory} from "../../services/records.js";
 import {useRegion} from "../../services/region.js";
 import {PageSkeleton} from "../page-skeleton/index.jsx";
 import {useLanguage} from "../../services/language.js";
@@ -11,37 +11,31 @@ import ContentCard from "./ContentCard.jsx";
 import {Search} from "../search/index.jsx";
 import {Filter} from "../filter/index.jsx";
 const canonicalServiceCategories=["Buy","Sell","Repair","Install","Maintenance","Home Delivery"];
-const categoryProducts={
- television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
- phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
- "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
- "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
-};
+
 const searchableFields=["name","slug","description"];
 function compareByName(a,b){return String(a.name||"").localeCompare(String(b.name||""),undefined,{sensitivity:"base"});}
 export default function ContentList({fixedType=null}){
  const[params]=useSearchParams(),selectedType=fixedType||params.get("type")||"all",category=params.get("category")||"";
- const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[categoryProductIds,setCategoryProductIds]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const[search,setSearch]=useState(""),[filter,setFilter]=useState("all");
  const region=useRegion(),{t}=useLanguage();
  useEffect(()=>{
   let active=true;if(region.loading)return;setLoading(true);setError("");
-  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories()])
-   .then(([content,categoryRows])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);})
+  Promise.all([fetchVisibleContent(region.slug),fetchProductCategories(),selectedType==="product"&&category?fetchProductIdsForCategory(category):Promise.resolve([])])
+   .then(([content,categoryRows,productIds])=>{if(!active)return;setRows(content||[]);setCategories(categoryRows||[]);setCategoryProductIds(productIds||[]);})
    .catch(err=>{console.error("[3B TECH HUB] List content could not be loaded.",err);if(active)setError(t("Content could not be loaded. Please try again later."));})
    .finally(()=>{if(active)setLoading(false);});
   return()=>{active=false;};
- },[region.slug,region.loading,t]);
+ },[region.slug,region.loading,t,selectedType,category]);
  useEffect(()=>{setSearch("");setFilter("all");},[selectedType,category]);
  const scopedRows=useMemo(()=>{
   if(selectedType==="product_category")return categories.map(item=>({...item,entity_type:"product_category"}));
   let list=rows.filter(record=>selectedType==="all"||record.entity_type===selectedType);
   if(selectedType==="service")list=list.filter(record=>canonicalServiceCategories.includes(record.name));
   if(selectedType==="gallery")list=list.filter(record=>record.entity_type==="gallery"&&["Image","Video","Document"].includes(record.file_type)&&record.signed_url);
-  if(selectedType==="product"&&category)list=list.filter(record=>(categoryProducts[category]||[]).includes(record.name));
-  if(selectedType==="product")list=list.filter(record=>Object.values(categoryProducts).flat().includes(record.name));
+  if(selectedType==="product"&&category)list=list.filter(record=>categoryProductIds.includes(record.id));
   return list;
- },[rows,categories,selectedType,category]);
+ },[rows,categories,selectedType,category,categoryProductIds]);
  const filterField=null;
  const filterOptions=useMemo(()=>filterField?[...new Set(scopedRows.map(record=>String(record[filterField]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)):[],[scopedRows,filterField]);
  const preparedRows=useMemo(()=>{
