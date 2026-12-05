@@ -15,7 +15,7 @@ import {createSlug} from "../../components/slug/index.js";
 import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../services/storage.js";
 
 const MODULES={
- audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[{key:"action"},{key:"module"},{key:"summary"}],readOnly:true},
+ audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[{key:"action"},{key:"resource_type",label:"Resource Type"},{key:"summary"}],readOnly:true},
  icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon",mediaTable:"Icon"},
  photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
  video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
