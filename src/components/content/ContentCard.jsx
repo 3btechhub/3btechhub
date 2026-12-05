@@ -26,7 +26,7 @@ export function ProfileCardActions({record}) {
   const whatsappValid=Boolean(whatsappDigits);
   const email=String(record.email||"").trim();
   const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const mapUrl=record.map||record.map_url||"";
+  const mapUrl=record.map_url||"";
   let mapValid=false;
   try{const map=new URL(mapUrl);mapValid=map.protocol==="https:"||map.protocol==="http:";}catch{}
   const isWorkshop=record.entity_type==="workshop";
