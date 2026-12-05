@@ -25,7 +25,7 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if(compact){
     const showName=!Array.isArray(displayFields)||displayFields.includes("Name");
     const showIcon=!Array.isArray(displayFields)||displayFields.includes("Icon");
-    const showMedia=!Array.isArray(displayFields)||displayFields.includes("Media");
+    const showMedia=type==="gallery";
     const compactContent=<>
       {type==="gallery"&&showMedia&&record.signed_url
         ?<span className="detail-tile-mark">{record.file_type==="Video"
@@ -39,14 +39,14 @@ export default function ContentCard({record,displayFields=null,compact=false}) {
   if(Array.isArray(displayFields)){
     const extra=displayFields.filter(field=>field!=="Name");
     const displayContent=<>
-      {displayFields.includes("Media")&&type==="gallery"&&record.signed_url&&(record.file_type==="Video"
+      {type==="gallery"&&record.signed_url&&(record.file_type==="Video"
         ?<VideoPlayer src={record.signed_url} muted playsInline preload="metadata"/>
         :record.file_type==="Document"?<Icon name="file" size={30}/>:record.file_type==="Icon"?<MediaIcon src={record.signed_url} size={30}/>:<ImagePreviewer src={record.signed_url} alt={record.name||""}/>)}
       {displayFields.includes("Icon")&&record.icon_url&&<MediaIcon src={record.icon_url} size={30}/>}
       {displayFields.includes("Name")&&title}
       {extra.map(field=>{
-        const value=field==="Description"?record.description
-          :null;
+        const value=field==="Description"?record.description:field==="Slug"?record.slug:field==="Region"?record.region?.name:field==="Role"?record.role?.name:null;
+        if(field==="Profile Picture"&&record.avatar_url)return <ImagePreviewer key={field} src={record.avatar_url} alt={record.name||""}/>;
         return value?<span className="content-tile-summary" key={field}>{value}</span>:null;
       })}
     </>;
