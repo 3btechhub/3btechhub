@@ -39,7 +39,7 @@ const available=new Set([
   "record-service","record-product","record-workshop","record-technician",
   "nav-home","nav-account","nav-dashboard","nav-dashboard-alt","nav-region","nav-language","nav-theme","nav-open","nav-close",
   "dash-settings","dash-workshop","dash-technician","dash-media","dash-photos","dash-videos","dash-icons","dash-user","dash-role","dash-permission",
-  "detail-service","detail-product","detail-workshop","detail-technician","related-service","related-product","related-workshop","related-technician","action-detail-map","action-detail-call","action-detail-whatsapp",
+  "detail-service","detail-product","detail-workshop","detail-technician","action-detail-map","action-detail-call","action-detail-whatsapp",
   "back-home",
   "content-browser",
   "editor-service",
