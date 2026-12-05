@@ -11,11 +11,13 @@ import {getProductIllustrationUrl} from "./product-illustration.js";
 import PageHeader from "./PageHeader.jsx";
 import {ImagePreviewer} from "../image-previewer/index.jsx";
 import {VideoPlayer} from "../video-player/index.jsx";
+import {useRelatedInfo} from "../relation-controller/index.js";
 
 export default function ContentDetail() {
  const [params]=useSearchParams(),type=params.get("type"),id=params.get("id");
  const [record,setRecord]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const region=useRegion(),{t}=useLanguage();
+ const {items:relatedItems}=useRelatedInfo(type,id,region.slug);
  useEffect(()=>{
   let active=true;
   async function load(){
@@ -42,5 +44,9 @@ export default function ContentDetail() {
      <div className="detail-identity-copy"><h1 className="ui-heading">{record.name}</h1>{record.description&&<p className="detail-description">{record.description}</p>}</div>
     </div>
    </Card>}
+  {record&&relatedItems.length>0&&<section className="related-info-section">
+   <h2 className="ui-heading">{t("Related Info")}</h2>
+   <div className="content-grid related-info-grid">{relatedItems.map(item=><Link key={item.entity_type+item.id} className="content-tile" to={"/detail?type="+encodeURIComponent(item.entity_type)+"&id="+encodeURIComponent(item.id)}><strong>{item.name||item.entity_label}</strong>{item.relation_type&&<span className="muted">{t(item.relation_type)}</span>}</Link>)}</div>
+  </section>}
  </main>;
 }
