@@ -11,7 +11,7 @@ const modules=[
  {label:"Language",table:"Language",icon:"card-language",path:"/dashboard/language"},
  {label:"Theme",table:"Theme",icon:"nav-theme",path:"/dashboard/theme"},
  {label:"Setting",table:"Setting",icon:"dash-settings",path:"/dashboard/setting"},
- {label:"Relation",table:"Relation",icon:"link",path:"/dashboard/relation"},
+ {label:"Relation",table:"Relation",icon:"content-browser",path:"/dashboard/relation"},
  {label:"Service Category",table:"Service Category",icon:"section-service-category",path:"/dashboard/service-category"},
  {label:"Product Category",table:"Product Category",icon:"field-category",path:"/dashboard/product-category"},
  {label:"Product",table:"Product",icon:"section-product",path:"/dashboard/product"},
