@@ -15,19 +15,26 @@ import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} f
 
 const MODULES={
  audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[],readOnly:true},
- icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon",mediaTable:"Icon"},
- photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
- video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
  region:{label:"Region",table:"Region",icon:"field-region",permission:"region",fields:[{key:"name",required:true},{key:"slug"}]},
  language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true}]},
  theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true}]},
  setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true}]},
+ relation:{label:"Relation",table:"Relation",icon:"relation",permission:"relation",fields:[
+  {key:"source_module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
+  {key:"source_id",required:true,label:"Source ID"},
+  {key:"target_module",required:true,type:"select",options:["Audit","Region","Language","Theme","Setting","Relation","Service Category","Product Category","Product","Workshop","Technician","Gallery","Photo","Video","Icon","User","Role","Permission"]},
+  {key:"target_id",required:true,label:"Target ID"},
+  {key:"relation_type",required:true,label:"Relation Type"}
+ ]},
  "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true,type:"select",options:["Television","Phone","Satellite Dish","Security Camera"]},{key:"slug"}]},
  "product":{label:"Product",table:"Product",icon:"section-product",permission:"content.product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
  workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
  technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery",mediaTable:"Gallery"},
+ photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
+ video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
+ icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon",mediaTable:"Icon"},
  user:{label:"User",table:"User",icon:"dash-user",permission:"user",special:"user"},
  role:{label:"Role",table:"Role",icon:"dash-role",permission:"role",fields:[{key:"name",required:true}]},
  permission:{label:"Permission",table:"Permission",icon:"dash-permission",permission:"permission",fields:[{key:"name",required:true}]}
@@ -213,6 +220,7 @@ export function Region(){return <ModulePage moduleKey="region"/>;}
 export function Language(){return <ModulePage moduleKey="language"/>;}
 export function Theme(){return <ModulePage moduleKey="theme"/>;}
 export function Setting(){return <ModulePage moduleKey="setting"/>;}
+export function Relation(){return <ModulePage moduleKey="relation"/>;}
 export function ServiceCategory(){return <ModulePage moduleKey="service-category"/>;}
 export function ProductCategory(){return <ModulePage moduleKey="product-category"/>;}
 export function Product(){return <ModulePage moduleKey="product"/>;}
