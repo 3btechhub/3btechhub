@@ -18,12 +18,7 @@ const sections=[
  {key:"technician",type:"technician",title:"Technician",to:"/list?type=technician"},
  {key:"gallery",type:"gallery",title:"Gallery",to:"/list?type=gallery"}
 ];
-const categoryProducts={
- television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
- phone:["Feature Phone","Smartphone","Phone Cover","Phone Display"],
- "satellite-dish":["Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote"],
- "security-camera":["Security Camera","Camera DVR","Camera Adapter"]
-};
+
 function RecordIcon({item,type,size=24}){return item.icon_url?<MediaIcon src={item.icon_url} size={size}/>:<Icon name={getContentIconName(item,type)||"content-browser"} size={size}/>;}
 function RecordTile({item,type}){
  const{t}=useLanguage();
@@ -52,7 +47,6 @@ export function Home(){
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalServiceCategories.includes(row.name));
    if(section.type==="gallery")items=items.filter(row=>["Image","Video"].includes(row.file_type)&&row.signed_url);
-   if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
    return <section className={"home-section home-section-"+section.type} key={section.key}>
