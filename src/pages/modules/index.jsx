@@ -15,23 +15,23 @@ import {createSlug} from "../../components/slug/index.js";
 import {uploadMediaAsset,replaceMediaAsset,deleteMediaAsset,getSignedMediaUrl} from "../../services/storage.js";
 
 const MODULES={
- audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[{key:"action"},{key:"resource_type",label:"Resource Type"},{key:"summary"}],readOnly:true},
+ audit:{label:"Audit",table:"Audit",icon:"audit-history",permission:"audit",fields:[],readOnly:true},
  icon:{label:"Icon",table:"Icon",icon:"dash-icons",permission:"content.media",mediaType:"Icon",mediaTable:"Icon"},
  photo:{label:"Photo",table:"Photo",icon:"dash-photos",permission:"content.media",mediaType:"Image",mediaTable:"Photo"},
  video:{label:"Video",table:"Video",icon:"dash-videos",permission:"content.media",mediaType:"Video",mediaTable:"Video"},
  region:{label:"Region",table:"Region",icon:"field-region",permission:"region",fields:[{key:"name",required:true},{key:"slug"}]},
- language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true},{key:"code",required:true},{key:"native_name",label:"Native Name",required:true},{key:"is_default",type:"checkbox"}]},
- theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true},{key:"configuration",type:"json"},{key:"is_active",type:"checkbox"}]},
- setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true},{key:"value",type:"json"},{key:"is_sensitive",type:"checkbox"}]},
+ language:{label:"Language",table:"Language",icon:"card-language",permission:"language",fields:[{key:"name",required:true}]},
+ theme:{label:"Theme",table:"Theme",icon:"nav-theme",permission:"theme",fields:[{key:"name",required:true}]},
+ setting:{label:"Setting",table:"Setting",icon:"dash-settings",permission:"setting",fields:[{key:"name",required:true}]},
  "service-category":{label:"Service Category",table:"Service Category",icon:"section-service-category",permission:"content.service",visibilityType:"service",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["Buy","Sell","Repair","Install","Maintenance","Home Delivery"]},{key:"slug"},{key:"description",type:"textarea"}]},
  "product-category":{label:"Product Category",table:"Product Category",icon:"field-category",permission:"content.product_category",fields:[{key:"name",required:true,type:"select",options:["Television","Phone","Satellite Dish","Security Camera"]},{key:"slug"}]},
  "product":{label:"Product",table:"Product",icon:"section-product",permission:"content.product",visibilityType:"product",iconEnabled:true,fields:[{key:"name",required:true,type:"select",options:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery","Feature Phone","Smartphone","Phone Cover","Phone Display","Satellite Dish","Satellite LNB","Satellite Receiver","Coaxial Cable","HDMI Cable","Receiver Charger","Receiver Remote","Security Camera","Camera DVR","Camera Adapter"]},{key:"slug"},{key:"description",type:"textarea"}]},
- workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"location"},{key:"map_url",label:"Map",type:"url"}]},
- technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"},{key:"skill",label:"Skill",type:"json",defaultValue:"[]"},{key:"phone_number",label:"Phone Number",type:"tel"},{key:"whatsapp",type:"url"},{key:"email",type:"email"}]},
+ workshop:{label:"Workshop",table:"Workshop",icon:"dash-workshop",permission:"content.workshop",visibilityType:"workshop",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
+ technician:{label:"Technician",table:"Technician",icon:"dash-technician",permission:"content.technician",visibilityType:"technician",iconEnabled:true,fields:[{key:"name",required:true},{key:"slug"},{key:"description",type:"textarea"}]},
  gallery:{label:"Gallery",table:"Gallery",icon:"section-gallery",permission:"content.media",mediaType:"Gallery",mediaTable:"Gallery"},
  user:{label:"User",table:"User",icon:"dash-user",permission:"user",special:"user"},
  role:{label:"Role",table:"Role",icon:"dash-role",permission:"role",fields:[{key:"name",required:true}]},
- permission:{label:"Permission",table:"Permission",icon:"dash-permission",permission:"permission",fields:[{key:"name",required:true},{key:"action",required:true,type:"select",options:["View","Create","Update","Delete","Upload","Assign","AssignMember","Deactivate","ManageSecurity"]}]}
+ permission:{label:"Permission",table:"Permission",icon:"dash-permission",permission:"permission",fields:[{key:"name",required:true}]}
 };
 
 function emptyForm(config){return Object.fromEntries((config.fields||[]).map(field=>[field.key,field.type==="checkbox"?false:field.type==="json"?(field.defaultValue||"{}"):""]));}
@@ -109,7 +109,7 @@ function ModulePage({moduleKey}){
      payload[field.key]=value;
     }
     if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
-    if(config.table==="Language"&&payload.is_default){const reset=await supabase.from("Language").update({is_default:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");if(reset.error)throw reset.error;}
+    
     if(config.table==="Theme"&&payload.is_active) {
      const reset=await supabase.from("Theme").update({is_active:false}).neq("id",editingId||"00000000-0000-0000-0000-000000000000");
      if(reset.error)throw reset.error;
@@ -152,7 +152,7 @@ function ModulePage({moduleKey}){
   if(!roles.length){setError("Role visibility could not be loaded.");return;}
   setBusy(true);setError("");setNotice("");
   try{
-   const fileType=config.mediaType==="Gallery"?galleryType:config.mediaType;
+   const fileType=config.mediaType==="Gallery"?(file.type.startsWith("image/")?"Image":file.type.startsWith("video/")?"Video":"Document"):config.mediaType;
    await uploadMediaAsset({file,fileType,tableName:config.mediaTable,name:mediaName.trim(),slug:mediaSlug||createSlug(mediaName),description:mediaDescription,roleIds:roles.map(role=>role.id),regionIds:[]});
    setFile(null);setMediaName("");setMediaSlug("");setMediaDescription("");setNotice("Uploaded successfully.");await load();
   }catch(err){setError(err.message||"The file could not be uploaded.");}
@@ -193,7 +193,7 @@ function ModulePage({moduleKey}){
   {canUpload&&<Card>
    <h2>{t("Upload")}</h2>
    <div className="field-stack">
-    {config.mediaType==="Gallery"&&<Field field={{key:"file_type",type:"select",options:["Image","Video","Document"]}} value={galleryType} onChange={setGalleryType} t={t}/>}
+    
     <Field field={{key:"name",required:true}} value={mediaName} onChange={setMediaName} t={t}/>
     <Field field={{key:"slug"}} value={mediaSlug} onChange={setMediaSlug} t={t}/>
     <Field field={{key:"description",type:"textarea"}} value={mediaDescription} onChange={setMediaDescription} t={t}/>
@@ -206,10 +206,10 @@ function ModulePage({moduleKey}){
    {rows.length===0?<Card><p className="muted">{t("No records available.")}</p></Card>:rows.map((row,index)=><Card key={row.id||index}>
     <div className="module-record-heading">
      {config.mediaType==="Icon"&&row.signed_url?<MediaIcon src={row.signed_url} size={36}/>:config.mediaType==="Image"&&row.signed_url?<img className="module-record-thumbnail" src={row.signed_url} alt={row.name||""}/>:config.mediaType==="Video"&&row.signed_url?<VideoPlayer src={row.signed_url} muted playsInline preload="metadata"/>:null}
-     {row.avatar_url&&<img className="module-record-thumbnail" src={row.avatar_url} alt={row.name||""}/>}<div><h3>{row.name||row.summary||row.action||row.email||row.id}</h3><p className="muted">{config.special==="user"?row.email:row.resource_type||row.file_type||row.slug||row.code||row.action||""}</p></div>
+     {row.avatar_url&&<img className="module-record-thumbnail" src={row.avatar_url} alt={row.name||""}/>}<div><h3>{row.name||row.action||row.id}</h3><p className="muted">{row.slug||""}</p></div>
     </div>
     {config.fields?.filter(field=>!["name","slug"].includes(field.key)&&row[field.key]!==null&&row[field.key]!==undefined).map(field=><p className="module-record-field" key={field.key}><strong>{t(field.label||field.key.replaceAll("_"," "))}:</strong> {displayValue(row[field.key])}</p>)}
-    {config.special==="user"&&<p className="module-record-field"><strong>{t("Role")}:</strong> {row.role?.name||"Member"} · {row.status}</p>}
+    {config.special==="user"&&<p className="module-record-field"><strong>{t("Role")}:</strong> {row.role?.name||"Member"}</p>}
     {!config.readOnly&&<div className="action-row">
      {config.special==="user"?<>{canUpdate&&row.role?.name!=="Owner"&&<button className="button button-quiet button-small" type="button" onClick={()=>startEdit(row)}>{t("Edit")}</button>}{canDeactivate&&row.role?.name!=="Owner"&&<button className="button button-quiet button-small" type="button" onClick={()=>changeUserStatus(row)} disabled={busy}>{t(row.status==="active"?"Deactivate":"Activate")}</button>}</>:mediaRecords&&canUpdate?<button className="button button-quiet button-small" type="button" onClick={()=>startEdit(row)}>{t("Edit")}</button>:!mediaRecords&&canUpdate&&!(config.table==="Role"&&row.is_system)&&<button className="button button-quiet button-small" type="button" onClick={()=>startEdit(row)}>{t("Edit")}</button>}
      {canDelete&&!(config.table==="Role"&&row.is_system)&&!(config.special==="user"&&row.role?.name==="Owner")&&<button className="button button-danger button-small" type="button" onClick={()=>remove(row)} disabled={busy}>{t("Delete")}</button>}
