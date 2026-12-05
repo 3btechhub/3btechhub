@@ -1,3 +1,0 @@
-import React from "react";
-import {useLanguage} from "../../services/language.js";
-export function Checklist({options=[],value=[],onChange,disabled=false}){const{t}=useLanguage();return <div className="checklist">{options.map(option=>{const v=typeof option==="string"?option:option.value,label=typeof option==="string"?option:option.label;return <label key={v}><input type="checkbox" disabled={disabled} checked={value.includes(v)} onChange={e=>onChange(e.target.checked?[...value,v]:value.filter(x=>x!==v))}/><span>{t(label)}</span></label>;})}</div>;}
