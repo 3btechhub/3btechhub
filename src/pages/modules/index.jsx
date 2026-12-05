@@ -4,7 +4,6 @@ import {Card} from "../../elements/card/index.jsx";
 import {PageSkeleton} from "../../components/page-skeleton/index.jsx";
 import {MediaUploader} from "../../components/media-uploader/index.jsx";
 import {IconMediaField} from "../../components/media-uploader/icon-field.jsx";
-import {Checklist} from "../../elements/checklist/index.jsx";
 import {usePermissions} from "../../services/permissions.js";
 import {useAuth} from "../../services/authentication.js";
 import {MediaIcon} from "../../components/media-uploader/media-icon.jsx";
@@ -46,7 +45,7 @@ function Field({field,value,onChange,t}){
 
 function ModulePage({moduleKey}){
  const config=MODULES[moduleKey],{t}=useLanguage(),{can}=usePermissions(),{role:currentRole}=useAuth();
- const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[regions,setRegions]=useState([]),[permissions,setPermissions]=useState([]),[permissionIds,setPermissionIds]=useState([]),[iconOptions,setIconOptions]=useState([]),[iconMediaId,setIconMediaId]=useState(""),[iconFile,setIconFile]=useState(null),[roleIds,setRoleIds]=useState([]),[regionIds,setRegionIds]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const[rows,setRows]=useState([]),[roles,setRoles]=useState([]),[iconOptions,setIconOptions]=useState([]),[iconMediaId,setIconMediaId]=useState(""),[iconFile,setIconFile]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const[editingId,setEditingId]=useState(""),[form,setForm]=useState(()=>config?emptyForm(config):{}),[busy,setBusy]=useState(false);
  const[file,setFile]=useState(null),[mediaName,setMediaName]=useState(""),[mediaSlug,setMediaSlug]=useState(""),[mediaDescription,setMediaDescription]=useState(""),[galleryType,setGalleryType]=useState("Image");
  const[password,setPassword]=useState("");
@@ -65,7 +64,7 @@ function ModulePage({moduleKey}){
     let next=data||[];
     if(config.mediaType)next=await Promise.all(next.map(async row=>({...row,signed_url:row.url||await getSignedMediaUrl(row.file_path)})));
     setRows(next.slice().sort((a,b)=>String(a.name||a.summary||a.action||"").localeCompare(String(b.name||b.summary||b.action||""))));
-    if(config.table==="Role"){const permissionResult=await supabase.from("Permission").select("id,name,action").order("name");if(!permissionResult.error)setPermissions(permissionResult.data||[]);}if(config.mediaType||config.visibilityType){const roleResult=await supabase.from("Role").select("id,name").order("name");if(!roleResult.error){setRoles(roleResult.data||[]);if(!editingId)setRoleIds(roleResult.data.map(item=>item.id));}if(config.visibilityType||config.mediaType==="Icon"){const regionResult=await supabase.from("Region").select("id,name").order("name");if(!regionResult.error)setRegions(regionResult.data||[]);}if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
+    if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
    }
   }catch(err){setError(err.message||"Module information could not be loaded.");}
   finally{setLoading(false);}
@@ -73,14 +72,13 @@ function ModulePage({moduleKey}){
 
  useEffect(()=>{load();},[load]);
 
- function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setPermissionIds([]);setRoleIds(roles.map(item=>item.id));setRegionIds([]);setIconMediaId("");setIconFile(null);setError("");setNotice("");}
+ function startCreate(){setEditingId("");setForm(emptyForm(config));setPassword("");setIconMediaId("");setIconFile(null);setError("");setNotice("");}
  async function startEdit(row){
   setEditingId(row.id);setError("");setNotice("");
-  if(config.mediaType){setForm({name:row.name||"",slug:row.slug||"",description:row.description||""});setIconFile(null);if(config.mediaType==="Icon"){const [roleResult,regionResult]=await Promise.all([supabase.from("Content Role Visibility").select("role_id").eq("entity_type","icon").eq("entity_id",row.id),supabase.from("Content Region Visibility").select("region_id").eq("entity_type","icon").eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}return;}
+  if(config.mediaType){setForm({name:row.name||"",slug:row.slug||"",description:row.description||""});setIconFile(null);return;}
   if(config.special==="user"){setForm({name:row.name||"",email:row.email||"",role:row.role?.name||"Member"});return;}
   setForm(Object.fromEntries(config.fields.map(field=>[field.key,field.type==="json"?JSON.stringify(row[field.key]??(field.defaultValue==="[]"?[]:{}),null,2):field.type==="checkbox"?Boolean(row[field.key]):displayValue(row[field.key])] )));
-  setIconMediaId(row.icon_media_id||"");setIconFile(null);if(config.table==="Role"&&can("permission","Assign")){const permissionResult=await supabase.from("Role Permission").select("permission_id").eq("role_id",row.id);setPermissionIds((permissionResult.data||[]).map(item=>item.permission_id));}
-  if(config.visibilityType){const [roleResult,regionResult]=await Promise.all([supabase.from("Content Role Visibility").select("role_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id),supabase.from("Content Region Visibility").select("region_id").eq("entity_type",config.visibilityType).eq("entity_id",row.id)]);setRoleIds((roleResult.data||[]).map(item=>item.role_id));setRegionIds((regionResult.data||[]).map(item=>item.region_id));}
+  setIconMediaId(row.icon_media_id||"");setIconFile(null);
  }
  async function save(event){
   event.preventDefault();setBusy(true);setError("");setNotice("");
@@ -88,7 +86,7 @@ function ModulePage({moduleKey}){
    if(config.mediaType){
     if(!editingId)throw new Error("Choose a media record to edit.");
     const payload={name:String(form.name||"").trim(),slug:String(form.slug||"").trim()||createSlug(form.name||"media"),description:String(form.description||"").trim()||null};
-    if(config.mediaType==="Icon"&&iconFile){await replaceMediaAsset({mediaId:editingId,file:iconFile,fileType:"Icon",tableName:"Icon",name:payload.name,slug:payload.slug,description:payload.description,roleIds:roleIds.length?roleIds:roles.map(item=>item.id),regionIds});}
+    if(config.mediaType==="Icon"&&iconFile){await replaceMediaAsset({mediaId:editingId,file:iconFile,fileType:"Icon",tableName:"Icon",name:payload.name,slug:payload.slug,description:payload.description});}
     else{const{error}=await supabase.from(config.table).update(payload).eq("id",editingId);if(error)throw error;}
    }else if(config.special==="user"){
     if(!editingId){
@@ -108,12 +106,10 @@ function ModulePage({moduleKey}){
      if(field.key==="slug"&&!value)value=createSlug(form.name||"");
      payload[field.key]=value;
     }
-    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){if(!roles.length)throw new Error("Role visibility could not be loaded for the Icon.");const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:"",roleIds:roles.map(item=>item.id),regionIds:[]});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
+    if(config.iconEnabled){let assignedIconId=iconMediaId;if(iconFile){const uploaded=await uploadMediaAsset({file:iconFile,fileType:"Icon",tableName:"Icon",name:(form.name||"Content")+" Icon",slug:createSlug((form.name||"content")+"-icon"),description:""});assignedIconId=uploaded.record?.id||"";}payload.icon_media_id=assignedIconId||null;}
     
     const result=editingId?await supabase.from(config.table).update(payload).eq("id",editingId).select("id").single():await supabase.from(config.table).insert(payload).select("id").single();
     if(result.error)throw result.error;
-    if(config.table==="Role"&&can("permission","Assign")){const roleId=result.data.id;const remove=await supabase.from("Role Permission").delete().eq("role_id",roleId);if(remove.error)throw remove.error;if(permissionIds.length){const add=await supabase.from("Role Permission").insert(permissionIds.map(permission_id=>({role_id:roleId,permission_id})));if(add.error)throw add.error;}}
-    if(config.visibilityType){if(!roleIds.length)throw new Error("Select at least one Role.");const recordId=result.data.id;const [roleDelete,regionDelete]=await Promise.all([supabase.from("Content Role Visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId),supabase.from("Content Region Visibility").delete().eq("entity_type",config.visibilityType).eq("entity_id",recordId)]);if(roleDelete.error||regionDelete.error)throw roleDelete.error||regionDelete.error;const roleInsert=await supabase.from("Content Role Visibility").insert(roleIds.map(role_id=>({entity_type:config.visibilityType,entity_id:recordId,role_id})));if(roleInsert.error)throw roleInsert.error;if(regionIds.length){const regionInsert=await supabase.from("Content Region Visibility").insert(regionIds.map(region_id=>({entity_type:config.visibilityType,entity_id:recordId,region_id})));if(regionInsert.error)throw regionInsert.error;}}
    }
    setNotice("Saved successfully.");if(config.table==="Theme")window.dispatchEvent(new Event("3b-theme-change"));if(config.table==="Language")window.dispatchEvent(new Event("3b-language-change"));startCreate();await load();
   }catch(err){setError(err.message||"The record could not be saved.");}
@@ -145,11 +141,10 @@ function ModulePage({moduleKey}){
  }
  async function upload(){
   if(!file||!mediaName.trim()){setError("Name and file are required.");return;}
-  if(!roles.length){setError("Role visibility could not be loaded.");return;}
   setBusy(true);setError("");setNotice("");
   try{
    const fileType=config.mediaType==="Gallery"?(file.type.startsWith("image/")?"Image":file.type.startsWith("video/")?"Video":"Document"):config.mediaType;
-   await uploadMediaAsset({file,fileType,tableName:config.mediaTable,name:mediaName.trim(),slug:mediaSlug||createSlug(mediaName),description:mediaDescription,roleIds:roles.map(role=>role.id),regionIds:[]});
+   await uploadMediaAsset({file,fileType,tableName:config.mediaTable,name:mediaName.trim(),slug:mediaSlug||createSlug(mediaName),description:mediaDescription});
    setFile(null);setMediaName("");setMediaSlug("");setMediaDescription("");setNotice("Uploaded successfully.");await load();
   }catch(err){setError(err.message||"The file could not be uploaded.");}
   finally{setBusy(false);}
@@ -161,7 +156,6 @@ function ModulePage({moduleKey}){
  const canDelete=config?.special==="user"?can("user","Delete"):can(permission,"Delete");
  const canDeactivate=can("user","Deactivate");
  const canUpload=mediaRecords&&can("content.media","Create")&&can("content.media","Upload");
- const canAssignPermissions=can("permission","Assign");
  const title=t(config?.label||"Module");
  if(!config)return <main className="page-shell"><Card><h1>Module not found</h1><Link to="/dashboard">Dashboard</Link></Card></main>;
  if(loading)return <PageSkeleton variant="dashboard"/>;
@@ -180,8 +174,6 @@ function ModulePage({moduleKey}){
      {!editingId&&<Field field={{key:"password",required:true,type:"password"}} value={password} onChange={setPassword} t={t}/>}
     </>:<>{config.fields.map(field=><Field key={field.key} field={field} value={form[field.key]} onChange={value=>setForm(old=>({...old,[field.key]:value}))} t={t}/>)}</>}
     {config.iconEnabled&&<IconMediaField value={iconMediaId} file={iconFile} options={iconOptions} onChange={setIconMediaId} onFileChange={setIconFile} disabled={busy}/>}
-    {config.table==="Role"&&canAssignPermissions&&<div><span className="field-label">{t("Permissions")}</span><Checklist options={permissions.map(item=>({value:item.id,label:item.name}))} value={permissionIds} onChange={setPermissionIds}/></div>}
-    {config.visibilityType&&<div className="field-stack"><div><span className="field-label">{t("Role")}</span><Checklist options={roles.map(item=>({value:item.id,label:item.name}))} value={roleIds} onChange={setRoleIds}/></div><div><span className="field-label">{t("Region")}</span><Checklist options={regions.map(item=>({value:item.id,label:item.name}))} value={regionIds} onChange={setRegionIds}/><small className="muted">Leave Region empty to make this record available in every Region.</small></div></div>}
     <div className="action-row"><button className="button button-primary button-medium" type="submit" disabled={busy}>{t("Save")}</button>{editingId&&<button className="button button-quiet button-medium" type="button" onClick={startCreate} disabled={busy}>{t("Cancel")}</button>}</div>
    </form>
   </Card>}
