@@ -17,7 +17,7 @@ const sections=[
  {key:"our_products",type:"product",title:"Product",to:"/list?type=product"},
  {key:"workshops",type:"workshop",title:"Workshop",to:"/list?type=workshop"},
  {key:"technicians",type:"technician",title:"Technician",to:"/list?type=technician"},
- {key:"gallery",type:"media",title:"Gallery",to:"/list?type=media"}
+ {key:"gallery",type:"gallery",title:"Gallery",to:"/list?type=gallery"}
 ];
 const categoryProducts={
  television:["LED TV","TV Remote","TV Stand","TV Wall Mount","Remote Battery"],
@@ -34,7 +34,7 @@ function RecordTile({item,type}){
  return <Link className={"content-tile home-card home-card-"+type} to={detailPath}>{content}</Link>;
 }
 function CategoryTile({item}){const{t}=useLanguage();return <Link className="content-tile home-card home-card-product-category" to={"/list?type=product&category="+encodeURIComponent(item.slug)}><span className="content-tile-title"><strong>{t(item.name)}</strong><Icon name={getContentIconName(item,"product")||"category"} size={28}/></span></Link>;}
-function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=media&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Icon"?<MediaIcon src={item.signed_url} size={48}/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
+function GalleryTile({item}){return <Link className="gallery-tile home-card home-card-gallery" to={"/detail?type=gallery&id="+item.id} aria-label={"Open "+item.name}>{item.file_type==="Video"?<VideoPlayer src={item.signed_url} muted playsInline preload="metadata"/>:item.file_type==="Icon"?<MediaIcon src={item.signed_url} size={48}/>:item.file_type==="Document"?<Icon name="file" size={48}/>:<ImagePreviewer src={item.signed_url} alt={item.name}/>}<strong>{item.name}</strong></Link>;}
 export function Home(){
  const[rows,setRows]=useState([]),[categories,setCategories]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const region=useRegion(),{t}=useLanguage();
@@ -53,13 +53,13 @@ export function Home(){
   {!error&&sections.map(section=>{
    let items=section.type==="product_category"?categories:rows.filter(row=>row.entity_type===section.type);
    if(section.type==="service")items=items.filter(row=>canonicalWhatWeDo.includes(row.name));
-   if(section.type==="media")items=items.filter(row=>["Image","Video","Icon","Document"].includes(row.file_type)&&row.signed_url);
+   if(section.type==="gallery")items=items.filter(row=>["Image","Video","Icon","Document"].includes(row.file_type)&&row.signed_url);
    if(section.type==="product")items=items.filter(row=>Object.values(categoryProducts).flat().includes(row.name));
    if(!items.length)return null;
    const visible=items.slice(0,PREVIEW_LIMIT);
    return <section className={"home-section home-section-"+section.type} key={section.key}>
-    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="media"?"section-gallery":"section-products"} size={22}/></Link></h2></div>
-    <div className={"content-grid content-grid-"+section.type}>{section.type==="media"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
+    <div className="home-section-heading"><h2><Link className="home-section-title-link" to={section.to}><span>{t(section.title)}</span><Icon name={section.type==="service"?"section-what-we-do":section.type==="workshop"?"section-workshop":section.type==="technician"?"section-technicians":section.type==="gallery"?"section-gallery":"section-products"} size={22}/></Link></h2></div>
+    <div className={"content-grid content-grid-"+section.type}>{section.type==="gallery"?visible.map(item=><GalleryTile key={item.id} item={item}/>):section.type==="product_category"?visible.map(item=><CategoryTile key={item.id} item={item}/>):visible.map(item=><RecordTile key={item.id} item={item} type={section.type}/>)}</div>
    </section>;
   })}
  </main>;
