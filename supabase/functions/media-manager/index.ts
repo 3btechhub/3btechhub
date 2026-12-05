@@ -38,14 +38,7 @@ Deno.serve(async(req:Request)=>{
  if(authError||!authData.user)return reply(req,{error:"Invalid session"},401);
  const {data:profile,error:profileError}=await userClient.from("User").select("status,role:Role(name)").eq("id",authData.user.id).single();
  if(profileError||profile?.status!=="active")return reply(req,{error:"Active profile required"},403);
- const hasPermission=async(name:string,action:string)=>{
-  const {data:callerProfile,error:callerProfileError}=await userClient.from("User").select("role_id,role:Role(name)").eq("id",authData.user.id).single();
-  if(callerProfileError||!callerProfile?.role_id)return false;
-  if((callerProfile.role as {name?:string}|null)?.name==="Owner")return true;
-  const {data:grants,error}=await userClient.from("Role Permission").select("permission:Permission(name,action)").eq("role_id",callerProfile.role_id);
-  if(error)return false;
-  return (grants||[]).some((item:any)=>item.permission?.name===name&&item.permission?.action===action);
- };
+ const hasPermission=async(_name:string,_action:string)=>["Owner","Admin"].includes((profile.role as {name?:string}|null)?.name||"");
 
  if((req.headers.get("content-type")||"").includes("multipart/form-data")){
   const form=await req.formData(),file=form.get("file"),action=String(form.get("action")||"create"),replaceId=String(form.get("media_id")||""),tableName=String(form.get("table_name")||"");
@@ -65,10 +58,8 @@ Deno.serve(async(req:Request)=>{
    if(data.file_type!=="Icon")return reply(req,{error:"Only Icon media can be replaced here"},400);
    previousMedia=data;
   }
-  let roleIds:string[],regionIds:string[];try{roleIds=JSON.parse(String(form.get("role_ids")||"[]"));regionIds=JSON.parse(String(form.get("region_ids")||"[]"));}catch{return reply(req,{error:"Invalid visibility selection"},400);}
   const allowedTypes=tableName==="Icon"?["Icon"]:tableName==="Photo"?["Image"]:tableName==="Video"?["Video"]:["Image","Video","Document"];
   if(!allowedTypes.includes(kind))return reply(req,{error:"File type does not match the selected module"},400);
-  if(!roleIds.length)return reply(req,{error:"Select at least one visible Role"},400);
   let bytes=new Uint8Array(await file.arrayBuffer()),mime=file.type||"",ext=file.name.split(".").pop()?.toLowerCase()||"";
   if(kind==="Image"){
    mime=({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"} as Record<string,string>)[ext]||mime;
@@ -100,13 +91,6 @@ Deno.serve(async(req:Request)=>{
    if(error||!data){await admin.storage.from("media").remove([path]);return reply(req,{error:error?.message||"Media record could not be saved"},400);}
    media=data;
   }
-  const {error:visibilityError}=await userClient.rpc("replace_content_visibility",{p_entity_type:entityType,p_entity_id:media.id,p_role_ids:roleIds,p_region_ids:regionIds});
-  if(visibilityError){
-   if(action==="replace")await userClient.from(tableName).update({name:previousMedia.name,slug:previousMedia.slug,description:previousMedia.description,file_path:previousMedia.file_path,url:previousMedia.url,original_filename:previousMedia.original_filename,mime_type:previousMedia.mime_type,file_size:previousMedia.file_size}).eq("id",replaceId);
-   else await userClient.from(tableName).delete().eq("id",media.id);
-   await admin.storage.from("media").remove([path]);
-   return reply(req,{error:visibilityError.message},400);
-  }
   let cleanupWarning:string|null=null;
   if(action==="replace"&&!previousMedia.url){const {error}=await admin.storage.from("media").remove([previousMedia.file_path]);if(error)cleanupWarning=error.message;}
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(path,3600);
@@ -118,7 +102,7 @@ Deno.serve(async(req:Request)=>{
   if(!(await hasPermission("content.media","View")))return reply(req,{error:"Media view permission required"},403);
   const mediaId=String(body.media_id||"");const tableName=String(body.table_name||"");if(!mediaId||!["Icon","Photo","Video","Gallery"].includes(tableName))return reply(req,{error:"media_id and valid table_name are required"},400);const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
   const {data:media,error:mediaError}=await userClient.rpc("get_visible_content_record",{p_entity_type:entityType,p_entity_id:mediaId,p_region_slug:req.headers.get("x-region-slug")||"global"});
-  if(mediaError||!media?.file_path)return reply(req,{error:"Media is not visible to this Role/Region"},404);
+  if(mediaError||!media?.file_path)return reply(req,{error:"Media record not found"},404);
   if(media.url)return reply(req,{signed_url:media.url});
   const {data:signed,error:signedError}=await admin.storage.from("media").createSignedUrl(media.file_path,3600);
   if(signedError)return reply(req,{error:signedError.message},400);
@@ -129,14 +113,6 @@ Deno.serve(async(req:Request)=>{
   const mediaId=String(body.media_id||"");const tableName=String(body.table_name||"");if(!mediaId||!["Icon","Photo","Video","Gallery"].includes(tableName))return reply(req,{error:"media_id and valid table_name are required"},400);const entityType=tableName==="Icon"?"icon":tableName.toLowerCase();
   const {data:media,error:mediaError}=await userClient.from(tableName).select("id,file_path,url").eq("id",mediaId).single();
   if(mediaError||!media)return reply(req,{error:"Media record not found"},404);
-  if(tableName==="Gallery"){
-   const [sourceLinks,targetLinks]=await Promise.all([
-    userClient.from("Relation").select("id").eq("source_type","gallery").eq("source_id",mediaId).limit(1),
-    userClient.from("Relation").select("id").eq("target_type","gallery").eq("target_id",mediaId).limit(1)
-   ]);
-   if(sourceLinks.error||targetLinks.error)return reply(req,{error:sourceLinks.error?.message||targetLinks.error?.message},400);
-   if(sourceLinks.data?.length||targetLinks.data?.length)return reply(req,{error:"Remove linked Relations before deleting this Gallery item"},409);
-  }
   if(tableName==="Icon"){
    const iconReferenceChecks=await Promise.all([
     admin.from("Service Category").select("id").eq("icon_media_id",mediaId).limit(1),
