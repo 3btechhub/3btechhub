@@ -65,7 +65,6 @@ function ModulePage({moduleKey}){
     if(config.mediaType)next=await Promise.all(next.map(async row=>({...row,signed_url:row.url||await getSignedMediaUrl(row.file_path)})));
     setRows(next.slice().sort((a,b)=>String(a.name||a.summary||a.action||"").localeCompare(String(b.name||b.summary||b.action||""))));
     if(config.iconEnabled){const iconResult=await supabase.from("Icon").select("id,name,file_path,url").order("name");if(!iconResult.error)setIconOptions(await Promise.all((iconResult.data||[]).map(async item=>({...item,signed_url:item.url||await getSignedMediaUrl(item.file_path)}))));}}
-   }
   }catch(err){setError(err.message||"Module information could not be loaded.");}
   finally{setLoading(false);}
  },[config]);
