@@ -3,6 +3,7 @@ export function createSidebar({ container }) {
   panel.className = "sidebar";
   panel.id = "sidebar-panel";
   panel.setAttribute("aria-label", "Sidebar navigation");
+  panel.setAttribute("aria-hidden", "true");
 
   const homeLink = document.createElement("a");
   homeLink.className = "sidebar-home-link";
@@ -16,16 +17,12 @@ export function createSidebar({ container }) {
     isOpen = !isOpen;
     panel.classList.toggle("is-open", isOpen);
     panel.setAttribute("aria-hidden", String(!isOpen));
-    document.querySelector(".navigation-button")
-      ?.setAttribute("aria-expanded", String(isOpen));
-    document.querySelector(".navigation-button")
-      ?.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    return isOpen;
   };
 
   homeLink.addEventListener("click", () => {
     if (isOpen) toggle();
   });
 
-  panel.setAttribute("aria-hidden", "true");
   return { toggle, panel };
 }
