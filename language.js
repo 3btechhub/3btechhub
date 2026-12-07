@@ -11,7 +11,11 @@
     return selected;
   };
   window.ThreeBLanguage = {
-    set: applyLanguage,
+    set: (language) => {
+      const selected = applyLanguage(language);
+      localStorage.setItem("3b-language", selected);
+      return selected;
+    },
     get: () => document.documentElement.lang || "en",
     translate: (key) => dictionaries[document.documentElement.lang]?.[key] || dictionaries.en[key] || key
   };
