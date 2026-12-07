@@ -1,9 +1,0 @@
-name: 3B TECH HUB
-platform: github-pages
-source:
-  branch: main
-  directory: /
-entry:
-  root: root.html
-  home: home.html
-note: "Deployment manifest. GitHub Actions workflows must be placed in .github/workflows/."
