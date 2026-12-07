@@ -1,3 +1,0 @@
-/* Shared toggle element styles. */
-:root[data-color-mode="dark"] { color-scheme: dark; background: #171717; color: #f5f5f5; }
-:root[data-color-mode="light"] { color-scheme: light; }
