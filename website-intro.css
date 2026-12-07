@@ -1,0 +1,19 @@
+.website-intro {
+  display: grid;
+  width: min(100%, 720px);
+  min-height: 240px;
+  place-items: center;
+  margin: 24px auto;
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-large);
+  background: var(--surface-color);
+  text-align: center;
+}
+.website-intro h2 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}

@@ -1,0 +1,9 @@
+.website-title {
+  margin: 0;
+  padding: 22px 76px 16px;
+  color: var(--text-color);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
