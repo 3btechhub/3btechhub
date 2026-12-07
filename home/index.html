@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3B TECH HUB</title>
+  <link rel="stylesheet" href="../navigation/navigation-style.css">
+  <link rel="stylesheet" href="../element/button.css">
+  <link rel="stylesheet" href="../element/card.css">
+  <link rel="stylesheet" href="../element/toggle.css">
+  <link rel="stylesheet" href="../theme/classic-theme.css">
+  <link rel="stylesheet" href="../theme/modern-theme.css">
+  <link rel="stylesheet" href="../theme/future-theme.css">
+</head>
+<body>
+  <header class="site-navigation">
+    <button type="button" data-navigation-toggle aria-expanded="false" aria-controls="site-menu">☰</button>
+    <nav id="site-menu" data-navigation-menu hidden>
+      <a href="../">Root</a>
+      <a href="./">Home</a>
+      <label>Region
+        <select data-region-selector>
+          <option value="global">Global</option>
+          <option value="bangladesh">Bangladesh</option>
+          <option value="saudi-arabia">Saudi Arabia</option>
+        </select>
+      </label>
+      <label>Language
+        <select data-language-selector>
+          <option value="english">English</option>
+          <option value="bangla">Bangla</option>
+          <option value="arabic">Arabic</option>
+        </select>
+      </label>
+      <button type="button" data-color-switch>Light / Dark</button>
+      <label>Theme
+        <select data-theme-selector>
+          <option value="classic">Classic</option>
+          <option value="modern">Modern</option>
+          <option value="future">Future</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main>
+    <section class="content-card" id="intro"><h1>3B TECH HUB</h1><h2>Intro</h2></section>
+    <section class="content-card" id="service"><h2>Service</h2><ul>
+      <li>Buy &amp; Sell</li><li>Repair &amp; Maintenance</li><li>Setup &amp; Installation</li><li>Home Delivery</li>
+    </ul></section>
+    <section class="content-card" id="product"><h2>Product</h2><ul>
+      <li>Television</li><li>Mobile Phone</li><li>Satellite Dish</li><li>Security Camera</li>
+    </ul></section>
+    <section class="content-card" id="workshop"><h2>Workshop</h2><ul>
+      <li>Aynul Television Servicing Center</li><li>Faruk Mobile Servicing Center</li><li>All Servicing Center</li>
+    </ul></section>
+    <section class="content-card" id="technician"><h2>Technician</h2><ul>
+      <li>Aynul Haque</li><li>Omor Faruk</li><li>Roni Mia</li>
+    </ul></section>
+  </main>
+  <script src="../light-dark-controller.js"></script>
+  <script src="../navigation/navigation-menu-list.js"></script>
+  <script src="../navigation/navigation-controller.js"></script>
+  <script src="../theme/theme-controller.js"></script>
+  <script src="../language/english-language.js"></script>
+  <script src="../language/bangla-language.js"></script>
+  <script src="../language/arabic-language.js"></script>
+  <script src="../language/language-controller.js"></script>
+  <script src="../region/global-region.js"></script>
+  <script src="../region/bangladesh-region.js"></script>
+  <script src="../region/saudi-arabia-region.js"></script>
+  <script src="../region/region-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* Navigation styles. */
+.site-navigation { position: relative; }
+.site-navigation [data-navigation-menu] { display: grid; gap: .75rem; }
+.site-navigation [hidden] { display: none; }
