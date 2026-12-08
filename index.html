@@ -2,139 +2,106 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="3B TECH HUB">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3B TECH HUB</title>
-<style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f6fa;line-height:1.55;color-scheme:light;--surface:#fff;--line:#dce3ed;--soft:#edf2f8;--accent:#174ea6;--radius:16px}*{box-sizing:border-box}body{margin:0;padding-bottom:104px;background:var(--page-bg,#f4f6fa);color:var(--text,#172033)}body[data-color="Dark"]{color-scheme:dark;--page-bg:#111827;--surface:#1c2738;--text:#edf2fa;--line:#35445a;--soft:#29364a;--accent:#8bb7ff}body[data-theme="Modern"]{--radius:8px}body[data-theme="Future"]{--radius:24px;--accent:#594bd6}.header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(16px,calc((100% - 1100px)/2));background:var(--surface);border-bottom:1px solid var(--line)}.logo{width:38px;height:38px;flex:none}.brand{font-weight:800;white-space:nowrap}.page-title{margin-left:auto;font-weight:700}.prefs{display:flex;gap:8px;flex-wrap:wrap}.prefs label{display:grid;gap:2px;font-size:12px;color:inherit}.prefs select{max-width:125px;padding:7px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:inherit}.main{width:min(1000px,calc(100% - 32px));margin:24px auto}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0}.panel h2{margin:0 0 12px;font-size:1.15rem}.panel h3{margin:14px 0 6px}.items{display:flex;flex-wrap:wrap;gap:8px}.item{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 11px}.group{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:10px 0;overflow:hidden}.group>summary{cursor:pointer;font-weight:700;padding:13px 16px}.group-body{padding:0 16px 14px}.group ul{margin:8px 0;padding-left:22px}.subgroup{margin:8px 0 8px 12px}.subgroup>summary{cursor:pointer;font-weight:600;padding:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions button,.footer button,.close{border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:12px;padding:9px 13px;cursor:pointer}.actions button[aria-current="page"],.footer button[aria-current="page"]{background:var(--soft);border-color:var(--accent)}.footer{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 28px #0002;max-width:calc(100% - 20px)}.footer button{display:grid;justify-items:center;gap:1px;min-width:62px;border:0}.foot-icon{font-size:20px}.drawer{position:fixed;z-index:8;right:14px;bottom:86px;width:min(420px,calc(100% - 28px));max-height:72vh;overflow:auto;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 28px #0002}.drawer[hidden]{display:none}.drawer-head{display:flex;justify-content:space-between;align-items:center}.muted{opacity:.72}.notice{padding:12px;background:var(--soft);border-radius:12px;margin:12px 0}@media(max-width:700px){.header{flex-wrap:wrap;padding:10px 12px}.page-title{margin-left:auto}.prefs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.prefs select{max-width:none;width:100%}.main{width:calc(100% - 24px);margin:16px auto}.footer{gap:0;padding:5px}.footer button{min-width:0;padding:7px 9px;font-size:11px}.foot-icon{font-size:18px}}
-</style>
 </head>
-<body data-theme="Classic" data-color="Light">
-<header class="header">
-<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Website Logo"><rect x="1" y="1" width="46" height="46" rx="11" fill="#174ea6"/><text x="24" y="30" fill="white" font-size="17" font-weight="800" text-anchor="middle">3B</text></svg>
-<div class="brand">3B TECH HUB</div>
-<div class="page-title" id="page-title">Home</div>
-<div class="prefs" aria-label="Navigation Menu">
-<label>Region Switch<select id="region"><option>Global</option><option>Bangladesh</option><option>Saudi Arabia</option></select></label>
-<label>Language Switch<select id="language"><option>English</option><option>Bengali</option><option>Arabic</option></select></label>
-<label>Theme Switch<select id="theme"><option>Classic</option><option>Modern</option><option>Future</option></select></label>
-<label>Color Switch<select id="color"><option>Light</option><option>Dark</option></select></label>
-</div>
+<body>
+<header>
+  <div>
+    <span>Website Logo</span>
+    <span>Page Title</span>
+  </div>
 </header>
-<main class="main" id="body-area">
-<div class="actions" id="page-actions"></div>
-<div id="layout-content"></div>
+<main>
+  <div>Page</div>
+  <details>
+    <summary>Main Structure</summary>
+    <details>
+      <summary>Head Area</summary>
+      <ul><li>Website Logo</li><li>Page Title</li></ul>
+    </details>
+    <details>
+      <summary>Body Area</summary>
+      <ul><li>Page</li></ul>
+    </details>
+    <details>
+      <summary>Foot Area</summary>
+      <ul><li>Home Icon</li><li>Account Icon</li><li>Maintenance Icon</li><li>Navigation Icon</li></ul>
+    </details>
+  </details>
+  <details>
+    <summary>Page List</summary>
+    <ul><li>Home</li><li>Account</li><li>Maintenance</li></ul>
+  </details>
+  <details>
+    <summary>Layout List</summary>
+    <ul><li>Overview</li><li>List</li><li>Detail</li><li>Sign In</li><li>Sign Up</li><li>Profile</li><li>Dashboard</li><li>Content</li><li>Administration</li><li>Customization</li><li>Preference</li><li>Setting</li></ul>
+  </details>
+  <details>
+    <summary>Page Based Layout List</summary>
+    <details><summary>Home</summary><ul><li>Overview</li><li>List</li><li>Detail</li></ul></details>
+    <details><summary>Account</summary><ul><li>Sign In</li><li>Sign Up</li><li>Profile</li></ul></details>
+    <details><summary>Maintenance</summary><ul><li>Dashboard</li><li>Content</li><li>Administration</li><li>Customization</li><li>Preference</li><li>Setting</li></ul></details>
+  </details>
+  <details>
+    <summary>Layout Structure</summary>
+    <details><summary>Overview</summary><ul><li>Website Title</li><li>Website Intro</li></ul></details>
+    <details><summary>List</summary><ul><li>Module Profile</li><li>Related Content List</li></ul></details>
+    <details><summary>Detail</summary><ul><li>Content Profile</li><li>Related Content List</li></ul></details>
+    <details><summary>Sign In</summary><ul><li>Sign In Form</li></ul></details>
+    <details><summary>Sign Up</summary><ul><li>Sign Up Form</li></ul></details>
+    <details><summary>Profile</summary><ul><li>User Profile</li></ul></details>
+    <details><summary>Dashboard</summary><ul><li>Layout Tab</li><li>Website Health Status</li><li>Recent Activites</li></ul></details>
+    <details><summary>Content</summary><ul><li>Module Creator</li><li>Module List</li><li>Content Creator</li><li>Content List</li><li>Photo Uploader</li><li>Photo List</li><li>Video Uploader</li><li>Video List</li><li>Relation Creator</li><li>Relation List</li></ul></details>
+    <details><summary>Administration</summary><ul><li>User Creator</li><li>User List</li><li>Role Creator</li><li>Role List</li><li>Permission Creator</li><li>Permission List</li></ul></details>
+    <details><summary>Customization</summary><ul><li>Icon Uploader</li><li>Icon Assign</li><li>Icon List</li><li>Style Management</li></ul></details>
+    <details><summary>Preference</summary><ul><li>Region Creator</li><li>Region List</li><li>Language Creator</li><li>Language List</li><li>Theme Creator</li><li>Theme List</li></ul></details>
+    <details><summary>Setting</summary><ul><li>Website Logo Uploader</li><li>Website Title Editor</li><li>Website Intro Editor</li><li>Page Title Editor</li><li>Navigation Managemnet</li></ul></details>
+  </details>
+  <details>
+    <summary>Navigation Menu</summary>
+    <ul><li>Region Switch</li><li>Language Switch</li><li>Theme Switch</li><li>Color Switch</li></ul>
+  </details>
+  <details><summary>Region List</summary><ul><li>Global</li><li>Bangladesh</li><li>Saudi Arabia</li></ul></details>
+  <details><summary>Language List</summary><ul><li>English</li><li>Bengali</li><li>Arabic</li></ul></details>
+  <details><summary>Theme List</summary><ul><li>Classic</li><li>Modern</li><li>Future</li></ul></details>
+  <details><summary>Color List</summary><ul><li>Light</li><li>Dark</li></ul></details>
+  <details><summary>Component</summary><ul><li>Page Guard</li><li>Authentication</li><li>Authorization</li><li>Route Controller</li></ul></details>
+  <details><summary>Element</summary><ul><li>Text</li><li>Icon</li><li>Button</li><li>Input</li><li>Output</li><li>Switch</li><li>Slug</li><li>Card</li><li>Form</li></ul></details>
+  <details><summary>Visibility</summary><ul><li>Region Based Visibility</li><li>Role Based Visibility</li></ul></details>
+  <details><summary>Style</summary><ul><li>Background</li><li>Font</li><li>Icon</li><li>Shadow</li><li>Float</li><li>Radius</li><li>Width</li><li>Height</li><li>Size</li><li>Position</li><li>Display</li><li>Alignment</li><li>Direction</li><li>Overflow</li><li>Opacity</li><li>Visibility</li><li>Animation</li><li>Transition</li><li>Transform</li><li>Hover</li><li>Focus</li><li>Active</li><li>Responsive</li><li>Cursor</li><li>Z-Index</li><li>Filter</li><li>Gradient</li><li>Pattern</li><li>Decoration</li></ul></details>
+  <details><summary>Special Style</summary><ul><li>Neumorphism</li><li>Skeuomorphism</li><li>Flat Design</li><li>Material Design</li><li>Minimalism</li><li>Outline</li><li>Filled</li><li>Solid</li><li>Dashed</li><li>Dotted</li></ul></details>
+  <details><summary>Module</summary><ul><li>Service</li><li>Product</li><li>Workshop</li><li>Technician</li><li>Gallery</li></ul></details>
+  <details><summary>Content</summary><ul><li>Buy</li><li>Sell</li><li>Install</li><li>Repair</li><li>Home Delivery</li><li>Television (TV)</li><li>Mobile Phone</li><li>Satellite Dish</li><li>Security Camera</li><li>Aynul TV Servicing Center</li><li>Faruk Mobile Servicing Center</li><li>3B TECH HUB</li><li>Aynul Haque</li><li>Omor Faruk</li><li>Roni Mia</li></ul></details>
+  <details><summary>Field</summary><ul><li>Name</li><li>Email</li><li>Password</li><li>Title</li><li>Slug</li><li>Description</li><li>Visibility</li></ul></details>
+  <details><summary>Action</summary><ul><li>Save</li><li>Edit</li><li>Cancel</li><li>Delete</li></ul></details>
+  <details><summary>CRUD</summary><ul><li>Create</li><li>Read</li><li>Update</li><li>Delete</li></ul></details>
+  <details><summary>Role</summary><ul><li>Owner</li><li>Admin</li><li>Member</li><li>Visitor</li></ul></details>
+  <details><summary>Direction</summary><ul><li>LTR</li><li>RTL</li></ul></details>
+  <details>
+    <summary>Default  Configuration</summary>
+    <ul><li>Theme: Classic</li><li>Language: English</li><li>Direction: LTR</li><li>Region: Global</li></ul>
+    <p>এগুলো ডিফল্টভাবে সিলেক্টেড বা একটিভ হবে।</p>
+  </details>
+  <details>
+    <summary>Permanent Configuration</summary>
+    <ul><li>User: 3btechhub@gmail.com</li><li>Role: Owner, Visitor</li><li>Theme: Classic</li><li>Language: English</li><li>Direction: LTR</li><li>Region: Global</li></ul>
+    <p>এসব কখনোই ডিলেট করা যাবে না।</p>
+  </details>
+  <details>
+    <summary>ওয়েবসাইটের ফিক্স কাঠামো।</summary>
+    <ul><li>Header</li><li>Body</li><li>Footer</li></ul>
+    <p>এই কাঠামো কখনোই পরিবর্তন হবে না।</p>
+    <p>প্রয়োজন এবং নেভিগেশন ভেদে Authentication, Authorization &amp; Visibility মেনে বডিতে পেজের লেআউট পরিবর্তন হবে।</p>
+    <p>পেজ লেআউট ছাড়া এককভাবে চালু হবে না।</p>
+  </details>
+  <p>Home পেজের Overview লেআউট ডিফল্ট ল্যান্ডিং পেজ হবে।</p>
 </main>
-<footer class="footer">
-<button data-page="Home" aria-label="Home"><span class="foot-icon">⌂</span><span>Home</span></button>
-<button data-page="Account" aria-label="Account"><span class="foot-icon">◉</span><span>Account</span></button>
-<button data-page="Maintenance" aria-label="Maintenance"><span class="foot-icon">⚙</span><span>Maintenance</span></button>
-<button id="navigation-button" aria-label="Navigation"><span class="foot-icon">☷</span><span>Navigation</span></button>
+<footer>
+  <span>Home Icon</span>
+  <span>Account Icon</span>
+  <span>Maintenance Icon</span>
+  <span>Navigation Icon</span>
 </footer>
-<aside class="drawer" id="navigation-drawer" hidden>
-<div class="drawer-head"><strong>Navigation Menu</strong><button class="close" id="close-navigation">×</button></div>
-<div id="navigation-links"></div>
-</aside>
-<script>
-(()=>{
-const pageLayouts={Home:["Overview","List","Detail"],Account:["Sign In","Sign Up","Profile"],Maintenance:["Dashboard","Content","Administration","Customization","Preference","Setting"]};
-const layoutStructure={
-"Overview":["Website Title","Website Intro"],
-"List":["Module Profile","Related Content List"],
-"Detail":["Content Profile","Related Content List"],
-"Sign In":["Sign In Form"],
-"Sign Up":["Sign Up Form"],
-"Profile":["User Profile"],
-"Dashboard":["Layout Tab","Website Health Status","Recent Activites"],
-"Content":["Module Creator","Module List","Content Creator","Content List","Photo Uploader","Photo List","Video Uploader","Video List","Relation Creator","Relation List"],
-"Administration":["User Creator","User List","Role Creator","Role List","Permission Creator","Permission List"],
-"Customization":["Icon Uploader","Icon Assign","Icon List","Style Management"],
-"Preference":["Region Creator","Region List","Language Creator","Language List","Theme Creator","Theme List"],
-"Setting":["Website Logo Uploader","Website Title Editor","Website Intro Editor","Page Title Editor","Navigation Managemnet"]
-};
-const lists={
-"Navigation Menu":["Region Switch","Language Switch","Theme Switch","Color Switch"],
-"Region List":["Global","Bangladesh","Saudi Arabia"],
-"Language List":["English","Bengali","Arabic"],
-"Theme List":["Classic","Modern","Future"],
-"Color List":["Light","Dark"],
-"Component":["Page Guard","Authentication","Authorization","Route Controller"],
-"Element":["Text","Icon","Button","Input","Output","Switch","Slug","Card","Form"],
-"Visibility":["Region Based Visibility","Role Based Visibility"],
-"Style":["Background","Font","Icon","Shadow","Float","Radius","Width","Height","Size","Position","Display","Alignment","Direction","Overflow","Opacity","Visibility","Animation","Transition","Transform","Hover","Focus","Active","Responsive","Cursor","Z-Index","Filter","Gradient","Pattern","Decoration"],
-"Special Style":["Neumorphism","Skeuomorphism","Flat Design","Material Design","Minimalism","Outline","Filled","Solid","Dashed","Dotted"],
-"Module":["Service","Product","Workshop","Technician","Gallery"],
-"Content":["Buy","Sell","Install","Repair","Home Delivery","Television (TV)","Mobile Phone","Satellite Dish","Security Camera","Aynul TV Servicing Center","Faruk Mobile Servicing Center","3B TECH HUB","Aynul Haque","Omor Faruk","Roni Mia"],
-"Field":["Name","Email","Password","Title","Slug","Description","Visibility"],
-"Action":["Save","Edit","Cancel","Delete"],
-"CRUD":["Create","Read","Update","Delete"],
-"Role":["Owner","Admin","Member","Visitor"],
-"Direction":["LTR","RTL"]
-};
-const el=id=>document.getElementById(id);
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function listMarkup(title,items){return '<section class="panel"><h2>'+escapeHTML(title)+'</h2><div class="items">'+items.map(x=>'<span class="item">'+escapeHTML(x)+'</span>').join("")+'</div></section>'}
-function toggle(title,body,open=false){return '<details class="group"'+(open?' open':'')+'><summary>'+escapeHTML(title)+'</summary><div class="group-body">'+body+'</div></details>'}
-function bullet(items){return '<ul>'+items.map(x=>'<li>'+escapeHTML(x)+'</li>').join("")+'</ul>'}
-function layoutBody(layout){
-const items=layoutStructure[layout]||[];
-let html='<section class="panel"><h2>'+escapeHTML(layout)+'</h2>'+bullet(items)+'</section>';
-if(layout==="Overview")html+='<section class="panel"><h2>Website Title</h2><p>3B TECH HUB</p><h2>Website Intro</h2></section>';
-if(layout==="List")html+='<section class="panel"><h2>Module Profile</h2><h2>Related Content List</h2></section>';
-if(layout==="Detail")html+='<section class="panel"><h2>Content Profile</h2><h2>Related Content List</h2></section>';
-if(layout==="Sign In")html+='<section class="panel"><h2>Sign In Form</h2></section>';
-if(layout==="Sign Up")html+='<section class="panel"><h2>Sign Up Form</h2></section>';
-if(layout==="Profile")html+='<section class="panel"><h2>User Profile</h2></section>';
-if(layout==="Dashboard")html+='<section class="panel"><h2>Layout Tab</h2><h2>Website Health Status</h2><h2>Recent Activites</h2></section>';
-return html;
-}
-function render(){
-const [requestedPage,requestedLayout]=location.hash.slice(1).split("/");
-const page=pageLayouts[requestedPage]?requestedPage:"Home";
-const layout=pageLayouts[page].includes(requestedLayout)?requestedLayout:pageLayouts[page][0];
-el("page-title").textContent=page;
-document.querySelectorAll(".footer [data-page]").forEach(b=>b.setAttribute("aria-current",b.dataset.page===page?"page":"false"));
-el("page-actions").innerHTML=pageLayouts[page].map(x=>'<button data-layout="'+escapeHTML(x)+'"'+(x===layout?' aria-current="page"':'')+'>'+escapeHTML(x)+'</button>').join("");
-let html=layoutBody(layout);
-if(page==="Maintenance"&&["Content","Administration","Customization","Preference","Setting"].includes(layout)){
-html+=toggle("Component",listMarkup("Component",lists.Component));
-}
-html+=toggle("Page List",bullet(["Home","Account","Maintenance"]));
-html+=toggle("Layout List",bullet(["Overview","List","Detail","Sign In","Sign Up","Profile","Dashboard","Content","Administration","Customization","Preference","Setting"]));
-html+=toggle("Page Based Layout List",
-toggle("Home",bullet(pageLayouts.Home),true)+toggle("Account",bullet(pageLayouts.Account))+toggle("Maintenance",bullet(pageLayouts.Maintenance)));
-html+=toggle("Layout Structure",Object.entries(layoutStructure).map(([k,v])=>toggle(k,bullet(v))).join(""));
-Object.entries(lists).forEach(([k,v])=>html+=toggle(k,listMarkup(k,v)));
-html+=toggle("Default  Configuration",bullet(["Theme: Classic","Language: English","Direction: LTR","Region: Global"])+'<p>এগুলো ডিফল্টভাবে সিলেক্টেড বা একটিভ হবে।</p>');
-html+=toggle("Permanent Configuration",bullet(["User: 3btechhub@gmail.com","Role: Owner, Visitor","Theme: Classic","Language: English","Direction: LTR","Region: Global"])+'<p>এসব কখনোই ডিলেট করা যাবে না।</p>');
-html+=toggle("ওয়েবসাইটের ফিক্স কাঠামো।",bullet(["Header","Body","Footer"])+'<p>এই কাঠামো কখনোই পরিবর্তন হবে না।</p><p>প্রয়োজন এবং নেভিগেশন ভেদে Authentication, Authorization &amp; Visibility মেনে বডিতে পেজের লেআউট পরিবর্তন হবে।</p><p>পেজ লেআউট ছাড়া এককভাবে চালু হবে না।</p>');
-html+='<section class="notice">Home পেজের Overview লেআউট ডিফল্ট ল্যান্ডিং পেজ হবে।</section>';
-el("layout-content").innerHTML=html;
-}
-function go(page,layout){location.hash=page+"/"+layout}
-function setup(){
-["region","language","theme","color"].forEach(id=>{const saved=localStorage.getItem("3b-"+id);if(saved&&Array.from(el(id).options).some(o=>o.value===saved))el(id).value=saved;el(id).addEventListener("change",()=>{localStorage.setItem("3b-"+id,el(id).value);applyPreferences()})});
-applyPreferences();
-el("navigation-links").innerHTML=Object.entries(pageLayouts).map(([p,ls])=>'<section class="panel"><strong>'+escapeHTML(p)+'</strong><div class="actions">'+ls.map(l=>'<button data-nav="'+escapeHTML(p)+'/'+escapeHTML(l)+'">'+escapeHTML(l)+'</button>').join("")+'</div></section>').join("")+listMarkup("Navigation Menu",lists["Navigation Menu"]);
-document.addEventListener("click",e=>{
-const pageButton=e.target.closest("[data-page]");if(pageButton)go(pageButton.dataset.page,pageLayouts[pageButton.dataset.page][0]);
-const layoutButton=e.target.closest("[data-layout]");if(layoutButton){const p=location.hash.slice(1).split("/")[0]||"Home";go(p,layoutButton.dataset.layout)}
-const nav=e.target.closest("[data-nav]");if(nav){const [p,l]=nav.dataset.nav.split("/");go(p,l);el("navigation-drawer").hidden=true}
-});
-el("navigation-button").addEventListener("click",()=>el("navigation-drawer").hidden=!el("navigation-drawer").hidden);
-el("close-navigation").addEventListener("click",()=>el("navigation-drawer").hidden=true);
-window.addEventListener("hashchange",render);
-if(!location.hash)location.hash="#Home/Overview";
-render();
-}
-function applyPreferences(){
-document.body.dataset.theme=el("theme").value;
-document.body.dataset.color=el("color").value;
-document.documentElement.lang=el("language").value==="Bengali"?"bn":el("language").value==="Arabic"?"ar":"en";
-document.documentElement.dir="ltr";
-}
-document.addEventListener("DOMContentLoaded",setup);
-})();
-</script>
 </body>
 </html>
