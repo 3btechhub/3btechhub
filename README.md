@@ -11,7 +11,8 @@ Notion specification অনুযায়ী Website Frontend এবং source doc
 - `login.html` — Login
 - `profile.html` — Profile
 - `dashboard.html` — Dashboard
-- `not-found.html` — Not Found
+- `not-found.html` — Not Found (standalone page)
+- `404.html` — GitHub Pages Not Found route
 - `access-denied.html` — Acces Denied (Notion-এর মূল বানান)
 
 ## Shared files
