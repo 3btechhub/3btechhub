@@ -1,27 +1,30 @@
 # 3B TECH HUB
 
-Notion specification অনুযায়ী Website Frontend এবং source documentation.
+GitHub Pages website built from the Notion page specification.
 
-## Notion source
-- মূল পেজ: https://app.notion.com/p/430ad32e357480f58882cd48da82ff0d
-- আটটি Notion page-এর source mirror: [docs/NOTION-SOURCE.md](docs/NOTION-SOURCE.md)
+## Source of truth
+https://app.notion.com/p/430ad32e3574806882e0c1a22e43bd91
 
-## Website Pages
-- `index.html` — Home
-- `login.html` — Login
-- `profile.html` — Profile
-- `dashboard.html` — Dashboard
-- `not-found.html` — Not Found (standalone page)
-- `404.html` — GitHub Pages Not Found route
-- `access-denied.html` — Acces Denied (Notion-এর মূল বানান)
+## Website structure
+- `index.html` — the only website page and entry point.
+- Header — Website Logo and Page Title.
+- Body — page layouts selected according to navigation, authentication, authorization, and visibility.
+- Footer — Home, Account, Maintenance, and Navigation icons.
 
-## Shared files
-- `assets/css/styles.css` — Style, Theme, Color, Responsive Layout
-- `assets/js/app.js` — Navigation preferences, Form Validation, Dashboard demo settings
-- `assets/logo.svg` — Local website mark
+## Pages
+- Home
+- Account
+- Maintenance
 
-## Integration status
-Frontend কাঠামো তৈরি। Notion-এ Backend provider, Database schema/credentials, hosting domain বা production environment configuration নির্দিষ্ট নেই; তাই সেগুলো অনুমান করে যোগ করা হয়নি। Login form validation-only; এটি নিরাপদ Authentication নয়। Dashboard settings browser localStorage-এ demo হিসেবে থাকে, production database-এ নয়।
+## Layouts
+- Overview, List, Detail
+- Sign In, Sign Up, Profile
+- Dashboard, Content, Administration, Customization, Preference, Setting
 
-## Run
-Static hosting বা GitHub Pages-এ root `index.html` থেকে চালানো যাবে। কোনো build step নেই।
+## Supporting assets
+- `assets/css/styles.css` — visual styles and responsive layout.
+- `assets/js/app.js` — page/layout routing and preference switches.
+- `assets/logo.svg` — website logo.
+- `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
+
+Only the Notion-defined website structure and listed options are represented. The page/layout switching and preference controls are frontend structure; backend authentication, data persistence, and administration operations are not implemented unless specified and connected separately.
