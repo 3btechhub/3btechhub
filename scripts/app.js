@@ -65,13 +65,19 @@ function applyPreferences(){
   $('#connection-status').title='Connected';
 }
 async function refreshData(){
+  let contentQuery=supabase.from('content').select('*').order('created_at',{ascending:false});
+  let mediaQuery=supabase.from('media').select('*').order('created_at',{ascending:false});
+  if(state.region!=='GLOBAL'){
+    contentQuery=contentQuery.or('region_code.eq.GLOBAL,region_code.eq.'+state.region);
+    mediaQuery=mediaQuery.or('region_code.eq.GLOBAL,region_code.eq.'+state.region);
+  }
   const [mods,items,regions,configs,settings,media,roles] = await Promise.all([
     supabase.from('modules').select('*').order('sort_order').order('name'),
-    supabase.from('content').select('*').order('created_at',{ascending:false}),
+    contentQuery,
     supabase.from('regions').select('*').order('name'),
     supabase.from('configurations').select('*').order('category').order('label'),
     supabase.from('site_settings').select('*'),
-    supabase.from('media').select('*').order('created_at',{ascending:false}),
+    mediaQuery,
     supabase.from('roles').select('*').order('name')
   ]);
   if(!mods.error) state.modules=mods.data||[];
@@ -376,8 +382,8 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('change',event=>{
   const pref=event.target.dataset.pref;
-  if(!pref){if(event.target.name==='role_id'&&state.route.section==='maintenance'&&state.route.layout==='administration'){hydrateMaintenance('administration',routeFromHash().params);}return;}
-  state[pref]=event.target.value;localStorage.setItem('3b-'+pref,state[pref]);applyPreferences();renderNavigationPanel();render();
+  if(!pref){if(event.target.name==='role_id'&&event.target.closest('[data-form="assign-permissions"]')){(async()=>{const [perms,assigned]=await Promise.all([supabase.from('permissions').select('*').order('permission_key'),supabase.from('role_permissions').select('permission_id').eq('role_id',event.target.value)]);state.permissionRows=perms.data||[];const target=$('#permission-checklist');if(target)target.innerHTML=state.permissionRows.map(p=>'<label class="permission-item"><input type="checkbox" name="permission" value="'+p.id+'" '+((assigned.data||[]).some(x=>x.permission_id===p.id)?'checked':'')+'><span>'+esc(p.name)+'</span></label>').join('');})();}return;}
+  state[pref]=event.target.value;localStorage.setItem('3b-'+pref,state[pref]);applyPreferences();renderNavigationPanel();if(pref==='region')refreshData().then(render);else render();
 });
 document.addEventListener('input',event=>{
   if(event.target.matches('[data-slug-source]')){
@@ -434,13 +440,13 @@ document.addEventListener('submit',async event=>{
     }else if(action==='assign-role'){
       const userId=form.dataset.user;
       const old=await supabase.from('user_roles').select('role_id').eq('user_id',userId);
-      if(old.data?.length)await supabase.from('user_roles').delete().eq('user_id',userId);
+      if(old.data?.length){const removed=await supabase.from('user_roles').delete().eq('user_id',userId);if(removed.error)throw removed.error;}
       result=await supabase.from('user_roles').insert({user_id:userId,role_id:data.role_id});
       if(result.error)throw result.error;notify('Role assigned.');await render();
     }else if(action==='assign-permissions'){
       const roleId=data.role_id;
       const selected=$$('input[name="permission"]:checked',form).map(x=>x.value);
-      await supabase.from('role_permissions').delete().eq('role_id',roleId);
+      const cleared=await supabase.from('role_permissions').delete().eq('role_id',roleId);if(cleared.error)throw cleared.error;
       result=selected.length?await supabase.from('role_permissions').insert(selected.map(permission_id=>({role_id:roleId,permission_id}))):{error:null};
       if(result.error)throw result.error;notify('Permissions saved.');await render();
     }else if(action==='save-region'){
