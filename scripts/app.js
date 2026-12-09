@@ -194,7 +194,7 @@ function renderSignIn(){
   return pageHeading(t('signIn'),'')+'<form class="card form-card" data-form="sign-in"><div class="form-grid">'+field(t('email'),'email','','email',true)+field(t('password'),'password','','password',true)+'</div><div class="actions"><button class="button primary" type="submit">'+t('signIn')+'</button><button class="button" type="button" data-action="go-sign-up">'+t('signUp')+'</button></div></form>';
 }
 function renderSignUp(){
-  return pageHeading(t('signUp'),'')+'<form class="card form-card" data-form="sign-up"><div class="form-grid">'+field(t('name'),'name','', 'text',true)+field(t('email'),'email','','email',true)+field(t('password'),'password','','password',true,'minlength="8"')+'</div><p class="inline-note">New accounts are assigned the Visitor role until an administrator changes their role.</p><div class="actions"><button class="button primary" type="submit">'+t('signUp')+'</button><button class="button" type="button" data-action="go-sign-in">'+t('signIn')+'</button></div></form>';
+  return pageHeading(t('signUp'),'')+'<form class="card form-card" data-form="sign-up"><div class="form-grid">'+field(t('name'),'name','', 'text',true)+field(t('email'),'email','','email',true)+field(t('password'),'password','','password',true,'minlength="8"')+'</div><p class="inline-note">New accounts are assigned the Member role by default.</p><div class="actions"><button class="button primary" type="submit">'+t('signUp')+'</button><button class="button" type="button" data-action="go-sign-in">'+t('signIn')+'</button></div></form>';
 }
 function renderProfile(){
   if(state.role==='Visitor')return pageHeading(t('profile'))+'<div class="empty-state">'+t('accessDenied')+'</div>';
@@ -425,7 +425,7 @@ async function hydrateMaintenance(layout,params){
       const target=$('#user-list');
       if(target)target.innerHTML=(users.data||[]).map(u=>{
         const assigned=(roles.data||[]).find(x=>x.user_id===u.id);
-        return '<div class="list-row"><div class="list-row-main"><strong>'+esc(u.name||u.email)+'</strong><small>'+esc(u.email)+' · '+esc(assigned?.roles?.name||'Visitor')+'</small></div><form class="row" data-form="assign-role" data-user="'+u.id+'"><select name="role_id" aria-label="Role">'+state.roles.map(ro=>'<option value="'+ro.id+'" '+(ro.id===assigned?.role_id?'selected':'')+'>'+esc(ro.name)+'</option>').join('')+'</select><button class="button" type="submit">Assign</button></form></div>';
+        const roleName=assigned?.roles?.name||'Member'; const roleControl=roleName==='Owner'?'<span class="badge">Permanent Owner</span>':'<form class="row" data-form="assign-role" data-user="'+u.id+'"><select name="role_id" aria-label="Role">'+state.roles.filter(ro=>ro.name!=='Owner').map(ro=>'<option value="'+ro.id+'" '+(ro.id===assigned?.role_id?'selected':'')+'>'+esc(ro.name)+'</option>').join('')+'</select><button class="button" type="submit">Assign</button></form>'; return '<div class="list-row"><div class="list-row-main"><strong>'+esc(u.name||u.email)+'</strong><small>'+esc(u.email)+' · '+esc(roleName)+'</small></div>'+roleControl+'</div>';
       }).join('')||'<p class="muted">No registered users.</p>';
     }
     if(tab==='permissions'){
@@ -585,7 +585,7 @@ document.addEventListener('submit',async event=>{
       await refreshData();notify('Upload complete.');await render();
     }else if(action==='admin-create-user'){
       result=await supabase.functions.invoke('admin-create-user',{body:{name:data.name,email:data.email,password:data.password}});
-      if(result.error)throw result.error;notify('User created with the Visitor role.');await refreshData();await render();
+      if(result.error)throw result.error;notify('User created with the Member role.');await refreshData();await render();
     }else if(action==='save-permission'){
       result=await supabase.from('permissions').insert({name:data.name.trim(),permission_key:data.permission_key.trim().toLowerCase()});
       if(result.error)throw result.error;notify('Permission created.');await render();
