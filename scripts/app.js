@@ -15,6 +15,13 @@ const state = {
   specialStyle:'', logoIndex:0
 };
 
+const uiTranslations = {"bn":{"You are signed in.":"আপনি সাইন ইন করেছেন।","You are browsing as a visitor.":"আপনি ভিজিটর হিসেবে ব্রাউজ করছেন।","Website Health Status":"ওয়েবসাইটের স্বাস্থ্য অবস্থা","Connected":"সংযুক্ত","Online":"অনলাইন","Checking":"যাচাই হচ্ছে","Partial":"আংশিক","Supabase connection":"Supabase সংযোগ","Authentication":"অথেনটিকেশন","Database access":"ডেটাবেস অ্যাক্সেস","Ready":"প্রস্তুত","Signed in":"সাইন ইন করা","Visitor":"ভিজিটর","Recent Activities":"সাম্প্রতিক কার্যক্রম","No recent activities.":"সাম্প্রতিক কোনো কার্যক্রম নেই.","Module Creator":"মডিউল তৈরি","Module List":"মডিউল তালিকা","Content List":"কনটেন্ট তালিকা","Photo Uploader":"ছবি আপলোড","Video Uploader":"ভিডিও আপলোড","Photo List":"ছবির তালিকা","Video List":"ভিডিওর তালিকা","Attach to Content":"কনটেন্টের সঙ্গে যুক্ত করুন","Relation Creator":"রিলেশন তৈরি","Relation List":"রিলেশন তালিকা","Relation Type":"রিলেশনের ধরন","Module to Content":"মডিউল থেকে কনটেন্ট","Content to Content":"কনটেন্ট থেকে কনটেন্ট","Source Module":"উৎস মডিউল","Source Content":"উৎস কনটেন্ট","Target Content":"লক্ষ্য কনটেন্ট","Save Relation":"রিলেশন সংরক্ষণ","Users":"ব্যবহারকারী","Roles":"রোল","Permissions":"অনুমতি","User Creator":"ব্যবহারকারী তৈরি","User List":"ব্যবহারকারী তালিকা","Role Creator":"রোল তৈরি","Role List":"রোল তালিকা","Permission Creator":"অনুমতি তৈরি","Permission List":"অনুমতি তালিকা","Assign Permissions":"অনুমতি বরাদ্দ","Select a role and assign the permissions it needs.":"একটি রোল নির্বাচন করে প্রয়োজনীয় অনুমতি বরাদ্দ করুন।","Create User":"ব্যবহারকারী তৈরি","Save Role":"রোল সংরক্ষণ","Create Permission":"অনুমতি তৈরি","Role Name":"রোলের নাম","Permission Name":"অনুমতির নাম","Permission Key":"অনুমতির কী","Assign":"বরাদ্দ","Protected":"সুরক্ষিত","Permanent":"স্থায়ী","Custom":"কাস্টম","Icons":"আইকন","Styles":"স্টাইল","Icon Uploader":"আইকন আপলোড","Icon List":"আইকন তালিকা","SVG File":"SVG ফাইল","Assign to Module":"মডিউলে বরাদ্দ","Assign Icon":"আইকন বরাদ্দ","Assigned Icons":"বরাদ্দকৃত আইকন","Unassign":"বরাদ্দ বাতিল","Style Management":"স্টাইল ব্যবস্থাপনা","Style properties":"স্টাইলের বৈশিষ্ট্য","Special Style":"বিশেষ স্টাইল","Regions":"অঞ্চল","Languages":"ভাষা","Themes":"থিম","Region Creator":"অঞ্চল তৈরি","Region List":"অঞ্চল তালিকা","Language Creator":"ভাষা তৈরি","Language List":"ভাষার তালিকা","Theme Creator":"থিম তৈরি","Theme List":"থিম তালিকা","Region Name":"অঞ্চলের নাম","Code":"কোড","Name":"নাম","Value":"মান","Website identity and navigation":"ওয়েবসাইট পরিচিতি ও নেভিগেশন","Website Title":"ওয়েবসাইটের শিরোনাম","Website Intro":"ওয়েবসাইট পরিচিতি","Page Title":"পেজের শিরোনাম","Website Logo":"ওয়েবসাইট লোগো","Save Settings":"সেটিংস সংরক্ষণ","Navigation Management":"নেভিগেশন ব্যবস্থাপনা","The floating footer keeps all three items visible. Change their order here.":"ভাসমান ফুটারে তিনটি আইটেম সবসময় দৃশ্যমান থাকে। এখানে তাদের ক্রম পরিবর্তন করুন।","Up":"উপরে","Down":"নিচে","Related Content":"সম্পর্কিত কনটেন্ট","No records found.":"কোনো তথ্য পাওয়া যায়নি।","No permissions.":"কোনো অনুমতি নেই।","No registered users.":"কোনো নিবন্ধিত ব্যবহারকারী নেই।","Access denied.":"প্রবেশাধিকার নেই।","Unknown layout.":"অজানা লেআউট।","New accounts are assigned the Member role by default.":"নতুন অ্যাকাউন্টে ডিফল্টভাবে Member রোল দেওয়া হয়।","Loading users…":"ব্যবহারকারীদের তথ্য লোড হচ্ছে…","Loading permissions…":"অনুমতির তথ্য লোড হচ্ছে…","Loading relations…":"রিলেশনের তথ্য লোড হচ্ছে…","Loading activities…":"কার্যক্রম লোড হচ্ছে…","Skill":"দক্ষতা","Location":"অবস্থান","Map":"মানচিত্র","Phone Number":"ফোন নম্বর","WhatsApp Link":"WhatsApp লিংক","Public":"সবার জন্য","Private":"ব্যক্তিগত","Draft":"খসড়া","Upload":"আপলোড","Delete":"মুছুন","Edit":"সম্পাদনা","Cancel":"বাতিল","Save":"সংরক্ষণ","Search":"খুঁজুন","None":"কিছুই নয়","Select module":"মডিউল নির্বাচন","Select source content":"উৎস কনটেন্ট নির্বাচন","Select target content":"লক্ষ্য কনটেন্ট নির্বাচন"},"ar":{"You are signed in.":"تم تسجيل دخولك.","You are browsing as a visitor.":"أنت تتصفح كزائر.","Website Health Status":"حالة الموقع","Connected":"متصل","Online":"متصل","Checking":"جارٍ التحقق","Partial":"جزئي","Supabase connection":"اتصال Supabase","Authentication":"المصادقة","Database access":"الوصول إلى قاعدة البيانات","Ready":"جاهز","Signed in":"تم تسجيل الدخول","Visitor":"زائر","Recent Activities":"الأنشطة الأخيرة","No recent activities.":"لا توجد أنشطة حديثة.","Module Creator":"إنشاء وحدة","Module List":"قائمة الوحدات","Content List":"قائمة المحتوى","Photo Uploader":"رفع الصور","Video Uploader":"رفع الفيديو","Photo List":"قائمة الصور","Video List":"قائمة الفيديو","Attach to Content":"إرفاق بالمحتوى","Relation Creator":"إنشاء علاقة","Relation List":"قائمة العلاقات","Relation Type":"نوع العلاقة","Module to Content":"من الوحدة إلى المحتوى","Content to Content":"من محتوى إلى محتوى","Source Module":"الوحدة المصدر","Source Content":"المحتوى المصدر","Target Content":"المحتوى الهدف","Save Relation":"حفظ العلاقة","Users":"المستخدمون","Roles":"الأدوار","Permissions":"الأذونات","User Creator":"إنشاء مستخدم","User List":"قائمة المستخدمين","Role Creator":"إنشاء دور","Role List":"قائمة الأدوار","Permission Creator":"إنشاء إذن","Permission List":"قائمة الأذونات","Assign Permissions":"تعيين الأذونات","Select a role and assign the permissions it needs.":"اختر دوراً وعيّن الأذونات المطلوبة له.","Create User":"إنشاء مستخدم","Save Role":"حفظ الدور","Create Permission":"إنشاء إذن","Role Name":"اسم الدور","Permission Name":"اسم الإذن","Permission Key":"مفتاح الإذن","Assign":"تعيين","Protected":"محمي","Permanent":"دائم","Custom":"مخصص","Icons":"الأيقونات","Styles":"الأنماط","Icon Uploader":"رفع أيقونة","Icon List":"قائمة الأيقونات","SVG File":"ملف SVG","Assign to Module":"تعيين للوحدة","Assign Icon":"تعيين الأيقونة","Assigned Icons":"الأيقونات المعيّنة","Unassign":"إلغاء التعيين","Style Management":"إدارة الأنماط","Style properties":"خصائص النمط","Special Style":"نمط خاص","Regions":"المناطق","Languages":"اللغات","Themes":"السمات","Region Creator":"إنشاء منطقة","Region List":"قائمة المناطق","Language Creator":"إنشاء لغة","Language List":"قائمة اللغات","Theme Creator":"إنشاء سمة","Theme List":"قائمة السمات","Region Name":"اسم المنطقة","Code":"الرمز","Name":"الاسم","Value":"القيمة","Website identity and navigation":"هوية الموقع والتنقل","Website Title":"عنوان الموقع","Website Intro":"مقدمة الموقع","Page Title":"عنوان الصفحة","Website Logo":"شعار الموقع","Save Settings":"حفظ الإعدادات","Navigation Management":"إدارة التنقل","The floating footer keeps all three items visible. Change their order here.":"يحافظ التذييل العائم على ظهور العناصر الثلاثة. غيّر ترتيبها هنا.","Up":"أعلى","Down":"أسفل","Related Content":"محتوى ذو صلة","No records found.":"لم يتم العثور على سجلات.","No permissions.":"لا توجد أذونات.","No registered users.":"لا يوجد مستخدمون مسجلون.","Access denied.":"تم رفض الوصول.","Unknown layout.":"تخطيط غير معروف.","New accounts are assigned the Member role by default.":"تُمنح الحسابات الجديدة دور Member افتراضياً.","Loading users…":"جارٍ تحميل المستخدمين…","Loading permissions…":"جارٍ تحميل الأذونات…","Loading relations…":"جارٍ تحميل العلاقات…","Loading activities…":"جارٍ تحميل الأنشطة…","Skill":"المهارة","Location":"الموقع","Map":"الخريطة","Phone Number":"رقم الهاتف","WhatsApp Link":"رابط واتساب","Public":"عام","Private":"خاص","Draft":"مسودة","Upload":"رفع","Delete":"حذف","Edit":"تعديل","Cancel":"إلغاء","Save":"حفظ","Search":"بحث","None":"لا شيء","Select module":"اختر وحدة","Select source content":"اختر المحتوى المصدر","Select target content":"اختر المحتوى الهدف"}};
+function translateUi(root){
+ if(!root||state.language==='en')return;
+ const dictionary=uiTranslations[state.language]||{};const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){const value=node.nodeValue;const trimmed=value.trim();if(dictionary[trimmed])node.nodeValue=value.replace(trimmed,dictionary[trimmed]);}
+ root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(element=>{for(const attribute of ['placeholder','aria-label','title']){const value=element.getAttribute(attribute);if(value&&dictionary[value])element.setAttribute(attribute,dictionary[value]);}});
+}
 const words = {
   en:{home:'Home',account:'Account',maintenance:'Maintenance',navigation:'Navigation',overview:'Overview',list:'List',detail:'Detail',signIn:'Sign In',signUp:'Sign Up',profile:'Profile',dashboard:'Dashboard',content:'Content',administration:'Administration',customization:'Customization',preference:'Preference',setting:'Setting',save:'Save',edit:'Edit',cancel:'Cancel',delete:'Delete',name:'Name',email:'Email',password:'Password',title:'Title',slug:'Slug',description:'Description',visibility:'Visibility',public:'Public',private:'Private',draft:'Draft',region:'Region',language:'Language',theme:'Theme',color:'Color',signOut:'Sign Out',loading:'Loading…',noRecords:'No records found.',accessDenied:'Access denied.',create:'Create',all:'All',search:'Search'},
   bn:{home:'হোম',account:'অ্যাকাউন্ট',maintenance:'মেইনটেন্যান্স',navigation:'নেভিগেশন',overview:'ওভারভিউ',list:'তালিকা',detail:'বিস্তারিত',signIn:'সাইন ইন',signUp:'সাইন আপ',profile:'প্রোফাইল',dashboard:'ড্যাশবোর্ড',content:'কনটেন্ট',administration:'প্রশাসন',customization:'কাস্টমাইজেশন',preference:'পছন্দসমূহ',setting:'সেটিংস',save:'সংরক্ষণ',edit:'সম্পাদনা',cancel:'বাতিল',delete:'মুছুন',name:'নাম',email:'ইমেইল',password:'পাসওয়ার্ড',title:'শিরোনাম',slug:'স্লাগ',description:'বিবরণ',visibility:'দৃশ্যমানতা',public:'সবার জন্য',private:'ব্যক্তিগত',draft:'খসড়া',region:'অঞ্চল',language:'ভাষা',theme:'থিম',color:'রং',signOut:'সাইন আউট',loading:'লোড হচ্ছে…',noRecords:'কোনো তথ্য পাওয়া যায়নি।',accessDenied:'প্রবেশের অনুমতি নেই।',create:'তৈরি',all:'সব',search:'খুঁজুন'},
@@ -98,6 +105,7 @@ async function refreshData(){
     supabase.from('roles').select('*').order('name'),
     supabase.from('relations').select('*').order('created_at',{ascending:false})
   ]);
+  state.health={connection:'Online',database:[mods,items,regions,configs,settings,media,roles,relations].some(result=>result.error)?'Partial':'Ready'};
   if(!mods.error) state.modules=mods.data||[];
   if(!items.error) state.content=items.data||[];
   if(!regions.error) state.regions=regions.data||[];
@@ -164,6 +172,15 @@ function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
   return '<section class="card"><h1>'+esc(title)+'</h1></section>';
 }
+function renderAccount(){
+  const signedIn=!!state.session&&state.role!=='Visitor';
+  const actions=signedIn?'<a class="button primary" href="#/account/profile">'+t('profile')+'</a><button class="button" type="button" data-action="sign-out">'+t('signOut')+'</button>':'<a class="button primary" href="#/account/sign-in">'+t('signIn')+'</a><a class="button" href="#/account/sign-up">'+t('signUp')+'</a>';
+  return '<section class="card"><h1>'+t('account')+'</h1><p class="muted">'+(signedIn?'You are signed in.':'You are browsing as a visitor.')+'</p><div class="actions">'+actions+'</div></section>';
+}
+function renderMaintenanceOverview(){
+  const links=[['dashboard','dashboard'],['content','content'],['administration','administration'],['customization','customization'],['preference','preference'],['setting','setting']].filter(([key])=>key==='dashboard'?(state.role==='Owner'||state.permissions.length>0):key==='content'?['content.read','content.create','content.update','module.manage','media.upload','media.manage','relation.manage'].some(can):key==='administration'?['user.manage','role.manage','permission.manage'].some(can):key==='customization'?can('customization.manage'):key==='preference'?can('config.manage'):can('setting.manage'));
+  return '<section class="card"><h1>'+t('maintenance')+'</h1><div class="card-grid section">'+links.map(([key,label])=>'<a class="card card-link" href="#/maintenance/'+key+'"><h3>'+t(label)+'</h3></a>').join('')+'</div></section>';
+}
 function renderList(params){
   const slug=params.get('module');
   const mod=state.modules.find(x=>x.slug===slug&&x.visibility==='public'&&(state.region==='GLOBAL'||x.region_code==='GLOBAL'||x.region_code===state.region));
@@ -202,7 +219,8 @@ function renderProfile(){
   return pageHeading(t('profile'),'')+'<section class="card form-card"><div class="profile-head"><div class="avatar">'+esc((p.name||state.user.email||'U').slice(0,1).toUpperCase())+'</div><div><strong>'+esc(p.name||'')+'</strong><div class="muted">'+esc(state.user.email)+'</div><span class="badge">'+esc(state.role)+'</span></div></div><form data-form="save-profile" class="section"><div class="form-grid">'+field(t('name'),'name',p.name||'')+field(t('email'),'email',state.user.email,'email',false,'disabled')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button><button class="button" type="button" data-action="sign-out">'+t('signOut')+'</button></div></form></section>';
 }
 function renderDashboard(){
-  return '<section class="section"><div class="section-heading"><h2>Website Health Status</h2><span class="badge">Connected</span></div><div class="card"><div class="list-row"><span>Supabase connection</span><span class="badge">Online</span></div><div class="list-row"><span>Authentication</span><span class="badge">'+(state.session?'Signed in':'Visitor')+'</span></div><div class="list-row"><span>Database access</span><span class="badge">Ready</span></div></div></section>'+
+  const health=state.health||{connection:'Checking',database:'Checking'};
+  return '<section class="section"><div class="section-heading"><h2>Website Health Status</h2><span class="badge">'+esc(health.connection)+'</span></div><div class="card"><div class="list-row"><span>Supabase connection</span><span class="badge">'+esc(health.connection)+'</span></div><div class="list-row"><span>Authentication</span><span class="badge">'+(state.session?'Signed in':'Visitor')+'</span></div><div class="list-row"><span>Database access</span><span class="badge">'+esc(health.database)+'</span></div></div></section>'+
   '<section class="section"><div class="section-heading"><h2>Recent Activities</h2></div><div id="recent-activities" class="card"><div class="muted">Loading activities…</div></div></section>';
 }
 function contentModuleFields(moduleId,item={}){
@@ -289,6 +307,7 @@ function renderSetting(){
 function renderMaintenance(params){
   const layout=state.route.layout;
   const allowed=['dashboard','content','administration','customization','preference','setting'];
+  if(layout==='overview')return renderMaintenanceOverview();
   if(!allowed.includes(layout))return pageHeading(t('maintenance'))+'<div class="empty-state">Unknown layout.</div>';
   const links=allowed.map(x=>({id:x,label:t(x)}));
   const tabsHtml='<div class="tabs">'+links.map(x=>'<a class="tab '+(x.id===layout?'active':'')+'" href="#/maintenance/'+x.id+'">'+esc(x.label)+'</a>').join('')+'</div>';
@@ -348,8 +367,8 @@ function renderNavigationPanel(){
     [t('customization'),'#/maintenance/customization'],
     [t('preference'),'#/maintenance/preference'],
     [t('setting'),'#/maintenance/setting'],
-    [t('account'),state.role==='Visitor'?'#/account/sign-in':'#/account/profile'],
-    [t('maintenance'),'#/maintenance/dashboard']
+    [t('account'),'#/account/overview'],
+    [t('maintenance'),'#/maintenance/overview']
   ];
   const canSeeLinks=!!state.session&&(state.role==='Owner'||state.role==='Admin');
   const moduleLinks=state.modules.filter(m=>state.region==='GLOBAL'||!m.region_code||m.region_code==='GLOBAL'||m.region_code===state.region).map(m=>link(m.name,'#/home/list?module='+encodeURIComponent(m.slug))).join('');
@@ -363,6 +382,7 @@ function renderNavigationPanel(){
     make(t('theme'),'theme',[{value:'classic',label:'Classic'},{value:'modern',label:'Modern'},{value:'future',label:'Future'}],state.theme)+
     make(t('color'),'color',[{value:'system',label:'System'},{value:'light',label:'Light'},{value:'dark',label:'Dark'}],state.color)+'</div></section>';
   $('#navigation-settings').innerHTML=linkSection+preferenceSection;
+  translateUi($('#navigation-panel'));
 }
 async function render(){
   state.route=routeFromHash();
@@ -380,7 +400,8 @@ async function render(){
     page.innerHTML=renderMaintenance(r.params);
     await hydrateMaintenance(r.layout,r.params);
   }else if(r.section==='account'){
-    if(r.layout==='profile'){
+    if(r.layout==='overview')page.innerHTML=renderAccount();
+    else if(r.layout==='profile'){
       if(!state.session){go('/account/sign-in');return;}
       page.innerHTML=renderProfile();
     }else if(r.layout==='sign-up')page.innerHTML=renderSignUp();
@@ -391,12 +412,14 @@ async function render(){
     else page.innerHTML=renderOverview();
   }
   applyPreferences();
+  translateUi(page);
 }
 async function hydrateMaintenance(layout,params){
   if(layout==='dashboard'){
     const q=await supabase.from('activity_logs').select('*').order('created_at',{ascending:false}).limit(8);
     const target=$('#recent-activities');
     if(target)target.innerHTML=(q.data||[]).map(a=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(a.summary)+'</strong><small>'+new Date(a.created_at).toLocaleString()+'</small></div></div>').join('')||'<p class="muted">No recent activities.</p>';
+    if(target)translateUi(target);
   }
   if(layout==='content'&&(params.get('tab')||'content')==='relations'){
     const target=$('#relation-list');
