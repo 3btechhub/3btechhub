@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <meta name="description" content="3B TECH HUB — technical services, products and support.">
+  <title>3B TECH HUB</title>
+  <link rel="icon" href="./assets/logo/3b-tech-hub.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body data-theme="classic" data-color="system">
+  <div class="app-shell">
+    <header class="site-header" id="site-header">
+      <div class="root-surface header-surface">
+        <div class="root-area header-area">
+          <a class="brand" href="#/home/overview" aria-label="3B TECH HUB Home">
+            <img id="brand-logo" src="./assets/logo/3b-tech-hub.svg" alt="" width="40" height="40">
+            <span id="page-title">Home</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="root-surface body-surface">
+      <div id="page" class="root-area body-area page-content" tabindex="-1">
+        <div class="loading-state" role="status">Loading 3B TECH HUB…</div>
+      </div>
+    </main>
+
+    <aside id="navigation-panel" class="navigation-panel" aria-label="Navigation settings" hidden>
+      <div class="panel-heading">
+        <strong id="navigation-title">Navigation</strong>
+        <button class="icon-button" type="button" data-action="close-navigation" aria-label="Close">×</button>
+      </div>
+      <div id="navigation-settings" class="navigation-settings"></div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="root-surface footer-surface">
+        <div class="root-area footer-area">
+          <nav class="bottom-navigation" aria-label="Main navigation">
+            <a href="#/home/overview" data-nav="home" aria-label="Home"><span class="nav-icon" data-icon="home"></span></a>
+            <a href="#/account/sign-in" data-nav="account" aria-label="Account"><span class="nav-icon" data-icon="user"></span></a>
+            <a href="#/maintenance/dashboard" data-nav="maintenance" aria-label="Maintenance"><span class="nav-icon" data-icon="grid"></span></a>
+            <button type="button" data-action="toggle-navigation" aria-expanded="false" aria-controls="navigation-panel" aria-label="Navigation"><span class="nav-icon" data-icon="sliders"></span></button>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
