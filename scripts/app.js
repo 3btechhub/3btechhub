@@ -198,12 +198,19 @@ function renderDashboard(){
   return '<section class="section"><div class="section-heading"><h2>Website Health Status</h2><span class="badge">Connected</span></div><div class="card"><div class="list-row"><span>Supabase connection</span><span class="badge">Online</span></div><div class="list-row"><span>Authentication</span><span class="badge">'+(state.session?'Signed in':'Visitor')+'</span></div><div class="list-row"><span>Database access</span><span class="badge">Ready</span></div></div></section>'+
   '<section class="section"><div class="section-heading"><h2>Recent Activities</h2></div><div id="recent-activities" class="card"><div class="muted">Loading activities…</div></div></section>';
 }
+function contentModuleFields(moduleId,item={}){
+  const name=state.modules.find(m=>m.id===moduleId)?.name;
+  if(name==='Workshop')return field('Location','location',item.location||'')+field('Map','map',item.map||'','url');
+  if(name==='Technician')return field('Skill','skill',item.skill||'')+field('Phone Number','phone_number',item.phone_number||'','tel')+field('WhatsApp Link','whatsapp_link',item.whatsapp_link||'','url')+field(t('email'),'email',item.email||'','email');
+  return '';
+}
 function renderContentForm(item={}){
   const isEdit=!!item.id;
   const moduleOpts=state.modules.map(m=>({value:m.id,label:m.name}));
   const regionOpts=state.regions.map(r=>({value:r.code,label:r.name}));
   const visibility=[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}];
-  return '<form class="card section" data-form="save-content" data-id="'+esc(item.id||'')+'"><h3>'+(isEdit?'Edit Content':'Content Creator')+'</h3><div class="form-grid">'+selectField('Module','module_id',moduleOpts,item.module_id||state.modules[0]?.id||'')+field(t('name'),'name',item.name||'','text',true,'data-slug-source="true"')+field(t('email'),'email',item.email||'','email')+field(t('title'),'title',item.title||'')+field(t('slug'),'slug',item.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',visibility,item.visibility||'public')+selectField(t('region'),'region_code',regionOpts,item.region_code||state.region||'GLOBAL')+textareaField(t('description'),'description',item.description||'')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button>'+(isEdit?'<button class="button" type="button" data-action="cancel-edit">Cancel</button>':'')+'</div></form>';
+  const selectedModule=item.module_id||state.modules[0]?.id||'';
+  return '<form class="card section" data-form="save-content" data-id="'+esc(item.id||'')+'"><h3>'+(isEdit?'Edit Content':'Content Creator')+'</h3><div class="form-grid">'+selectField('Module','module_id',moduleOpts,selectedModule)+field(t('name'),'name',item.name||'','text',true,'data-slug-source="true"')+field(t('title'),'title',item.title||'')+field(t('slug'),'slug',item.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',visibility,item.visibility||'public')+selectField(t('region'),'region_code',regionOpts,item.region_code||state.region||'GLOBAL')+textareaField(t('description'),'description',item.description||'')+'</div><div class="form-grid" data-module-fields>'+contentModuleFields(selectedModule,item)+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button>'+(isEdit?'<button class="button" type="button" data-action="cancel-edit">Cancel</button>':'')+'</div></form>';
 }
 function renderContentManager(params){
   let tab=params.get('tab')||'content';
@@ -461,6 +468,13 @@ document.addEventListener('click',event=>{
   }
 });
 document.addEventListener('change',event=>{
+  if(event.target.name==='module_id'&&event.target.closest('[data-form="save-content"]')){
+    const form=event.target.closest('[data-form="save-content"]');
+    const target=$('[data-module-fields]',form);
+    const current=state.content.find(x=>x.id===form.dataset.id)||{};
+    if(target)target.innerHTML=contentModuleFields(event.target.value,current);
+    return;
+  }
   if(event.target.matches('[data-relation-type]')){
     const isModule=event.target.value==='module_to_content';
     const moduleSource=$('[data-relation-source="module"]');
@@ -505,7 +519,7 @@ document.addEventListener('submit',async event=>{
       result=form.dataset.id?await supabase.from('modules').update(payload).eq('id',form.dataset.id):await supabase.from('modules').insert(payload);
       if(result.error)throw result.error;state.editModule=null;await refreshData();notify('Module saved.');await render();
     }else if(action==='save-content'){
-      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility,region_code:data.region_code};
+      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:data.slug||slugify(data.name),description:data.description||'',skill:data.skill||null,location:data.location||null,map:data.map||null,phone_number:data.phone_number||null,whatsapp_link:data.whatsapp_link||null,visibility:data.visibility,region_code:data.region_code};
       result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
