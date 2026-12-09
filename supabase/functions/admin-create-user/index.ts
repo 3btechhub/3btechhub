@@ -58,5 +58,5 @@ Deno.serve(async (request: Request) => {
   });
   if (error) return new Response(JSON.stringify({ error: error.message }), { status: 400, headers: cors });
 
-  return new Response(JSON.stringify({ user: { id: data.user.id, email: data.user.email }, role: "Visitor" }), { status: 201, headers: cors });
+  return new Response(JSON.stringify({ user: { id: data.user.id, email: data.user.email }, role: "Member" }), { status: 201, headers: cors });
 });
