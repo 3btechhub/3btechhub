@@ -104,8 +104,8 @@ async function refreshData(){
   state.specialStyle=state.settings.special_style||'';
   applyPreferences();
 }
-async function refreshIdentity(){
-  const {data:{session}}=await supabase.auth.getSession();
+async function refreshIdentity(sessionOverride){
+  const session=sessionOverride===undefined?(await supabase.auth.getSession()).data.session:sessionOverride;
   state.session=session;state.user=session?.user||null;state.role='Visitor';state.permissions=[];state.profile=null;
   if(state.user){
     const [profile,roles]=await Promise.all([
@@ -369,12 +369,12 @@ async function start(){
     $$('[data-icon]').forEach(el=>{el.innerHTML=svg(el.dataset.icon);});
     const {data:{session}}=await supabase.auth.getSession();
     state.session=session;state.user=session?.user||null;
-    await Promise.all([refreshData(),refreshIdentity()]);
+    await Promise.all([refreshData(),refreshIdentity(session)]);
     state.ready=true;renderNavigationPanel();await render();
   }catch(error){console.error(error);page.innerHTML='<div class="empty-state">Unable to connect. Check the Supabase project configuration and network.</div>';$('#connection-status').classList.remove('online');}
   supabase.auth.onAuthStateChange(async(_event,session)=>{
     state.session=session;state.user=session?.user||null;
-    await refreshIdentity();await refreshData();await render();
+    await refreshIdentity(session);await refreshData();await render();
   });
 }
 document.addEventListener('click',async event=>{
