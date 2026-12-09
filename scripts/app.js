@@ -311,7 +311,6 @@ async function render(){
     else if(r.layout==='detail')page.innerHTML=await renderDetail(r.params);
     else page.innerHTML=renderOverview();
   }
-  page.focus({preventScroll:true});
   applyPreferences();
 }
 async function hydrateMaintenance(layout,params){
