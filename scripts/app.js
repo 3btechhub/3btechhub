@@ -55,7 +55,9 @@ function applyPreferences(){
   document.documentElement.lang=state.language;
   document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
   $('#user-indicator').textContent=state.role;
-  $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
+  $('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
+  const accountLink=$('.bottom-navigation [data-nav="account"]');
+  if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
   const logo=state.settings.website_logo;
   if(logo) $('#brand-logo').src=logo;
   $('#page-title').textContent=state.settings.website_title||APP_CONFIG.name;
@@ -63,7 +65,7 @@ function applyPreferences(){
   $('#connection-status').title='Connected';
 }
 async function refreshData(){
-  const [mods,items,regions,configs,settings,media] = await Promise.all([
+  const [mods,items,regions,configs,settings,media,roles] = await Promise.all([
     supabase.from('modules').select('*').order('sort_order').order('name'),
     supabase.from('content').select('*').order('created_at',{ascending:false}),
     supabase.from('regions').select('*').order('name'),
@@ -81,8 +83,6 @@ async function refreshData(){
   if(!settings.error) state.settings=Object.fromEntries((settings.data||[]).map(x=>[x.setting_key,x.setting_value||'']));
   state.specialStyle=state.settings.special_style||'';
   applyPreferences();
-  const accountLink=$('.bottom-navigation [data-nav="account"]');
-  if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
 }
 async function refreshIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
