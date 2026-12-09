@@ -9,3 +9,9 @@
 /* Header alternates Website Title and Page Title in the same title slot. */
 .brand-title{display:inline-block;min-width:0}
 .brand-title[hidden]{display:none}
+
+
+/* Accessible interaction states shared by all themes. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:where(button,a,[role="button"]):disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
