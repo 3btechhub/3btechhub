@@ -60,7 +60,7 @@ function applyPreferences(){
   const logoPath=state.settings.website_logo;
   const logoItem=state.media.find(m=>m.file_path===logoPath);
   $('#brand-logo').src=logoItem?.signed_url||'./assets/logo/3b-tech-hub.svg';
-  $('#page-title').textContent=state.settings.page_title||state.settings.website_title||APP_CONFIG.name;
+  $('#page-title').textContent=t(state.route.section==='account'?'account':state.route.section==='maintenance'?'maintenance':'home');
   const navOrder=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
   const navDefaults=['home','account','maintenance','navigation'];
   const ordered=[...navOrder.filter(x=>navDefaults.includes(x)),...navDefaults.filter(x=>!navOrder.includes(x))];
