@@ -6,7 +6,7 @@ const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 const page = $('#page');
 const state = {
   ready:false, session:null, user:null, profile:null, role:'Visitor', permissions:[],
-  modules:[], content:[], media:[], regions:[], configurations:[], settings:{},
+  modules:[], content:[], media:[], regions:[], configurations:[], settings:{}, roles:[], permissionRows:[],
   route:{section:'home',layout:'overview',params:new URLSearchParams()},
   region:localStorage.getItem('3b-region') || APP_CONFIG.defaultRegion,
   language:localStorage.getItem('3b-language') || APP_CONFIG.defaultLanguage,
@@ -69,16 +69,20 @@ async function refreshData(){
     supabase.from('regions').select('*').order('name'),
     supabase.from('configurations').select('*').order('category').order('label'),
     supabase.from('site_settings').select('*'),
-    supabase.from('media').select('*').order('created_at',{ascending:false})
+    supabase.from('media').select('*').order('created_at',{ascending:false}),
+    supabase.from('roles').select('*').order('name')
   ]);
   if(!mods.error) state.modules=mods.data||[];
   if(!items.error) state.content=items.data||[];
   if(!regions.error) state.regions=regions.data||[];
   if(!configs.error) state.configurations=configs.data||[];
   if(!media.error) state.media=media.data||[];
+  if(!roles.error) state.roles=roles.data||[];
   if(!settings.error) state.settings=Object.fromEntries((settings.data||[]).map(x=>[x.setting_key,x.setting_value||'']));
   state.specialStyle=state.settings.special_style||'';
   applyPreferences();
+  const accountLink=$('.bottom-navigation [data-nav="account"]');
+  if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
 }
 async function refreshIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
@@ -372,7 +376,7 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('change',event=>{
   const pref=event.target.dataset.pref;
-  if(!pref)return;
+  if(!pref){if(event.target.name==='role_id'&&state.route.section==='maintenance'&&state.route.layout==='administration'){hydrateMaintenance('administration',routeFromHash().params);}return;}
   state[pref]=event.target.value;localStorage.setItem('3b-'+pref,state[pref]);applyPreferences();renderNavigationPanel();render();
 });
 document.addEventListener('input',event=>{
@@ -407,8 +411,8 @@ document.addEventListener('submit',async event=>{
       result=form.dataset.id?await supabase.from('modules').update(payload).eq('id',form.dataset.id):await supabase.from('modules').insert(payload);
       if(result.error)throw result.error;state.editModule=null;await refreshData();notify('Module saved.');await render();
     }else if(action==='save-content'){
-      const payload={module_id:data.module_id,name:data.name,title:data.title||data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility,region_code:data.region_code,created_by:state.user.id};
-      result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert(payload);
+      const payload={module_id:data.module_id,name:data.name,title:data.title||data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility,region_code:data.region_code};
+      result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
       result=await supabase.from('relations').insert({from_content_id:data.from_content_id,to_content_id:data.to_content_id,relation_name:data.relation_name||null,created_by:state.user.id});
