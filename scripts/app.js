@@ -53,7 +53,7 @@ function applyPreferences(){
   document.body.dataset.color=state.color;
   document.body.className=state.specialStyle?'special-'+state.specialStyle:'';
   document.documentElement.lang=state.language;
-  document.documentElement.dir='ltr';
+  document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
   document.title=state.settings.page_title||APP_CONFIG.name;
   $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
@@ -497,7 +497,15 @@ document.addEventListener('change',event=>{
   }
   const pref=event.target.dataset.pref;
   if(!pref){if(event.target.name==='role_id'&&event.target.closest('[data-form="assign-permissions"]')){(async()=>{const [perms,assigned]=await Promise.all([supabase.from('permissions').select('*').order('permission_key'),supabase.from('role_permissions').select('permission_id').eq('role_id',event.target.value)]);state.permissionRows=perms.data||[];const target=$('#permission-checklist');if(target)target.innerHTML=state.permissionRows.map(p=>'<label class="permission-item"><input type="checkbox" name="permission" value="'+p.id+'" '+((assigned.data||[]).some(x=>x.permission_id===p.id)?'checked':'')+'><span>'+esc(p.name)+'</span></label>').join('');})();}return;}
-  state[pref]=event.target.value;localStorage.setItem('3b-'+pref,state[pref]);applyPreferences();renderNavigationPanel();if(pref==='region')refreshData().then(render);else render();
+  state[pref]=event.target.value;
+  if(pref==='region'){
+    const regionalLanguage={GLOBAL:'en',BD:'bn',SA:'ar'};
+    state.language=regionalLanguage[state.region]||'en';
+    localStorage.setItem('3b-language',state.language);
+  }
+  localStorage.setItem('3b-'+pref,state[pref]);
+  applyPreferences();renderNavigationPanel();
+  if(pref==='region')refreshData().then(render);else render();
 });
 document.addEventListener('input',event=>{
   if(event.target.matches('[data-slug-source]')){
