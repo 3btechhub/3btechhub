@@ -131,7 +131,8 @@ function moduleName(id){return state.modules.find(x=>x.id===id)?.name||'Module';
 function moduleSlug(id){return state.modules.find(x=>x.id===id)?.slug||'';}
 function contentCard(item){
   const cover=state.media.find(m=>m.content_id===item.id&&m.kind==='photo'&&m.visibility==='public');
-  return '<button type="button" class="card card-link" data-action="open-detail" data-id="'+item.id+'">'+(cover?'<img class="content-cover" src="'+esc(fileUrl(cover))+'" alt="">':'')+'<h3>'+esc(item.title||item.name)+'</h3><p>'+esc(item.description||moduleName(item.module_id))+'</p></button>';
+  const moduleIcon=state.settings['icon:'+moduleSlug(item.module_id)];
+  return '<button type="button" class="card card-link" data-action="open-detail" data-id="'+item.id+'">'+(cover?'<img class="content-cover" src="'+esc(fileUrl(cover))+'" alt="">':'')+'<div class="row">'+(moduleIcon?'<img class="module-icon" src="'+esc(moduleIcon)+'" alt="">':'')+'<h3>'+esc(item.title||item.name)+'</h3></div><p>'+esc(item.description||moduleName(item.module_id))+'</p></button>';
 }
 function fileUrl(media){return supabase.storage.from(media.kind==='icon'?'icons':'media').getPublicUrl(media.file_path).data.publicUrl;}
 function filteredForModule(moduleId){return activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public');}
@@ -140,7 +141,7 @@ function renderOverview(){
   const intro=state.settings.website_intro||'';
   let html='<section class="hero"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></section>';
   html+='<section class="section"><div class="section-heading"><h2>Explore</h2></div><div class="card-grid">';
-  html+=state.modules.filter(m=>m.visibility==='public').map(m=>'<button class="card card-link" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'"><h3>'+esc(m.name)+'</h3><p>'+filteredForModule(m.id).length+' items</p></button>').join('');
+  html+=state.modules.filter(m=>m.visibility==='public').map(m=>'<button class="card card-link" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'">'+(state.settings['icon:'+m.slug]?'<img class="module-icon" src="'+esc(state.settings['icon:'+m.slug])+'" alt="">':'')+'<h3>'+esc(m.name)+'</h3><p>'+filteredForModule(m.id).length+' items</p></button>').join('');
   html+='</div></section>';
   state.modules.filter(m=>m.visibility==='public').forEach(m=>{
     const items=filteredForModule(m.id).slice(0,4);
@@ -194,7 +195,7 @@ function renderContentForm(item={}){
 }
 function renderContentManager(params){
   const tab=params.get('tab')||'content';
-  const tabsList=[{id:'modules',label:'Modules'},{id:'content',label:'Content'},{id:'photos',label:'Photos'},{id:'videos',label:'Videos'},{id:'relations',label:'Relations'}];
+  const tabsList=[{id:'modules',label:'Modules'},{id:'content',label:'Content'},{id:'photos',label:'Photos'},{id:'videos',label:'Videos'},{id:'relations',label:'Relations'}].filter(x=>x.id!=='modules'||can('module.manage'));
   let body='';
   if(tab==='modules'){
     const editing=state.editModule||{};
@@ -212,7 +213,7 @@ function renderContentManager(params){
 }
 function renderAdministration(params){
   const tab=params.get('tab')||'users';
-  const list=[{id:'users',label:'Users'},{id:'roles',label:'Roles'},{id:'permissions',label:'Permissions'}];
+  const list=[{id:'users',label:'Users'},{id:'roles',label:'Roles'},{id:'permissions',label:'Permissions'}].filter(x=>(x.id!=='users'||can('user.manage'))&&(x.id!=='roles'||can('role.manage'))&&(x.id!=='permissions'||can('permission.manage')));
   let body='';
   if(tab==='users'){
     body='<section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
@@ -369,8 +370,8 @@ document.addEventListener('click',async event=>{
   if(action==='open-detail'){go('/home/detail?id='+encodeURIComponent(actionEl.dataset.id));return;}
   if(action==='tab'){const tab=actionEl.dataset.tab;const params=new URLSearchParams(location.hash.split('?')[1]||'');params.set('tab',tab);go('/maintenance/'+state.route.layout+'?'+params.toString());return;}
   if(action==='cancel-edit'){state.editContent=null;state.editModule=null;await render();return;}
-  if(action.startsWith('edit-content:')){state.editContent=state.content.find(x=>x.id===action.split(':')[1])||{};go('/maintenance/content?tab=content');return;}
-  if(action.startsWith('edit-module:')){state.editModule=state.modules.find(x=>x.id===action.split(':')[1])||{};go('/maintenance/content?tab=modules');return;}
+  if(action.startsWith('edit-content:')){state.editContent=state.content.find(x=>x.id===action.split(':')[1])||{};await render();return;}
+  if(action.startsWith('edit-module:')){state.editModule=state.modules.find(x=>x.id===action.split(':')[1])||{};await render();return;}
   if(action.startsWith('delete-content:')){if(!confirm('Delete this content?'))return;const id=action.split(':')[1];const r=await supabase.from('content').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Content deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-module:')){if(!confirm('Delete this module and its content?'))return;const id=action.split(':')[1];const r=await supabase.from('modules').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Module deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-media:')){if(!confirm('Delete this media file?'))return;const id=action.split(':')[1];const item=state.media.find(x=>x.id===id);if(item){const bucket=item.kind==='icon'?'icons':'media';await supabase.storage.from(bucket).remove([item.file_path]);const r=await supabase.from('media').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('File deleted.');await refreshData();await render();}}return;}
