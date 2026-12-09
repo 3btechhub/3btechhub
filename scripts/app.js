@@ -12,7 +12,7 @@ const state = {
   language:localStorage.getItem('3b-language') || APP_CONFIG.defaultLanguage,
   theme:localStorage.getItem('3b-theme') || APP_CONFIG.defaultTheme,
   color:localStorage.getItem('3b-color') || APP_CONFIG.defaultColor,
-  specialStyle:''
+  specialStyle:'', logoIndex:0
 };
 
 const words = {
@@ -59,7 +59,9 @@ function applyPreferences(){
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
   const logoPath=state.settings.website_logo;
   const logoItem=state.media.find(m=>m.file_path===logoPath);
-  $('#brand-logo').src=logoItem?.signed_url||'./assets/logo/3b-tech-hub.svg';
+  const logo=$('#brand-logo');
+  if(logoItem?.signed_url){logo.src=logoItem.signed_url;logo.dataset.custom='true';}
+  else if(logo.dataset.custom!=='true'&&!logo.dataset.animated){logo.src='./assets/logo/3.svg';}
   $('#page-title').textContent=t(state.route.section==='account'?'account':state.route.section==='maintenance'?'maintenance':'home');
   const navOrder=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
   const navDefaults=['home','account','maintenance','navigation'];
@@ -130,7 +132,7 @@ function button(label,action,kind=''){
   return '<button class="button '+kind+'" type="button" data-action="'+esc(action)+'">'+esc(label)+'</button>';
 }
 function pageHeading(title,description='',right=''){
-  return '<div class="page-heading"><div><h1>'+esc(title)+'</h1>'+(description?'<p>'+esc(description)+'</p>':'')+'</div>'+(right||'')+'</div>';
+  return right||'';
 }
 function tabs(items,active){
   return '<div class="tabs">'+items.map(x=>'<button type="button" class="tab '+(x.id===active?'active':'')+'" data-action="tab" data-tab="'+esc(x.id)+'">'+esc(x.label)+'</button>').join('')+'</div>';
@@ -147,7 +149,7 @@ function fileUrl(media){return media?.signed_url||'';}
 function filteredForModule(moduleId){return activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public');}
 function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
-  const intro=state.settings.website_intro||'';
+  const intro=state.settings.website_intro||'Welcome';
   return '<section class="card"><h1>'+esc(title)+'</h1></section>'+
     (intro.trim()?'<section class="card section"><p>'+esc(intro)+'</p></section>':'');
 }
@@ -256,7 +258,7 @@ function renderSetting(){
   const defaults=['home','account','maintenance','navigation'];
   const ordered=[...nav.filter(x=>defaults.includes(x)),...defaults.filter(x=>!nav.includes(x))];
   return pageHeading(t('setting'),'Website identity and navigation')+
-  '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
+  '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'Welcome')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
   '<section class="card section"><h3>Navigation Management</h3><p class="muted">The floating footer keeps all four items visible. Change their order here.</p>'+ordered.map((n,i)=>'<div class="list-row"><strong>'+n[0].toUpperCase()+n.slice(1)+'</strong><div class="row"><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="up" '+(i===0?'disabled':'')+'>Up</button><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="down" '+(i===ordered.length-1?'disabled':'')+'>Down</button></div></div>').join('')+'</section>';
 }
 function renderMaintenance(params){
@@ -273,6 +275,23 @@ function renderMaintenance(params){
   if(layout==='preference')body=renderPreference(params);
   if(layout==='setting')body=renderSetting();
   return pageHeading(t('maintenance'),'')+tabsHtml+body;
+}
+function startLogoRotation(){
+  const logo=$('#brand-logo');
+  if(!logo||logo.dataset.rotationStarted==='true')return;
+  logo.dataset.rotationStarted='true';
+  const variants=['./assets/logo/3.svg','./assets/logo/b.svg'];
+  const effects=['logo-fade','logo-flip','logo-zoom','logo-slide'];
+  logo.dataset.animated='true';
+  logo.src=variants[state.logoIndex];
+  setInterval(()=>{
+    if(logo.dataset.custom==='true')return;
+    state.logoIndex=state.logoIndex===0?1:0;
+    logo.classList.remove(...effects);
+    void logo.offsetWidth;
+    logo.src=variants[state.logoIndex];
+    logo.classList.add(effects[Math.floor(Math.random()*effects.length)]);
+  },5000);
 }
 function renderNavigationPanel(){
   const make=(label,name,values,current)=>'<div class="field"><label for="pref-'+name+'">'+label+'</label><select id="pref-'+name+'" data-pref="'+name+'">'+values.map(v=>'<option value="'+v.value+'" '+(v.value===current?'selected':'')+'>'+v.label+'</option>').join('')+'</select></div>';
@@ -353,7 +372,7 @@ async function start(){
     const {data:{session}}=await supabase.auth.getSession();
     state.session=session;state.user=session?.user||null;
     await Promise.all([refreshData(),refreshIdentity(session)]);
-    state.ready=true;renderNavigationPanel();await render();
+    state.ready=true;renderNavigationPanel();startLogoRotation();await render();
   }catch(error){console.error(error);page.innerHTML='<div class="empty-state">Unable to connect. Check the Supabase project configuration and network.</div>';}
   supabase.auth.onAuthStateChange(async(_event,session)=>{
     state.session=session;state.user=session?.user||null;
