@@ -54,7 +54,6 @@ function applyPreferences(){
   document.body.className=state.specialStyle?'special-'+state.specialStyle:'';
   document.documentElement.lang=state.language;
   document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
-  $('#user-indicator').textContent=state.role;
   $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
@@ -67,12 +66,7 @@ function applyPreferences(){
   const ordered=[...navOrder.filter(x=>navDefaults.includes(x)),...navDefaults.filter(x=>!navOrder.includes(x))];
   const navRoot=$('.bottom-navigation');
   ordered.forEach(key=>{const item=key==='navigation'? $('[data-action="toggle-navigation"]',navRoot):$('[data-nav="'+key+'"]',navRoot);if(item)navRoot.appendChild(item);});
-  const navLabels={home:t('home'),account:t('account'),maintenance:t('maintenance')};
-  Object.entries(navLabels).forEach(([key,label])=>{const link=$('.bottom-navigation [data-nav="'+key+'"]');if(link&&link.lastElementChild)link.lastElementChild.textContent=label;});
-  const navButton=$('.bottom-navigation [data-action="toggle-navigation"]');if(navButton&&navButton.lastElementChild)navButton.lastElementChild.textContent=t('navigation');
   $('#navigation-title').textContent=t('navigation');
-  $('#connection-status').classList.add('online');
-  $('#connection-status').title='Connected';
 }
 async function refreshData(){
   let contentQuery=supabase.from('content').select('*').order('created_at',{ascending:false});
@@ -371,7 +365,7 @@ async function start(){
     state.session=session;state.user=session?.user||null;
     await Promise.all([refreshData(),refreshIdentity(session)]);
     state.ready=true;renderNavigationPanel();await render();
-  }catch(error){console.error(error);page.innerHTML='<div class="empty-state">Unable to connect. Check the Supabase project configuration and network.</div>';$('#connection-status').classList.remove('online');}
+  }catch(error){console.error(error);page.innerHTML='<div class="empty-state">Unable to connect. Check the Supabase project configuration and network.</div>';}
   supabase.auth.onAuthStateChange(async(_event,session)=>{
     state.session=session;state.user=session?.user||null;
     await refreshIdentity(session);await refreshData();await render();
@@ -516,6 +510,4 @@ document.addEventListener('submit',async event=>{
   finally{if(submit)submit.disabled=false;}
 });
 window.addEventListener('hashchange',()=>render());
-window.addEventListener('online',()=>$('#connection-status').classList.add('online'));
-window.addEventListener('offline',()=>$('#connection-status').classList.remove('online'));
 start();
