@@ -161,9 +161,7 @@ function fileUrl(media){return media?.signed_url||'';}
 function filteredForModule(moduleId){return activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public');}
 function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
-  const intro=state.settings.website_intro||'Welcome';
-  return '<section class="card"><h1>'+esc(title)+'</h1></section>'+
-    (intro.trim()?'<section class="card section"><p>'+esc(intro)+'</p></section>':'');
+  return '<section class="card"><h1>'+esc(title)+'</h1></section>';
 }
 function renderList(params){
   const slug=params.get('module');
