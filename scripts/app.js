@@ -446,7 +446,7 @@ document.addEventListener('submit',async event=>{
       await refreshData();notify('Upload complete.');await render();
     }else if(action==='admin-create-user'){
       result=await supabase.functions.invoke('admin-create-user',{body:{name:data.name,email:data.email,password:data.password}});
-      if(result.error)throw result.error;notify('User created. A verification email may be required.');await refreshData();await render();
+      if(result.error)throw result.error;notify('User created with the Visitor role.');await refreshData();await render();
     }else if(action==='save-permission'){
       result=await supabase.from('permissions').insert({name:data.name.trim(),permission_key:data.permission_key.trim().toLowerCase()});
       if(result.error)throw result.error;notify('Permission created.');await render();
