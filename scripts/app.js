@@ -6,7 +6,7 @@ const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 const page = $('#page');
 const state = {
   ready:false, session:null, user:null, profile:null, role:'Visitor', permissions:[],
-  modules:[], content:[], media:[], regions:[], configurations:[], settings:{}, roles:[], permissionRows:[],
+  modules:[], content:[], media:[], relations:[], regions:[], configurations:[], settings:{}, roles:[], permissionRows:[],
   route:{section:'home',layout:'overview',params:new URLSearchParams()},
   region:localStorage.getItem('3b-region') || APP_CONFIG.defaultRegion,
   language:localStorage.getItem('3b-language') || APP_CONFIG.defaultLanguage,
@@ -87,14 +87,15 @@ async function refreshData(){
     contentQuery=contentQuery.or('region_code.eq.GLOBAL,region_code.eq.'+state.region);
     mediaQuery=mediaQuery.or('region_code.eq.GLOBAL,region_code.eq.'+state.region);
   }
-  const [mods,items,regions,configs,settings,media,roles] = await Promise.all([
+  const [mods,items,regions,configs,settings,media,roles,relations] = await Promise.all([
     supabase.from('modules').select('*').order('sort_order').order('name'),
     contentQuery,
     supabase.from('regions').select('*').order('name'),
     supabase.from('configurations').select('*').order('category').order('label'),
     supabase.from('site_settings').select('*'),
     mediaQuery,
-    supabase.from('roles').select('*').order('name')
+    supabase.from('roles').select('*').order('name'),
+    supabase.from('relations').select('*').order('created_at',{ascending:false})
   ]);
   if(!mods.error) state.modules=mods.data||[];
   if(!items.error) state.content=items.data||[];
@@ -106,6 +107,7 @@ async function refreshData(){
     return {...item,signed_url:signed.data?.signedUrl||''};
   }));
   if(!roles.error) state.roles=roles.data||[];
+  if(!relations.error) state.relations=relations.data||[];
   if(!settings.error) state.settings=Object.fromEntries((settings.data||[]).map(x=>[x.setting_key,x.setting_value||'']));
   state.specialStyle=state.settings.special_style||'';
   applyPreferences();
@@ -175,10 +177,11 @@ function renderList(params){
 async function renderDetail(params){
   const item=state.content.find(x=>x.id===params.get('id'));
   if(!item)return pageHeading('Detail',t('noRecords'))+'<div class="empty-state">'+t('noRecords')+'</div>';
-  const related=activeContent().filter(x=>x.module_id===item.module_id&&x.id!==item.id&&x.visibility==='public');
+  const relatedIds=state.relations.filter(relation=>relation.from_content_id===item.id).map(relation=>relation.to_content_id);
+  const related=relatedIds.map(id=>activeContent().find(x=>x.id===id)).filter(x=>x&&x.visibility==='public');
   const media=state.media.filter(m=>m.content_id===item.id&&m.visibility==='public');
   return pageHeading(moduleName(item.module_id), '')+
-    '<article class="card"><h1>'+esc(item.title||item.name)+'</h1><p>'+esc(item.description||'')+'</p><div class="row" style="margin-top:12px"><span class="badge">'+esc(item.visibility)+'</span><span class="badge">'+esc(item.region_code)+'</span></div>'+
+    '<article class="card"><h1>'+esc(item.title||item.name)+'</h1><p>'+esc(item.description||'')+'</p><div class="row" style="margin-top:12px"><span class="badge">'+esc(moduleName(item.module_id))+'</span><span class="badge">'+esc(item.visibility)+'</span><span class="badge">'+esc(item.region_code)+'</span></div>'+
     (media.length?'<div class="card-grid section">'+media.map(m=>m.kind==='photo'?'<img class="media-preview" src="'+esc(fileUrl(m))+'" alt="'+esc(m.name)+'">':'<video class="media-preview" controls src="'+esc(fileUrl(m))+'"></video>').join('')+'</div>':'')+'</article>'+
     (related.length?'<section class="card section"><h2>Related Content</h2><div class="card-grid section">'+related.map(contentCard).join('')+'</div></section>':'');
 }
@@ -219,7 +222,7 @@ function renderContentManager(params){
     const kind=tab==='photos'?'photo':'video';
     body='<form class="card section" data-form="upload-media" data-kind="'+kind+'"><h3>'+(kind==='photo'?'Photo Uploader':'Video Uploader')+'</h3><div class="form-grid">'+field('Name','name','','text',true)+'<div class="field"><label>File</label><input type="file" name="file" accept="'+(kind==='photo'?'image/*':'video/mp4,video/webm')+'" required></div>'+selectField('Attach to Content','content_id',[{value:'',label:'None'},...state.content.map(x=>({value:x.id,label:x.name}))],'')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],'public')+'</div><div class="actions"><button class="button primary" type="submit">Upload</button></div></form><section class="card"><h3>'+(kind==='photo'?'Photo List':'Video List')+'</h3><div class="card-grid">'+state.media.filter(m=>m.kind===kind).map(m=>'<div class="card">'+(kind==='photo'?'<img class="media-preview" src="'+esc(fileUrl(m))+'" alt="">':'<video class="media-preview" controls src="'+esc(fileUrl(m))+'"></video>')+'<p>'+esc(m.name)+'</p>'+button('Delete','delete-media:'+m.id,'danger')+'</div>').join('')+'</div></section>';
   }else{
-    body='<form class="card section" data-form="save-relation"><h3>Relation Creator</h3><div class="form-grid">'+selectField('Module','module_id',state.modules.map(x=>({value:x.id,label:x.name})),'')+selectField('Content','content_id',state.content.map(x=>({value:x.id,label:x.name})),'')+'</div><div class="actions"><button class="button primary" type="submit">Save Relation</button></div></form><section class="card"><h3>Relation List</h3><div id="relation-list">Loading relations…</div></section>';
+    body='<form class="card section" data-form="save-relation"><h3>Relation Creator</h3><div class="form-grid"><div class="field"><label for="relation_type">Relation Type</label><select id="relation_type" name="relation_type" data-relation-type><option value="module_to_content">Module to Content</option><option value="content_to_content">Content to Content</option></select></div><div data-relation-source="module">'+selectField('Source Module','from_module_id',[{value:'',label:'Select module'},...state.modules.map(x=>({value:x.id,label:x.name}))],'')+'</div><div data-relation-source="content" hidden>'+selectField('Source Content','from_content_id',[{value:'',label:'Select source content'},...state.content.map(x=>({value:x.id,label:x.title||x.name}))],'')+'</div>'+selectField('Target Content','to_content_id',[{value:'',label:'Select target content'},...state.content.map(x=>({value:x.id,label:x.title||x.name}))],'')+'</div><div class="actions"><button class="button primary" type="submit">Save Relation</button></div></form><section class="card"><h3>Relation List</h3><div id="relation-list">Loading relations…</div></section>';
   }
   return pageHeading(t('content'),'Manage modules, content, media and relations')+tabs(tabsList,tab)+body;
 }
@@ -347,8 +350,14 @@ async function hydrateMaintenance(layout,params){
   }
   if(layout==='content'&&(params.get('tab')||'content')==='relations'){
     const target=$('#relation-list');
-    const linked=state.content.filter(item=>item.module_id);
-    if(target)target.innerHTML=linked.map(item=>'<div class="list-row"><span>'+esc(moduleName(item.module_id))+' → '+esc(item.title||item.name)+'</span></div>').join('')||'<p class="muted">'+t('noRecords')+'</p>';
+    const moduleRelations=state.content.filter(item=>item.module_id).map(item=>'<div class="list-row"><span>Module to Content · '+esc(moduleName(item.module_id))+' → '+esc(item.title||item.name)+'</span></div>');
+    const contentRelations=state.relations.map(relation=>{
+      const source=state.content.find(item=>item.id===relation.from_content_id);
+      const destination=state.content.find(item=>item.id===relation.to_content_id);
+      if(!source||!destination)return '';
+      return '<div class="list-row"><span>Content to Content · '+esc(source.title||source.name)+' → '+esc(destination.title||destination.name)+'</span>'+button('Delete','delete-relation:'+relation.id,'danger')+'</div>';
+    }).filter(Boolean);
+    if(target)target.innerHTML=[...moduleRelations,...contentRelations].join('')||'<p class="muted">'+t('noRecords')+'</p>';
   }
   if(layout==='administration'){
     const tab=params.get('tab')||'users';
@@ -471,7 +480,16 @@ document.addEventListener('submit',async event=>{
       result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
-      result=await supabase.from('content').update({module_id:data.module_id}).eq('id',data.content_id);
+      if(data.relation_type==='module_to_content'){
+        if(!data.from_module_id||!data.to_content_id)throw new Error('Select a source module and target content.');
+        result=await supabase.from('content').update({module_id:data.from_module_id}).eq('id',data.to_content_id);
+      }else if(data.relation_type==='content_to_content'){
+        if(!data.from_content_id||!data.to_content_id)throw new Error('Select source and target content.');
+        if(data.from_content_id===data.to_content_id)throw new Error('Source and target content must be different.');
+        result=await supabase.from('relations').insert({from_content_id:data.from_content_id,to_content_id:data.to_content_id,created_by:state.user.id});
+      }else{
+        throw new Error('Select a valid relation type.');
+      }
       if(result.error)throw result.error;await refreshData();notify('Relation saved.');await render();
     }else if(action==='upload-media'||action==='upload-icon'){
       const file=$('input[type="file"]',form).files[0];if(!file)throw new Error('Choose a file first.');
