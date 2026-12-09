@@ -60,7 +60,14 @@ function routeFromHash(){
   return {section:bits[0]||'home',layout:bits[1]||'overview',params:new URLSearchParams(query)};
 }
 function can(key){return state.role==='Owner'||state.permissions.includes(key);}
-function activeContent(){return state.content.filter(item=>state.region==='GLOBAL'||item.region_code==='GLOBAL'||item.region_code===state.region);}
+function roleVisible(item){return !Array.isArray(item.allowed_roles)||item.allowed_roles.includes(state.role);}
+function activeContent(){return state.content.filter(item=>(state.region==='GLOBAL'||item.region_code==='GLOBAL'||item.region_code===state.region)&&roleVisible(item));}
+function activeModules(){return state.modules.filter(item=>(state.region==='GLOBAL'||item.region_code==='GLOBAL'||item.region_code===state.region)&&roleVisible(item));}
+function pageVisibility(){try{return JSON.parse(state.settings.page_visibility||'{}')||{};}catch{return {};}}
+function pageAllowed(key){const rule=pageVisibility()[key];if(!rule)return true;const roles=Array.isArray(rule.roles)?rule.roles:['Owner','Admin','Member','Visitor'];const regions=Array.isArray(rule.regions)?rule.regions:['GLOBAL','BD','SA'];return roles.includes(state.role)&&(state.region==='GLOBAL'||regions.includes('GLOBAL')||regions.includes(state.region));}
+function roleChecks(selected=['Owner','Admin','Member','Visitor']){return '<div class="field full"><label>Visible to Roles</label><div class="permission-grid">'+['Owner','Admin','Member','Visitor'].map(role=>'<label class="permission-item"><input type="checkbox" name="allowed_role" value="'+role+'" '+(selected.includes(role)?'checked':'')+'><span>'+role+'</span></label>').join('')+'</div></div>';}
+function selectedRoles(form){const values=$('input[name="allowed_role"]:checked',form).map(x=>x.value);if(!values.length)throw new Error('Select at least one visible role.');return values;}
+function pageVisibilityControls(){const routes=['home/overview','home/list','home/detail','account/overview','account/sign-in','account/sign-up','account/profile','maintenance/overview','maintenance/dashboard','maintenance/content','maintenance/administration','maintenance/customization','maintenance/preference','maintenance/setting'];const current=pageVisibility();return '<form class="card section" data-form="save-page-visibility"><h3>Page Visibility</h3><p class="muted">Choose which roles and regions can open each page. Global region keeps all regions visible.</p>'+routes.map(route=>{const rule=current[route]||{roles:['Owner','Admin','Member','Visitor'],regions:['GLOBAL','BD','SA']};return '<details class="section"><summary>'+route+'</summary><div class="section"><strong>Roles</strong><div class="permission-grid">'+['Owner','Admin','Member','Visitor'].map(role=>'<label class="permission-item"><input type="checkbox" data-page-role data-route="'+route+'" value="'+role+'" '+(rule.roles.includes(role)?'checked':'')+'><span>'+role+'</span></label>').join('')+'</div><strong>Regions</strong><div class="permission-grid">'+['GLOBAL','BD','SA'].map(region=>'<label class="permission-item"><input type="checkbox" data-page-region data-route="'+route+'" value="'+region+'" '+(rule.regions.includes(region)?'checked':'')+'><span>'+region+'</span></label>').join('')+'</div></div></details>';}).join('')+'<div class="actions"><button class="button primary" type="submit">Save Page Visibility</button></div></form>;}
 function applyPreferences(){
   document.body.dataset.theme=state.theme;
   document.body.dataset.color=state.color;
@@ -173,7 +180,7 @@ function contentCard(item){
   return '<button type="button" class="card card-link" data-action="open-detail" data-id="'+item.id+'">'+(cover?'<img class="content-cover" src="'+esc(fileUrl(cover))+'" alt="">':'')+'<div class="row">'+(moduleIcon?'<img class="module-icon" src="'+esc(fileUrl(moduleIcon))+'" alt="">':'')+'<h3>'+esc(item.title||item.name)+'</h3></div><p>'+esc(item.description||moduleName(item.module_id))+'</p></button>';
 }
 function fileUrl(media){return media?.signed_url||'';}
-function filteredForModule(moduleId){return activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public');}
+function filteredForModule(moduleId){const module=state.modules.find(x=>x.id===moduleId);return !!module&&roleVisible(module)?activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public'):[];}
 function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
   return '<section class="card"><h1>'+esc(title)+'</h1></section>';
@@ -190,7 +197,7 @@ function renderMaintenanceOverview(){
 }
 function renderList(params){
   const slug=params.get('module');
-  const mod=state.modules.find(x=>x.slug===slug&&x.visibility==='public'&&(state.region==='GLOBAL'||x.region_code==='GLOBAL'||x.region_code===state.region));
+  const mod=activeModules().find(x=>x.slug===slug&&x.visibility==='public');
   if(!mod)return renderOverview();
   const items=state.relations
     .filter(relation=>relation.from_module_id===mod.id)
@@ -238,11 +245,11 @@ function contentModuleFields(moduleId,item={}){
 }
 function renderContentForm(item={}){
   const isEdit=!!item.id;
-  const moduleOpts=state.modules.map(m=>({value:m.id,label:m.name}));
+  const moduleOpts=activeModules().map(m=>({value:m.id,label:m.name}));
   const regionOpts=state.regions.map(r=>({value:r.code,label:r.name}));
   const visibility=[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}];
   const selectedModule=item.module_id||state.modules[0]?.id||'';
-  return '<form class="card section" data-form="save-content" data-id="'+esc(item.id||'')+'"><h3>'+(isEdit?'Edit Content':'Content Creator')+'</h3><div class="form-grid">'+selectField('Module','module_id',moduleOpts,selectedModule)+field(t('name'),'name',item.name||'','text',true,'data-slug-source="true"')+field(t('title'),'title',item.title||'')+field(t('slug'),'slug',item.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',visibility,item.visibility||'public')+selectField(t('region'),'region_code',regionOpts,item.region_code||state.region||'GLOBAL')+textareaField(t('description'),'description',item.description||'')+'</div><div class="form-grid" data-module-fields>'+contentModuleFields(selectedModule,item)+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button>'+(isEdit?'<button class="button" type="button" data-action="cancel-edit">Cancel</button>':'')+'</div></form>';
+  return '<form class="card section" data-form="save-content" data-id="'+esc(item.id||'')+'"><h3>'+(isEdit?'Edit Content':'Content Creator')+'</h3><div class="form-grid">'+selectField('Module','module_id',moduleOpts,selectedModule)+field(t('name'),'name',item.name||'','text',true,'data-slug-source="true"')+field(t('title'),'title',item.title||'')+field(t('slug'),'slug',item.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',visibility,item.visibility||'public')+selectField(t('region'),'region_code',regionOpts,item.region_code||state.region||'GLOBAL')+textareaField(t('description'),'description',item.description||'')+roleChecks(item.allowed_roles||['Owner','Admin','Member','Visitor'])+'</div><div class="form-grid" data-module-fields>'+contentModuleFields(selectedModule,item)+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button>'+(isEdit?'<button class="button" type="button" data-action="cancel-edit">Cancel</button>':'')+'</div></form>';
 }
 function renderContentManager(params){
   let tab=params.get('tab')||'content';
@@ -251,7 +258,7 @@ function renderContentManager(params){
   let body='';
   if(tab==='modules'){
     const editing=state.editModule||{};
-    body='<form class="card section" data-form="save-module" data-id="'+esc(editing.id||'')+'"><h3>Module Creator</h3><div class="form-grid">'+field(t('name'),'name',editing.name||'','text',true,'data-slug-source="true"')+field(t('slug'),'slug',editing.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],editing.visibility||'public')+selectField(t('region'),'region_code',state.regions.map(r=>({value:r.code,label:r.name})),editing.region_code||'GLOBAL')+textareaField(t('description'),'description',editing.description||'')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button></div></form>'+(state.modules.length?'<section class="card"><h3>Module List</h3>'+state.modules.map(m=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(m.name)+'</strong><small>'+esc(m.slug)+(m.is_system?' · System':'')+'</small></div><div class="row">'+(m.is_system?'':button('Edit','edit-module:'+m.id)+button('Delete','delete-module:'+m.id,'danger'))+'</div></div>').join('')+'</section>':'<p class="empty-state">'+t('noRecords')+'</p>');
+    body='<form class="card section" data-form="save-module" data-id="'+esc(editing.id||'')+'"><h3>Module Creator</h3><div class="form-grid">'+field(t('name'),'name',editing.name||'','text',true,'data-slug-source="true"')+field(t('slug'),'slug',editing.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],editing.visibility||'public')+selectField(t('region'),'region_code',state.regions.map(r=>({value:r.code,label:r.name})),editing.region_code||'GLOBAL')+textareaField(t('description'),'description',editing.description||'')+roleChecks(editing.allowed_roles||['Owner','Admin','Member','Visitor'])+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button></div></form>'+(state.modules.length?'<section class="card"><h3>Module List</h3>'+state.modules.map(m=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(m.name)+'</strong><small>'+esc(m.slug)+(m.is_system?' · System':'')+'</small></div><div class="row">'+(m.is_system?'':button('Edit','edit-module:'+m.id)+button('Delete','delete-module:'+m.id,'danger'))+'</div></div>').join('')+'</section>':'<p class="empty-state">'+t('noRecords')+'</p>');
   }else if(tab==='content'){
     const editing=state.editContent||{};
     body=((can('content.create')||can('content.update'))?renderContentForm(editing):'')+(state.content.length?'<section class="card"><h3>Content List</h3>'+state.content.map(x=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(x.title||x.name)+'</strong><small>'+esc(moduleName(x.module_id))+' · '+esc(x.visibility)+' · '+esc(x.region_code)+'</small></div><div class="row">'+(can('content.update')?button('Edit','edit-content:'+x.id):'')+(can('content.delete')?button('Delete','delete-content:'+x.id,'danger'):'')+'</div></div>').join('')+'</section>':'<p class="empty-state">'+t('noRecords')+'</p>');
@@ -309,7 +316,7 @@ function renderSetting(){
   const ordered=[...nav.filter(x=>defaults.includes(x)),...defaults.filter(x=>!nav.includes(x))];
   return pageHeading(t('setting'),'Website identity and navigation')+
   '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'Welcome')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
-  '<section class="card section"><h3>Navigation Management</h3><p class="muted">The floating footer keeps all three items visible. Change their order here.</p>'+ordered.map((n,i)=>'<div class="list-row"><strong>'+n[0].toUpperCase()+n.slice(1)+'</strong><div class="row"><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="up" '+(i===0?'disabled':'')+'>Up</button><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="down" '+(i===ordered.length-1?'disabled':'')+'>Down</button></div></div>').join('')+'</section>';
+  '<section class="card section"><h3>Navigation Management</h3><p class="muted">The floating footer keeps all three items visible. Change their order here.</p>'+ordered.map((n,i)=>'<div class="list-row"><strong>'+n[0].toUpperCase()+n.slice(1)+'</strong><div class="row"><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="up" '+(i===0?'disabled':'')+'>Up</button><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="down" '+(i===ordered.length-1?'disabled':'')+'>Down</button></div></div>').join('')+'</section>'+pageVisibilityControls();
 }
 function renderMaintenance(params){
   const layout=state.route.layout;
@@ -378,7 +385,7 @@ function renderNavigationPanel(){
     [t('maintenance'),'#/maintenance/overview']
   ];
   const canSeeLinks=!!state.session&&(state.role==='Owner'||state.role==='Admin');
-  const moduleLinks=state.modules.filter(m=>state.region==='GLOBAL'||!m.region_code||m.region_code==='GLOBAL'||m.region_code===state.region).map(m=>link(m.name,'#/home/list?module='+encodeURIComponent(m.slug))).join('');
+  const moduleLinks=activeModules().map(m=>link(m.name,'#/home/list?module='+encodeURIComponent(m.slug))).join('');
   const detailLinks=activeContent().filter(x=>x.visibility==='public').map(x=>link(x.title||x.name,'#/home/detail?id='+encodeURIComponent(x.id))).join('');
   const linkSection=canSeeLinks
     ? '<section class="navigation-section"><h3>Link Section</h3>'+pageLinks.map(([label,href])=>link(label,href)).join('')+'<div class="navigation-group"><strong>'+t('list')+'</strong>'+(moduleLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div><div class="navigation-group"><strong>'+t('detail')+'</strong>'+(detailLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div></section>'
@@ -395,6 +402,7 @@ async function render(){
   state.route=routeFromHash();
   applyPreferences();
   const r=state.route;
+  if(!pageAllowed(r.section+'/'+r.layout)){page.innerHTML='<div class="empty-state">'+t('accessDenied')+'</div>';return;}
   if(r.section==='maintenance'){
     if(!state.session){go('/account/sign-in?next='+encodeURIComponent(location.hash.slice(1)));return;}
     if(state.role==='Visitor'){page.innerHTML=pageHeading(t('maintenance'))+'<div class="empty-state">'+t('accessDenied')+'</div>';return;}
@@ -582,11 +590,11 @@ document.addEventListener('submit',async event=>{
       result=await supabase.from('profiles').update({name:data.name}).eq('id',state.user.id);
       if(result.error)throw result.error;await refreshIdentity();notify('Profile saved.');await render();
     }else if(action==='save-module'){
-      const payload={name:data.name,slug:await uniqueSlug('modules',data.slug||data.name,form.dataset.id),description:data.description||'',visibility:data.visibility||'public',region_code:data.region_code||'GLOBAL',created_by:state.user.id};
+      const payload={name:data.name,slug:await uniqueSlug('modules',data.slug||data.name,form.dataset.id),description:data.description||'',visibility:data.visibility||'public',region_code:data.region_code||'GLOBAL',allowed_roles:selectedRoles(form),created_by:state.user.id};
       result=form.dataset.id?await supabase.from('modules').update(payload).eq('id',form.dataset.id):await supabase.from('modules').insert(payload);
       if(result.error)throw result.error;state.editModule=null;await refreshData();notify('Module saved.');await render();
     }else if(action==='save-content'){
-      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:await uniqueSlug('content',data.slug||data.name,form.dataset.id),description:data.description||'',skill:data.skill||null,location:data.location||null,map:data.map||null,phone_number:data.phone_number||null,whatsapp_link:data.whatsapp_link||null,visibility:data.visibility,region_code:data.region_code};
+      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:await uniqueSlug('content',data.slug||data.name,form.dataset.id),description:data.description||'',skill:data.skill||null,location:data.location||null,map:data.map||null,phone_number:data.phone_number||null,whatsapp_link:data.whatsapp_link||null,visibility:data.visibility,region_code:data.region_code,allowed_roles:selectedRoles(form)};
       result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
@@ -640,6 +648,12 @@ document.addEventListener('submit',async event=>{
     }else if(action==='save-config'){
       result=await supabase.from('configurations').insert({category:form.dataset.category,label:data.label.trim(),value:data.value.trim().toLowerCase()});
       if(result.error)throw result.error;await refreshData();notify('Preference saved.');await render();
+    }else if(action==='save-page-visibility'){
+      const routes=['home/overview','home/list','home/detail','account/overview','account/sign-in','account/sign-up','account/profile','maintenance/overview','maintenance/dashboard','maintenance/content','maintenance/administration','maintenance/customization','maintenance/preference','maintenance/setting'];
+      const rules={};
+      for(const route of routes){const roles=$('input[data-page-role][data-route="'+route+'"]:checked',form).map(x=>x.value);const regions=$('input[data-page-region][data-route="'+route+'"]:checked',form).map(x=>x.value);if(!roles.length||!regions.length)throw new Error('Each page must have at least one role and one region.');rules[route]={roles,regions};}
+      result=await supabase.from('site_settings').upsert({setting_key:'page_visibility',setting_value:JSON.stringify(rules),updated_by:state.user.id});
+      if(result.error)throw result.error;await refreshData();notify('Page visibility saved.');await render();
     }else if(action==='save-settings'){
       const logo=$('input[name="logo"]',form).files[0];
       const updates=[['website_title',data.website_title],['website_intro',data.website_intro],['page_title',data.page_title]];
