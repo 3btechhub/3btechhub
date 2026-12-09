@@ -63,7 +63,16 @@ function applyPreferences(){
   const logo=$('#brand-logo');
   if(logoItem?.signed_url){logo.src=logoItem.signed_url;logo.dataset.custom='true';}
   else if(logo.dataset.custom!=='true'&&!logo.dataset.animated){logo.src='./assets/logo/3.svg';}
-  $('#page-title').textContent=t(state.route.section==='account'?'account':state.route.section==='maintenance'?'maintenance':'home');
+  const route=state.route;
+  let currentPageTitle=t('home');
+  if(route.section==='account'){
+    currentPageTitle=route.layout==='sign-up'?t('signUp'):route.layout==='profile'?t('profile'):t('signIn');
+  }else if(route.section==='maintenance'){
+    currentPageTitle=t(['dashboard','content','administration','customization','preference','setting'].includes(route.layout)?route.layout:'maintenance');
+  }else if(route.section==='home'){
+    currentPageTitle=route.layout==='list'?t('list'):route.layout==='detail'?t('detail'):t('home');
+  }
+  $('#page-title').textContent=currentPageTitle;
   const navOrder=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
   const navDefaults=['home','account','maintenance','navigation'];
   const ordered=[...navOrder.filter(x=>navDefaults.includes(x)),...navDefaults.filter(x=>!navOrder.includes(x))];
