@@ -417,7 +417,7 @@ document.addEventListener('click',async event=>{
   if(action.startsWith('delete-module:')){if(!confirm('Delete this module and its content?'))return;const id=action.split(':')[1];const r=await supabase.from('modules').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Module deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-media:')){if(!confirm('Delete this media file?'))return;const id=action.split(':')[1];const item=state.media.find(x=>x.id===id);if(item){const bucket=item.kind==='icon'?'icons':'media';await supabase.storage.from(bucket).remove([item.file_path]);if(state.settings.website_logo===item.file_path){await supabase.from('site_settings').upsert({setting_key:'website_logo',setting_value:'',updated_by:state.user.id});}
       const r=await supabase.from('media').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('File deleted.');await refreshData();await render();}}return;}
-  if(action.startsWith('delete-relation:')){const r=await supabase.from('relations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Relation deleted.');await render();}return;}
+  if(action.startsWith('delete-relation:')){const r=await supabase.from('relations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Relation deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-permission:')){if(!confirm('Delete this permission?'))return;const r=await supabase.from('permissions').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Permission deleted.');await render();}return;}
   if(action.startsWith('delete-role:')){if(!confirm('Delete this role?'))return;const r=await supabase.from('roles').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Role deleted.');await render();}return;}
   if(action.startsWith('delete-region:')){const r=await supabase.from('regions').delete().eq('code',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Region deleted.');await refreshData();await render();}return;}
@@ -440,6 +440,14 @@ document.addEventListener('click',event=>{
   }
 });
 document.addEventListener('change',event=>{
+  if(event.target.matches('[data-relation-type]')){
+    const isModule=event.target.value==='module_to_content';
+    const moduleSource=$('[data-relation-source="module"]');
+    const contentSource=$('[data-relation-source="content"]');
+    if(moduleSource)moduleSource.hidden=!isModule;
+    if(contentSource)contentSource.hidden=isModule;
+    return;
+  }
   const pref=event.target.dataset.pref;
   if(!pref){if(event.target.name==='role_id'&&event.target.closest('[data-form="assign-permissions"]')){(async()=>{const [perms,assigned]=await Promise.all([supabase.from('permissions').select('*').order('permission_key'),supabase.from('role_permissions').select('permission_id').eq('role_id',event.target.value)]);state.permissionRows=perms.data||[];const target=$('#permission-checklist');if(target)target.innerHTML=state.permissionRows.map(p=>'<label class="permission-item"><input type="checkbox" name="permission" value="'+p.id+'" '+((assigned.data||[]).some(x=>x.permission_id===p.id)?'checked':'')+'><span>'+esc(p.name)+'</span></label>').join('');})();}return;}
   state[pref]=event.target.value;localStorage.setItem('3b-'+pref,state[pref]);applyPreferences();renderNavigationPanel();if(pref==='region')refreshData().then(render);else render();
