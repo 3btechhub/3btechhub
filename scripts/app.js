@@ -62,6 +62,11 @@ function applyPreferences(){
   const logoItem=state.media.find(m=>m.file_path===logoPath);
   $('#brand-logo').src=logoItem?.signed_url||'./assets/logo/3b-tech-hub.svg';
   $('#page-title').textContent=state.settings.page_title||state.settings.website_title||APP_CONFIG.name;
+  const navOrder=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
+  const navDefaults=['home','account','maintenance','navigation'];
+  const ordered=[...navOrder.filter(x=>navDefaults.includes(x)),...navDefaults.filter(x=>!navOrder.includes(x))];
+  const navRoot=$('.bottom-navigation');
+  ordered.forEach(key=>{const item=key==='navigation'? $('[data-action="toggle-navigation"]',navRoot):$('[data-nav="'+key+'"]',navRoot);if(item)navRoot.appendChild(item);});
   const navLabels={home:t('home'),account:t('account'),maintenance:t('maintenance')};
   Object.entries(navLabels).forEach(([key,label])=>{const link=$('.bottom-navigation [data-nav="'+key+'"]');if(link&&link.lastElementChild)link.lastElementChild.textContent=label;});
   const navButton=$('.bottom-navigation [data-action="toggle-navigation"]');if(navButton&&navButton.lastElementChild)navButton.lastElementChild.textContent=t('navigation');
@@ -263,11 +268,12 @@ function renderPreference(params){
   return pageHeading(t('preference'),'Region, language and theme management')+tabs(list,tab)+body;
 }
 function renderSetting(){
-  const nav=state.settings.navigation||'home,account,maintenance,navigation';
-  const navItems=['home','account','maintenance','navigation'];
+  const nav=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
+  const defaults=['home','account','maintenance','navigation'];
+  const ordered=[...nav.filter(x=>defaults.includes(x)),...defaults.filter(x=>!nav.includes(x))];
   return pageHeading(t('setting'),'Website identity and navigation')+
   '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
-  '<section class="card section"><h3>Navigation Management</h3><form data-form="save-navigation">'+navItems.map(n=>'<label class="switch-row"><span>'+n[0].toUpperCase()+n.slice(1)+'</span><input type="checkbox" name="nav" value="'+n+'" '+(nav.split(',').includes(n)?'checked':'')+'></label>').join('')+'<div class="actions"><button class="button primary" type="submit">Save Navigation</button></div></form></section>';
+  '<section class="card section"><h3>Navigation Management</h3><p class="muted">The floating footer keeps all four items visible. Change their order here.</p>'+ordered.map((n,i)=>'<div class="list-row"><strong>'+n[0].toUpperCase()+n.slice(1)+'</strong><div class="row"><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="up" '+(i===0?'disabled':'')+'>Up</button><button type="button" class="button" data-action="move-navigation" data-name="'+n+'" data-direction="down" '+(i===ordered.length-1?'disabled':'')+'>Down</button></div></div>').join('')+'</section>';
 }
 function renderMaintenance(params){
   const layout=state.route.layout;
@@ -395,6 +401,12 @@ document.addEventListener('click',async event=>{
   if(action.startsWith('delete-role:')){if(!confirm('Delete this role?'))return;const r=await supabase.from('roles').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Role deleted.');await render();}return;}
   if(action.startsWith('delete-region:')){const r=await supabase.from('regions').delete().eq('code',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Region deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-config:')){const r=await supabase.from('configurations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Configuration deleted.');await refreshData();await render();}return;}
+  if(action==='move-navigation'){
+    const items=(state.settings.navigation||'home,account,maintenance,navigation').split(',').filter(Boolean);
+    const index=items.indexOf(actionEl.dataset.name);const next=index+(actionEl.dataset.direction==='up'?-1:1);
+    if(index>=0&&next>=0&&next<items.length){[items[index],items[next]]=[items[next],items[index]];const saved=await supabase.from('site_settings').upsert({setting_key:'navigation',setting_value:items.join(','),updated_by:state.user.id});if(saved.error)notify(saved.error.message,'error');else{await refreshData();await render();}}
+    return;
+  }
   if(action==='set-special-style'){const style=actionEl.dataset.style;const r=await supabase.from('site_settings').upsert({setting_key:'special_style',setting_value:style,updated_by:state.user.id});if(r.error)notify(r.error.message,'error');else{state.specialStyle=style;state.settings.special_style=style;applyPreferences();notify('Style updated.');await render();}return;}
 });
 document.addEventListener('change',event=>{
