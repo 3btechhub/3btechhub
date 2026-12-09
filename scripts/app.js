@@ -495,7 +495,7 @@ document.addEventListener('input',event=>{
     const form=event.target.closest('form');const target=$('[data-slug-target]',form);
     if(target&&!target.dataset.manual)target.value=slugify(event.target.value);
   }
-  if(event.target.matches('[data-slug-target]'))event.target.dataset.manual='true';
+  if(event.target.matches('[data-slug-target]')){event.target.dataset.manual='true';event.target.value=slugify(event.target.value);}
 });
 document.addEventListener('submit',async event=>{
   const form=event.target.closest('form[data-form]');
@@ -518,11 +518,11 @@ document.addEventListener('submit',async event=>{
       result=await supabase.from('profiles').update({name:data.name}).eq('id',state.user.id);
       if(result.error)throw result.error;await refreshIdentity();notify('Profile saved.');await render();
     }else if(action==='save-module'){
-      const payload={name:data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility||'public',region_code:data.region_code||'GLOBAL',created_by:state.user.id};
+      const payload={name:data.name,slug:slugify(data.slug||data.name),description:data.description||'',visibility:data.visibility||'public',region_code:data.region_code||'GLOBAL',created_by:state.user.id};
       result=form.dataset.id?await supabase.from('modules').update(payload).eq('id',form.dataset.id):await supabase.from('modules').insert(payload);
       if(result.error)throw result.error;state.editModule=null;await refreshData();notify('Module saved.');await render();
     }else if(action==='save-content'){
-      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:data.slug||slugify(data.name),description:data.description||'',skill:data.skill||null,location:data.location||null,map:data.map||null,phone_number:data.phone_number||null,whatsapp_link:data.whatsapp_link||null,visibility:data.visibility,region_code:data.region_code};
+      const payload={module_id:data.module_id,name:data.name,email:data.email||null,title:data.title||data.name,slug:slugify(data.slug||data.name),description:data.description||'',skill:data.skill||null,location:data.location||null,map:data.map||null,phone_number:data.phone_number||null,whatsapp_link:data.whatsapp_link||null,visibility:data.visibility,region_code:data.region_code};
       result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
