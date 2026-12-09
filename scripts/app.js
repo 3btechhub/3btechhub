@@ -178,8 +178,11 @@ async function renderDetail(params){
   const relatedIds=state.relations.filter(relation=>relation.from_content_id===item.id).map(relation=>relation.to_content_id);
   const related=relatedIds.map(id=>activeContent().find(x=>x.id===id)).filter(x=>x&&x.visibility==='public');
   const media=state.media.filter(m=>m.content_id===item.id&&m.visibility==='public');
+  const detailFields=[['Skill',item.skill],['Location',item.location],['Map',item.map],['Phone Number',item.phone_number],['WhatsApp Link',item.whatsapp_link],['Email',item.email]].filter(([,value])=>value);
+  const detailRows=detailFields.map(([label,value])=>'<div class="list-row"><strong>'+esc(label)+'</strong><span>'+(['Map','WhatsApp Link'].includes(label)?'<a href="'+esc(value)+'" target="_blank" rel="noopener noreferrer">'+esc(value)+'</a>':esc(value))+'</span></div>').join('');
   return pageHeading(moduleName(item.module_id), '')+
     '<article class="card"><h1>'+esc(item.title||item.name)+'</h1><p>'+esc(item.description||'')+'</p><div class="row" style="margin-top:12px"><span class="badge">'+esc(moduleName(item.module_id))+'</span><span class="badge">'+esc(item.visibility)+'</span><span class="badge">'+esc(item.region_code)+'</span></div>'+
+    (detailRows?'<div class="section">'+detailRows+'</div>':'')+
     (media.length?'<div class="card-grid section">'+media.map(m=>m.kind==='photo'?'<img class="media-preview" src="'+esc(fileUrl(m))+'" alt="'+esc(m.name)+'">':'<video class="media-preview" controls src="'+esc(fileUrl(m))+'"></video>').join('')+'</div>':'')+'</article>'+
     (related.length?'<section class="card section"><h2>Related Content</h2><div class="card-grid section">'+related.map(contentCard).join('')+'</div></section>':'');
 }
