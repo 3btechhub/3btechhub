@@ -222,11 +222,11 @@ function renderAdministration(params){
   if(!list.some(x=>x.id===tab))tab=list[0]?.id||'users';
   let body='';
   if(tab==='users'){
-    body='<section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
+    body='<form class="card section" data-form="admin-create-user"><h3>User Creator</h3><div class="form-grid">'+field(t(\'name\'),\'name\',\'\',\'text\',true)+field(t(\'email\'),\'email\',\'\',\'email\',true)+field(t(\'password\'),\'password\',\'\',\'password\',true,\'minlength="8"\')+'</div><div class="actions"><button class="button primary" type="submit">Create User</button></div></form><section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
   }else if(tab==='roles'){
     body='<form class="card section" data-form="save-role"><h3>Role Creator</h3><div class="form-grid">'+field('Role Name','name','')+'</div><div class="actions"><button class="button primary" type="submit">Save Role</button></div></form><section class="card"><h3>Role List</h3>'+state.roles.map(r=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(r.name)+'</strong><small>'+(r.is_permanent?'Permanent':'Custom')+'</small></div>'+(!r.is_permanent?button('Delete','delete-role:'+r.id,'danger'):'<span class="badge">Protected</span>')+'</div>').join('')+'</section>';
   }else{
-    body='<section class="card"><h3>Permission List</h3><p class="muted">Select a role and assign the permissions it needs.</p><form data-form="assign-permissions"><div class="form-grid">'+selectField('Role','role_id',state.roles.map(r=>({value:r.id,label:r.name})),state.roles.find(r=>r.name==='Admin')?.id||'')+'</div><div id="permission-checklist" class="permission-grid section">Loading permissions…</div><div class="actions"><button class="button primary" type="submit">Save Permissions</button></div></form></section>';
+    body='<form class="card section" data-form="save-permission"><h3>Permission Creator</h3><div class="form-grid">'+field(\'Permission Name\',\'name\')+field(\'Permission Key\',\'permission_key\')+'</div><div class="actions"><button class="button primary" type="submit">Create Permission</button></div></form><section class="card section"><h3>Permission List</h3><div id="permission-list">Loading permissions…</div></section><section class="card"><h3>Assign Permissions</h3><p class="muted">Select a role and assign the permissions it needs.</p><form data-form="assign-permissions"><div class="form-grid">'+selectField('Role','role_id',state.roles.map(r=>({value:r.id,label:r.name})),state.roles.find(r=>r.name==='Admin')?.id||'')+'</div><div id="permission-checklist" class="permission-grid section">Loading permissions…</div><div class="actions"><button class="button primary" type="submit">Save Permissions</button></div></form></section>';
   }
   return pageHeading(t('administration'),'Users, roles and permissions')+tabs(list,tab)+body;
 }
@@ -346,6 +346,7 @@ async function hydrateMaintenance(layout,params){
         supabase.from('role_permissions').select('permission_id').eq('role_id',params.get('role')||state.roles.find(x=>x.name==='Admin')?.id||'')
       ]);
       state.permissionRows=perms.data||[];
+      const listTarget=$('#permission-list');if(listTarget)listTarget.innerHTML=state.permissionRows.map(p=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(p.name)+'</strong><small>'+esc(p.permission_key)+'</small></div>'+button('Delete','delete-permission:'+p.id,'danger')+'</div>').join('')||'<p class="muted">No permissions.</p>';
       const target=$('#permission-checklist');
       if(target)target.innerHTML=state.permissionRows.map(p=>'<label class="permission-item"><input type="checkbox" name="permission" value="'+p.id+'" '+((assigned.data||[]).some(x=>x.permission_id===p.id)?'checked':'')+'><span>'+esc(p.name)+'</span></label>').join('');
     }
@@ -383,6 +384,7 @@ document.addEventListener('click',async event=>{
   if(action.startsWith('delete-module:')){if(!confirm('Delete this module and its content?'))return;const id=action.split(':')[1];const r=await supabase.from('modules').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Module deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-media:')){if(!confirm('Delete this media file?'))return;const id=action.split(':')[1];const item=state.media.find(x=>x.id===id);if(item){const bucket=item.kind==='icon'?'icons':'media';await supabase.storage.from(bucket).remove([item.file_path]);const r=await supabase.from('media').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('File deleted.');await refreshData();await render();}}return;}
   if(action.startsWith('delete-relation:')){const r=await supabase.from('relations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Relation deleted.');await render();}return;}
+  if(action.startsWith('delete-permission:')){if(!confirm('Delete this permission?'))return;const r=await supabase.from('permissions').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Permission deleted.');await render();}return;}
   if(action.startsWith('delete-role:')){if(!confirm('Delete this role?'))return;const r=await supabase.from('roles').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Role deleted.');await render();}return;}
   if(action.startsWith('delete-region:')){const r=await supabase.from('regions').delete().eq('code',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Region deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-config:')){const r=await supabase.from('configurations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Configuration deleted.');await refreshData();await render();}return;}
@@ -442,6 +444,12 @@ document.addEventListener('submit',async event=>{
       const meta=await supabase.from('media').insert({kind,name:data.name||file.name,file_path:up.data.path,mime_type:file.type,content_id:data.content_id||null,created_by:state.user.id,visibility:data.visibility||'public',region_code:state.region});
       if(meta.error){await supabase.storage.from(bucket).remove([up.data.path]);throw meta.error;}
       await refreshData();notify('Upload complete.');await render();
+    }else if(action==='admin-create-user'){
+      result=await supabase.functions.invoke('admin-create-user',{body:{name:data.name,email:data.email,password:data.password}});
+      if(result.error)throw result.error;notify('User created. A verification email may be required.');await refreshData();await render();
+    }else if(action==='save-permission'){
+      result=await supabase.from('permissions').insert({name:data.name.trim(),permission_key:data.permission_key.trim().toLowerCase()});
+      if(result.error)throw result.error;notify('Permission created.');await render();
     }else if(action==='save-role'){
       result=await supabase.from('roles').insert({name:data.name.trim()});
       if(result.error)throw result.error;const roles=await supabase.from('roles').select('*').order('name');state.roles=roles.data||[];notify('Role created.');await render();
