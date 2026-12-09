@@ -194,8 +194,9 @@ function renderContentForm(item={}){
   return '<form class="card section" data-form="save-content" data-id="'+esc(item.id||'')+'"><h3>'+(isEdit?'Edit Content':'Content Creator')+'</h3><div class="form-grid">'+selectField('Module','module_id',moduleOpts,item.module_id||state.modules[0]?.id||'')+field(t('name'),'name',item.name||'','text',true,'data-slug-source="true"')+field(t('title'),'title',item.title||'')+field(t('slug'),'slug',item.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',visibility,item.visibility||'public')+selectField(t('region'),'region_code',regionOpts,item.region_code||state.region||'GLOBAL')+textareaField(t('description'),'description',item.description||'')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button>'+(isEdit?'<button class="button" type="button" data-action="cancel-edit">Cancel</button>':'')+'</div></form>';
 }
 function renderContentManager(params){
-  const tab=params.get('tab')||'content';
-  const tabsList=[{id:'modules',label:'Modules'},{id:'content',label:'Content'},{id:'photos',label:'Photos'},{id:'videos',label:'Videos'},{id:'relations',label:'Relations'}].filter(x=>x.id!=='modules'||can('module.manage'));
+  let tab=params.get('tab')||'content';
+  const tabsList=[{id:'modules',label:'Modules'},{id:'content',label:'Content'},{id:'photos',label:'Photos'},{id:'videos',label:'Videos'},{id:'relations',label:'Relations'}].filter(x=>(x.id!=='modules'||can('module.manage'))&&((x.id!=='photos'&&x.id!=='videos')||can('media.upload')||can('media.manage'))&&(x.id!=='relations'||can('relation.manage')));
+  if(!tabsList.some(x=>x.id===tab))tab=tabsList[0]?.id||'content';
   let body='';
   if(tab==='modules'){
     const editing=state.editModule||{};
@@ -212,8 +213,9 @@ function renderContentManager(params){
   return pageHeading(t('content'),'Manage modules, content, media and relations')+tabs(tabsList,tab)+body;
 }
 function renderAdministration(params){
-  const tab=params.get('tab')||'users';
+  let tab=params.get('tab')||'users';
   const list=[{id:'users',label:'Users'},{id:'roles',label:'Roles'},{id:'permissions',label:'Permissions'}].filter(x=>(x.id!=='users'||can('user.manage'))&&(x.id!=='roles'||can('role.manage'))&&(x.id!=='permissions'||can('permission.manage')));
+  if(!list.some(x=>x.id===tab))tab=list[0]?.id||'users';
   let body='';
   if(tab==='users'){
     body='<section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
