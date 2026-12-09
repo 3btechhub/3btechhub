@@ -60,7 +60,11 @@ function applyPreferences(){
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
   const logo=state.settings.website_logo;
   if(logo) $('#brand-logo').src=logo;
-  $('#page-title').textContent=state.settings.website_title||APP_CONFIG.name;
+  $('#page-title').textContent=state.settings.page_title||state.settings.website_title||APP_CONFIG.name;
+  const navLabels={home:t('home'),account:t('account'),maintenance:t('maintenance')};
+  Object.entries(navLabels).forEach(([key,label])=>{const link=$('.bottom-navigation [data-nav="'+key+'"]');if(link&&link.lastElementChild)link.lastElementChild.textContent=label;});
+  const navButton=$('.bottom-navigation [data-action="toggle-navigation"]');if(navButton&&navButton.lastElementChild)navButton.lastElementChild.textContent=t('navigation');
+  $('#navigation-title').textContent=t('navigation');
   $('#connection-status').classList.add('online');
   $('#connection-status').title='Connected';
 }
@@ -349,6 +353,7 @@ async function hydrateMaintenance(layout,params){
 }
 async function start(){
   try{
+    $('[data-icon]').forEach(el=>{el.innerHTML=svg(el.dataset.icon);});
     const {data:{session}}=await supabase.auth.getSession();
     state.session=session;state.user=session?.user||null;
     await Promise.all([refreshData(),refreshIdentity()]);
