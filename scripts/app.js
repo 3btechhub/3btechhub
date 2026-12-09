@@ -148,15 +148,8 @@ function filteredForModule(moduleId){return activeContent().filter(x=>x.module_i
 function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
   const intro=state.settings.website_intro||'';
-  let html='<section class="hero"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></section>';
-  html+='<section class="section"><div class="section-heading"><h2>Explore</h2></div><div class="card-grid">';
-  html+=state.modules.filter(m=>m.visibility==='public').map(m=>'<button class="card card-link" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'">'+(state.media.find(mi=>mi.file_path===state.settings['icon:'+m.slug])?'<img class="module-icon" src="'+esc(fileUrl(state.media.find(mi=>mi.file_path===state.settings['icon:'+m.slug])))+'" alt="">':'')+'<h3>'+esc(m.name)+'</h3><p>'+filteredForModule(m.id).length+' items</p></button>').join('');
-  html+='</div></section>';
-  state.modules.filter(m=>m.visibility==='public').forEach(m=>{
-    const items=filteredForModule(m.id).slice(0,4);
-    if(items.length) html+='<section class="section"><div class="section-heading"><h2>'+esc(m.name)+'</h2><button class="button" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'">View all</button></div><div class="card-grid">'+items.map(contentCard).join('')+'</div></section>';
-  });
-  return html;
+  return '<section class="card"><h1>'+esc(title)+'</h1></section>'+
+    '<section class="card section"><p>'+esc(intro)+'</p></section>';
 }
 function renderList(params){
   const slug=params.get('module');
