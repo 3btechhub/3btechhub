@@ -54,6 +54,7 @@ function applyPreferences(){
   document.body.className=state.specialStyle?'special-'+state.specialStyle:'';
   document.documentElement.lang=state.language;
   document.documentElement.dir='ltr';
+  document.title=state.settings.page_title||APP_CONFIG.name;
   $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
