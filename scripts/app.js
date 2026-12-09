@@ -60,7 +60,7 @@ function applyPreferences(){
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
   const logoPath=state.settings.website_logo;
   const logoItem=state.media.find(m=>m.file_path===logoPath);
-  if(logoItem?.signed_url) $('#brand-logo').src=logoItem.signed_url;
+  $('#brand-logo').src=logoItem?.signed_url||'./assets/logo/3b-tech-hub.svg';
   $('#page-title').textContent=state.settings.page_title||state.settings.website_title||APP_CONFIG.name;
   const navLabels={home:t('home'),account:t('account'),maintenance:t('maintenance')};
   Object.entries(navLabels).forEach(([key,label])=>{const link=$('.bottom-navigation [data-nav="'+key+'"]');if(link&&link.lastElementChild)link.lastElementChild.textContent=label;});
