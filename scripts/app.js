@@ -55,7 +55,7 @@ function applyPreferences(){
   document.documentElement.lang=state.language;
   document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
   $('#user-indicator').textContent=state.role;
-  $('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
+  $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
   const logo=state.settings.website_logo;
