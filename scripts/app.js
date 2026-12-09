@@ -73,6 +73,7 @@ function applyPreferences(){
     currentPageTitle=route.layout==='list'?t('list'):route.layout==='detail'?t('detail'):t('home');
   }
   $('#page-title').textContent=currentPageTitle;
+  $('#website-title').textContent=state.settings.website_title||APP_CONFIG.name;
   const navOrder=(state.settings.navigation||'home,account,navigation').split(',').filter(Boolean);
   const navDefaults=['home','account','navigation'];
   const ordered=[...navOrder.filter(x=>navDefaults.includes(x)),...navDefaults.filter(x=>!navOrder.includes(x))];
@@ -302,19 +303,35 @@ function renderMaintenance(params){
 }
 function startLogoRotation(){
   const logo=$('#brand-logo');
+  const pageTitle=$('#page-title');
+  const websiteTitle=$('#website-title');
   if(!logo||logo.dataset.rotationStarted==='true')return;
   logo.dataset.rotationStarted='true';
   const variants=['./assets/logo/3.svg','./assets/logo/b.svg'];
   const effects=['logo-fade','logo-flip','logo-zoom','logo-slide'];
+  let showWebsiteTitle=false;
   logo.dataset.animated='true';
   logo.src=variants[state.logoIndex];
+  if(pageTitle)pageTitle.hidden=false;
+  if(websiteTitle)websiteTitle.hidden=true;
   setInterval(()=>{
-    if(logo.dataset.custom==='true')return;
-    state.logoIndex=state.logoIndex===0?1:0;
-    logo.classList.remove(...effects);
-    void logo.offsetWidth;
-    logo.src=variants[state.logoIndex];
-    logo.classList.add(effects[Math.floor(Math.random()*effects.length)]);
+    if(logo.dataset.custom!=='true'){
+      state.logoIndex=state.logoIndex===0?1:0;
+      logo.classList.remove(...effects);
+      void logo.offsetWidth;
+      logo.src=variants[state.logoIndex];
+      logo.classList.add(effects[Math.floor(Math.random()*effects.length)]);
+    }
+    showWebsiteTitle=!showWebsiteTitle;
+    const visible=showWebsiteTitle?websiteTitle:pageTitle;
+    const hidden=showWebsiteTitle?pageTitle:websiteTitle;
+    if(visible&&hidden){
+      hidden.hidden=true;
+      visible.hidden=false;
+      visible.classList.remove(...effects);
+      void visible.offsetWidth;
+      visible.classList.add(effects[Math.floor(Math.random()*effects.length)]);
+    }
   },5000);
 }
 function renderNavigationPanel(){
