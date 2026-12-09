@@ -327,7 +327,7 @@ function renderNavigationPanel(){
   const linkSection=canSeeLinks
     ? '<section class="navigation-section"><h3>Link Section</h3>'+pageLinks.map(([label,href])=>link(label,href)).join('')+'<div class="navigation-group"><strong>'+t('list')+'</strong>'+(moduleLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div><div class="navigation-group"><strong>'+t('detail')+'</strong>'+(detailLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div></section>'
     : '';
-  const preferenceSection='<section class="navigation-section"><h3>Preference Section</h3><div class="navigation-settings-fields">'+
+  const preferenceSection='<section class="navigation-section"><h3>Preference Section</h3><div class="navigation-settings">'+
     make(t('region'),'region',state.regions.map(r=>({value:r.code,label:r.name})),state.region)+
     make(t('language'),'language',[{value:'en',label:'English'},{value:'bn',label:'Bengali'},{value:'ar',label:'Arabic'}],state.language)+
     make(t('theme'),'theme',[{value:'classic',label:'Classic'},{value:'modern',label:'Modern'},{value:'future',label:'Future'}],state.theme)+
