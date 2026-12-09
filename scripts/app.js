@@ -58,8 +58,9 @@ function applyPreferences(){
   $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
-  const logo=state.settings.website_logo;
-  if(logo) $('#brand-logo').src=logo;
+  const logoPath=state.settings.website_logo;
+  const logoItem=state.media.find(m=>m.file_path===logoPath);
+  if(logoItem?.signed_url) $('#brand-logo').src=logoItem.signed_url;
   $('#page-title').textContent=state.settings.page_title||state.settings.website_title||APP_CONFIG.name;
   const navLabels={home:t('home'),account:t('account'),maintenance:t('maintenance')};
   Object.entries(navLabels).forEach(([key,label])=>{const link=$('.bottom-navigation [data-nav="'+key+'"]');if(link&&link.lastElementChild)link.lastElementChild.textContent=label;});
@@ -88,7 +89,11 @@ async function refreshData(){
   if(!items.error) state.content=items.data||[];
   if(!regions.error) state.regions=regions.data||[];
   if(!configs.error) state.configurations=configs.data||[];
-  if(!media.error) state.media=media.data||[];
+  if(!media.error) state.media=await Promise.all((media.data||[]).map(async item=>{
+    const bucket=item.kind==='icon'?'icons':'media';
+    const signed=await supabase.storage.from(bucket).createSignedUrl(item.file_path,3600);
+    return {...item,signed_url:signed.data?.signedUrl||''};
+  }));
   if(!roles.error) state.roles=roles.data||[];
   if(!settings.error) state.settings=Object.fromEntries((settings.data||[]).map(x=>[x.setting_key,x.setting_value||'']));
   state.specialStyle=state.settings.special_style||'';
@@ -135,17 +140,18 @@ function moduleName(id){return state.modules.find(x=>x.id===id)?.name||'Module';
 function moduleSlug(id){return state.modules.find(x=>x.id===id)?.slug||'';}
 function contentCard(item){
   const cover=state.media.find(m=>m.content_id===item.id&&m.kind==='photo'&&m.visibility==='public');
-  const moduleIcon=state.settings['icon:'+moduleSlug(item.module_id)];
-  return '<button type="button" class="card card-link" data-action="open-detail" data-id="'+item.id+'">'+(cover?'<img class="content-cover" src="'+esc(fileUrl(cover))+'" alt="">':'')+'<div class="row">'+(moduleIcon?'<img class="module-icon" src="'+esc(moduleIcon)+'" alt="">':'')+'<h3>'+esc(item.title||item.name)+'</h3></div><p>'+esc(item.description||moduleName(item.module_id))+'</p></button>';
+  const iconPath=state.settings['icon:'+moduleSlug(item.module_id)];
+  const moduleIcon=state.media.find(m=>m.file_path===iconPath);
+  return '<button type="button" class="card card-link" data-action="open-detail" data-id="'+item.id+'">'+(cover?'<img class="content-cover" src="'+esc(fileUrl(cover))+'" alt="">':'')+'<div class="row">'+(moduleIcon?'<img class="module-icon" src="'+esc(fileUrl(moduleIcon))+'" alt="">':'')+'<h3>'+esc(item.title||item.name)+'</h3></div><p>'+esc(item.description||moduleName(item.module_id))+'</p></button>';
 }
-function fileUrl(media){return supabase.storage.from(media.kind==='icon'?'icons':'media').getPublicUrl(media.file_path).data.publicUrl;}
+function fileUrl(media){return media?.signed_url||'';}
 function filteredForModule(moduleId){return activeContent().filter(x=>x.module_id===moduleId&&x.visibility==='public');}
 function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
   const intro=state.settings.website_intro||'';
   let html='<section class="hero"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></section>';
   html+='<section class="section"><div class="section-heading"><h2>Explore</h2></div><div class="card-grid">';
-  html+=state.modules.filter(m=>m.visibility==='public').map(m=>'<button class="card card-link" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'">'+(state.settings['icon:'+m.slug]?'<img class="module-icon" src="'+esc(state.settings['icon:'+m.slug])+'" alt="">':'')+'<h3>'+esc(m.name)+'</h3><p>'+filteredForModule(m.id).length+' items</p></button>').join('');
+  html+=state.modules.filter(m=>m.visibility==='public').map(m=>'<button class="card card-link" type="button" data-action="open-module" data-slug="'+esc(m.slug)+'">'+(state.media.find(mi=>mi.file_path===state.settings['icon:'+m.slug])?'<img class="module-icon" src="'+esc(fileUrl(state.media.find(mi=>mi.file_path===state.settings['icon:'+m.slug])))+'" alt="">':'')+'<h3>'+esc(m.name)+'</h3><p>'+filteredForModule(m.id).length+' items</p></button>').join('');
   html+='</div></section>';
   state.modules.filter(m=>m.visibility==='public').forEach(m=>{
     const items=filteredForModule(m.id).slice(0,4);
@@ -260,7 +266,7 @@ function renderSetting(){
   const nav=state.settings.navigation||'home,account,maintenance,navigation';
   const navItems=['home','account','maintenance','navigation'];
   return pageHeading(t('setting'),'Website identity and navigation')+
-  '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/*,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
+  '<form class="card form-card" data-form="save-settings"><div class="form-grid">'+field('Website Title','website_title',state.settings.website_title||APP_CONFIG.name)+textareaField('Website Intro','website_intro',state.settings.website_intro||'')+field('Page Title','page_title',state.settings.page_title||state.settings.website_title||APP_CONFIG.name)+'</div><div class="field section"><label>Website Logo</label><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg"></div><div class="actions"><button class="button primary" type="submit">Save Settings</button></div></form>'+
   '<section class="card section"><h3>Navigation Management</h3><form data-form="save-navigation">'+navItems.map(n=>'<label class="switch-row"><span>'+n[0].toUpperCase()+n.slice(1)+'</span><input type="checkbox" name="nav" value="'+n+'" '+(nav.split(',').includes(n)?'checked':'')+'></label>').join('')+'<div class="actions"><button class="button primary" type="submit">Save Navigation</button></div></form></section>';
 }
 function renderMaintenance(params){
@@ -382,7 +388,8 @@ document.addEventListener('click',async event=>{
   if(action.startsWith('edit-module:')){state.editModule=state.modules.find(x=>x.id===action.split(':')[1])||{};await render();return;}
   if(action.startsWith('delete-content:')){if(!confirm('Delete this content?'))return;const id=action.split(':')[1];const r=await supabase.from('content').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Content deleted.');await refreshData();await render();}return;}
   if(action.startsWith('delete-module:')){if(!confirm('Delete this module and its content?'))return;const id=action.split(':')[1];const r=await supabase.from('modules').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('Module deleted.');await refreshData();await render();}return;}
-  if(action.startsWith('delete-media:')){if(!confirm('Delete this media file?'))return;const id=action.split(':')[1];const item=state.media.find(x=>x.id===id);if(item){const bucket=item.kind==='icon'?'icons':'media';await supabase.storage.from(bucket).remove([item.file_path]);const r=await supabase.from('media').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('File deleted.');await refreshData();await render();}}return;}
+  if(action.startsWith('delete-media:')){if(!confirm('Delete this media file?'))return;const id=action.split(':')[1];const item=state.media.find(x=>x.id===id);if(item){const bucket=item.kind==='icon'?'icons':'media';await supabase.storage.from(bucket).remove([item.file_path]);if(state.settings.website_logo===item.file_path){await supabase.from('site_settings').upsert({setting_key:'website_logo',setting_value:'',updated_by:state.user.id});}
+      const r=await supabase.from('media').delete().eq('id',id);if(r.error)notify(r.error.message,'error');else{notify('File deleted.');await refreshData();await render();}}return;}
   if(action.startsWith('delete-relation:')){const r=await supabase.from('relations').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Relation deleted.');await render();}return;}
   if(action.startsWith('delete-permission:')){if(!confirm('Delete this permission?'))return;const r=await supabase.from('permissions').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Permission deleted.');await render();}return;}
   if(action.startsWith('delete-role:')){if(!confirm('Delete this role?'))return;const r=await supabase.from('roles').delete().eq('id',action.split(':')[1]);if(r.error)notify(r.error.message,'error');else{notify('Role deleted.');await render();}return;}
@@ -478,8 +485,9 @@ document.addEventListener('submit',async event=>{
       if(logo){
         const path=state.user.id+'/logo-'+Date.now()+'-'+logo.name.replace(/[^a-zA-Z0-9._-]/g,'-');
         const up=await supabase.storage.from('media').upload(path,logo,{contentType:logo.type,upsert:false});if(up.error)throw up.error;
-        const url=supabase.storage.from('media').getPublicUrl(up.data.path).data.publicUrl;
-        const r=await supabase.from('site_settings').upsert({setting_key:'website_logo',setting_value:url,updated_by:state.user.id});if(r.error)throw r.error;
+        const meta=await supabase.from('media').insert({kind:'photo',name:'Website Logo',file_path:up.data.path,mime_type:logo.type,visibility:'public',region_code:'GLOBAL',created_by:state.user.id});
+        if(meta.error){await supabase.storage.from('media').remove([up.data.path]);throw meta.error;}
+        const r=await supabase.from('site_settings').upsert({setting_key:'website_logo',setting_value:up.data.path,updated_by:state.user.id});if(r.error)throw r.error;
       }
       await refreshData();notify('Website settings saved.');await render();
     }else if(action==='save-navigation'){
@@ -489,7 +497,7 @@ document.addEventListener('submit',async event=>{
     }else if(action==='assign-icon'){
       const media=state.media.find(x=>x.id===data.media_id);const mod=state.modules.find(x=>x.id===data.module_id);
       if(!media||!mod)throw new Error('Select an icon and module.');
-      result=await supabase.from('site_settings').upsert({setting_key:'icon:'+mod.slug,setting_value:fileUrl(media),updated_by:state.user.id});
+      result=await supabase.from('site_settings').upsert({setting_key:'icon:'+mod.slug,setting_value:media.file_path,updated_by:state.user.id});
       if(result.error)throw result.error;await refreshData();notify('Icon assigned.');await render();
     }
   }catch(error){console.error(error);notify(error.message||'Action failed.','error');}
