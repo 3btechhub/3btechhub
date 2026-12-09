@@ -163,9 +163,7 @@ function renderList(params){
 async function renderDetail(params){
   const item=state.content.find(x=>x.id===params.get('id'));
   if(!item)return pageHeading('Detail',t('noRecords'))+'<div class="empty-state">'+t('noRecords')+'</div>';
-  const rel=await supabase.from('relations').select('to_content_id').eq('from_content_id',item.id);
-  const ids=[...new Set((rel.data||[]).map(x=>x.to_content_id))];
-  const related=activeContent().filter(x=>ids.includes(x.id)&&x.visibility==='public');
+  const related=activeContent().filter(x=>x.module_id===item.module_id&&x.id!==item.id&&x.visibility==='public');
   const media=state.media.filter(m=>m.content_id===item.id&&m.visibility==='public');
   return pageHeading(moduleName(item.module_id), '')+
     '<article class="card"><h1>'+esc(item.title||item.name)+'</h1><p>'+esc(item.description||'')+'</p><div class="row" style="margin-top:12px"><span class="badge">'+esc(item.visibility)+'</span><span class="badge">'+esc(item.region_code)+'</span></div>'+
@@ -212,7 +210,7 @@ function renderContentManager(params){
     const kind=tab==='photos'?'photo':'video';
     body='<form class="card section" data-form="upload-media" data-kind="'+kind+'"><h3>'+(kind==='photo'?'Photo Uploader':'Video Uploader')+'</h3><div class="form-grid">'+field('Name','name','','text',true)+'<div class="field"><label>File</label><input type="file" name="file" accept="'+(kind==='photo'?'image/*':'video/mp4,video/webm')+'" required></div>'+selectField('Attach to Content','content_id',[{value:'',label:'None'},...state.content.map(x=>({value:x.id,label:x.name}))],'')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],'public')+'</div><div class="actions"><button class="button primary" type="submit">Upload</button></div></form><section class="card"><h3>'+(kind==='photo'?'Photo List':'Video List')+'</h3><div class="card-grid">'+state.media.filter(m=>m.kind===kind).map(m=>'<div class="card">'+(kind==='photo'?'<img class="media-preview" src="'+esc(fileUrl(m))+'" alt="">':'<video class="media-preview" controls src="'+esc(fileUrl(m))+'"></video>')+'<p>'+esc(m.name)+'</p>'+button('Delete','delete-media:'+m.id,'danger')+'</div>').join('')+'</div></section>';
   }else{
-    body='<form class="card section" data-form="save-relation"><h3>Relation Creator</h3><div class="form-grid">'+selectField('Content','from_content_id',state.content.map(x=>({value:x.id,label:x.name})),'')+selectField('Related Content','to_content_id',state.content.map(x=>({value:x.id,label:x.name})),'')+field('Relation Name','relation_name')+'</div><div class="actions"><button class="button primary" type="submit">Save Relation</button></div></form><section class="card"><h3>Relation List</h3><div id="relation-list">Loading relations…</div></section>';
+    body='<form class="card section" data-form="save-relation"><h3>Relation Creator</h3><div class="form-grid">'+selectField('Module','module_id',state.modules.map(x=>({value:x.id,label:x.name})),'')+selectField('Content','content_id',state.content.map(x=>({value:x.id,label:x.name})),'')+'</div><div class="actions"><button class="button primary" type="submit">Save Relation</button></div></form><section class="card"><h3>Relation List</h3><div id="relation-list">Loading relations…</div></section>';
   }
   return pageHeading(t('content'),'Manage modules, content, media and relations')+tabs(tabsList,tab)+body;
 }
@@ -322,9 +320,9 @@ async function hydrateMaintenance(layout,params){
     if(target)target.innerHTML=(q.data||[]).map(a=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(a.summary)+'</strong><small>'+new Date(a.created_at).toLocaleString()+'</small></div></div>').join('')||'<p class="muted">No recent activities.</p>';
   }
   if(layout==='content'&&(params.get('tab')||'content')==='relations'){
-    const q=await supabase.from('relations').select('*').order('created_at',{ascending:false});
     const target=$('#relation-list');
-    if(target)target.innerHTML=(q.data||[]).map(x=>'<div class="list-row"><span>'+esc(state.content.find(c=>c.id===x.from_content_id)?.name||'')+' → '+esc(state.content.find(c=>c.id===x.to_content_id)?.name||'')+'</span>'+button('Delete','delete-relation:'+x.id,'danger')+'</div>').join('')||'<p class="muted">'+t('noRecords')+'</p>';
+    const linked=state.content.filter(item=>item.module_id);
+    if(target)target.innerHTML=linked.map(item=>'<div class="list-row"><span>'+esc(moduleName(item.module_id))+' → '+esc(item.title||item.name)+'</span></div>').join('')||'<p class="muted">'+t('noRecords')+'</p>';
   }
   if(layout==='administration'){
     const tab=params.get('tab')||'users';
@@ -447,8 +445,8 @@ document.addEventListener('submit',async event=>{
       result=form.dataset.id?await supabase.from('content').update(payload).eq('id',form.dataset.id):await supabase.from('content').insert({...payload,created_by:state.user.id});
       if(result.error)throw result.error;state.editContent=null;await refreshData();notify('Content saved.');await render();
     }else if(action==='save-relation'){
-      result=await supabase.from('relations').insert({from_content_id:data.from_content_id,to_content_id:data.to_content_id,relation_name:data.relation_name||null,created_by:state.user.id});
-      if(result.error)throw result.error;notify('Relation saved.');await render();
+      result=await supabase.from('content').update({module_id:data.module_id}).eq('id',data.content_id);
+      if(result.error)throw result.error;await refreshData();notify('Relation saved.');await render();
     }else if(action==='upload-media'||action==='upload-icon'){
       const file=$('input[type="file"]',form).files[0];if(!file)throw new Error('Choose a file first.');
       const kind=action==='upload-icon'?'icon':form.dataset.kind;
