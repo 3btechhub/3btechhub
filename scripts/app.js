@@ -167,7 +167,10 @@ function renderList(params){
   const slug=params.get('module');
   const mod=state.modules.find(x=>x.slug===slug&&x.visibility==='public'&&(state.region==='GLOBAL'||x.region_code==='GLOBAL'||x.region_code===state.region));
   if(!mod)return renderOverview();
-  const items=filteredForModule(mod.id);
+  const items=state.relations
+    .filter(relation=>relation.from_module_id===mod.id)
+    .map(relation=>activeContent().find(item=>item.id===relation.to_content_id))
+    .filter(item=>item&&item.visibility==='public');
   const profile='<section class="card"><h1>'+esc(mod.name)+'</h1>'+(mod.description?'<p>'+esc(mod.description)+'</p>':'')+'</section>';
   const related=items.length?'<section class="card section"><h2>Related Content</h2><div class="card-grid section">'+items.map(contentCard).join('')+'</div></section>':'';
   return profile+related;
@@ -380,8 +383,13 @@ async function hydrateMaintenance(layout,params){
   }
   if(layout==='content'&&(params.get('tab')||'content')==='relations'){
     const target=$('#relation-list');
-    const moduleRelations=state.content.filter(item=>item.module_id).map(item=>'<div class="list-row"><span>Module to Content · '+esc(moduleName(item.module_id))+' → '+esc(item.title||item.name)+'</span></div>');
-    const contentRelations=state.relations.map(relation=>{
+    const moduleRelations=state.relations.filter(relation=>relation.from_module_id).map(relation=>{
+      const source=state.modules.find(item=>item.id===relation.from_module_id);
+      const destination=state.content.find(item=>item.id===relation.to_content_id);
+      if(!source||!destination)return '';
+      return '<div class="list-row"><span>Module to Content · '+esc(source.name)+' → '+esc(destination.title||destination.name)+'</span>'+button('Delete','delete-relation:'+relation.id,'danger')+'</div>';
+    }).filter(Boolean);
+    const contentRelations=state.relations.filter(relation=>relation.from_content_id).map(relation=>{
       const source=state.content.find(item=>item.id===relation.from_content_id);
       const destination=state.content.find(item=>item.id===relation.to_content_id);
       if(!source||!destination)return '';
@@ -529,7 +537,7 @@ document.addEventListener('submit',async event=>{
     }else if(action==='save-relation'){
       if(data.relation_type==='module_to_content'){
         if(!data.from_module_id||!data.to_content_id)throw new Error('Select a source module and target content.');
-        result=await supabase.from('content').update({module_id:data.from_module_id}).eq('id',data.to_content_id);
+        result=await supabase.from('relations').insert({from_module_id:data.from_module_id,to_content_id:data.to_content_id,created_by:state.user.id});
       }else if(data.relation_type==='content_to_content'){
         if(!data.from_content_id||!data.to_content_id)throw new Error('Select source and target content.');
         if(data.from_content_id===data.to_content_id)throw new Error('Source and target content must be different.');
