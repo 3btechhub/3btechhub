@@ -165,7 +165,7 @@ function renderOverview(){
 }
 function renderList(params){
   const slug=params.get('module');
-  const mod=state.modules.find(x=>x.slug===slug);
+  const mod=state.modules.find(x=>x.slug===slug&&x.visibility==='public'&&(state.region==='GLOBAL'||x.region_code==='GLOBAL'||x.region_code===state.region));
   if(!mod)return renderOverview();
   const items=filteredForModule(mod.id);
   const profile='<section class="card"><h1>'+esc(mod.name)+'</h1>'+(mod.description?'<p>'+esc(mod.description)+'</p>':'')+'</section>';
@@ -212,7 +212,7 @@ function renderContentManager(params){
   let body='';
   if(tab==='modules'){
     const editing=state.editModule||{};
-    body='<form class="card section" data-form="save-module" data-id="'+esc(editing.id||'')+'"><h3>Module Creator</h3><div class="form-grid">'+field(t('name'),'name',editing.name||'','text',true,'data-slug-source="true"')+field(t('slug'),'slug',editing.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],editing.visibility||'public')+textareaField(t('description'),'description',editing.description||'')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button></div></form><section class="card"><h3>Module List</h3>'+state.modules.map(m=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(m.name)+'</strong><small>'+esc(m.slug)+(m.is_system?' · System':'')+'</small></div><div class="row">'+(m.is_system?'':button('Edit','edit-module:'+m.id)+button('Delete','delete-module:'+m.id,'danger'))+'</div></div>').join('')+'</section>';
+    body='<form class="card section" data-form="save-module" data-id="'+esc(editing.id||'')+'"><h3>Module Creator</h3><div class="form-grid">'+field(t('name'),'name',editing.name||'','text',true,'data-slug-source="true"')+field(t('slug'),'slug',editing.slug||'','text',true,'data-slug-target="true"')+selectField(t('visibility'),'visibility',[{value:'public',label:'Public'},{value:'private',label:'Private'},{value:'draft',label:'Draft'}],editing.visibility||'public')+selectField(t('region'),'region_code',state.regions.map(r=>({value:r.code,label:r.name})),editing.region_code||'GLOBAL')+textareaField(t('description'),'description',editing.description||'')+'</div><div class="actions"><button class="button primary" type="submit">'+t('save')+'</button></div></form><section class="card"><h3>Module List</h3>'+state.modules.map(m=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(m.name)+'</strong><small>'+esc(m.slug)+(m.is_system?' · System':'')+'</small></div><div class="row">'+(m.is_system?'':button('Edit','edit-module:'+m.id)+button('Delete','delete-module:'+m.id,'danger'))+'</div></div>').join('')+'</section>';
   }else if(tab==='content'){
     const editing=state.editContent||{};
     body=((can('content.create')||can('content.update'))?renderContentForm(editing):'')+'<section class="card"><h3>Content List</h3>'+state.content.map(x=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(x.title||x.name)+'</strong><small>'+esc(moduleName(x.module_id))+' · '+esc(x.visibility)+' · '+esc(x.region_code)+'</small></div><div class="row">'+(can('content.update')?button('Edit','edit-content:'+x.id):'')+(can('content.delete')?button('Delete','delete-content:'+x.id,'danger'):'')+'</div></div>').join('')+'</section>';
@@ -322,7 +322,7 @@ function renderNavigationPanel(){
     [t('maintenance'),'#/maintenance/dashboard']
   ];
   const canSeeLinks=!!state.session&&(state.role==='Owner'||state.role==='Admin');
-  const moduleLinks=state.modules.map(m=>link(m.name,'#/home/list?module='+encodeURIComponent(m.slug))).join('');
+  const moduleLinks=state.modules.filter(m=>state.region==='GLOBAL'||!m.region_code||m.region_code==='GLOBAL'||m.region_code===state.region).map(m=>link(m.name,'#/home/list?module='+encodeURIComponent(m.slug))).join('');
   const detailLinks=activeContent().filter(x=>x.visibility==='public').map(x=>link(x.title||x.name,'#/home/detail?id='+encodeURIComponent(x.id))).join('');
   const linkSection=canSeeLinks
     ? '<section class="navigation-section"><h3>Link Section</h3>'+pageLinks.map(([label,href])=>link(label,href)).join('')+'<div class="navigation-group"><strong>'+t('list')+'</strong>'+(moduleLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div><div class="navigation-group"><strong>'+t('detail')+'</strong>'+(detailLinks||'<p class="muted">'+t('noRecords')+'</p>')+'</div></section>'
@@ -501,7 +501,7 @@ document.addEventListener('submit',async event=>{
       result=await supabase.from('profiles').update({name:data.name}).eq('id',state.user.id);
       if(result.error)throw result.error;await refreshIdentity();notify('Profile saved.');await render();
     }else if(action==='save-module'){
-      const payload={name:data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility||'public',created_by:state.user.id};
+      const payload={name:data.name,slug:data.slug||slugify(data.name),description:data.description||'',visibility:data.visibility||'public',region_code:data.region_code||'GLOBAL',created_by:state.user.id};
       result=form.dataset.id?await supabase.from('modules').update(payload).eq('id',form.dataset.id):await supabase.from('modules').insert(payload);
       if(result.error)throw result.error;state.editModule=null;await refreshData();notify('Module saved.');await render();
     }else if(action==='save-content'){
