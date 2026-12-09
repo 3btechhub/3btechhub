@@ -222,11 +222,11 @@ function renderAdministration(params){
   if(!list.some(x=>x.id===tab))tab=list[0]?.id||'users';
   let body='';
   if(tab==='users'){
-    body='<form class="card section" data-form="admin-create-user"><h3>User Creator</h3><div class="form-grid">'+field(t(\'name\'),\'name\',\'\',\'text\',true)+field(t(\'email\'),\'email\',\'\',\'email\',true)+field(t(\'password\'),\'password\',\'\',\'password\',true,\'minlength="8"\')+'</div><div class="actions"><button class="button primary" type="submit">Create User</button></div></form><section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
+    body='<form class="card section" data-form="admin-create-user"><h3>User Creator</h3><div class="form-grid">'+field(t('name'),'name','','text',true)+field(t('email'),'email','','email',true)+field(t('password'),'password','','password',true,'minlength="8"')+'</div><div class="actions"><button class="button primary" type="submit">Create User</button></div></form><section class="card"><h3>User List</h3><div id="user-list">Loading users…</div></section>';
   }else if(tab==='roles'){
     body='<form class="card section" data-form="save-role"><h3>Role Creator</h3><div class="form-grid">'+field('Role Name','name','')+'</div><div class="actions"><button class="button primary" type="submit">Save Role</button></div></form><section class="card"><h3>Role List</h3>'+state.roles.map(r=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(r.name)+'</strong><small>'+(r.is_permanent?'Permanent':'Custom')+'</small></div>'+(!r.is_permanent?button('Delete','delete-role:'+r.id,'danger'):'<span class="badge">Protected</span>')+'</div>').join('')+'</section>';
   }else{
-    body='<form class="card section" data-form="save-permission"><h3>Permission Creator</h3><div class="form-grid">'+field(\'Permission Name\',\'name\')+field(\'Permission Key\',\'permission_key\')+'</div><div class="actions"><button class="button primary" type="submit">Create Permission</button></div></form><section class="card section"><h3>Permission List</h3><div id="permission-list">Loading permissions…</div></section><section class="card"><h3>Assign Permissions</h3><p class="muted">Select a role and assign the permissions it needs.</p><form data-form="assign-permissions"><div class="form-grid">'+selectField('Role','role_id',state.roles.map(r=>({value:r.id,label:r.name})),state.roles.find(r=>r.name==='Admin')?.id||'')+'</div><div id="permission-checklist" class="permission-grid section">Loading permissions…</div><div class="actions"><button class="button primary" type="submit">Save Permissions</button></div></form></section>';
+    body='<form class="card section" data-form="save-permission"><h3>Permission Creator</h3><div class="form-grid">'+field('Permission Name','name')+field('Permission Key','permission_key')+'</div><div class="actions"><button class="button primary" type="submit">Create Permission</button></div></form><section class="card section"><h3>Permission List</h3><div id="permission-list">Loading permissions…</div></section><section class="card"><h3>Assign Permissions</h3><p class="muted">Select a role and assign the permissions it needs.</p><form data-form="assign-permissions"><div class="form-grid">'+selectField('Role','role_id',state.roles.map(r=>({value:r.id,label:r.name})),state.roles.find(r=>r.name==='Admin')?.id||'')+'</div><div id="permission-checklist" class="permission-grid section">Loading permissions…</div><div class="actions"><button class="button primary" type="submit">Save Permissions</button></div></form></section>';
   }
   return pageHeading(t('administration'),'Users, roles and permissions')+tabs(list,tab)+body;
 }
@@ -354,7 +354,7 @@ async function hydrateMaintenance(layout,params){
 }
 async function start(){
   try{
-    $('[data-icon]').forEach(el=>{el.innerHTML=svg(el.dataset.icon);});
+    $$('[data-icon]').forEach(el=>{el.innerHTML=svg(el.dataset.icon);});
     const {data:{session}}=await supabase.auth.getSession();
     state.session=session;state.user=session?.user||null;
     await Promise.all([refreshData(),refreshIdentity()]);
