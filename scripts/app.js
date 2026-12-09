@@ -53,7 +53,7 @@ function applyPreferences(){
   document.body.dataset.color=state.color;
   document.body.className=state.specialStyle?'special-'+state.specialStyle:'';
   document.documentElement.lang=state.language;
-  document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
+  document.documentElement.dir='ltr';
   $$('.bottom-navigation [data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.route.section));
   const accountLink=$('.bottom-navigation [data-nav="account"]');
   if(accountLink) accountLink.href=state.session&&state.role!=='Visitor'?'#/account/profile':'#/account/sign-in';
@@ -149,26 +149,28 @@ function renderOverview(){
   const title=state.settings.website_title||APP_CONFIG.name;
   const intro=state.settings.website_intro||'';
   return '<section class="card"><h1>'+esc(title)+'</h1></section>'+
-    '<section class="card section"><p>'+esc(intro)+'</p></section>';
+    (intro.trim()?'<section class="card section"><p>'+esc(intro)+'</p></section>':'');
 }
 function renderList(params){
   const slug=params.get('module');
   const mod=state.modules.find(x=>x.slug===slug);
   if(!mod)return renderOverview();
   const items=filteredForModule(mod.id);
-  return pageHeading(mod.name,mod.description||'')+'<section class="section"><div class="card-grid">'+(items.map(contentCard).join('')||'<div class="empty-state">'+t('noRecords')+'</div>')+'</div></section>';
+  const profile='<section class="card"><h1>'+esc(mod.name)+'</h1>'+(mod.description?'<p>'+esc(mod.description)+'</p>':'')+'</section>';
+  const related=items.length?'<section class="card section"><h2>Related Content</h2><div class="card-grid section">'+items.map(contentCard).join('')+'</div></section>':'';
+  return profile+related;
 }
 async function renderDetail(params){
   const item=state.content.find(x=>x.id===params.get('id'));
   if(!item)return pageHeading('Detail',t('noRecords'))+'<div class="empty-state">'+t('noRecords')+'</div>';
-  const rel=await supabase.from('relations').select('*').or('from_content_id.eq.'+item.id+',to_content_id.eq.'+item.id);
-  const ids=[...new Set((rel.data||[]).map(x=>x.from_content_id===item.id?x.to_content_id:x.from_content_id))];
+  const rel=await supabase.from('relations').select('to_content_id').eq('from_content_id',item.id);
+  const ids=[...new Set((rel.data||[]).map(x=>x.to_content_id))];
   const related=activeContent().filter(x=>ids.includes(x.id)&&x.visibility==='public');
   const media=state.media.filter(m=>m.content_id===item.id&&m.visibility==='public');
   return pageHeading(moduleName(item.module_id), '')+
     '<article class="card"><h1>'+esc(item.title||item.name)+'</h1><p>'+esc(item.description||'')+'</p><div class="row" style="margin-top:12px"><span class="badge">'+esc(item.visibility)+'</span><span class="badge">'+esc(item.region_code)+'</span></div>'+
     (media.length?'<div class="card-grid section">'+media.map(m=>m.kind==='photo'?'<img class="media-preview" src="'+esc(fileUrl(m))+'" alt="'+esc(m.name)+'">':'<video class="media-preview" controls src="'+esc(fileUrl(m))+'"></video>').join('')+'</div>':'')+'</article>'+
-    '<section class="section"><div class="section-heading"><h2>Related Content</h2></div><div class="card-grid">'+(related.map(contentCard).join('')||'<div class="empty-state">'+t('noRecords')+'</div>')+'</div></section>';
+    (related.length?'<section class="card section"><h2>Related Content</h2><div class="card-grid section">'+related.map(contentCard).join('')+'</div></section>':'');
 }
 function renderSignIn(){
   return pageHeading(t('signIn'),'')+'<form class="card form-card" data-form="sign-in"><div class="form-grid">'+field(t('email'),'email','','email',true)+field(t('password'),'password','','password',true)+'</div><div class="actions"><button class="button primary" type="submit">'+t('signIn')+'</button><button class="button" type="button" data-action="go-sign-up">'+t('signUp')+'</button></div></form>';
@@ -235,7 +237,7 @@ function renderCustomization(params){
   if(tab==='icons'){
     body='<form class="card section" data-form="upload-icon"><h3>Icon Uploader</h3><div class="form-grid">'+field('Name','name','', 'text',true)+'<div class="field"><label>SVG or image file</label><input name="file" type="file" accept=".svg,image/svg+xml" required></div></div><div class="actions"><button class="button primary" type="submit">Upload Icon</button></div></form><section class="card"><h3>Icon List and Assign</h3>'+state.media.filter(m=>m.kind==='icon').map(m=>'<div class="list-row"><div class="list-row-main"><strong>'+esc(m.name)+'</strong><small>'+esc(m.file_path)+'</small></div>'+button('Delete','delete-media:'+m.id,'danger')+'</div>').join('')+'<form data-form="assign-icon" class="section"><div class="form-grid">'+selectField('Icon','media_id',state.media.filter(m=>m.kind==='icon').map(m=>({value:m.id,label:m.name})),'')+selectField('Assign to Module','module_id',state.modules.map(m=>({value:m.id,label:m.name})), '')+'</div><div class="actions"><button class="button primary" type="submit">Assign Icon</button></div></form></section>';
   }else{
-    const styles=['Background','Font','Icon','Shadow','Float','Radius','Width','Height','Size','Position','Display','Alignment','Direction','Overflow','Opacity','Visibility','Animation','Transition','Transform','Hover','Focus','Active','Responsive','Cursor','Z-Index','Filter','Gradient','Pattern','Decoration'];
+    const styles=['Background','Font','Icon','Shadow','Float','Radius','Width','Height','Size','Position','Display','Alignment','Direction','Overflow','Opacity','Visibility','Animation','Transition','Transform','Hover','Active','Responsive','Cursor','Z-Index','Filter','Gradient','Pattern','Decoration'];
     const specials=['Neumorphism','Skeuomorphism','Flat Design','Material Design','Minimalism','Outline','Filled','Solid','Dashed','Dotted'];
     body='<section class="card"><h3>Style Management</h3><p class="muted">Style properties</p><div class="permission-grid">'+styles.map(s=>'<span class="badge">'+s+'</span>').join('')+'</div><div class="section"><h3>Special Style</h3><div class="permission-grid">'+specials.map(s=>'<button type="button" class="tab '+(state.specialStyle===slugify(s)?'active':'')+'" data-action="set-special-style" data-style="'+slugify(s)+'">'+s+'</button>').join('')+'</div></div></section>';
   }
@@ -322,7 +324,7 @@ async function hydrateMaintenance(layout,params){
   if(layout==='content'&&(params.get('tab')||'content')==='relations'){
     const q=await supabase.from('relations').select('*').order('created_at',{ascending:false});
     const target=$('#relation-list');
-    if(target)target.innerHTML=(q.data||[]).map(x=>'<div class="list-row"><span>'+esc(state.content.find(c=>c.id===x.from_content_id)?.name||'')+' ↔ '+esc(state.content.find(c=>c.id===x.to_content_id)?.name||'')+'</span>'+button('Delete','delete-relation:'+x.id,'danger')+'</div>').join('')||'<p class="muted">'+t('noRecords')+'</p>';
+    if(target)target.innerHTML=(q.data||[]).map(x=>'<div class="list-row"><span>'+esc(state.content.find(c=>c.id===x.from_content_id)?.name||'')+' → '+esc(state.content.find(c=>c.id===x.to_content_id)?.name||'')+'</span>'+button('Delete','delete-relation:'+x.id,'danger')+'</div>').join('')||'<p class="muted">'+t('noRecords')+'</p>';
   }
   if(layout==='administration'){
     const tab=params.get('tab')||'users';
@@ -394,6 +396,15 @@ document.addEventListener('click',async event=>{
     return;
   }
   if(action==='set-special-style'){const style=actionEl.dataset.style;const r=await supabase.from('site_settings').upsert({setting_key:'special_style',setting_value:style,updated_by:state.user.id});if(r.error)notify(r.error.message,'error');else{state.specialStyle=style;state.settings.special_style=style;applyPreferences();notify('Style updated.');await render();}return;}
+});
+document.addEventListener('click',event=>{
+  const panel=$('#navigation-panel');
+  const toggle=event.target.closest('[data-action="toggle-navigation"]');
+  if(panel&&!panel.hidden&&!panel.contains(event.target)&&!toggle){
+    panel.hidden=true;
+    const button=$('[data-action="toggle-navigation"]');
+    if(button)button.setAttribute('aria-expanded','false');
+  }
 });
 document.addEventListener('change',event=>{
   const pref=event.target.dataset.pref;
