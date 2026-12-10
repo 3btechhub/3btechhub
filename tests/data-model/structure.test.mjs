@@ -20,6 +20,20 @@ test('repository does not retain Supabase migration files',async()=>{
   await assert.rejects(readdir(new URL('../../supabase/migrations/',import.meta.url)));
 });
 
+test('Media resources are independent of Content and only managed on Media page',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  const contentStart=app.indexOf('async function contentManagementPage(){');
+  const mediaStart=app.indexOf('async function mediaManagementPage(){');
+  const detailStart=app.indexOf("if(page==='detail')");
+  const pageEnd=app.indexOf('async function administrationPage()',contentStart);
+  assert.ok(contentStart>=0&&mediaStart>=0&&detailStart>=0&&pageEnd>contentStart);
+  const content=app.slice(contentStart,pageEnd);
+  assert.doesNotMatch(content,/from\('photo'\)|from\('video'\)|data-form="create-photo"|data-form="create-video"/);
+  assert.match(app,/from\('gallery_media'\)/);
+  assert.match(app,/if\(page==='media'\)return await mediaManagementPage\(\)/);
+  assert.match(app,/if\(page==='notification'\)return await notificationManagementPage\(\)/);
+});
+
 test('Photo and Video deletion uses their own resource permissions',async()=>{
   const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
   assert.match(app,/if\(!id\|\|!canDo\(kind\+'\.delete'\)\)/);
