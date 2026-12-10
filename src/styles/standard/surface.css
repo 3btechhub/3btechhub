@@ -8,7 +8,7 @@
 .primary-button,.secondary-button,.danger-button{border:0;border-radius:var(--radius-medium);min-height:2.65rem;padding:.55rem .85rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-weight:600}
 .primary-button{background:var(--color-primary);color:var(--color-on-brand);box-shadow:var(--shadow-small)}
 .secondary-button{background:var(--surface-muted);color:var(--text)}
-.danger-button{background:var(--theme-accent);color:var(--color-on-brand)}
+.danger-button{background:var(--color-accent);color:var(--color-on-brand)}
 .badge-text{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:.2rem .6rem;background:var(--surface-muted);font-size:.78rem;color:var(--text-muted)}
 .empty-state{padding:1.3rem;text-align:center;color:var(--text-muted)}
 .toast{background:var(--surface-raised);border:1px solid var(--border);box-shadow:var(--shadow-large);border-radius:var(--radius-medium);padding:.85rem}
