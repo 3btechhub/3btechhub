@@ -9,7 +9,7 @@ export function currentRoute() {
   const parts = path.split('/');
   if (parts.some(part=>!part || part==='.' || part==='..')) return {page:'not-found'};
   if (parts[0]==='list' || parts[0]==='detail') {
-    if (parts.length===1) return {page:parts[0],slug:null};
+    if (parts.length===1) return parts[0]==='list'?{page:'list',slug:null}:{page:'not-found'};
     if (parts.length===2 && slugPattern.test(parts[1])) return {page:parts[0],slug:parts[1]};
     return {page:'not-found'};
   }
@@ -29,7 +29,7 @@ export function normalizeInternalRoute(path,knownPages=[]){
   const [page,...rest]=parts;
   if(!knownPages.includes(page))return '';
   if(page==='list'||page==='detail'){
-    if(rest.length===0)return page;
+    if(rest.length===0)return page==='list'?page:'';
     if(rest.length===1&&slugPattern.test(rest[0]))return page+'/'+rest[0];
     return '';
   }
