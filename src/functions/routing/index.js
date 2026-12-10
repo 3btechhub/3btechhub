@@ -1,0 +1,1 @@
+export { currentRoute, navigate } from '../routing.js';
