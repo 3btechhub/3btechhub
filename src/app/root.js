@@ -13,6 +13,7 @@ import { recentActivities } from '../functions/activities/index.js';
 import { notificationRecord } from '../functions/notification/index.js';
 import { renderField } from '../elements/input.js';
 import { renderItemCard } from '../components/cards/item-card.js';
+import { renderDashboardCard } from '../components/cards/dashboard-card.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
 import { renderFooter } from '../layouts/footer/index.js';
@@ -271,12 +272,29 @@ function pageContentFor(page){
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><button class="primary-button" data-action="back-home">${t('backHome')}</button></section>`;
 }
 async function dashboardPage(){
-  const [modules,content,activity]=await Promise.all([
+  const [modules,content,activity,storage]=await Promise.all([
     supabase.from('module').select('id',{count:'exact',head:true}),
-    supabase.from('content').select('id',{count:'exact',head:true}),
-    supabase.from('activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(6)
+    supabase.from('content').select('id,title,name,slug,allowed_roles,allowed_regions,icon_id').order('created_at',{ascending:false}).limit(24),
+    supabase.from('activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(6),
+    supabase.storage.from('icons').list('',{limit:1})
   ]);
-  return `<h1 class="page-heading">${t('dashboard')}</h1><div class="grid-cards"><section class="surface"><div class="muted">${t('dashboardHealth')}</div><h2>● ${modules.error||content.error?'Needs attention':'Connected'}</h2></section><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.count??'—'}</h2></section></div><section class="surface"><h2>${t('recentActivities')}</h2>${(activity.data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty()}</section>`;
+  const databaseHealthy=!modules.error&&!content.error;
+  const authHealthy=!!state.session?.user;
+  const storageHealthy=!storage.error;
+  const cards=(content.data||[]).map(item=>{
+    const roles=(item.allowed_roles||[]).filter(x=>x!=='Owner');
+    const visibility=(roles.includes('Visitor')?'Public':roles.join(', ')||'Owner only')+' · '+((item.allowed_regions||[]).includes('GLOBAL')?'Global':(item.allowed_regions||[]).join(', '));
+    return renderDashboardCard({item,path:'detail/'+item.slug,basePath:currentBase(),escapeText:esc,iconUrl:state.iconUrls?.get(item.icon_id)||null,visibility});
+  }).join('');
+  return `<h1 class="page-heading">${t('dashboard')}</h1>
+  <section class="surface"><h2>${t('dashboardHealth')}</h2><div class="grid-cards">
+    <div class="surface-muted"><small class="muted">Database</small><strong>${databaseHealthy?'Connected':'Needs attention'}</strong></div>
+    <div class="surface-muted"><small class="muted">Authentication</small><strong>${authHealthy?'Connected':'Needs attention'}</strong></div>
+    <div class="surface-muted"><small class="muted">Storage</small><strong>${storageHealthy?'Connected':'Needs attention'}</strong></div>
+  </div></section>
+  <div class="grid-cards"><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.data?.length??'—'}</h2></section></div>
+  <section class="surface"><h2>${t('content')}</h2><div class="grid-cards">${cards||empty()}</div></section>
+  <section class="surface"><h2>${t('recentActivities')}</h2>${renderActivityRows(activity.data||[],state.language,esc)||empty()}</section>`;
 }
 async function contentManagementPage(){
   const modules=await getModules();
