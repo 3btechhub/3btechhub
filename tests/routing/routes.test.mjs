@@ -12,7 +12,7 @@ test('protected destination can be safely restored after sign in',()=>{
 });
 test('pending destination rejects external, unknown and malformed routes',()=>{
   const allowed=['home','list','detail','profile','dashboard','content','sign-in','sign-up'];
-  for(const path of ['https://evil.example','//evil.example','unknown','dashboard/extra','detail/a/b','../dashboard','sign-in','sign-up','dashboard?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
+  for(const path of ['https://evil.example','//evil.example','unknown','dashboard/extra','detail','detail/a/b','../dashboard','sign-in','sign-up','dashboard?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
 });
 
 import {resolvePageAccess} from '../../src/functions/security.js';
@@ -36,6 +36,7 @@ test('direct browser routes reject extra segments and malformed slugs',()=>{
   const cases=[
     ['/3btechhub/','home'],
     ['/3btechhub/list','list'],
+    ['/3btechhub/detail','not-found'],
     ['/3btechhub/list/television','list'],
     ['/3btechhub/detail/mobile-phone','detail'],
     ['/3btechhub/dashboard/extra','not-found'],
