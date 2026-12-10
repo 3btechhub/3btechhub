@@ -118,12 +118,9 @@ function shell(){
   const title=state.settings?.title || '3B TECH HUB';
   const links=pageNames.filter(p=>canOpenPage(state.role,p)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
-  const navigationLinks=[...links,...moduleLinks];
+  const availableLinks=[...links,...moduleLinks];
   const navOrder=state.settings?.navigation_order||[];
-  navigationLinks.sort((a,b)=>{
-    const ai=navOrder.indexOf(a.path),bi=navOrder.indexOf(b.path);
-    return (ai<0?999:ai)-(bi<0?999:bi);
-  });
+  const navigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
   return `
   <div class="root-shell">
     ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
@@ -134,7 +131,7 @@ function shell(){
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
         <div class="menu-section-title">${t('links')}</div>
         <nav class="menu-grid">
-          ${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')}
+          ${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')||`<div class="empty-state">${t('noNavigationLinks')}</div>`}
         </nav>
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
@@ -397,7 +394,7 @@ async function preferencePage(){
 
 async function settingsPage(){
   const s=state.settings||{};
-  const selected=s.navigation_order||['home','profile','navigation'];
+  const selected=s.navigation_order||[];
   const options=[...pageNames,...(state.modules||[]).map(m=>'list/'+m.slug)];
   return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
@@ -701,7 +698,7 @@ async function handleForm(form){
         logoPath=uploadedPath;
       }
       const navigation=fd.getAll('navigation_order').filter(Boolean);
-      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro'),logo_path:logoPath,navigation_order:navigation.length?navigation:state.settings.navigation_order,default_language:val('default_language'),default_region:val('default_region'),default_theme:val('default_theme')}).eq('id',state.settings.id);
+      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro'),logo_path:logoPath,navigation_order:navigation,default_language:val('default_language'),default_region:val('default_region'),default_theme:val('default_theme')}).eq('id',state.settings.id);
       if(error){if(uploadedPath)await supabase.storage.from('branding').remove([uploadedPath]);throw error;}
       if(uploadedPath && state.settings.logo_path)await supabase.storage.from('branding').remove([state.settings.logo_path]);
       await loadSettings();notify(t('save'));await renderPage();return;
