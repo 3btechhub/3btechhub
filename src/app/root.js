@@ -94,12 +94,19 @@ function shell(){
 }
 function renderShell(){
   const app=document.getElementById('app');
+  const previousBody=app.querySelector('#page-body')?.innerHTML;
   app.innerHTML=shell();
+  const nextBody=app.querySelector('#page-body');
+  if(nextBody && previousBody!==undefined) nextBody.innerHTML=previousBody;
   bindEvents();
 }
 function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
+    if(state.menuOpen && !e.target.closest('#floating-menu') && !e.target.closest('[data-action="toggle-menu"]')){
+      state.menuOpen=false;
+      renderShell();
+    }
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
@@ -248,6 +255,8 @@ async function renderPage(){
 }
 async function render(){
   state.route=currentRoute();
+  const knownPages=new Set([...pageNames,'not-found','permission-denied']);
+  if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
   if(!canOpenPage(state.role,state.route.page)){
     state.route={page:'permission-denied'};
     const url=currentBase()+'permission-denied';
