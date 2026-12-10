@@ -34,7 +34,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,route:currentRoute(),
+  settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -196,7 +196,7 @@ function bindEvents(){
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
-    if(kind==='region'){state.region=value;setClientRegion(value);supabase.auth.onAuthStateChange(async()=>{await loadIdentity();await render();});state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();await render();}
+    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});await render();}
     if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
     if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
     if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
