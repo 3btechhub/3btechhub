@@ -1,1 +1,0 @@
-update public.website_info set navigation_order='{}'::text[];
