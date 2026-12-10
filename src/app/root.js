@@ -617,6 +617,10 @@ async function handleForm(form){
         const payload={content_id:item.id,name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
         const {error:mediaError}=await insertRow(supabase,kind,payload,'id');
         if(mediaError)throw mediaError;
+        const {error:relationError}=await supabase.from('relation').insert(
+          moduleContentRelation(mediaModule.id,item.id,state.user.id)
+        );
+        if(relationError)throw relationError;
       }catch(error){
         if(filePath)await supabase.storage.from(kind==='photo'?'photos':'videos').remove([filePath]);
         await supabase.from('content').delete().eq('id',item.id);
