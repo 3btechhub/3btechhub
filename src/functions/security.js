@@ -23,6 +23,7 @@ export function canOpenPage(role,page,permissionSet=new Set()){
   const key=String(role||'Visitor').toLowerCase();
   if(key==='owner')return pageAccess.owner.includes(page);
   if((pageAccess[key]||pageAccess.visitor).includes(page))return true;
+  if(key==='visitor')return false;
   const required=pageReadPermissions[page];
   return Boolean(required?.length)&&required.every(permission=>permissionSet?.has(permission)===true);
 }
