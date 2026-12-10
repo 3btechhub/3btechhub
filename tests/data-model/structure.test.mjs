@@ -1,5 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-test('Photo, Video and Icon remain separate entities with no generic Media table',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210144943_rebuild_3b_tech_hub_from_notion_structure.sql',import.meta.url),'utf8');assert.match(sql,/create table public\.photo/);assert.match(sql,/create table public\.video/);assert.match(sql,/create table public\.icon/);assert.doesNotMatch(sql,/create table public\.media\s*\(/);});
-test('Content Map field uses the approved map_url name',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210151851_rename_content_map_to_map_url.sql',import.meta.url),'utf8');assert.match(sql,/rename column map to map_url/);});
+import {readFile,readdir} from 'node:fs/promises';
+
+test('Photo, Video and Icon remain separate entities with no generic Media table',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  assert.match(app,/from\('photo'\)/);
+  assert.match(app,/from\('video'\)/);
+  assert.match(app,/from\('icon'\)/);
+  assert.doesNotMatch(app,/from\('media'\)/);
+});
+
+test('Content Map field uses the approved map_url name',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  assert.match(app,/map_url/);
+  assert.doesNotMatch(app,/\bmap:\s*val\(/);
+});
+
+test('repository does not retain Supabase migration files',async()=>{
+  await assert.rejects(readdir(new URL('../../supabase/migrations/',import.meta.url)));
+});
