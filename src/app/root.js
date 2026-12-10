@@ -1,0 +1,342 @@
+import { supabase, setClientRegion, getClientRegion } from '../services/supabase/client.js';
+import { translate as tr } from '../locales/i18n.js';
+import { currentRoute, navigate } from '../functions/routing.js';
+import { canOpenPage, can } from '../functions/security.js';
+import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
+
+const state = {
+  session:null,user:null,role:'Visitor',permissions:new Set(),region:getClientRegion(),
+  language:localStorage.getItem('3b-language') || 'en',
+  theme:localStorage.getItem('3b-theme') || 'classic',
+  colorMode:localStorage.getItem('3b-color-mode') || 'system',
+  settings:null,menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  pageTitle:'Home',logoStep:'3',busy:false
+};
+const appRoot = document.documentElement;
+const t = key => tr(state.language,key);
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr = esc;
+const slugify = value => String(value||'').toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pageNames = ['home','list','detail','sign-in','sign-up','profile','dashboard','content','administration','customization','preference','setting','activities-logs'];
+const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
+const pageLabel = page => t(pageKey(page)) || page;
+const notify = message => { state.toast=message; renderShell(); setTimeout(()=>{state.toast=null;renderShell();},3600); };
+const canDo = key => can(key,state.role,state.permissions);
+const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/';
+
+function applyPreferences(){
+  appRoot.dataset.theme=state.theme;
+  appRoot.dataset.colorMode=state.colorMode;
+  document.documentElement.lang=state.language;
+  document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
+}
+async function loadThemeValues(){
+  applyPreferences();
+  const {data}=await supabase.from('theme').select('variables').eq('code',state.theme).maybeSingle();
+  if(data?.variables) for(const [key,value] of Object.entries(data.variables)) appRoot.style.setProperty(key,value);
+}
+async function loadIdentity(){
+  const {data:{session}}=await supabase.auth.getSession();
+  state.session=session; state.user=session?.user || null; state.role='Visitor'; state.permissions=new Set();
+  if(!state.user) return;
+  const {data:roles}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',state.user.id);
+  const roleRows=(roles||[]).map(x=>x.role?.name).filter(Boolean);
+  state.role=roleRows.includes('Owner')?'Owner':roleRows.includes('Admin')?'Admin':roleRows.includes('Member')?'Member':'Visitor';
+  const roleIds=(roles||[]).map(x=>x.role_id);
+  if(roleIds.length){
+    const {data:grants}=await supabase.from('role_permission').select('permission:permission_id(permission_key)').in('role_id',roleIds);
+    state.permissions=new Set((grants||[]).map(x=>x.permission?.permission_key).filter(Boolean));
+  }
+}
+async function loadSettings(){
+  const {data}=await supabase.from('website_info').select('*').limit(1).maybeSingle();
+  state.settings=data || {title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
+}
+function shell(){
+  const route=state.route; const current=pageLabel(route.page);
+  state.pageTitle=current;
+  const title=state.settings?.title || '3B TECH HUB';
+  const links=pageNames.filter(p=>canOpenPage(state.role,p));
+  const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
+  return `
+  <div class="root-shell">
+    <header class="header-area" aria-label="Website header">
+      <div class="header-brand">
+        ${state.settings?.logo_path ? '<span class="logo-mark">3B</span>' : `<span class="logo-mark" id="logo-mark">${esc(state.logoStep)}</span>`}
+        <span class="brand-title" id="header-title">${esc(title)}</span>
+      </div>
+      <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications" title="Notifications">♧</button>
+    </header>
+    <main class="body-area" id="page-body"><section class="surface"><p>${t('loading')}</p></section></main>
+    <footer class="footer-area" aria-label="Footer">
+      <button class="icon-button" data-route="" aria-label="${t('home')}">⌂</button>
+      <button class="icon-button" data-action="profile" aria-label="${t('profile')}">◉</button>
+      <button class="icon-button" data-action="toggle-menu" aria-label="${t('navigation')}" aria-expanded="${state.menuOpen}">☰</button>
+    </footer>
+    ${state.menuOpen ? `
+      <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
+        <div class="menu-section-title">${t('links')}</div>
+        <nav class="menu-grid">
+          ${links.map(p=>`<a class="menu-link" href="${attr(currentBase()+p)}" data-route="${attr(p)}">${esc(pageLabel(p))}</a>`).join('')}
+          ${moduleLinks.map(m=>`<a class="menu-link" href="${attr(currentBase()+m.path)}" data-route="${attr(m.path)}">${esc(m.label)}</a>`).join('')}
+        </nav>
+        <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
+        <div class="preference-grid">
+          <label class="field"><span>${t('region')}</span><select data-preference="region">${regions.map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+        </div>
+      </section>`:''}
+    ${state.notificationsOpen ? `<section class="notification-panel"><div class="list-row"><strong> ${t('noNotifications')}</strong><button class="icon-button" data-action="notifications" aria-label="Close">×</button></div></section>`:''}
+    ${state.toast ? `<div class="toast-area"><div class="toast" role="status">${esc(state.toast)}</div></div>`:''}
+  </div>`;
+}
+function renderShell(){
+  const app=document.getElementById('app');
+  app.innerHTML=shell();
+  bindEvents();
+}
+function bindEvents(){
+  const root=document.getElementById('app');
+  root.onclick=async e=>{
+    const routeLink=e.target.closest('[data-route]');
+    if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
+    const action=e.target.closest('[data-action]')?.dataset.action;
+    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();}
+    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;renderShell();}
+    if(action==='profile'){state.menuOpen=false;state.notificationsOpen=false;navigate(state.user?'profile':'sign-in');}
+    if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
+    if(action==='back-home')navigate('');
+    if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
+    if(action==='delete-module')await deleteModule(e.target.closest('[data-id]')?.dataset.id);
+    if(action==='grant-role')await assignRole(e.target.closest('[data-user]')?.dataset.user,e.target.closest('[data-user]')?.dataset.role);
+  };
+  root.onchange=async e=>{
+    const kind=e.target.dataset.preference;
+    if(!kind)return;
+    const value=e.target.value;
+    if(kind==='region'){state.region=value;setClientRegion(value);state.language=defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();await render();}
+    if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
+    if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
+    if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
+  };
+  root.onsubmit=async e=>{if(!e.target.matches('form[data-form]'))return;e.preventDefault();await handleForm(e.target);};
+}
+function field(label,name,type='text',required=false,value=''){
+  return `<label class="field"><span>${esc(label)}</span><input name="${attr(name)}" type="${attr(type)}" ${required?'required':''} value="${attr(value)}"></label>`;
+}
+function empty(message=t('noData')){return `<div class="empty-state">${esc(message)}</div>`;}
+function itemCard(item,path){
+  return `<a class="item-card" href="${attr(currentBase()+path)}" data-route="${attr(path)}"><span><strong>${esc(item.title||item.name)}</strong>${item.description?`<br><small>${esc(item.description)}</small>`:''}</span><span aria-hidden="true">›</span></a>`;
+}
+async function getModules(){
+  const {data,error}=await supabase.from('module').select('id,name,title,slug,description').order('title');
+  if(error)throw error;state.modules=data||[];return state.modules;
+}
+async function contentForModule(moduleId){
+  const {data:rels,error}=await supabase.from('relation').select('target_content_id').eq('source_module_id',moduleId);
+  if(error)throw error;
+  const ids=(rels||[]).map(x=>x.target_content_id);
+  if(!ids.length)return [];
+  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,skill,location,map,phone_number,whatsapp_link').in('id',ids).order('title');
+  if(contentError)throw contentError;return data||[];
+}
+async function relatedContent(contentId){
+  const {data:rels,error}=await supabase.from('relation').select('target_content_id').eq('source_content_id',contentId);
+  if(error)throw error;
+  const ids=(rels||[]).map(x=>x.target_content_id);if(!ids.length)return [];
+  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description').in('id',ids).order('title');
+  if(contentError)throw contentError;return data||[];
+}
+async function pageContent(){
+  const {page,slug}=state.route;
+  if(page==='home')return `
+    <section class="surface" style="text-align:center;padding:clamp(2rem,8vw,4rem) 1.2rem">
+      <div class="hero-mark" aria-hidden="true">3B</div>
+      <h1 class="hero-title">${esc(state.settings?.title||'3B TECH HUB')}</h1>
+    </section>`;
+  if(page==='list'){
+    const modules=await getModules();
+    if(!slug)return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;
+    const module=modules.find(m=>m.slug===slug);
+    if(!module)return pageContentFor('not-found');
+    const rows=await contentForModule(module.id);
+    return `<h1 class="page-heading">${esc(module.title)}</h1><p class="page-subtitle">${esc(module.description||'')}</p><section class="grid-cards">${rows.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</section>`;
+  }
+  if(page==='detail'){
+    const {data:item,error}=await supabase.from('content').select('*').eq('slug',slug||'').maybeSingle();
+    if(error)throw error;if(!item)return pageContentFor('not-found');
+    const related=await relatedContent(item.id);
+    const details=[['skill',item.skill],['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map',item.map]].filter(x=>x[1]);
+    return `<section class="surface"><h1 class="page-heading">${esc(item.title)}</h1>${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
+  }
+  if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
+  if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
+  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('name')}</span><strong>${esc(state.user?.user_metadata?.name||state.user?.email||'')}</strong></div><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='dashboard')return await dashboardPage();
+  if(page==='content')return await contentManagementPage();
+  if(page==='administration')return await administrationPage();
+  if(page==='customization')return await customizationPage();
+  if(page==='preference')return preferencePage();
+  if(page==='setting')return await settingsPage();
+  if(page==='activities-logs')return await activitiesPage();
+  if(page==='not-found')return pageContentFor('not-found');
+  if(page==='permission-denied')return pageContentFor('permission-denied');
+  return pageContentFor('not-found');
+}
+function pageContentFor(page){
+  const title=page==='not-found'?t('notFound'):t('denied');
+  const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
+  return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><button class="primary-button" data-action="back-home">${t('backHome')}</button></section>`;
+}
+async function dashboardPage(){
+  const [modules,content,activity]=await Promise.all([
+    supabase.from('module').select('id',{count:'exact',head:true}),
+    supabase.from('content').select('id',{count:'exact',head:true}),
+    supabase.from('activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(6)
+  ]);
+  return `<h1 class="page-heading">${t('dashboard')}</h1><div class="grid-cards"><section class="surface"><div class="muted">${t('dashboardHealth')}</div><h2>● ${modules.error||content.error?'Needs attention':'Connected'}</h2></section><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.count??'—'}</h2></section></div><section class="surface"><h2>${t('recentActivities')}</h2>${(activity.data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty()}</section>`;
+}
+async function contentManagementPage(){
+  const modules=await getModules();
+  const {data:rows}=await supabase.from('content').select('id,title,slug,created_at').order('created_at',{ascending:false}).limit(80);
+  const canModule=canDo('module.create'),canContent=canDo('content.create');
+  return `<h1 class="page-heading">${t('content')}</h1><p class="page-subtitle">${t('contentManage')}</p>
+  <section class="surface"><h2>${t('modules')}</h2>${modules.map(m=>`<div class="list-row"><span>${esc(m.title)} <small class="muted">/${esc(m.slug)}</small></span><span class="actions"><a class="secondary-button" data-route="list/${attr(m.slug)}" href="${attr(currentBase()+'list/'+m.slug)}">${t('list')}</a>${canDo('module.delete')?`<button class="danger-button" data-action="delete-module" data-id="${m.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  ${canModule?`<h3>Create Module</h3><form class="form-grid" data-form="create-module">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description') }<button class="primary-button">${t('create')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('content')}</h2>${(rows||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}"><strong>${esc(x.title)}</strong><small class="muted"> /${esc(x.slug)}</small></a>${canDo('content.delete')?`<button class="danger-button" data-action="delete-content" data-id="${x.id}">${t('delete')}</button>`:''}</div>`).join('')||empty()}
+  ${canContent?`<h3>Create Content</h3><form class="form-grid" data-form="create-content"><label class="field"><span>${t('module')}</span><select name="module_id" required>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label>${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}${field('Skill','skill')}${field('Location','location')}${field('Map URL','map','url')}${field('Phone Number','phone_number','tel')}${field('WhatsApp URL','whatsapp_link','url')}<label class="field"><span>Regions</span><select name="regions" multiple size="3"><option value="BD">Bangladesh</option><option value="SA">Saudi Arabia</option></select><small class="muted">Global and Owner are included automatically.</small></label><button class="primary-button">${t('create')}</button></form>`:''}</section>`;
+}
+async function administrationPage(){
+  const [users,roles,perms]=await Promise.all([
+    supabase.from('profile').select('id,email,name,created_at').order('created_at',{ascending:false}).limit(100),
+    supabase.from('role').select('id,name,is_permanent').order('name'),
+    supabase.from('permission').select('permission_key,action,resource').order('resource')
+  ]);
+  return `<h1 class="page-heading">${t('administration')}</h1><section class="surface"><h2>${t('user')}</h2>${(users.data||[]).map(u=>`<div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><small>${esc(u.id.slice(0,8))}</small></div>`).join('')||empty()}</section><section class="surface"><h2>${t('role')}</h2>${(roles.data||[]).map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="badge-text">${r.is_permanent?'Permanent':'Editable'}</span></div>`).join('')||empty()}</section><section class="surface"><h2>${t('permission')}</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Action</th><th>Key</th></tr></thead><tbody>${(perms.data||[]).map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+async function customizationPage(){
+  const {data:icons}=await supabase.from('icon').select('id,name,title,slug,file_path').order('title');
+  const {data:styles}=await supabase.from('style').select('id,name,title,slug,style_values').order('title');
+  return `<h1 class="page-heading">${t('customization')}</h1><section class="surface"><h2>SVG Icons</h2>${(icons||[]).map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="badge-text">SVG</span></div>`).join('')||empty()} ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section><section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="badge-text">${esc(s.slug)}</span></div>`).join('')||empty()}</section>`;
+}
+function preferencePage(){
+  return `<h1 class="page-heading">${t('preference')}</h1><section class="surface preference-grid">
+  <label class="field"><span>${t('region')}</span><select data-preference="region">${regions.map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+  </section>`;
+}
+async function settingsPage(){
+  const s=state.settings||{};
+  return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
+  ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
+  ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
+  <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
+  <button class="primary-button">${t('save')}</button></form></section>`;
+}
+async function activitiesPage(){
+  const {data,error}=await supabase.from('activity').select('id,action,entity,summary,created_at').order('created_at',{ascending:false}).limit(500);
+  return `<h1 class="page-heading">${t('activities')}</h1><section class="surface">${error?empty('Activity access is not granted.'):((data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty())}</section>`;
+}
+async function renderPage(){
+  const body=document.getElementById('page-body');if(!body)return;
+  try{body.innerHTML=await pageContent();}
+  catch(error){console.error(error);body.innerHTML=`<section class="surface"><h2>3B TECH HUB</h2><p>${esc(error.message||'A request failed.')}</p></section>`;}
+}
+async function render(){
+  state.route=currentRoute();
+  if(!canOpenPage(state.role,state.route.page)){
+    state.route={page:'permission-denied'};
+    const url=currentBase()+'permission-denied';
+    if(location.pathname!==url)history.replaceState({},'',url);
+  }
+  renderShell();await renderPage();
+}
+async function deleteContent(id){
+  if(!id||!canDo('content.delete'))return notify(t('notAllowed'));
+  const {error}=await supabase.from('content').delete().eq('id',id);
+  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+}
+async function deleteModule(id){
+  if(!id||!canDo('module.delete'))return notify(t('notAllowed'));
+  const {error}=await supabase.from('module').delete().eq('id',id);
+  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+}
+async function assignRole(userId,roleId){
+  if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
+  const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
+  if(error)return notify(error.message);notify(t('update'));
+}
+async function handleForm(form){
+  if(state.busy)return;
+  state.busy=true;const fd=new FormData(form);const type=form.dataset.form;
+  const val=k=>String(fd.get(k)||'').trim();
+  try{
+    if(type==='sign-in'){
+      const {error}=await supabase.auth.signInWithPassword({email:val('email'),password:val('password')});
+      if(error)throw error;await loadIdentity();await loadSettings();notify(t('signIn'));navigate('');return;
+    }
+    if(type==='sign-up'){
+      const {data,error}=await supabase.auth.signUp({email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
+      if(error)throw error;notify(data.session?'Account created.':'Check your email to confirm your account.');return;
+    }
+    if(type==='create-module'){
+      if(!canDo('module.create'))throw new Error(t('notAllowed'));
+      const {error}=await supabase.from('module').insert({name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')});
+      if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='create-content'){
+      if(!canDo('content.create'))throw new Error(t('notAllowed'));
+      const selectedRegions=fd.getAll('regions').filter(Boolean);
+      const payload={name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,allowed_regions:['GLOBAL',...selectedRegions],allowed_roles:['Owner','Visitor'],created_by:state.user.id};
+      const {data:item,error}=await supabase.from('content').insert(payload).select('id').single();
+      if(error)throw error;
+      const {error:relError}=await supabase.from('relation').insert({source_module_id:val('module_id'),target_content_id:item.id,created_by:state.user.id});
+      if(relError){await supabase.from('content').delete().eq('id',item.id);throw relError;}
+      notify(t('create'));await renderPage();return;
+    }
+    if(type==='upload-icon'){
+      if(!canDo('icon.create'))throw new Error(t('notAllowed'));
+      const file=fd.get('file');if(!file||file.type!=='image/svg+xml'||file.size>2097152)throw new Error('Only SVG files up to 2 MB are accepted.');
+      const path=`icons/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
+      const {error:uploadError}=await supabase.storage.from('icons').upload(path,file,{contentType:'image/svg+xml'});
+      if(uploadError)throw uploadError;
+      const {error}=await supabase.from('icon').insert({name:val('name'),title:val('title'),slug:slugify(val('slug')),file_path:path});
+      if(error){await supabase.storage.from('icons').remove([path]);throw error;}
+      notify(t('upload'));await renderPage();return;
+    }
+    if(type==='save-settings'){
+      if(!canDo('website_info.update'))throw new Error(t('notAllowed'));
+      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro')}).eq('id',state.settings.id);
+      if(error)throw error;await loadSettings();notify(t('save'));await renderPage();return;
+    }
+  }catch(error){notify(error.message||'Request failed.');}
+  finally{state.busy=false;}
+}
+async function rotateHeader(){
+  const logo=document.getElementById('logo-mark'),title=document.getElementById('header-title');
+  if(!logo||!title)return;
+  logo.classList.add('swap');title.classList.add('swap');
+  setTimeout(()=>{
+    state.logoStep=Math.random()<.5?'3':'B';
+    logo.textContent=state.logoStep;
+    const options=[state.settings?.title||'3B TECH HUB',state.pageTitle||'Home'];
+    title.textContent=options[Math.floor(Math.random()*options.length)];
+    logo.classList.remove('swap');title.classList.remove('swap');
+  },180);
+}
+export async function mountRoot(){
+  state.region=getClientRegion();
+  if(!localStorage.getItem('3b-language'))state.language=defaultLanguageByRegion[state.region]||'en';
+  applyPreferences();
+  await Promise.all([loadIdentity(),loadSettings()]);
+  await loadThemeValues();
+  await getModules().catch(()=>{state.modules=[];});
+  await render();
+  window.addEventListener('popstate',()=>render());
+  supabase.auth.onAuthStateChange(async()=>{await loadIdentity();await render();});
+  setInterval(rotateHeader,5000);
+}
