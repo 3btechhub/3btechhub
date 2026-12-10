@@ -9,7 +9,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,logoUrl:null,menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -57,6 +57,18 @@ async function loadSettings(){
     state.logoUrl=signed?.signedUrl||null;
   }
 }
+async function loadRegions(){
+  const {data}=await supabase.from('region').select('code,name,parent_code,default_language_code,is_permanent').order('name');
+  state.regionRows=data||regions;
+}
+async function loadIconUrls(){
+  const {data}=await supabase.from('icon').select('id,file_path');
+  const pairs=await Promise.all((data||[]).map(async icon=>{
+    const {data:signed}=await supabase.storage.from('icons').createSignedUrl(icon.file_path,3600);
+    return [icon.id,signed?.signedUrl||''];
+  }));
+  state.iconUrls=new Map(pairs.filter(x=>x[1]));
+}
 function shell(){
   const route=state.route; const current=pageLabel(route.page);
   state.pageTitle=current;
@@ -76,13 +88,13 @@ function shell(){
         ${state.logoUrl ? `<img class="logo-image" src="${attr(state.logoUrl)}" alt="3B TECH HUB">` : `<span class="logo-mark" id="logo-mark">${esc(state.logoStep)}</span>`}
         <span class="brand-title" id="header-title">${esc(title)}</span>
       </div>
-      <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications" title="Notifications">♧</button>
+      <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications" title="Notifications">♢</button>
     </header>
     <main class="body-area" id="page-body"><section class="surface"><p>${t('loading')}</p></section></main>
     <footer class="footer-area" aria-label="Footer">
       <button class="icon-button" data-route="" aria-label="${t('home')}">⌂</button>
       <button class="icon-button" data-action="profile" aria-label="${t('profile')}">◉</button>
-      <button class="icon-button" data-action="toggle-menu" aria-label="${t('navigation')}" aria-expanded="${state.menuOpen}">☰</button>
+      <button class="icon-button" data-action="toggle-menu" aria-label="${t('navigation')}" aria-expanded="${state.menuOpen}">${state.menuOpen?'×':'☰'}</button>
     </footer>
     ${state.menuOpen ? `
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
@@ -92,7 +104,7 @@ function shell(){
         </nav>
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
-          <label class="field"><span>${t('region')}</span><select data-preference="region">${regions.map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
           <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
           <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
@@ -133,7 +145,7 @@ function bindEvents(){
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
-    if(kind==='region'){state.region=value;setClientRegion(value);state.language=defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();await render();}
+    if(kind==='region'){state.region=value;setClientRegion(value);supabase.auth.onAuthStateChange(async()=>{await loadIdentity();await render();});state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();await render();}
     if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
     if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
     if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
@@ -302,10 +314,11 @@ async function customizationPage(){
   <section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="badge-text">${esc(s.slug)}</span></div>${canDo('style.update')?`<form class="form-grid" data-form="save-style"><input type="hidden" name="id" value="${s.id}"><label class="field"><span>${t('standardStyleValues')} (JSON)</span><textarea name="style_values" rows="8">${esc(JSON.stringify(s.style_values,null,2))}</textarea></label><button class="primary-button">${t('saveStyle')}</button></form>`:''}`).join('')||empty()}</section>`;
 }
 
-function preferencePage(){
+async function preferencePage(){
+  await loadRegions();
   const regionRows=state.regionRows||[];
   return `<h1 class="page-heading">${t('preference')}</h1><section class="surface preference-grid">
-  <label class="field"><span>${t('region')}</span><select data-preference="region">${regions.map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
   <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
@@ -343,6 +356,7 @@ async function render(){
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
   }
+  document.title=`${pageLabel(state.route.page)} | ${state.settings?.page_title||'3B TECH HUB'}`;
   renderShell();await renderPage();
 }
 async function deleteContent(id){
@@ -483,7 +497,7 @@ export async function mountRoot(){
   applyPreferences();
   await Promise.all([loadIdentity(),loadSettings()]);
   await loadThemeValues();
-  await getModules().catch(()=>{state.modules=[];});
+  await Promise.all([getModules().catch(()=>{state.modules=[];}),loadRegions(),loadIconUrls()]);
   await render();
   window.addEventListener('popstate',()=>render());
   supabase.auth.onAuthStateChange(async()=>{await loadIdentity();await render();});
