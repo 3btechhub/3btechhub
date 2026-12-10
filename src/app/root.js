@@ -4,7 +4,7 @@ import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
 import { currentRoute, navigate, normalizeInternalRoute } from '../functions/routing/index.js';
-import { canOpenPage } from '../functions/authorization/index.js';
+import { resolvePageAccess } from '../functions/authorization/index.js';
 import { hasPermission } from '../functions/permission/index.js';
 import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
 import { normalizeVisibility } from '../functions/visibility/index.js';
@@ -473,13 +473,13 @@ async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
-  const publicRoutes=['home','list','detail','sign-in','sign-up','not-found'];
-  if(!state.user&&!publicRoutes.includes(state.route.page)){
+  const access=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
+  if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
     state.route={page:'sign-in'};
     const url=currentBase()+'sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
-  }else if(!canOpenPage(state.role,state.route.page,state.permissions)){
+  }else if(access.redirect==='permission-denied'){
     state.route={page:'permission-denied'};
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
