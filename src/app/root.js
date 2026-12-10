@@ -33,7 +33,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -113,6 +113,7 @@ function shell(){
     ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
     ${renderBody(t('loading'))}
     ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen})}
+    ${state.profileMenuOpen ? `<section class="profile-menu" id="profile-menu"><a class="menu-link" href="${attr(currentBase()+'sign-in')}" data-route="sign-in">${t('signIn')}</a><a class="menu-link" href="${attr(currentBase()+'sign-up')}" data-route="sign-up">${t('signUp')}</a></section>`:''}
     ${state.menuOpen ? `
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
         <div class="menu-section-title">${t('links')}</div>
@@ -142,16 +143,16 @@ function renderShell(){
 function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
-    if(state.menuOpen && !e.target.closest('#floating-menu') && !e.target.closest('[data-action="toggle-menu"]')){
-      state.menuOpen=false;
-      renderShell();
-    }
+    if(state.menuOpen && !e.target.closest('#floating-menu') && !e.target.closest('[data-action="toggle-menu"]'))state.menuOpen=false;
+    if(state.profileMenuOpen && !e.target.closest('#profile-menu') && !e.target.closest('[data-action="profile"]'))state.profileMenuOpen=false;
+    if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
+    if(!e.target.closest('#floating-menu')&&!e.target.closest('#profile-menu')&&!e.target.closest('.notification-panel')&&(state.menuOpen||state.profileMenuOpen||state.notificationsOpen))renderShell();
     const routeLink=e.target.closest('[data-route]');
-    if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
+    if(routeLink){e.preventDefault();state.menuOpen=false;state.profileMenuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
-    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();}
-    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;renderShell();}
-    if(action==='profile'){state.menuOpen=false;state.notificationsOpen=false;navigate(state.user?'profile':'sign-in');}
+    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.profileMenuOpen=false;state.notificationsOpen=false;renderShell();}
+    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;state.profileMenuOpen=false;renderShell();}
+    if(action==='profile'){state.menuOpen=false;state.notificationsOpen=false;if(state.user){state.profileMenuOpen=false;navigate('profile');}else{state.profileMenuOpen=!state.profileMenuOpen;renderShell();}}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
     if(action==='back-home')navigate('');
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
@@ -166,6 +167,7 @@ function bindEvents(){
     if(action==='delete-icon')await deleteIcon(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-style')await deleteRecord('style',e.target.closest('[data-id]')?.dataset.id,'style.delete');
     if(action==='delete-region')await deleteRegion(e.target.closest('[data-code]')?.dataset.code);
+    if(action==='remove-logo')await removeLogo();
   };
   root.onchange=async e=>{
     const kind=e.target.dataset.preference;
@@ -387,7 +389,7 @@ async function settingsPage(){
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
-  <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>
+  <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>${s.logo_path?`<button type="button" class="secondary-button" data-action="remove-logo">${t('removeLogo')}</button>`:''}
   <label class="field"><span>${t('defaultLanguage')}</span><select name="default_language">${languages.map(l=>`<option value="${l.code}" ${s.default_language===l.code?'selected':''}>${l.name}</option>`).join('')}</select></label>
   <label class="field"><span>${t('defaultRegion')}</span><select name="default_region">${(state.regionRows||regions).map(r=>`<option value="${r.code}" ${s.default_region===r.code?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('defaultTheme')}</span><select name="default_theme">${themes.map(theme=>`<option value="${theme}" ${s.default_theme===theme?'selected':''}>${esc(t(theme))}</option>`).join('')}</select></label>
@@ -448,10 +450,20 @@ async function unassignPermission(roleId,permissionId){
   const {error}=await supabase.from('role_permission').delete().eq('role_id',roleId).eq('permission_id',permissionId);
   if(error)return notify(error.message);notify(t('unassign'));await renderPage();
 }
+async function removeLogo(){
+  if(!canDo('website_info.update'))return notify(t('notAllowed'));
+  const path=state.settings?.logo_path;
+  if(path){const {error}=await supabase.storage.from('branding').remove([path]);if(error)return notify(error.message);}
+  const {error}=await updateRow(supabase,'website_info',state.settings.id,{logo_path:null});
+  if(error)return notify(error.message);
+  await loadSettings();notify(t('removeLogo'));await renderPage();
+}
 async function deleteRegion(code){
   if(!code||!canDo('region.delete'))return notify(t('notAllowed'));
   const {error}=await supabase.from('region').delete().eq('code',code);
-  if(error)return notify(error.message);await loadRegions();notify(t('delete'));await renderPage();
+  if(error)return notify(error.message);
+  if(state.region===code){state.region='GLOBAL';setClientRegion('GLOBAL');localStorage.setItem('3b-region','GLOBAL');}
+  await loadRegions();notify(t('delete'));await renderPage();
 }
 async function deleteIcon(id){
   if(!id||!canDo('icon.delete'))return notify(t('notAllowed'));
@@ -684,7 +696,7 @@ async function handleForm(form){
   finally{state.busy=false;}
 }
 async function rotateHeader(){
-  const logo=document.querySelector('.logo-mark,.logo-image'),title=document.getElementById('header-title');
+  const logo=document.querySelector('.logo-mark'),title=document.getElementById('header-title');
   if(!logo||!title)return;
   logo.classList.add('swap');title.classList.add('swap');
   setTimeout(()=>{
