@@ -28,7 +28,7 @@ import { pageNames } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
-  session:null,user:null,role:'Visitor',permissions:new Set(),region:getClientRegion(),
+  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:getClientRegion(),
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
@@ -59,8 +59,10 @@ async function loadThemeValues(){
 }
 async function loadIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
-  state.session=session; state.user=session?.user || null; state.role='Visitor'; state.permissions=new Set();
+  state.session=session; state.user=session?.user || null; state.profile=null; state.role='Visitor'; state.permissions=new Set();
   if(!state.user) return;
+  const {data:profile}=await supabase.from('profile').select('id,email,name').eq('id',state.user.id).maybeSingle();
+  state.profile=profile||null;
   const {data:roles}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',state.user.id);
   const roleRows=(roles||[]).map(x=>x.role?.name).filter(Boolean);
   state.role=roleRows.includes('Owner')?'Owner':roleRows.includes('Admin')?'Admin':roleRows.includes('Member')?'Member':'Visitor';
@@ -248,7 +250,7 @@ async function pageContent(){
   }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
-  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('name')}</span><strong>${esc(state.user?.user_metadata?.name||state.user?.email||'')}</strong></div><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='dashboard')return await dashboardPage();
   if(page==='content')return await contentManagementPage();
   if(page==='administration')return await administrationPage();
@@ -551,6 +553,12 @@ async function handleForm(form){
       if(!canDo('icon.update'))throw new Error(t('notAllowed'));
       const {error}=await updateRow(supabase,'icon',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug'))});
       if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-profile'){
+      const {error}=await updateRow(supabase,'profile',state.user.id,{name:val('name')});
+      if(error)throw error;
+      await supabase.auth.updateUser({data:{name:val('name')}});
+      await loadIdentity();notify(t('save'));await renderPage();return;
     }
     if(type==='update-module'){
       if(!canDo('module.update'))throw new Error(t('notAllowed'));
