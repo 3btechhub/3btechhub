@@ -1,0 +1,2 @@
+import {escapeText} from './text.js';
+export function renderOutput({label,value}){return `<div class="list-row"><span class="muted">${escapeText(label)}</span><strong>${escapeText(value)}</strong></div>`;}
