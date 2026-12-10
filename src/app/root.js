@@ -34,7 +34,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,standardStyle:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,standardStyle:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -91,6 +91,10 @@ async function loadSettings(){
     state.logoUrl=await createPrivateUrl(supabase,'branding',state.settings.logo_path);
   }
 }
+async function loadNotificationActivities(){
+  const {data,error}=await supabase.from('activity').select('summary,created_at').order('created_at',{ascending:false}).limit(10);
+  state.notificationActivities=error?[]:(data||[]);
+}
 async function loadRegions(){
   const {data}=await supabase.from('region').select('code,name,parent_code,default_language_code,is_permanent').order('name');
   state.regionRows=data||regions;
@@ -135,7 +139,7 @@ function shell(){
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
         </div>
       </section>`:''}
-    ${state.notificationsOpen ? renderNotificationList({notifications:state.notifications,title:t('notifications'),emptyText:t('noNotifications'),escapeText:esc,language:state.language}) :''}
+    ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),emptyText:t('noNotifications'),escapeText:esc,language:state.language}) :''}
     ${state.toast ? `<div class="toast-area"><div class="toast" role="status">${esc(state.toast)}</div></div>`:''}
   </div>`;
 }
@@ -158,7 +162,7 @@ function bindEvents(){
     if(routeLink){e.preventDefault();state.menuOpen=false;state.profileMenuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.profileMenuOpen=false;state.notificationsOpen=false;renderShell();}
-    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;state.profileMenuOpen=false;renderShell();}
+    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;state.profileMenuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
     if(action==='profile'){state.menuOpen=false;state.notificationsOpen=false;if(state.user){state.profileMenuOpen=false;navigate('profile');}else{state.profileMenuOpen=!state.profileMenuOpen;renderShell();}}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
     if(action==='back-home')navigate('');
