@@ -670,12 +670,12 @@ async function rotateHeader(){
 }
 export async function mountRoot(){
   state.region=getClientRegion();
-  if(!localStorage.getItem('3b-language'))state.language=defaultLanguageByRegion[state.region]||'en';
-  applyPreferences();
-  await Promise.all([loadIdentity(),loadSettings()]);
-  await loadThemeValues();
   await loadRegions();
   await loadSettings();
+  if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
+  applyPreferences();
+  await loadIdentity();
+  await loadThemeValues();
   await Promise.all([getModules().catch(()=>{state.modules=[];}),loadIconUrls()]);
   await render();
   startLifecycle(supabase,{render,loadIdentity,rotateHeader});
