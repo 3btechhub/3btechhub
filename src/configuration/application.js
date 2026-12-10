@@ -1,0 +1,1 @@
+export const application={name:'3B TECH HUB',basePath:'/3btechhub/',rootAreas:['Header','Body','Footer'],defaultRoute:'home'};
