@@ -5,5 +5,3 @@
 .brand-title.swap{opacity:0;transform:translateY(-5px)}
 .item-icon,.item-icon-placeholder{width:2.5rem;height:2.5rem;flex:0 0 auto;object-fit:contain;border-radius:var(--radius-small)}
 .item-icon-placeholder{display:grid;place-items:center;background:var(--surface-muted);color:var(--text-muted);font-size:1.3rem}
-
-.logo-image.swap{transform:rotate(-8deg) scale(.94);opacity:.55}
