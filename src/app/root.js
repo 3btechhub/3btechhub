@@ -37,7 +37,7 @@ const state = {
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
   settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
-  pageTitle:'Home',logoStep:'3',busy:false
+  pageTitle:'Home',headerTitleMode:'website',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
@@ -136,6 +136,7 @@ function shell(){
   const route=state.route; const current=pageLabel(route.page);
   state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
+  const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
   const links=pageNames.filter(p=>canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
   const availableLinks=[...links,...moduleLinks];
@@ -143,7 +144,7 @@ function shell(){
   const navigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
   return `
   <div class="root-shell">
-    ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
+    ${renderHeader({title:headerTitle,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
     ${renderBody(t('loading'))}
     ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen})}
     ${state.profileMenuOpen ? `<section class="profile-menu" id="profile-menu"><a class="menu-link" href="${attr(currentBase()+'sign-in')}" data-route="sign-in">${t('signIn')}</a><a class="menu-link" href="${attr(currentBase()+'sign-up')}" data-route="sign-up">${t('signUp')}</a></section>`:''}
@@ -792,8 +793,8 @@ async function rotateHeader(){
   title.classList.add('swap');
   setTimeout(()=>{
     if(logo){state.logoStep=Math.random()<.5?'3':'B';logo.textContent=state.logoStep;logo.classList.remove('swap');}
-    const options=[state.settings?.title||'3B TECH HUB',state.pageTitle||'Home'];
-    title.textContent=options[Math.floor(Math.random()*options.length)];
+    state.headerTitleMode=state.headerTitleMode==='website'?'page':'website';
+    title.textContent=state.headerTitleMode==='page'?(state.pageTitle||'Home'):(state.settings?.title||'3B TECH HUB');
     title.classList.remove('swap');
   },180);
 }
