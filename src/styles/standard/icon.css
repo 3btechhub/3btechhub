@@ -1,0 +1,7 @@
+.icon-button{border:0;border-radius:var(--radius-medium);width:2.7rem;min-height:2.65rem;padding:.5rem;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-muted);color:var(--text);transition:background var(--motion-fast),transform var(--motion-fast),box-shadow var(--motion-fast)}
+.logo-mark{width:2.45rem;height:2.45rem;flex:0 0 auto;border-radius:var(--radius-medium);display:grid;place-items:center;background:var(--color-primary);color:var(--color-on-brand);font-weight:800;letter-spacing:-.08em;transition:transform var(--motion-normal) var(--motion-easing),opacity var(--motion-normal)}
+.logo-image{width:2.45rem;height:2.45rem;object-fit:contain;flex:0 0 auto;border-radius:var(--radius-medium)}
+.logo-mark.swap{transform:rotate(-12deg) scale(.86);opacity:.25}
+.brand-title.swap{opacity:0;transform:translateY(-5px)}
+.item-icon,.item-icon-placeholder{width:2.5rem;height:2.5rem;flex:0 0 auto;object-fit:contain;border-radius:var(--radius-small)}
+.item-icon-placeholder{display:grid;place-items:center;background:var(--surface-muted);color:var(--text-muted);font-size:1.3rem}
