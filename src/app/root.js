@@ -482,11 +482,20 @@ async function removeLogo(){
 }
 async function deleteRegion(code){
   if(!code||!canDo('region.delete'))return notify(t('notAllowed'));
+  const {data:children,error:childError}=await supabase.from('region').select('code').eq('parent_code',code);
+  if(childError)return notify(childError.message);
+  if((children||[]).length)return notify(t('regionHasChildren'));
+  const {data:website}=await supabase.from('website_info').select('id,default_region').maybeSingle();
+  if(website?.default_region===code){const {error}=await updateRow(supabase,'website_info',website.id,{default_region:'GLOBAL'});if(error)return notify(error.message);}
+  const {data:affected,error:contentError}=await supabase.from('content').select('id,allowed_regions').contains('allowed_regions',[code]);
+  if(contentError)return notify(contentError.message);
+  for(const item of affected||[]){const allowed=(item.allowed_regions||[]).filter(x=>x!==code);if(!allowed.includes('GLOBAL'))allowed.unshift('GLOBAL');const {error}=await updateRow(supabase,'content',item.id,{allowed_regions:allowed});if(error)return notify(error.message);}
   const {error}=await supabase.from('region').delete().eq('code',code);
   if(error)return notify(error.message);
   if(state.region===code){
     state.region='GLOBAL';setClientRegion('GLOBAL');localStorage.setItem('3b-region','GLOBAL');
-    const globalLanguageCode=(state.regionRows||regions).find(r=>r.code==='GLOBAL')?.default_language_code||'en';state.language=availableLanguages().find(x=>x.code===globalLanguageCode)?.code||'en';
+    const globalLanguageCode=(state.regionRows||regions).find(r=>r.code==='GLOBAL')?.default_language_code||'en';
+    state.language=availableLanguages().find(x=>x.code===globalLanguageCode)?.code||'en';
     localStorage.setItem('3b-language',state.language);
     await loadIdentity();await loadThemeValues();
     state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
