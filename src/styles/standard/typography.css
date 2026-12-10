@@ -6,4 +6,4 @@
 .muted,.item-card small,.field small{color:var(--text-muted)}
 .field label,.field>span{font-size:.9rem;font-weight:600}
 
-.intro-description{max-width:46rem;margin:.8rem auto 0;color:var(--text-muted);font-size:var(--theme-font-size-body)}
+.intro-description{max-width:46rem;margin:.8rem auto 0;color:var(--text-muted);font-size:1rem}
