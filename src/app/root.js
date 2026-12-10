@@ -97,10 +97,7 @@ function shell(){
   });
   return `
   <div class="root-shell">
-    <header class="header-area" aria-label="Website header">
-      <div class="header-brand">
-        ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
-    </header>
+    ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
     ${renderBody(t('loading'))}
     ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen})}
     ${state.menuOpen ? `
