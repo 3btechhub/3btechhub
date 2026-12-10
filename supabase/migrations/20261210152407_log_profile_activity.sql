@@ -1,1 +1,0 @@
-create trigger profile_activity after insert or update or delete on public.profile for each row execute function private.log_activity_generic();
