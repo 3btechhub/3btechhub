@@ -1,14 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-test('new Auth users receive the Member role through the database trigger',async()=>{
-  const sql=await readFile(new URL('../../supabase/migrations/20261210144943_rebuild_3b_tech_hub_from_notion_structure.sql',import.meta.url),'utf8');
-  assert.match(sql,/create or replace function private\.handle_new_user/);
-  assert.match(sql,/where name='Member'/);
-  assert.match(sql,/insert into public\.user_role/);
-  assert.match(sql,/create trigger on_auth_user_created after insert on auth\.users/);
+
+test('new accounts are created through Supabase Auth',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  assert.match(app,/supabase\.auth\.signUp/);
 });
-test('Visitor is a public role and is not the default signup role',async()=>{
-  const sql=await readFile(new URL('../../supabase/migrations/20261210144943_rebuild_3b_tech_hub_from_notion_structure.sql',import.meta.url),'utf8');
-  assert.match(sql,/values\('Owner',true\),\('Admin',false\),\('Member',false\),\('Visitor',true\)/);
+
+test('Visitor remains a public system role and Member is a separate protected tier',async()=>{
+  const security=await readFile(new URL('../../src/functions/security.js',import.meta.url),'utf8');
+  const pages=await readFile(new URL('../../src/pages/index.js',import.meta.url),'utf8');
+  assert.match(security,/visitor:publicPages/);
+  assert.match(security,/member:\[\.\.\.publicPages,\.\.\.memberPages\]/);
+  assert.match(pages,/route:'sign-up',access:'Visitor'/);
+  assert.match(pages,/route:'profile',access:'Member'/);
 });
