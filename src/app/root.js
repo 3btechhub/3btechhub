@@ -277,7 +277,7 @@ function pageContentFor(page){
 async function dashboardPage(){
   const [modules,content,activity,storage]=await Promise.all([
     supabase.from('module').select('id',{count:'exact',head:true}),
-    supabase.from('content').select('id,title,name,slug,allowed_roles,allowed_regions,icon_id').order('created_at',{ascending:false}).limit(24),
+    supabase.from('content').select('id,title,name,slug,allowed_roles,allowed_regions,icon_id',{count:'exact'}).order('created_at',{ascending:false}).limit(24),
     supabase.from('activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(6),
     supabase.storage.from('icons').list('',{limit:1})
   ]);
@@ -295,7 +295,7 @@ async function dashboardPage(){
     <div class="surface-muted"><small class="muted">${t('authentication')}</small><strong>${authHealthy?t('connected'):t('needsAttention')}</strong></div>
     <div class="surface-muted"><small class="muted">${t('storage')}</small><strong>${storageHealthy?t('connected'):t('needsAttention')}</strong></div>
   </div></section>
-  <div class="grid-cards"><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.data?.length??'—'}</h2></section></div>
+  <div class="grid-cards"><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.count??'—'}</h2></section></div>
   <section class="surface"><h2>${t('content')}</h2><div class="grid-cards">${cards||empty()}</div></section>
   <section class="surface"><h2>${t('recentActivities')}</h2>${renderActivityRows(activity.data||[],state.language,esc)||empty()}</section>`;
 }
