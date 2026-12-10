@@ -646,7 +646,10 @@ async function handleForm(form){
     if(type==='gallery-media-relation'){
       if(!canDo('relation.create'))throw new Error(t('notAllowed'));
       const kind=val('media_kind');
-      const payload={gallery_content_id:val('gallery_content_id'),photo_id:kind==='photo'?val('media_id'):null,video_id:kind==='video'?val('media_id'):null,created_by:state.user.id};
+      if(!['photo','video'].includes(kind))throw new Error(t('notAllowed'));
+      const {data:resource,error:resourceError}=await supabase.from(kind).select('id').eq('id',val('media_id')).maybeSingle();
+      if(resourceError)throw resourceError;if(!resource)throw new Error(t('noData'));
+      const payload={gallery_content_id:val('gallery_content_id'),photo_id:kind==='photo'?resource.id:null,video_id:kind==='video'?resource.id:null,created_by:state.user.id};
       const {error}=await supabase.from('gallery_media').insert(payload);
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
@@ -660,6 +663,7 @@ async function handleForm(form){
     if(type==='update-notification'){
       if(!canDo('notification.update'))throw new Error(t('notAllowed'));
       const targetRoles=fd.getAll('target_roles').filter(Boolean),targetRegions=fd.getAll('target_regions').filter(Boolean);
+      if(!targetRoles.length||!targetRegions.length)throw new Error(t('notAllowed'));
       const {error}=await supabase.from('notification').update({title:val('title'),message:val('message'),target_roles:targetRoles,target_regions:targetRegions,updated_at:new Date().toISOString()}).eq('id',val('id')).eq('status','draft');
       if(error)throw error;notify(t('update'));await renderPage();return;
     }
