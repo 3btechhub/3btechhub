@@ -1,0 +1,17 @@
+import {page as home} from './home/index.js';
+import {page as list} from './list/index.js';
+import {page as detail} from './detail/index.js';
+import {page as signIn} from './sign-in/index.js';
+import {page as signUp} from './sign-up/index.js';
+import {page as profile} from './profile/index.js';
+import {page as dashboard} from './dashboard/index.js';
+import {page as content} from './content/index.js';
+import {page as administration} from './administration/index.js';
+import {page as customization} from './customization/index.js';
+import {page as preference} from './preference/index.js';
+import {page as setting} from './setting/index.js';
+import {page as activitiesLogs} from './activities-logs/index.js';
+import {page as notFound} from './not-found/index.js';
+import {page as permissionDenied} from './permission-denied/index.js';
+export const pageDefinitions=[home,list,detail,signIn,signUp,profile,dashboard,content,administration,customization,preference,setting,activitiesLogs,notFound,permissionDenied];
+export const pageNames=pageDefinitions.map(x=>x.route).filter(x=>!['not-found','permission-denied'].includes(x));
