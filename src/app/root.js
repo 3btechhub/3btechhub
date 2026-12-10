@@ -13,7 +13,6 @@ import { recentActivities } from '../functions/activities/index.js';
 import { notificationRecord } from '../functions/notification/index.js';
 import { renderField } from '../elements/input.js';
 import { renderItemCard } from '../components/cards/item-card.js';
-import { renderDashboardCard } from '../components/cards/dashboard-card.js';
 import { renderVisibilityChecklist } from '../components/forms/visibility-checklist.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
