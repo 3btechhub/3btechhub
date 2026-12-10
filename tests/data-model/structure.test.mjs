@@ -1,5 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-test('Photo, Video and Icon remain separate entities with no generic Media table',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210144943_rebuild_3b_tech_hub_from_notion_structure.sql',import.meta.url),'utf8');assert.match(sql,/create table if not exists public\.photo/);assert.match(sql,/create table if not exists public\.video/);assert.match(sql,/create table if not exists public\.icon/);assert.doesNotMatch(sql,/create table if not exists public\.media\s*\(/);});
+test('Photo, Video and Icon remain separate entities with no generic Media table',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210144943_rebuild_3b_tech_hub_from_notion_structure.sql',import.meta.url),'utf8');assert.match(sql,/create table public\.photo/);assert.match(sql,/create table public\.video/);assert.match(sql,/create table public\.icon/);assert.doesNotMatch(sql,/create table public\.media\s*\(/);});
 test('Content Map field uses the approved map_url name',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210151851_rename_content_map_to_map_url.sql',import.meta.url),'utf8');assert.match(sql,/rename column map to map_url/);});
