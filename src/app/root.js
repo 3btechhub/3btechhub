@@ -390,7 +390,15 @@ async function render(){
 }
 async function deleteContent(id){
   if(!id||!canDo('content.delete'))return notify(t('notAllowed'));
-  const {error}=await supabase.from('content').delete().eq('id',id);
+  const [{data:photos},{data:videos}]=await Promise.all([
+    supabase.from('photo').select('file_path').eq('content_id',id),
+    supabase.from('video').select('file_path').eq('content_id',id)
+  ]);
+  if((photos||[]).length&&!canDo('photo.delete'))return notify(t('notAllowed'));
+  if((videos||[]).length&&!canDo('video.delete'))return notify(t('notAllowed'));
+  for(const p of photos||[])if(p.file_path){const {error}=await supabase.storage.from('photos').remove([p.file_path]);if(error)return notify(error.message);}
+  for(const v of videos||[])if(v.file_path){const {error}=await supabase.storage.from('videos').remove([v.file_path]);if(error)return notify(error.message);}
+  const {error}=await deleteRow(supabase,'content',id);
   if(error)return notify(error.message);notify(t('delete'));await renderPage();
 }
 async function deleteModule(id){
@@ -405,7 +413,7 @@ async function assignRole(userId,roleId){
 }
 async function deleteRecord(table,id,permission){
   if(!id||!canDo(permission))return notify(t('notAllowed'));
-  const {error}=await supabase.from(table).delete().eq('id',id);
+  const {error}=await deleteRow(supabase,table,id);
   if(error)return notify(error.message);notify(t('delete'));await renderPage();
 }
 async function unassignPermission(roleId,permissionId){
