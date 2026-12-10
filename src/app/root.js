@@ -286,14 +286,14 @@ async function dashboardPage(){
   const storageHealthy=!storage.error;
   const cards=(content.data||[]).map(item=>{
     const roles=(item.allowed_roles||[]).filter(x=>x!=='Owner');
-    const visibility=(roles.includes('Visitor')?'Public':roles.join(', ')||'Owner only')+' · '+((item.allowed_regions||[]).includes('GLOBAL')?'Global':(item.allowed_regions||[]).join(', '));
+    const visibility=(roles.includes('Visitor')?t('public'):roles.join(', ')||t('ownerOnly'))+' · '+((item.allowed_regions||[]).includes('GLOBAL')?t('global'):(item.allowed_regions||[]).join(', '));
     return renderDashboardCard({item,path:'detail/'+item.slug,basePath:currentBase(),escapeText:esc,iconUrl:state.iconUrls?.get(item.icon_id)||null,visibility});
   }).join('');
   return `<h1 class="page-heading">${t('dashboard')}</h1>
   <section class="surface"><h2>${t('dashboardHealth')}</h2><div class="grid-cards">
-    <div class="surface-muted"><small class="muted">Database</small><strong>${databaseHealthy?'Connected':'Needs attention'}</strong></div>
-    <div class="surface-muted"><small class="muted">Authentication</small><strong>${authHealthy?'Connected':'Needs attention'}</strong></div>
-    <div class="surface-muted"><small class="muted">Storage</small><strong>${storageHealthy?'Connected':'Needs attention'}</strong></div>
+    <div class="surface-muted"><small class="muted">${t('database')}</small><strong>${databaseHealthy?t('connected'):t('needsAttention')}</strong></div>
+    <div class="surface-muted"><small class="muted">${t('authentication')}</small><strong>${authHealthy?t('connected'):t('needsAttention')}</strong></div>
+    <div class="surface-muted"><small class="muted">${t('storage')}</small><strong>${storageHealthy?t('connected'):t('needsAttention')}</strong></div>
   </div></section>
   <div class="grid-cards"><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.data?.length??'—'}</h2></section></div>
   <section class="surface"><h2>${t('content')}</h2><div class="grid-cards">${cards||empty()}</div></section>
