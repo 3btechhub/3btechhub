@@ -20,3 +20,6 @@
 .edit-panel summary{cursor:var(--theme-cursor-interactive);padding:.45rem .65rem;border-radius:var(--radius-medium);background:var(--surface-muted);font-size:.84rem;white-space:nowrap}
 .edit-panel[open]{min-width:min(88vw,320px);padding:.65rem;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-medium);box-shadow:var(--shadow-medium)}
 .website-title-viewer{min-height:18rem;display:grid;place-items:center}
+
+.item-card{direction:ltr}
+.item-card>span{direction:var(--content-direction);text-align:start}
