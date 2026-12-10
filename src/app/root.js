@@ -193,9 +193,10 @@ async function relatedContent(contentId){
 async function pageContent(){
   const {page,slug}=state.route;
   if(page==='home')return `
-    <section class="surface" style="text-align:center;padding:clamp(2rem,8vw,4rem) 1.2rem">
-      <div class="hero-mark" aria-hidden="true">3B</div>
-      <h1 class="hero-title">${esc(state.settings?.title||'3B TECH HUB')}</h1>
+    <section class="surface intro-preview" style="text-align:center;padding:clamp(2rem,8vw,4rem) 1.2rem">
+      <div class="intro-mark" aria-hidden="true">3B</div>
+      <h1 class="intro-title">${esc(state.settings?.title||'3B TECH HUB')}</h1>
+      ${state.settings?.website_intro?`<p class="intro-description">${esc(state.settings.website_intro)}</p>`:''}
     </section>`;
   if(page==='list'){
     const modules=await getModules();
@@ -214,6 +215,7 @@ async function pageContent(){
       supabase.from('video').select('*').eq('content_id',item.id).maybeSingle()
     ]);
     let media='';
+    const itemIcon=item.icon_id?state.iconUrls?.get(item.icon_id):null;
     if(photo){
       let url=photo.external_url;
       if(photo.file_path){url=await createPrivateUrl(supabase,'photos',photo.file_path);}
@@ -222,10 +224,25 @@ async function pageContent(){
     if(video){
       let url=video.external_url;
       if(video.file_path){url=await createPrivateUrl(supabase,'videos',video.file_path);}
-      if(url)media=`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`;
+      if(url){
+        let embed=null;
+        try{
+          const parsed=new URL(url);
+          if(parsed.hostname==='youtu.be')embed='https://www.youtube-nocookie.com/embed/'+parsed.pathname.slice(1);
+          else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(parsed.hostname)){
+            const id=parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1];
+            if(id)embed='https://www.youtube-nocookie.com/embed/'+id;
+          }else if(parsed.hostname==='drive.google.com'){
+            const id=parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1];
+            if(id)embed='https://drive.google.com/file/d/'+id+'/preview';
+          }
+        }catch{}
+        media=embed?`<iframe class="content-media media-frame" src="${attr(embed)}" title="${attr(video.title)}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:
+          (video.file_path?`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`:`<p><a class="secondary-button" href="${attr(url)}" target="_blank" rel="noopener">${esc(video.title)}</a></p>`);
+      }
     }
     const details=[['skill',item.skill],['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map',item.map]].filter(x=>x[1]);
-    return `<section class="surface"><h1 class="page-heading">${esc(item.title)}</h1>${media}${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
+    return `<section class="surface"><h1 class="page-heading">${itemIcon?`<img class="item-icon" src="${attr(itemIcon)}" alt=""> `:''}${esc(item.title)}</h1>${media}${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
   }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
@@ -346,7 +363,7 @@ async function settingsPage(){
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
-  <button class="primary-button">${t('save')}</button></form></section>`;
+  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2><div class="intro-preview" style="text-align:center"><div class="intro-mark">3B</div><h2 class="intro-title">${esc(s.title||'3B TECH HUB')}</h2><p class="intro-description">${esc(s.website_intro||'')}</p></div></section>`;
 }
 async function activitiesPage(){
   const {data,error}=await recentActivities(supabase,500);
@@ -557,12 +574,12 @@ async function handleForm(form){
   finally{state.busy=false;}
 }
 async function rotateHeader(){
-  const logo=document.getElementById('logo-mark'),title=document.getElementById('header-title');
+  const logo=document.querySelector('.logo-mark,.logo-image'),title=document.getElementById('header-title');
   if(!logo||!title)return;
   logo.classList.add('swap');title.classList.add('swap');
   setTimeout(()=>{
     state.logoStep=Math.random()<.5?'3':'B';
-    logo.textContent=state.logoStep;
+    if(logo.classList.contains('logo-mark'))logo.textContent=state.logoStep;
     const options=[state.settings?.title||'3B TECH HUB',state.pageTitle||'Home'];
     title.textContent=options[Math.floor(Math.random()*options.length)];
     logo.classList.remove('swap');title.classList.remove('swap');
