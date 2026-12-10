@@ -9,7 +9,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,logoUrl:null,menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -51,6 +51,11 @@ async function loadIdentity(){
 async function loadSettings(){
   const {data}=await supabase.from('website_info').select('*').limit(1).maybeSingle();
   state.settings=data || {title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
+  state.logoUrl=null;
+  if(state.settings.logo_path){
+    const {data:signed}=await supabase.storage.from('branding').createSignedUrl(state.settings.logo_path,3600);
+    state.logoUrl=signed?.signedUrl||null;
+  }
 }
 function shell(){
   const route=state.route; const current=pageLabel(route.page);
@@ -62,7 +67,7 @@ function shell(){
   <div class="root-shell">
     <header class="header-area" aria-label="Website header">
       <div class="header-brand">
-        ${state.settings?.logo_path ? '<span class="logo-mark">3B</span>' : `<span class="logo-mark" id="logo-mark">${esc(state.logoStep)}</span>`}
+        ${state.logoUrl ? `<img class="logo-image" src="${attr(state.logoUrl)}" alt="3B TECH HUB">` : `<span class="logo-mark" id="logo-mark">${esc(state.logoStep)}</span>`}
         <span class="brand-title" id="header-title">${esc(title)}</span>
       </div>
       <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications" title="Notifications">♧</button>
@@ -175,8 +180,23 @@ async function pageContent(){
     const {data:item,error}=await supabase.from('content').select('*').eq('slug',slug||'').maybeSingle();
     if(error)throw error;if(!item)return pageContentFor('not-found');
     const related=await relatedContent(item.id);
+    const [{data:photo},{data:video}]=await Promise.all([
+      supabase.from('photo').select('*').eq('content_id',item.id).maybeSingle(),
+      supabase.from('video').select('*').eq('content_id',item.id).maybeSingle()
+    ]);
+    let media='';
+    if(photo){
+      let url=photo.external_url;
+      if(photo.file_path){const {data:signed}=await supabase.storage.from('photos').createSignedUrl(photo.file_path,3600);url=signed?.signedUrl;}
+      if(url)media=`<img class="content-media" src="${attr(url)}" alt="${attr(photo.title)}" loading="lazy">`;
+    }
+    if(video){
+      let url=video.external_url;
+      if(video.file_path){const {data:signed}=await supabase.storage.from('videos').createSignedUrl(video.file_path,3600);url=signed?.signedUrl;}
+      if(url)media=`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`;
+    }
     const details=[['skill',item.skill],['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map',item.map]].filter(x=>x[1]);
-    return `<section class="surface"><h1 class="page-heading">${esc(item.title)}</h1>${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
+    return `<section class="surface"><h1 class="page-heading">${esc(item.title)}</h1>${media}${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
   }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
@@ -207,13 +227,30 @@ async function dashboardPage(){
 }
 async function contentManagementPage(){
   const modules=await getModules();
-  const {data:rows}=await supabase.from('content').select('id,title,slug,created_at').order('created_at',{ascending:false}).limit(80);
+  const [{data:rows},{data:photos},{data:videos},{data:allContent},{data:relations}]=await Promise.all([
+    supabase.from('content').select('id,title,slug,created_at').order('created_at',{ascending:false}).limit(100),
+    supabase.from('photo').select('id,title,slug,content_id,file_path,external_url').order('title'),
+    supabase.from('video').select('id,title,slug,content_id,file_path,external_url').order('title'),
+    supabase.from('content').select('id,title,slug').order('title'),
+    supabase.from('relation').select('id,source_module_id,source_content_id,target_content_id').order('created_at',{ascending:false}).limit(100)
+  ]);
   const canModule=canDo('module.create'),canContent=canDo('content.create');
+  const mediaModule=modules.find(m=>m.slug==='media');
+  const galleryModule=modules.find(m=>m.slug==='gallery');
+  const galleryIds=(relations||[]).filter(r=>r.source_module_id===galleryModule?.id).map(r=>r.target_content_id);
+  const mediaIds=(relations||[]).filter(r=>r.source_module_id===mediaModule?.id).map(r=>r.target_content_id);
+  const galleryItems=(allContent||[]).filter(x=>galleryIds.includes(x.id));
+  const mediaItems=(allContent||[]).filter(x=>mediaIds.includes(x.id));
   return `<h1 class="page-heading">${t('content')}</h1><p class="page-subtitle">${t('contentManage')}</p>
   <section class="surface"><h2>${t('modules')}</h2>${modules.map(m=>`<div class="list-row"><span>${esc(m.title)} <small class="muted">/${esc(m.slug)}</small></span><span class="actions"><a class="secondary-button" data-route="list/${attr(m.slug)}" href="${attr(currentBase()+'list/'+m.slug)}">${t('list')}</a>${canDo('module.delete')?`<button class="danger-button" data-action="delete-module" data-id="${m.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
-  ${canModule?`<h3>Create Module</h3><form class="form-grid" data-form="create-module">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description') }<button class="primary-button">${t('create')}</button></form>`:''}</section>
+  ${canModule?`<h3>${t('createModule')}</h3><form class="form-grid" data-form="create-module">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description') }<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('content')}</h2>${(rows||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}"><strong>${esc(x.title)}</strong><small class="muted"> /${esc(x.slug)}</small></a>${canDo('content.delete')?`<button class="danger-button" data-action="delete-content" data-id="${x.id}">${t('delete')}</button>`:''}</div>`).join('')||empty()}
-  ${canContent?`<h3>Create Content</h3><form class="form-grid" data-form="create-content"><label class="field"><span>${t('module')}</span><select name="module_id" required>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label>${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}${field('Skill','skill')}${field('Location','location')}${field('Map URL','map','url')}${field('Phone Number','phone_number','tel')}${field('WhatsApp URL','whatsapp_link','url')}<label class="field"><span>Regions</span><select name="regions" multiple size="3"><option value="BD">Bangladesh</option><option value="SA">Saudi Arabia</option></select><small class="muted">Global and Owner are included automatically.</small></label><button class="primary-button">${t('create')}</button></form>`:''}</section>`;
+  ${canContent?`<h3>${t('createContent')}</h3><form class="form-grid" data-form="create-content"><label class="field"><span>${t('module')}</span><select name="module_id" required>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label>${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}${field(t('skill'),'skill')}${field(t('location'),'location')}${field(t('mapUrl'),'map','url')}${field(t('phoneNumber'),'phone_number','tel')}${field(t('whatsappUrl'),'whatsapp_link','url')}<label class="field"><span>${t('regions')}</span><select name="regions" multiple size="3"><option value="BD">${t('bangladesh')}</option><option value="SA">${t('saudi')}</option></select><small class="muted">${t('globalOwnerIncluded')}</small></label><button class="primary-button">${t('create')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('photo')}</h2>${(photos||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}">${esc(x.title)}</a><span class="badge-text">Photo</span></div>`).join('')||empty()}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('video')}</h2>${(videos||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}">${esc(x.title)}</a><span class="badge-text">Video</span></div>`).join('')||empty()}${canDo('video.create')?`<form class="form-grid" data-form="create-video">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('relations')}</h2><p class="muted">${t('moduleToContent')}: ${relations?.filter(r=>r.source_module_id).length||0} · ${t('contentToContent')}: ${relations?.filter(r=>r.source_content_id).length||0}</p>
+  ${canDo('relation.create')?`<form class="form-grid" data-form="create-relation"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module">${t('moduleToContent')}</option><option value="content">${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id" required>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><button class="primary-button">${t('create')}</button></form>`:''}
+  ${canDo('relation.create')?`<h3>${t('galleryMedia')}</h3><form class="form-grid" data-form="gallery-media-relation"><label class="field"><span>${t('gallery')}</span><select name="gallery_id" required>${galleryItems.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('media')}</span><select name="media_id" required>${mediaItems.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><button class="primary-button">${t('create')}</button></form>`:''}</section>`;
 }
 async function administrationPage(){
   const [users,roles,perms]=await Promise.all([
@@ -238,10 +275,14 @@ function preferencePage(){
 }
 async function settingsPage(){
   const s=state.settings||{};
+  const selected=s.navigation_order||['home','profile','navigation'];
+  const options=[...pageNames,...(state.modules||[]).map(m=>'list/'+m.slug)];
   return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
+  <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>
+  <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
   <button class="primary-button">${t('save')}</button></form></section>`;
 }
 async function activitiesPage(){
@@ -307,6 +348,51 @@ async function handleForm(form){
       if(relError){await supabase.from('content').delete().eq('id',item.id);throw relError;}
       notify(t('create'));await renderPage();return;
     }
+    if(type==='create-relation'){
+      if(!canDo('relation.create'))throw new Error(t('notAllowed'));
+      const sourceType=val('source_type');
+      const relation=sourceType==='module'?{source_module_id:val('source_module_id'),target_content_id:val('target_content_id'),created_by:state.user.id}:{source_content_id:val('source_content_id'),target_content_id:val('target_content_id'),created_by:state.user.id};
+      if(sourceType==='module'&&!relation.source_module_id)throw new Error(t('sourceModuleRequired'));
+      if(sourceType==='content'&&!relation.source_content_id)throw new Error(t('sourceContentRequired'));
+      const {error}=await supabase.from('relation').insert(relation);if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='gallery-media-relation'){
+      if(!canDo('relation.create'))throw new Error(t('notAllowed'));
+      const {error}=await supabase.from('relation').insert({source_content_id:val('gallery_id'),target_content_id:val('media_id'),created_by:state.user.id});
+      if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='create-photo'||type==='create-video'){
+      const kind=type==='create-photo'?'photo':'video';
+      if(!canDo(kind+'.create'))throw new Error(t('notAllowed'));
+      const file=fd.get('file'),externalUrl=val('external_url');
+      if((!file||!file.size)&&!externalUrl)throw new Error(t('mediaSourceRequired'));
+      const max=kind==='photo'?5242880:10485760;
+      const allowed=kind==='photo'?['image/jpeg','image/png','image/webp','image/gif']:['video/mp4','video/webm'];
+      if(file&&file.size&&(!allowed.includes(file.type)||file.size>max))throw new Error(t('mediaFormatError'));
+      const modules=await getModules(),mediaModule=modules.find(m=>m.slug==='media');
+      if(!mediaModule)throw new Error('Media module is missing.');
+      const title=val('title'),slug=slugify(val('slug'));
+      const {data:item,error:itemError}=await supabase.from('content').insert({name:title,title,slug,description:val('description')||null,allowed_regions:['GLOBAL'],allowed_roles:['Owner','Visitor'],created_by:state.user.id}).select('id').single();
+      if(itemError)throw itemError;
+      let filePath=null;
+      try{
+        if(file&&file.size){
+          filePath=`${kind}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
+          const {error:uploadError}=await supabase.storage.from(kind==='photo'?'photos':'videos').upload(filePath,file,{contentType:file.type});
+          if(uploadError)throw uploadError;
+        }
+        const {error:relationError}=await supabase.from('relation').insert({source_module_id:mediaModule.id,target_content_id:item.id,created_by:state.user.id});
+        if(relationError)throw relationError;
+        const payload={content_id:item.id,name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
+        const {error:mediaError}=await supabase.from(kind).insert(payload);
+        if(mediaError)throw mediaError;
+      }catch(error){
+        if(filePath)await supabase.storage.from(kind==='photo'?'photos':'videos').remove([filePath]);
+        await supabase.from('content').delete().eq('id',item.id);
+        throw error;
+      }
+      notify(t('create'));await renderPage();return;
+    }
     if(type==='upload-icon'){
       if(!canDo('icon.create'))throw new Error(t('notAllowed'));
       const file=fd.get('file');if(!file||file.type!=='image/svg+xml'||file.size>2097152)throw new Error('Only SVG files up to 2 MB are accepted.');
@@ -319,8 +405,22 @@ async function handleForm(form){
     }
     if(type==='save-settings'){
       if(!canDo('website_info.update'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro')}).eq('id',state.settings.id);
-      if(error)throw error;await loadSettings();notify(t('save'));await renderPage();return;
+      const file=fd.get('logo_file');
+      let logoPath=state.settings.logo_path||null;
+      let uploadedPath=null;
+      if(file && file.size){
+        const allowed=['image/svg+xml','image/png','image/jpeg','image/webp'];
+        if(!allowed.includes(file.type)||file.size>5242880)throw new Error(t('logoFormatError'));
+        uploadedPath=`logo/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
+        const {error:uploadError}=await supabase.storage.from('branding').upload(uploadedPath,file,{contentType:file.type});
+        if(uploadError)throw uploadError;
+        logoPath=uploadedPath;
+      }
+      const navigation=fd.getAll('navigation_order').filter(Boolean);
+      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro'),logo_path:logoPath,navigation_order:navigation.length?navigation:state.settings.navigation_order}).eq('id',state.settings.id);
+      if(error){if(uploadedPath)await supabase.storage.from('branding').remove([uploadedPath]);throw error;}
+      if(uploadedPath && state.settings.logo_path)await supabase.storage.from('branding').remove([state.settings.logo_path]);
+      await loadSettings();notify(t('save'));await renderPage();return;
     }
   }catch(error){notify(error.message||'Request failed.');}
   finally{state.busy=false;}
