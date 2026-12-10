@@ -1,0 +1,1 @@
+alter table public.content rename column map to map_url;
