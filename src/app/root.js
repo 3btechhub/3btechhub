@@ -459,8 +459,14 @@ async function deleteModule(id){
 }
 async function assignRole(userId,roleId){
   if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
+  const {data:existing,error:lookupError}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
+  if(lookupError)return notify(lookupError.message);
+  if((existing||[]).some(item=>item.role?.name==='Owner'))return notify(t('notAllowed'));
+  const {data:ownerRole}=await supabase.from('role').select('id').eq('name','Owner').maybeSingle();
+  const {error:deleteError}=await supabase.from('user_role').delete().eq('user_id',userId).neq('role_id',ownerRole?.id||'00000000-0000-0000-0000-000000000000');
+  if(deleteError)return notify(deleteError.message);
   const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
-  if(error)return notify(error.message);notify(t('update'));
+  if(error)return notify(error.message);notify(t('update'));await renderPage();
 }
 async function deleteRecord(table,id,permission){
   if(!id||!canDo(permission))return notify(t('notAllowed'));
