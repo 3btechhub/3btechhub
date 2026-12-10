@@ -808,37 +808,48 @@ async function withStartupTimeout(task, label, timeoutMs=7000){
 }
 export async function mountRoot(){
   state.region=getClientRegion();
+  state.settings={title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
+  state.regionRows=regions;
+  state.languageRows=languages;
+  state.themeRows=themes.map(code=>({code,name:code}));
+  state.modules=[];
   applyPreferences();
 
-  // Preference and settings requests must not prevent the Root shell from appearing.
-  await Promise.allSettled([
+  // Mount the permanent Root immediately. Network requests must never leave
+  // the visitor staring at the static boot screen while the app initializes.
+  state.route=currentRoute();
+  renderShell();
+
+  // Public routes can render immediately; protected routes wait for identity
+  // resolution so no protected content is briefly exposed to a Visitor.
+  if(['home','list','detail','sign-in','sign-up','not-found'].includes(state.route.page)){
+    await render();
+  }
+
+  const [regionsResult,languagesResult,themesResult,settingsResult,identityResult]=await Promise.allSettled([
     withStartupTimeout(loadRegions,'Regions'),
     withStartupTimeout(loadLanguages,'Languages'),
-    withStartupTimeout(loadThemes,'Themes')
+    withStartupTimeout(loadThemes,'Themes'),
+    withStartupTimeout(loadSettings,'Website settings'),
+    withStartupTimeout(loadIdentity,'Identity')
   ]);
-  try{
-    await withStartupTimeout(loadSettings,'Website settings');
-  }catch(error){
-    console.warn('Website settings unavailable during startup',error);
+
+  if(settingsResult.status==='rejected'){
+    console.warn('Website settings unavailable during startup',settingsResult.reason);
     state.settings={title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
     state.logoUrl=null;
   }
-  if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
-  applyPreferences();
-
-  // Resolve identity before rendering any protected route. If auth is unavailable,
-  // fail closed as Visitor rather than exposing a protected page.
-  try{
-    await withStartupTimeout(loadIdentity,'Identity');
-  }catch(error){
-    console.warn('Identity unavailable during startup; using Visitor access',error);
+  if(identityResult.status==='rejected'){
+    console.warn('Identity unavailable during startup; using Visitor access',identityResult.reason);
     state.session=null;state.user=null;state.profile=null;state.role='Visitor';state.permissions=new Set();
   }
-
-  // Render the permanent Root (Header, Body, Footer) without waiting for optional data.
+  if(!localStorage.getItem('3b-language')){
+    state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
+  }
+  applyPreferences();
   await render();
 
-  // Theme values, module links and icon URLs enhance the shell but are not boot blockers.
+  // Theme values, module links and icon URLs enhance the already-visible Root.
   const enhancements=await Promise.allSettled([
     withStartupTimeout(loadThemeValues,'Theme values'),
     withStartupTimeout(getModules,'Modules').catch(()=>{state.modules=[];}),
