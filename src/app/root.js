@@ -485,7 +485,7 @@ async function deleteRegion(code){
   if(error)return notify(error.message);
   if(state.region===code){
     state.region='GLOBAL';setClientRegion('GLOBAL');localStorage.setItem('3b-region','GLOBAL');
-    state.language=(availableLanguages().find(x=>x.code===(state.regionRows||[]).find(r=>r.code==='GLOBAL')?.default_language_code)||availableLanguages()[0])?.code||'en';
+    const globalLanguageCode=(state.regionRows||regions).find(r=>r.code==='GLOBAL')?.default_language_code||'en';state.language=availableLanguages().find(x=>x.code===globalLanguageCode)?.code||'en';
     localStorage.setItem('3b-language',state.language);
     await loadIdentity();await loadThemeValues();
     state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
