@@ -65,6 +65,10 @@ async function loadThemeValues(){
   if(themeData?.variables)for(const [key,value] of Object.entries(themeData.variables))document.documentElement.style.setProperty(key,value);
   state.standardStyle=styleData?.style_values||null;
   if(styleData?.slug)document.documentElement.dataset.standardStyle=styleData.slug;
+  if(styleData?.style_values?.zIndex){
+    for(const [key,value] of Object.entries(styleData.style_values.zIndex))document.documentElement.style.setProperty('--z-'+key,value);
+  }
+  if(Number.isFinite(Number(styleData?.style_values?.disabledOpacity)))document.documentElement.style.setProperty('--opacity-disabled',String(styleData.style_values.disabledOpacity));
 }
 async function loadIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
