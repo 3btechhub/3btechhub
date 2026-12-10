@@ -486,7 +486,7 @@ async function handleForm(form){
     }
     if(type==='gallery-media-relation'){
       if(!canDo('relation.create'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('relation').insert(contentRelation(val('gallery_id'),val('media_id'),state.user.id));
+      const {error}=await supabase.from('relation').insert(moduleContentRelation(val('gallery_module_id'),val('media_id'),state.user.id));
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
     if(type==='create-photo'||type==='create-video'){
