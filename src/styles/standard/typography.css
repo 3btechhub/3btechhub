@@ -1,13 +1,13 @@
 .brand-title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity var(--motion-normal),transform var(--motion-normal)}
-.page-heading{font-family:var(--theme-font-heading);font-size:clamp(1.5rem,5vw,2.1rem);line-height:var(--theme-line-height-heading);margin:0 0 1rem}
+.page-heading{font-family:var(--font-heading);font-size:clamp(1.5rem,5vw,2.1rem);line-height:var(--line-height-heading);margin:0 0 1rem}
 .page-subtitle{color:var(--text-muted);margin:-.4rem 0 1.3rem}
-.intro-title{font-family:var(--theme-font-heading);font-size:clamp(2rem,8vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:.5rem 0 1rem}
+.intro-title{font-family:var(--font-heading);font-size:clamp(2rem,8vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:.5rem 0 1rem}
 .intro-mark{font-size:clamp(3rem,15vw,6rem);font-weight:900;letter-spacing:-.1em;color:var(--color-primary);line-height:1}
 .muted,.item-card small,.field small{color:var(--text-muted)}
 .field label,.field>span{font-size:.9rem;font-weight:600}
 
 .intro-description{max-width:46rem;margin:.8rem auto 0;color:var(--text-muted);font-size:1rem}
 
-.website-title{font-family:var(--theme-font-heading);font-size:clamp(1.8rem,7vw,3.2rem);line-height:var(--theme-line-height-heading);text-align:center;margin:1.5rem 0;overflow-wrap:anywhere}
+.website-title{font-family:var(--font-heading);font-size:clamp(1.8rem,7vw,3.2rem);line-height:var(--line-height-heading);text-align:center;margin:1.5rem 0;overflow-wrap:anywhere}
 .dashboard-card-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-width:0}
 .visibility-text{font-size:.78rem;color:var(--text-muted);border:0;background:transparent;padding:0}
