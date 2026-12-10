@@ -562,7 +562,9 @@ async function handleForm(form){
       if(!canDo('content.create'))throw new Error(t('notAllowed'));
       const selectedRegions=fd.getAll('regions').filter(Boolean);
       const visibility=normalizeVisibility(selectedRegions,fd.getAll('roles'));
-      const payload={name:val('name'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map_url:val('map_url')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility,created_by:state.user.id};
+      const fieldProfile=val('field_profile');
+      const specificFields=fieldProfile==='workshop'?{location:val('location')||null,map_url:val('map_url')||null}:fieldProfile==='technician'?{phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null}:{};
+      const payload={name:val('name'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,...specificFields,...visibility,created_by:state.user.id};
       const {error}=await insertRow(supabase,'content',payload,'id');
       if(error)throw error;
       notify(t('create'));await renderPage();return;
@@ -672,7 +674,12 @@ async function handleForm(form){
     if(type==='update-content'){
       if(!canDo('content.update'))throw new Error(t('notAllowed'));
       const visibility=normalizeVisibility(fd.getAll('regions'),fd.getAll('roles'));
-      const {error}=await updateRow(supabase,'content',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map_url:val('map_url')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility});
+      const specificFields={};
+      if(fd.has('location'))specificFields.location=val('location')||null;
+      if(fd.has('map_url'))specificFields.map_url=val('map_url')||null;
+      if(fd.has('phone_number'))specificFields.phone_number=val('phone_number')||null;
+      if(fd.has('whatsapp_link'))specificFields.whatsapp_link=val('whatsapp_link')||null;
+      const {error}=await updateRow(supabase,'content',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,...specificFields,...visibility});
       if(error)throw error;notify(t('update'));await renderPage();return;
     }
     if(type==='update-photo'||type==='update-video'){
