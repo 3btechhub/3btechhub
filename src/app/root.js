@@ -1,6 +1,7 @@
 import { supabase, setClientRegion, getClientRegion } from '../services/supabase/client.js';
 import { signIn, signUp, signOut } from '../services/supabase/auth.js';
 import { createPrivateUrl } from '../services/supabase/storage.js';
+import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
 import { currentRoute, navigate } from '../functions/routing/index.js';
 import { canOpenPage } from '../functions/authorization/index.js';
@@ -442,7 +443,7 @@ async function handleForm(form){
     }
     if(type==='create-module'){
       if(!canDo('module.create'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('module').insert({name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')});
+      const {error}=await insertRow(supabase,'module',{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')},'id');
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
     if(type==='create-content'){
@@ -450,7 +451,7 @@ async function handleForm(form){
       const selectedRegions=fd.getAll('regions').filter(Boolean);
       const visibility=normalizeVisibility(selectedRegions,['Visitor']);
       const payload={name:val('name'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility,created_by:state.user.id};
-      const {error}=await supabase.from('content').insert(payload);
+      const {error}=await insertRow(supabase,'content',payload,'id');
       if(error)throw error;
       notify(t('create'));await renderPage();return;
     }
@@ -479,7 +480,7 @@ async function handleForm(form){
       if(!mediaModule)throw new Error('Media module is missing.');
       const validation=validateMedia(kind,file,externalUrl);if(!validation.ok)throw new Error(validation.reason==='url'?t('mediaFormatError'):t('mediaSourceRequired'));
       const title=val('title'),slug=slugifyValue(val('slug'));
-      const {data:item,error:itemError}=await supabase.from('content').insert({name:title,title,slug,description:val('description')||null,allowed_regions:['GLOBAL'],allowed_roles:['Owner','Visitor'],created_by:state.user.id}).select('id').single();
+      const {data:item,error:itemError}=await insertRow(supabase,'content',{name:title,title,slug,description:val('description')||null,allowed_regions:['GLOBAL'],allowed_roles:['Owner','Visitor'],created_by:state.user.id},'id');
       if(itemError)throw itemError;
       let filePath=null;
       try{
@@ -489,7 +490,7 @@ async function handleForm(form){
           if(uploadError)throw uploadError;
         }
         const payload={content_id:item.id,name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
-        const {error:mediaError}=await supabase.from(kind).insert(payload);
+        const {error:mediaError}=await insertRow(supabase,kind,payload,'id');
         if(mediaError)throw mediaError;
       }catch(error){
         if(filePath)await supabase.storage.from(kind==='photo'?'photos':'videos').remove([filePath]);
@@ -507,6 +508,30 @@ async function handleForm(form){
       const {error}=await supabase.from('icon').insert({name:val('name'),title:val('title'),slug:slugify(val('slug')),file_path:path});
       if(error){await supabase.storage.from('icons').remove([path]);throw error;}
       await loadIconUrls();notify(t('upload'));await renderPage();return;
+    }
+    if(type==='update-module'){
+      if(!canDo('module.update'))throw new Error(t('notAllowed'));
+      const {error}=await updateRow(supabase,'module',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null});
+      if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-content'){
+      if(!canDo('content.update'))throw new Error(t('notAllowed'));
+      const {error}=await updateRow(supabase,'content',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null});
+      if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-photo'||type==='update-video'){
+      const kind=type==='update-photo'?'photo':'video';
+      if(!canDo(kind+'.update'))throw new Error(t('notAllowed'));
+      const {data:media,error:lookupError}=await supabase.from(kind).select('content_id,file_path').eq('id',val('id')).maybeSingle();
+      if(lookupError)throw lookupError;if(!media)throw new Error(t('noData'));
+      const externalUrl=val('external_url')||null;
+      if(!media.file_path&&!externalUrl)throw new Error(t('mediaSourceRequired'));
+      if(externalUrl&&!validateMedia(kind,null,externalUrl).ok)throw new Error(t('mediaFormatError'));
+      const values={name:val('title'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,external_url:externalUrl};
+      const {error}=await supabase.from(kind).update(values).eq('id',val('id'));
+      if(error)throw error;
+      const {error:contentError}=await updateRow(supabase,'content',media.content_id,{name:values.name,title:values.title,slug:values.slug,description:values.description});
+      if(contentError)throw contentError;notify(t('update'));await renderPage();return;
     }
     if(type==='create-role'){
       if(!canDo('role.create'))throw new Error(t('notAllowed'));
