@@ -34,7 +34,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,standardStyle:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -49,16 +49,21 @@ const canDo = key => hasPermission(state.permissions,key,state.role);
 const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || application.basePath;
 
 function applyPreferences(){
-  appRoot.dataset.theme=state.theme;
-  appRoot.dataset.colorMode=state.colorMode;
+  document.documentElement.dataset.theme=state.theme;
+  document.documentElement.dataset.colorMode=state.colorMode;
   appRoot.style.setProperty('--content-direction',state.language==='ar'?'rtl':'ltr');
   document.documentElement.lang=state.language;
   document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
 }
 async function loadThemeValues(){
   applyPreferences();
-  const {data}=await supabase.from('theme').select('variables').eq('code',state.theme).maybeSingle();
-  if(data?.variables) for(const [key,value] of Object.entries(data.variables)) appRoot.style.setProperty(key,value);
+  const [{data:themeData},{data:styleData}]=await Promise.all([
+    supabase.from('theme').select('variables').eq('code',state.theme).maybeSingle(),
+    supabase.from('style').select('slug,style_values').eq('slug','standard-style').maybeSingle()
+  ]);
+  if(themeData?.variables)for(const [key,value] of Object.entries(themeData.variables))document.documentElement.style.setProperty(key,value);
+  state.standardStyle=styleData?.style_values||null;
+  if(styleData?.slug)document.documentElement.dataset.standardStyle=styleData.slug;
 }
 async function loadIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
