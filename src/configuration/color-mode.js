@@ -1,0 +1,1 @@
+export const colorModeOptions=['system','light','dark'];
