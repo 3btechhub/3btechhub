@@ -17,6 +17,7 @@ import { renderBody } from '../layouts/body/index.js';
 import { renderFooter } from '../layouts/footer/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
+import { pageNames } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -32,7 +33,6 @@ const t = key => tr(state.language,key);
 const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
-const pageNames = ['home','list','detail','sign-in','sign-up','profile','dashboard','content','administration','customization','preference','setting','activities-logs'];
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
 const notify = message => { const note=notificationRecord(message);state.notifications=[note,...(state.notifications||[])].slice(0,10);state.toast=message;renderShell();setTimeout(()=>{state.toast=null;renderShell();},3600); };
