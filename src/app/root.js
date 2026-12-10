@@ -196,7 +196,7 @@ function bindEvents(){
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
-    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});await render();}
+    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});await render();}
     if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
     if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
     if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
@@ -738,5 +738,5 @@ export async function mountRoot(){
   await loadThemeValues();
   await Promise.all([getModules().catch(()=>{state.modules=[];}),loadIconUrls()]);
   await render();
-  startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
+  state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
 }
