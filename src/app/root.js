@@ -233,7 +233,7 @@ function bindEvents(){
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
-    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});await render();}
+    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id,onNotification:async note=>{await loadNotificationActivities();if(state.notificationActivities.some(item=>item.id===note.id))notify(note.title||t('notifications'));}});await render();}
     if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
     if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
     if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
@@ -585,7 +585,7 @@ async function deleteRegion(code){
     state.language=availableLanguages().find(x=>x.code===globalLanguageCode)?.code||'en';
     localStorage.setItem('3b-language',state.language);
     await loadIdentity();await loadThemeValues();
-    state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
+    state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id,onNotification:async note=>{await loadNotificationActivities();if(state.notificationActivities.some(item=>item.id===note.id))notify(note.title||t('notifications'));}});
   }
   await loadRegions();notify(t('delete'));await renderPage();
 }
@@ -910,6 +910,6 @@ export async function mountRoot(){
   await render();
 
   try{
-    state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
+    state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id,onNotification:async note=>{await loadNotificationActivities();if(state.notificationActivities.some(item=>item.id===note.id))notify(note.title||t('notifications'));}});
   }catch(error){console.warn('Website lifecycle could not start',error);}
 }
