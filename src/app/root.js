@@ -476,7 +476,7 @@ async function removeLogo(){
   const path=state.settings?.logo_path;
   const {error}=await updateRow(supabase,'website_info',state.settings.id,{logo_path:null});
   if(error)return notify(error.message);
-  if(path){const {storageError}=await supabase.storage.from('branding').remove([path]);if(storageError)return notify(storageError.message);}
+  if(path){const {error:storageError}=await supabase.storage.from('branding').remove([path]);if(storageError)return notify(storageError.message);}
   await loadSettings();notify(t('removeLogo'));await renderPage();
 }
 async function deleteRegion(code){
