@@ -1,0 +1,3 @@
+@media(min-width:700px){.root-shell{padding-inline:1.5rem}.body-area{margin-top:6rem}.surface{padding:1.3rem}.header-area{top:1rem}.footer-area{bottom:1rem}}
+@media(max-width:420px){.root-shell{padding-inline:.7rem}.header-area,.footer-area{width:calc(100% - 1.4rem)}.menu-grid,.preference-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
