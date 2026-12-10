@@ -474,9 +474,9 @@ async function unassignPermission(roleId,permissionId){
 async function removeLogo(){
   if(!canDo('website_info.update'))return notify(t('notAllowed'));
   const path=state.settings?.logo_path;
-  if(path){const {error}=await supabase.storage.from('branding').remove([path]);if(error)return notify(error.message);}
   const {error}=await updateRow(supabase,'website_info',state.settings.id,{logo_path:null});
   if(error)return notify(error.message);
+  if(path){const {storageError}=await supabase.storage.from('branding').remove([path]);if(storageError)return notify(storageError.message);}
   await loadSettings();notify(t('removeLogo'));await renderPage();
 }
 async function deleteRegion(code){
