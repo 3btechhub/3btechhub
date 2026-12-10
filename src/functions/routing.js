@@ -2,7 +2,7 @@ const basePath = typeof document!=='undefined' ? (document.querySelector('meta[n
 export function currentRoute() {
   let path = location.pathname;
   if (path.startsWith(basePath)) path = path.slice(basePath.length);
-  path = path.replace(/^\/+|\/+$/g,'');
+  path = path.replace(/^\\/+|\\/+$/g,'');
   const parts = path.split('/').filter(Boolean);
   if (!parts.length) return {page:'home'};
   if (parts[0]==='list') return {page:'list',slug:parts[1] || null};
@@ -10,14 +10,13 @@ export function currentRoute() {
   return {page:parts[0]};
 }
 export function navigate(path='') {
-  const clean = String(path).replace(/^\/+|\/+$/g,'');
+  const clean = String(path).replace(/^\\/+|\\/+$/g,'');
   history.pushState({},'',basePath+clean);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
-
 export function normalizeInternalRoute(path,knownPages=[]){
   const value=String(path||'').replace(/^\\/+|\\/+$/g,'');
-  if(!value||value.includes('?')||value.includes('#')||value.includes('\\\\'))return '';
+  if(!value||value.includes('?')||value.includes('#')||value.includes(String.fromCharCode(92)))return '';
   const parts=value.split('/');
   if(parts.some(part=>!part||part==='.'||part==='..'))return '';
   const [page,...rest]=parts;
