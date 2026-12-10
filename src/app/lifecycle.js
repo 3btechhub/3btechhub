@@ -1,4 +1,4 @@
-export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,getUserId}){
+export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,getUserId,onNotification}){
   const onRoute=()=>render();
   const refreshAccess=async()=>{
     try{await loadIdentity();await render();}
@@ -15,6 +15,10 @@ export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,g
       const currentUserId=getUserId?.();
       if(currentUserId&&actorId!==currentUserId&&payload.new?.summary)notify?.(payload.new.summary);
     }).subscribe();
+  const notificationChannel=client.channel('targeted-notifications')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notification'},payload=>{
+      if(payload.new?.status==='sent')onNotification?.(payload.new);
+    }).subscribe();
   const accessChannel=client.channel('account-navigation-access')
     .on('postgres_changes',{event:'*',schema:'public',table:'user_role'},payload=>{
       const affectedUser=payload.new?.user_id||payload.old?.user_id;
@@ -27,6 +31,7 @@ export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,g
     window.removeEventListener('popstate',onRoute);
     data?.subscription?.unsubscribe?.();
     client.removeChannel(activityChannel);
+    client.removeChannel(notificationChannel);
     client.removeChannel(accessChannel);
     window.clearInterval(interval);
   };
