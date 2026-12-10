@@ -30,3 +30,10 @@ export function canOpenPage(role,page,permissionSet=new Set()){
 export function can(permission,role,permissions){
   return String(role).toLowerCase()==='owner'||permissions.has(permission);
 }
+
+export function resolvePageAccess(authenticated,page,role,permissionSet=new Set()){
+  const publicRoutes=['home','list','detail','sign-in','sign-up','not-found'];
+  if(!authenticated&&!publicRoutes.includes(page))return {page:'sign-in',redirect:'sign-in'};
+  if(!canOpenPage(role,page,permissionSet))return {page:'permission-denied',redirect:'permission-denied'};
+  return {page,redirect:null};
+}
