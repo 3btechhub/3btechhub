@@ -441,7 +441,7 @@ async function preferencePage(){
 async function settingsPage(){
   const s=state.settings||{};
   const selected=s.navigation_order||[];
-  const options=[...pageNames,...(state.modules||[]).map(m=>'list/'+m.slug)];
+  const options=[...pageNames.filter(page=>page!=='detail'),...(state.modules||[]).map(m=>'list/'+m.slug)];
   return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
