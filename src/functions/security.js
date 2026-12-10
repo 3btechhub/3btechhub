@@ -11,6 +11,8 @@ export const pageAccess={
 };
 const pageReadPermissions={
   content:['content.read'],
+  media:['photo.read','video.read'],
+  notification:['notification.read'],
   dashboard:['activity.read'],
   administration:['user.read','role.read','permission.read'],
   customization:['icon.read','style.read'],
