@@ -19,3 +19,10 @@ test('Content Map field uses the approved map_url name',async()=>{
 test('repository does not retain Supabase migration files',async()=>{
   await assert.rejects(readdir(new URL('../../supabase/migrations/',import.meta.url)));
 });
+
+test('Photo and Video deletion uses their own resource permissions',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  assert.match(app,/if\(!id\|\|!canDo\(kind\+'\.delete'\)\)/);
+  assert.doesNotMatch(app,/canDo\('photo\.delete'\)&&canDo\('content\.delete'\)/);
+  assert.doesNotMatch(app,/canDo\('video\.delete'\)&&canDo\('content\.delete'\)/);
+});
