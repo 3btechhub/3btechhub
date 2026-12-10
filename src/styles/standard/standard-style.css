@@ -9,6 +9,16 @@
   --motion-easing: var(--theme-motion-easing); --z-base: var(--theme-z-base);
   --z-floating: var(--theme-z-floating); --z-menu: var(--theme-z-menu);
   --z-notification: var(--theme-z-notification); --z-modal: var(--theme-z-modal);
+  --font-body: var(--theme-font-body); --font-heading: var(--theme-font-heading); --font-mono: var(--theme-font-mono);
+  --font-weight-normal: var(--theme-font-weight-normal); --font-weight-medium: var(--theme-font-weight-medium); --font-weight-bold: var(--theme-font-weight-bold);
+  --line-height-body: var(--theme-line-height-body); --line-height-heading: var(--theme-line-height-heading);
+  --hover-transform: var(--theme-hover-transform); --active-transform: var(--theme-active-transform); --hover-shadow: var(--theme-hover-shadow);
+  --focus-ring: var(--theme-focus-ring); --focus-shadow: var(--theme-focus-shadow);
+  --cursor-default: var(--theme-cursor-default); --cursor-interactive: var(--theme-cursor-interactive); --cursor-disabled: var(--theme-cursor-disabled);
+  --opacity-disabled: var(--theme-opacity-disabled); --icon-stroke-width: var(--theme-icon-stroke-width); --icon-style: var(--theme-icon-style);
+  --filter-muted: var(--theme-filter-muted); --filter-hover: var(--theme-filter-hover);
+  --gradient: var(--theme-gradient); --pattern: var(--theme-pattern); --pattern-color: var(--theme-pattern-color);
+  --decoration-color: var(--theme-decoration-color); --decoration-style: var(--theme-decoration-style); --decoration-width: var(--theme-decoration-width);
 }
 :root[data-color-mode="light"] {
   color-scheme: light;
