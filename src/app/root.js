@@ -149,13 +149,13 @@ function shell(){
   state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
   const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
-  const links=pageNames.filter(p=>canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
+  const links=pageNames.filter(p=>p!=='detail'&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
   const availableLinks=[...links,...moduleLinks];
   const navOrder=state.settings?.navigation_order||[];
   const configuredNavigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
   const configuredPaths=new Set(configuredNavigationLinks.map(item=>item.path));
-  const navigationLinks=state.user?[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))]:configuredNavigationLinks;
+  const navigationLinks=[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))];
   return `
   <div class="root-shell">
     ${renderHeader({title:headerTitle,logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
