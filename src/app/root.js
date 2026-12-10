@@ -34,7 +34,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,standardStyle:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,route:currentRoute(),
+  settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -47,11 +47,13 @@ const pageLabel = page => t(pageKey(page)) || page;
 const notify = message => { const note=notificationRecord(message);state.notifications=[note,...(state.notifications||[])].slice(0,10);state.toast=message;renderShell();setTimeout(()=>{state.toast=null;renderShell();},3600); };
 const canDo = key => hasPermission(state.permissions,key,state.role);
 const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || application.basePath;
+const availableLanguages=()=>state.languageRows?.length?state.languageRows:languages;
+const availableThemes=()=>state.themeRows?.length?state.themeRows:themes.map(code=>({code,name:code}));
 
 function applyPreferences(){
   document.documentElement.dataset.theme=state.theme;
   document.documentElement.dataset.colorMode=state.colorMode;
-  const direction=languages.find(language=>language.code===state.language)?.direction||'ltr';
+  const direction=availableLanguages().find(language=>language.code===state.language)?.direction||'ltr';
   appRoot.style.setProperty('--content-direction',direction);
   document.documentElement.lang=state.language;
   document.documentElement.dir=direction;
@@ -104,6 +106,14 @@ async function loadRegions(){
   const {data}=await supabase.from('region').select('code,name,parent_code,default_language_code,is_permanent').order('name');
   state.regionRows=data||regions;
 }
+async function loadLanguages(){
+  const {data}=await supabase.from('language').select('code,name,direction,is_permanent').order('name');
+  state.languageRows=data||languages;
+}
+async function loadThemes(){
+  const {data}=await supabase.from('theme').select('code,name,is_permanent').order('name');
+  state.themeRows=data||themes.map(code=>({code,name:code}));
+}
 async function loadIconUrls(){
   const {data}=await supabase.from('icon').select('id,file_path');
   const pairs=await Promise.all((data||[]).map(async icon=>{
@@ -136,8 +146,8 @@ function shell(){
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
           <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-          <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-          <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('language')}</span><select data-preference="language">${availableLanguages().map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('theme')}</span><select data-preference="theme">${availableThemes().map(x=>`<option value="${x.code}" ${state.theme===x.code?'selected':''}>${esc(t(x.code))}</option>`).join('')}</select></label>
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
         </div>
       </section>`:''}
@@ -381,7 +391,7 @@ async function customizationPage(){
 }
 
 async function preferencePage(){
-  await loadRegions();
+  await Promise.all([loadRegions(),loadLanguages(),loadThemes()]);
   const regionRows=state.regionRows||[];
   return `<h1 class="page-heading">${t('preference')}</h1><section class="surface preference-grid">
   <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
@@ -389,7 +399,7 @@ async function preferencePage(){
   <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
   <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
   </section>
-  ${canDo('region.create')?`<section class="surface"><h2>${t('regionManager')}</h2>${regionRows.map(r=>`<div class="list-row"><span>${esc(r.name)} · ${esc(r.code)}</span><span class="actions"><span class="badge-text">${r.is_permanent?t('permanent'):'Editable'}</span>${!r.is_permanent&&canDo('region.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-region"><input type="hidden" name="code" value="${r.code}">${field(t('name'),'name','text',true,r.name)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.filter(x=>x.code!==r.code).map(x=>`<option value="${x.code}" ${r.parent_code===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${languages.map(l=>`<option value="${l.code}" ${r.default_language_code===l.code?'selected':''}>${l.name}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${!r.is_permanent&&canDo('region.delete')?`<button class="danger-button" data-action="delete-region" data-code="${r.code}">${t('delete')}</button>`:''}</span></div>`).join('')}<form class="form-grid" data-form="create-region">${field(t('regionCode'),'code','text',true)}${field(t('name'),'name','text',true)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.map(r=>`<option value="${r.code}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${languages.map(l=>`<option value="${l.code}">${l.name}</option>`).join('')}</select></label><button class="primary-button">${t('createRegion')}</button></form></section>`:''}`;
+  ${canDo('region.create')?`<section class="surface"><h2>${t('regionManager')}</h2>${regionRows.map(r=>`<div class="list-row"><span>${esc(r.name)} · ${esc(r.code)}</span><span class="actions"><span class="badge-text">${r.is_permanent?t('permanent'):'Editable'}</span>${!r.is_permanent&&canDo('region.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-region"><input type="hidden" name="code" value="${r.code}">${field(t('name'),'name','text',true,r.name)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.filter(x=>x.code!==r.code).map(x=>`<option value="${x.code}" ${r.parent_code===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${languages.map(l=>`<option value="${l.code}" ${r.default_language_code===l.code?'selected':''}>${l.name}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${!r.is_permanent&&canDo('region.delete')?`<button class="danger-button" data-action="delete-region" data-code="${r.code}">${t('delete')}</button>`:''}</span></div>`).join('')}<form class="form-grid" data-form="create-region">${field(t('regionCode'),'code','text',true)}${field(t('name'),'name','text',true)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.map(r=>`<option value="${r.code}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${availableLanguages().map(l=>`<option value="${l.code}">${esc(l.name)}</option>`).join('')}</select></label><button class="primary-button">${t('createRegion')}</button></form></section>`:''}`;
 }
 
 async function settingsPage(){
@@ -401,9 +411,9 @@ async function settingsPage(){
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>${s.logo_path?`<button type="button" class="secondary-button" data-action="remove-logo">${t('removeLogo')}</button>`:''}
-  <label class="field"><span>${t('defaultLanguage')}</span><select name="default_language">${languages.map(l=>`<option value="${l.code}" ${s.default_language===l.code?'selected':''}>${l.name}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('defaultLanguage')}</span><select name="default_language">${availableLanguages().map(l=>`<option value="${l.code}" ${s.default_language===l.code?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('defaultRegion')}</span><select name="default_region">${(state.regionRows||regions).map(r=>`<option value="${r.code}" ${s.default_region===r.code?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
-  <label class="field"><span>${t('defaultTheme')}</span><select name="default_theme">${themes.map(theme=>`<option value="${theme}" ${s.default_theme===theme?'selected':''}>${esc(t(theme))}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('defaultTheme')}</span><select name="default_theme">${availableThemes().map(theme=>`<option value="${theme.code}" ${s.default_theme===theme.code?'selected':''}>${esc(t(theme.code))}</option>`).join('')}</select></label>
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
   <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>`;
 }
@@ -720,7 +730,7 @@ async function rotateHeader(){
 }
 export async function mountRoot(){
   state.region=getClientRegion();
-  await loadRegions();
+  await Promise.all([loadRegions(),loadLanguages(),loadThemes()]);
   await loadSettings();
   if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
   applyPreferences();
