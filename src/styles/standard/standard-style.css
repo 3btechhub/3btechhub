@@ -9,8 +9,6 @@
   --motion-easing: var(--theme-motion-easing); --z-base: var(--theme-z-base);
   --z-floating: var(--theme-z-floating); --z-menu: var(--theme-z-menu);
   --z-notification: var(--theme-z-notification); --z-modal: var(--theme-z-modal);
-  --color-primary: var(--theme-brand-primary); --color-secondary: var(--theme-brand-secondary);
-  --color-accent: var(--theme-accent); --color-on-brand: var(--theme-on-brand);
 }
 :root[data-color-mode="light"] {
   color-scheme: light;
