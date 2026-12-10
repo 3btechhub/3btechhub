@@ -1,7 +1,20 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const root = process.cwd();
+async function verifyJavaScript(folder){
+  for(const entry of await readdir(folder,{withFileTypes:true})){
+    const full=resolve(folder,entry.name);
+    if(entry.isDirectory()) await verifyJavaScript(full);
+    else if(entry.isFile()&&entry.name.endsWith('.js')){
+      const source=await readFile(full,'utf8');
+      execFileSync(process.execPath,['--input-type=module','--check'],{input:source,stdio:['pipe','inherit','inherit']});
+    }
+  }
+}
+await verifyJavaScript(resolve(root,'src'));
 const out = new URL('../dist/', import.meta.url);
 const dist = new URL('./', out);
 if (existsSync(new URL('../index.html', import.meta.url))) {
