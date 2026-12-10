@@ -3,7 +3,7 @@ import { signIn, signUp, signOut } from '../services/supabase/auth.js';
 import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
-import { currentRoute, navigate } from '../functions/routing/index.js';
+import { currentRoute, navigate, normalizeInternalRoute } from '../functions/routing/index.js';
 import { canOpenPage } from '../functions/authorization/index.js';
 import { hasPermission } from '../functions/permission/index.js';
 import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
@@ -46,6 +46,18 @@ const attr = esc;
 const slugifyValue = slugify;
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
+const pendingRouteKey = '3b-pending-protected-route';
+function rememberPendingRoute(route){
+  const path=route.page==='list'||route.page==='detail'
+    ? (route.slug?route.page+'/'+route.slug:route.page)
+    : route.page;
+  sessionStorage.setItem(pendingRouteKey,path);
+}
+function consumePendingRoute(){
+  const path=sessionStorage.getItem(pendingRouteKey)||'';
+  sessionStorage.removeItem(pendingRouteKey);
+  return normalizeInternalRoute(path,pageNames)||'';
+}
 const roleLabel = name => t(String(name||'').toLowerCase()) || name || '';
 const notify = message => { const note=notificationRecord(message);state.notifications=[note,...(state.notifications||[])].slice(0,10);state.toast=message;renderShell();setTimeout(()=>{state.toast=null;renderShell();},3600); };
 const canDo = key => hasPermission(state.permissions,key,state.role);
@@ -461,7 +473,13 @@ async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
-  if(!canOpenPage(state.role,state.route.page,state.permissions)){
+  const publicRoutes=['home','list','detail','sign-in','sign-up','not-found'];
+  if(!state.user&&!publicRoutes.includes(state.route.page)){
+    rememberPendingRoute(state.route);
+    state.route={page:'sign-in'};
+    const url=currentBase()+'sign-in';
+    if(location.pathname!==url)history.replaceState({},'',url);
+  }else if(!canOpenPage(state.role,state.route.page,state.permissions)){
     state.route={page:'permission-denied'};
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
@@ -566,7 +584,7 @@ async function handleForm(form){
   try{
     if(type==='sign-in'){
       const {error}=await signIn(supabase,{email:val('email'),password:val('password')});
-      if(error)throw error;await loadIdentity();await loadSettings();notify(t('signIn'));navigate('');return;
+      if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute();notify(t('signIn'));navigate(intendedRoute);return;
     }
     if(type==='sign-up'){
       const {data,error}=await signUp(supabase,{email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
