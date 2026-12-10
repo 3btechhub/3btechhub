@@ -23,3 +23,5 @@ table{width:100%;border-collapse:collapse;min-width:480px}
 th,td{text-align:start;padding:.7rem;border-bottom:1px solid var(--border)}
 th{background:var(--surface-muted);font-size:.82rem}
 
+
+.media-thumb{width:4rem;height:4rem;max-width:100%;object-fit:cover;border-radius:var(--radius-medium);vertical-align:middle}
