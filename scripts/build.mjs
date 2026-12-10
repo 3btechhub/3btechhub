@@ -22,7 +22,7 @@ if (existsSync(new URL('../index.html', import.meta.url))) {
 }
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
-for (const folder of ['app','services','functions','configuration','locales','styles']) {
+for (const folder of ['app','layouts','pages','components','elements','services','functions','configuration','locales','styles']) {
   const from = new URL(`../src/${folder}/`, import.meta.url);
   if (existsSync(from)) await cp(from, new URL(`./${folder}/`, dist), { recursive: true });
 }
