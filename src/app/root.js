@@ -149,7 +149,7 @@ function shell(){
   state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
   const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
-  const links=pageNames.filter(p=>p!=='detail'&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
+  const links=pageNames.filter(p=>p!=='detail'&&(!state.user||!['sign-in','sign-up'].includes(p))&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
   const availableLinks=[...links,...moduleLinks];
   const navOrder=state.settings?.navigation_order||[];
