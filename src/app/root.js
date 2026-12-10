@@ -159,7 +159,7 @@ function bindEvents(){
     if(action==='delete-video')await deleteMedia('video',e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-icon')await deleteIcon(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-style')await deleteRecord('style',e.target.closest('[data-id]')?.dataset.id,'style.delete');
-    if(action==='delete-region')await deleteRecord('region',e.target.closest('[data-id]')?.dataset.id,'region.delete');
+    if(action==='delete-region')await deleteRegion(e.target.closest('[data-code]')?.dataset.code);
   };
   root.onchange=async e=>{
     const kind=e.target.dataset.preference;
@@ -421,6 +421,11 @@ async function unassignPermission(roleId,permissionId){
   const {error}=await supabase.from('role_permission').delete().eq('role_id',roleId).eq('permission_id',permissionId);
   if(error)return notify(error.message);notify(t('unassign'));await renderPage();
 }
+async function deleteRegion(code){
+  if(!code||!canDo('region.delete'))return notify(t('notAllowed'));
+  const {error}=await supabase.from('region').delete().eq('code',code);
+  if(error)return notify(error.message);await loadRegions();notify(t('delete'));await renderPage();
+}
 async function deleteIcon(id){
   if(!id||!canDo('icon.delete'))return notify(t('notAllowed'));
   const {data:icon}=await supabase.from('icon').select('file_path').eq('id',id).maybeSingle();
@@ -516,6 +521,36 @@ async function handleForm(form){
       const {error}=await supabase.from('icon').insert({name:val('name'),title:val('title'),slug:slugify(val('slug')),file_path:path});
       if(error){await supabase.storage.from('icons').remove([path]);throw error;}
       await loadIconUrls();notify(t('upload'));await renderPage();return;
+    }
+    if(type==='update-relation'){
+      if(!canDo('relation.update'))throw new Error(t('notAllowed'));
+      const sourceType=val('source_type');
+      const values=sourceType==='module'?{source_module_id:val('source_module_id')||null,source_content_id:null,target_content_id:val('target_content_id')}:{source_module_id:null,source_content_id:val('source_content_id')||null,target_content_id:val('target_content_id')};
+      if(sourceType==='module'&&!values.source_module_id)throw new Error(t('sourceModuleRequired'));
+      if(sourceType==='content'&&!values.source_content_id)throw new Error(t('sourceContentRequired'));
+      const {error}=await updateRow(supabase,'relation',val('id'),values);
+      if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-role'){
+      if(!canDo('role.update'))throw new Error(t('notAllowed'));
+      const {error}=await updateRow(supabase,'role',val('id'),{name:val('name')});
+      if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-permission'){
+      if(!canDo('permission.update'))throw new Error(t('notAllowed'));
+      const resource=slugify(val('resource')).replace(/-/g,'_'),action=val('action');
+      const {error}=await updateRow(supabase,'permission',val('id'),{resource,action,permission_key:resource+'.'+action.toLowerCase()});
+      if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-region'){
+      if(!canDo('region.update'))throw new Error(t('notAllowed'));
+      const {error}=await supabase.from('region').update({name:val('name'),parent_code:val('parent_code')||null,default_language_code:val('default_language_code')||null}).eq('code',val('code'));
+      if(error)throw error;await loadRegions();notify(t('update'));await renderPage();return;
+    }
+    if(type==='update-icon'){
+      if(!canDo('icon.update'))throw new Error(t('notAllowed'));
+      const {error}=await updateRow(supabase,'icon',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug'))});
+      if(error)throw error;notify(t('update'));await renderPage();return;
     }
     if(type==='update-module'){
       if(!canDo('module.update'))throw new Error(t('notAllowed'));
