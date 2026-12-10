@@ -446,10 +446,11 @@ async function deleteContent(id){
   ]);
   if((photos||[]).length&&!canDo('photo.delete'))return notify(t('notAllowed'));
   if((videos||[]).length&&!canDo('video.delete'))return notify(t('notAllowed'));
-  for(const p of photos||[])if(p.file_path){const {error}=await supabase.storage.from('photos').remove([p.file_path]);if(error)return notify(error.message);}
-  for(const v of videos||[])if(v.file_path){const {error}=await supabase.storage.from('videos').remove([v.file_path]);if(error)return notify(error.message);}
   const {error}=await deleteRow(supabase,'content',id);
-  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+  if(error)return notify(error.message);
+  for(const p of photos||[])if(p.file_path){const {error:storageError}=await supabase.storage.from('photos').remove([p.file_path]);if(storageError)return notify(storageError.message);}
+  for(const v of videos||[])if(v.file_path){const {error:storageError}=await supabase.storage.from('videos').remove([v.file_path]);if(storageError)return notify(storageError.message);}
+  notify(t('delete'));await renderPage();
 }
 async function deleteModule(id){
   if(!id||!canDo('module.delete'))return notify(t('notAllowed'));
@@ -495,17 +496,19 @@ async function deleteRegion(code){
 async function deleteIcon(id){
   if(!id||!canDo('icon.delete'))return notify(t('notAllowed'));
   const {data:icon}=await supabase.from('icon').select('file_path').eq('id',id).maybeSingle();
-  if(icon?.file_path){const {error}=await supabase.storage.from('icons').remove([icon.file_path]);if(error)return notify(error.message);}
   const {error}=await supabase.from('icon').delete().eq('id',id);
-  if(error)return notify(error.message);await loadIconUrls();notify(t('delete'));await renderPage();
+  if(error)return notify(error.message);
+  if(icon?.file_path){const {error:storageError}=await supabase.storage.from('icons').remove([icon.file_path]);if(storageError)return notify(storageError.message);}
+  await loadIconUrls();notify(t('delete'));await renderPage();
 }
 async function deleteMedia(kind,id){
   if(!id||!canDo(kind+'.delete')||!canDo('content.delete'))return notify(t('notAllowed'));
   const {data:media}=await supabase.from(kind).select('file_path,content_id').eq('id',id).maybeSingle();
   if(!media)return;
-  if(media.file_path){const {error}=await supabase.storage.from(kind==='photo'?'photos':'videos').remove([media.file_path]);if(error)return notify(error.message);}
   const {error}=await supabase.from('content').delete().eq('id',media.content_id);
-  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+  if(error)return notify(error.message);
+  if(media.file_path){const {error:storageError}=await supabase.storage.from(kind==='photo'?'photos':'videos').remove([media.file_path]);if(storageError)return notify(storageError.message);}
+  notify(t('delete'));await renderPage();
 }
 async function handleForm(form){
   if(state.busy)return;
