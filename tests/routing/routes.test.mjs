@@ -14,3 +14,18 @@ test('pending destination rejects external, unknown and malformed routes',()=>{
   const allowed=['home','list','detail','profile','dashboard','content','sign-in','sign-up'];
   for(const path of ['https://evil.example','//evil.example','unknown','dashboard/extra','detail/a/b','../dashboard','sign-in','sign-up','dashboard?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
 });
+
+import {resolvePageAccess} from '../../src/functions/security.js';
+test('unauthenticated protected routes go to sign in first',()=>{
+  assert.deepEqual(resolvePageAccess(false,'dashboard','Visitor',new Set()),{page:'sign-in',redirect:'sign-in'});
+});
+test('authenticated accounts without page permission are denied',()=>{
+  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set()),{page:'permission-denied',redirect:'permission-denied'});
+  assert.deepEqual(resolvePageAccess(true,'dashboard','Visitor',new Set()),{page:'permission-denied',redirect:'permission-denied'});
+});
+test('authenticated accounts with the required permission reach the requested page',()=>{
+  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set(['activity.read'])),{page:'dashboard',redirect:null});
+});
+test('public pages remain available without authentication',()=>{
+  assert.deepEqual(resolvePageAccess(false,'home','Visitor',new Set()),{page:'home',redirect:null});
+});
