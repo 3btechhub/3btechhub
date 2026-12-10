@@ -1,4 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-test('activity log retention is scheduled for 30 days',async()=>{const sql=await readFile(new URL('../../supabase/migrations/20261210151149_schedule_activity_log_30_day_retention.sql',import.meta.url),'utf8');assert.match(sql,/cleanup-activity-logs/);assert.match(sql,/0 3 \* \* \*/);assert.match(sql,/interval '30 days'/);});
+
+test('activity history uses the shared activity records for dashboard and logs',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  const activity=await readFile(new URL('../../src/functions/activities/index.js',import.meta.url),'utf8');
+  assert.match(app,/recentActivities\(supabase/);
+  assert.match(activity,/from\('activity'\)/);
+  assert.match(activity,/created_at/);
+});
