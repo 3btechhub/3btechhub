@@ -75,6 +75,9 @@ async function loadIdentity(){
 async function loadSettings(){
   const {data}=await supabase.from('website_info').select('*').limit(1).maybeSingle();
   state.settings=data || {title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
+  if(!localStorage.getItem('3b-region')&&state.settings.default_region){state.region=state.settings.default_region;setClientRegion(state.region);}
+  if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||state.settings.default_language||defaultLanguageByRegion[state.region]||'en';
+  if(!localStorage.getItem('3b-theme'))state.theme=state.settings.default_theme||'classic';
   state.logoUrl=null;
   if(state.settings.logo_path){
     state.logoUrl=await createPrivateUrl(supabase,'branding',state.settings.logo_path);
@@ -366,6 +369,9 @@ async function settingsPage(){
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>
+  <label class="field"><span>${t('defaultLanguage')}</span><select name="default_language">${languages.map(l=>`<option value="${l.code}" ${s.default_language===l.code?'selected':''}>${l.name}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('defaultRegion')}</span><select name="default_region">${(state.regionRows||regions).map(r=>`<option value="${r.code}" ${s.default_region===r.code?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('defaultTheme')}</span><select name="default_theme">${themes.map(theme=>`<option value="${theme}" ${s.default_theme===theme?'selected':''}>${esc(t(theme))}</option>`).join('')}</select></label>
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
   <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>`;
 }
@@ -642,7 +648,7 @@ async function handleForm(form){
         logoPath=uploadedPath;
       }
       const navigation=fd.getAll('navigation_order').filter(Boolean);
-      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro'),logo_path:logoPath,navigation_order:navigation.length?navigation:state.settings.navigation_order}).eq('id',state.settings.id);
+      const {error}=await supabase.from('website_info').update({title:val('title'),name:val('title'),page_title:val('page_title'),website_intro:val('website_intro'),logo_path:logoPath,navigation_order:navigation.length?navigation:state.settings.navigation_order,default_language:val('default_language'),default_region:val('default_region'),default_theme:val('default_theme')}).eq('id',state.settings.id);
       if(error){if(uploadedPath)await supabase.storage.from('branding').remove([uploadedPath]);throw error;}
       if(uploadedPath && state.settings.logo_path)await supabase.storage.from('branding').remove([state.settings.logo_path]);
       await loadSettings();notify(t('save'));await renderPage();return;
@@ -668,7 +674,9 @@ export async function mountRoot(){
   applyPreferences();
   await Promise.all([loadIdentity(),loadSettings()]);
   await loadThemeValues();
-  await Promise.all([getModules().catch(()=>{state.modules=[];}),loadRegions(),loadIconUrls()]);
+  await loadRegions();
+  await loadSettings();
+  await Promise.all([getModules().catch(()=>{state.modules=[];}),loadIconUrls()]);
   await render();
   startLifecycle(supabase,{render,loadIdentity,rotateHeader});
 }
