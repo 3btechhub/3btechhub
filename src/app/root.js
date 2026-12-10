@@ -47,6 +47,7 @@ const slugifyValue = slugify;
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
+const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
   const path=route.page==='list'||route.page==='detail'
     ? (route.slug?route.page+'/'+route.slug:route.page)
@@ -325,32 +326,29 @@ async function pageContent(){
 function pageContentFor(page){
   const title=page==='not-found'?t('notFound'):t('denied');
   const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
-  return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><button class="primary-button" data-action="back-home">${t('backHome')}</button></section>`;
+  const lastPath=page==='permission-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
+  const lastPage=lastPath.split('/')[0];
+  const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
+  const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
+  return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
 }
 async function dashboardPage(){
-  const [modules,content,activity,storage]=await Promise.all([
-    supabase.from('module').select('id',{count:'exact',head:true}),
-    supabase.from('content').select('id,title,name,slug,allowed_roles,allowed_regions,icon_id',{count:'exact'}).order('created_at',{ascending:false}).limit(24),
-    supabase.from('activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(6),
-    supabase.storage.from('icons').list('',{limit:1})
+  const [database,storage,activity]=await Promise.all([
+    supabase.from('website_info').select('id').limit(1),
+    supabase.storage.from('icons').list('',{limit:1}),
+    recentActivities(supabase,6)
   ]);
-  const databaseHealthy=!modules.error&&!content.error;
+  const databaseHealthy=!database.error;
   const authHealthy=!!state.session?.user;
   const storageHealthy=!storage.error;
-  const cards=(content.data||[]).map(item=>{
-    const roles=(item.allowed_roles||[]).filter(x=>x!=='Owner');
-    const visibility=(roles.includes('Visitor')?t('public'):roles.map(roleLabel).join(', ')||t('ownerOnly'))+' · '+((item.allowed_regions||[]).includes('GLOBAL')?t('global'):(item.allowed_regions||[]).join(', '));
-    return renderDashboardCard({item,path:'detail/'+item.slug,basePath:currentBase(),escapeText:esc,iconUrl:state.iconUrls?.get(item.icon_id)||null,visibility});
-  }).join('');
+  const recent=activity.error?[]:(activity.data||[]);
   return `<h1 class="page-heading">${t('dashboard')}</h1>
   <section class="surface"><h2>${t('dashboardHealth')}</h2><div class="grid-cards">
     <div class="surface-muted"><small class="muted">${t('database')}</small><strong>${databaseHealthy?t('connected'):t('needsAttention')}</strong></div>
     <div class="surface-muted"><small class="muted">${t('authentication')}</small><strong>${authHealthy?t('connected'):t('needsAttention')}</strong></div>
     <div class="surface-muted"><small class="muted">${t('storage')}</small><strong>${storageHealthy?t('connected'):t('needsAttention')}</strong></div>
   </div></section>
-  <div class="grid-cards"><section class="surface"><div class="muted">${t('modules')}</div><h2>${modules.count??'—'}</h2></section><section class="surface"><div class="muted">${t('content')}</div><h2>${content.count??'—'}</h2></section></div>
-  <section class="surface"><h2>${t('content')}</h2><div class="grid-cards">${cards||empty()}</div></section>
-  <section class="surface"><h2>${t('recentActivities')}</h2>${renderActivityRows(activity.data||[],state.language,esc)||empty()}</section>`;
+  <section class="surface"><h2>${t('recentActivities')}</h2>${renderActivityRows(recent,state.language,esc)}</section>`;
 }
 async function contentManagementPage(){
   const modules=await getModules();
@@ -474,6 +472,10 @@ async function render(){
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
   const access=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
+  if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
+    const path=state.route.page==='list'||state.route.page==='detail'?(state.route.slug?state.route.page+'/'+state.route.slug:state.route.page):state.route.page;
+    sessionStorage.setItem(lastAuthorizedRouteKey,path);
+  }
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
     state.route={page:'sign-in'};
