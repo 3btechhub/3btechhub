@@ -61,8 +61,14 @@ function shell(){
   const route=state.route; const current=pageLabel(route.page);
   state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
-  const links=pageNames.filter(p=>canOpenPage(state.role,p));
+  const links=pageNames.filter(p=>canOpenPage(state.role,p)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
+  const navigationLinks=[...links,...moduleLinks];
+  const navOrder=state.settings?.navigation_order||[];
+  navigationLinks.sort((a,b)=>{
+    const ai=navOrder.indexOf(a.path),bi=navOrder.indexOf(b.path);
+    return (ai<0?999:ai)-(bi<0?999:bi);
+  });
   return `
   <div class="root-shell">
     <header class="header-area" aria-label="Website header">
@@ -82,8 +88,7 @@ function shell(){
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
         <div class="menu-section-title">${t('links')}</div>
         <nav class="menu-grid">
-          ${links.map(p=>`<a class="menu-link" href="${attr(currentBase()+p)}" data-route="${attr(p)}">${esc(pageLabel(p))}</a>`).join('')}
-          ${moduleLinks.map(m=>`<a class="menu-link" href="${attr(currentBase()+m.path)}" data-route="${attr(m.path)}">${esc(m.label)}</a>`).join('')}
+          ${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')}
         </nav>
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
@@ -140,10 +145,12 @@ function field(label,name,type='text',required=false,value=''){
 }
 function empty(message=t('noData')){return `<div class="empty-state">${esc(message)}</div>`;}
 function itemCard(item,path){
-  return `<a class="item-card" href="${attr(currentBase()+path)}" data-route="${attr(path)}"><span><strong>${esc(item.title||item.name)}</strong>${item.description?`<br><small>${esc(item.description)}</small>`:''}</span><span aria-hidden="true">›</span></a>`;
+  const iconUrl=item.icon_id?state.iconUrls?.get(item.icon_id):null;
+  const icon=iconUrl?`<img class="item-icon" src="${attr(iconUrl)}" alt="" loading="lazy">`:`<span class="item-icon-placeholder" aria-hidden="true">◇</span>`;
+  return `<a class="item-card" href="${attr(currentBase()+path)}" data-route="${attr(path)}"><span><strong>${esc(item.title||item.name)}</strong>${item.description?`<br><small>${esc(item.description)}</small>`:''}</span>${icon}</a>`;
 }
 async function getModules(){
-  const {data,error}=await supabase.from('module').select('id,name,title,slug,description').order('title');
+  const {data,error}=await supabase.from('module').select('id,name,title,slug,description,icon_id').order('title');
   if(error)throw error;state.modules=data||[];return state.modules;
 }
 async function contentForModule(moduleId){
@@ -151,7 +158,7 @@ async function contentForModule(moduleId){
   if(error)throw error;
   const ids=(rels||[]).map(x=>x.target_content_id);
   if(!ids.length)return [];
-  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,skill,location,map,phone_number,whatsapp_link').in('id',ids).order('title');
+  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,skill,location,map,phone_number,whatsapp_link,icon_id').in('id',ids).order('title');
   if(contentError)throw contentError;return data||[];
 }
 async function relatedContent(contentId){
@@ -253,26 +260,59 @@ async function contentManagementPage(){
   ${canDo('relation.create')?`<h3>${t('galleryMedia')}</h3><form class="form-grid" data-form="gallery-media-relation"><label class="field"><span>${t('gallery')}</span><select name="gallery_id" required>${galleryItems.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('media')}</span><select name="media_id" required>${mediaItems.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><button class="primary-button">${t('create')}</button></form>`:''}</section>`;
 }
 async function administrationPage(){
-  const [users,roles,perms]=await Promise.all([
+  const [users,roles,perms,userRoles,rolePerms]=await Promise.all([
     supabase.from('profile').select('id,email,name,created_at').order('created_at',{ascending:false}).limit(100),
     supabase.from('role').select('id,name,is_permanent').order('name'),
-    supabase.from('permission').select('permission_key,action,resource').order('resource')
+    supabase.from('permission').select('id,permission_key,action,resource').order('resource'),
+    supabase.from('user_role').select('user_id,role_id,role:role_id(name)'),
+    supabase.from('role_permission').select('role_id,permission_id,role:role_id(name),permission:permission_id(permission_key)')
   ]);
-  return `<h1 class="page-heading">${t('administration')}</h1><section class="surface"><h2>${t('user')}</h2>${(users.data||[]).map(u=>`<div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><small>${esc(u.id.slice(0,8))}</small></div>`).join('')||empty()}</section><section class="surface"><h2>${t('role')}</h2>${(roles.data||[]).map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="badge-text">${r.is_permanent?'Permanent':'Editable'}</span></div>`).join('')||empty()}</section><section class="surface"><h2>${t('permission')}</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Action</th><th>Key</th></tr></thead><tbody>${(perms.data||[]).map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  const roleRows=roles.data||[],permissionRows=perms.data||[];
+  const userList=(users.data||[]).map(u=>{
+    const assigned=(userRoles.data||[]).filter(x=>x.user_id===u.id);
+    const owner=assigned.some(x=>x.role?.name==='Owner');
+    const current=assigned.find(x=>x.role?.name!=='Owner')?.role_id||roleRows.find(x=>x.name==='Member')?.id;
+    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?'Owner':esc(assigned.map(x=>x.role?.name).filter(Boolean).join(', ')||'Member')}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>!r.is_permanent).map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
+  }).join('');
+  return `<h1 class="page-heading">${t('administration')}</h1>
+  <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
+  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="actions"><span class="badge-text">${r.is_permanent?t('permanent'):'Editable'}</span>${!r.is_permanent&&canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('permission')}</h2>
+  <div class="table-wrap"><table><thead><tr><th>${t('resource')}</th><th>${t('action')}</th><th>${t('permissionKey')}</th></tr></thead><tbody>${permissionRows.map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td></tr>`).join('')}</tbody></table></div>
+  ${canDo('permission.create')?`<form class="form-grid" data-form="create-permission">${field(t('resource'),'resource','text',true)}<label class="field"><span>${t('action')}</span><select name="action"><option>Create</option><option>Read</option><option>Update</option><option>Delete</option></select></label><button class="primary-button">${t('createPermission')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('assignPermission')}</h2>${canDo('permission.update')?`<form class="form-grid" data-form="assign-permission"><label class="field"><span>${t('selectRole')}</span><select name="role_id">${roleRows.filter(r=>!r.is_permanent||r.name==='Owner').map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('selectPermission')}</span><select name="permission_id">${permissionRows.map(p=>`<option value="${p.id}">${esc(p.permission_key)}</option>`).join('')}</select></label><button class="primary-button">${t('assignPermission')}</button></form>`:''}
+  ${(rolePerms.data||[]).map(x=>`<div class="list-row"><span>${esc(x.role?.name)} · ${esc(x.permission?.permission_key)}</span>${canDo('permission.update')&&x.role?.name!=='Owner'?`<button class="secondary-button" data-action="unassign-permission" data-role="${x.role_id}" data-permission="${x.permission_id}">${t('unassign')}</button>`:''}</div>`).join('')}</section>`;
 }
+
 async function customizationPage(){
-  const {data:icons}=await supabase.from('icon').select('id,name,title,slug,file_path').order('title');
-  const {data:styles}=await supabase.from('style').select('id,name,title,slug,style_values').order('title');
-  return `<h1 class="page-heading">${t('customization')}</h1><section class="surface"><h2>SVG Icons</h2>${(icons||[]).map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="badge-text">SVG</span></div>`).join('')||empty()} ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section><section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="badge-text">${esc(s.slug)}</span></div>`).join('')||empty()}</section>`;
+  const [{data:icons},{data:styles},{data:modules},{data:contents}]=await Promise.all([
+    supabase.from('icon').select('id,name,title,slug,file_path').order('title'),
+    supabase.from('style').select('id,name,title,slug,style_values').order('title'),
+    supabase.from('module').select('id,title,slug,icon_id').order('title'),
+    supabase.from('content').select('id,title,slug,icon_id').order('title').limit(200)
+  ]);
+  const iconRows=icons||[];
+  const iconOptions=`<option value="">${t('noIcon')}</option>`+iconRows.map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('');
+  const assignmentRows=[...(modules||[]).map(x=>({...x,entity_type:'module'})),...(contents||[]).map(x=>({...x,entity_type:'content'}))];
+  return `<h1 class="page-heading">${t('customization')}</h1>
+  <section class="surface"><h2>SVG Icons</h2>${iconRows.map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="badge-text">SVG</span></div>`).join('')||empty()}
+  ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('assignIcon')}</h2>${assignmentRows.map(x=>`<form class="list-row" data-form="assign-icon"><input type="hidden" name="entity_type" value="${x.entity_type}"><input type="hidden" name="entity_id" value="${x.id}"><span>${esc(x.title)}</span><select name="icon_id">${iconOptions.replace(`value="${x.icon_id||''}"`,`value="${x.icon_id||''}" selected`)}</select><button class="secondary-button">${t('save')}</button></form>`).join('')||empty()}</section>
+  <section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="badge-text">${esc(s.slug)}</span></div>${canDo('style.update')?`<form class="form-grid" data-form="save-style"><input type="hidden" name="id" value="${s.id}"><label class="field"><span>${t('standardStyleValues')} (JSON)</span><textarea name="style_values" rows="8">${esc(JSON.stringify(s.style_values,null,2))}</textarea></label><button class="primary-button">${t('saveStyle')}</button></form>`:''}`).join('')||empty()}</section>`;
 }
+
 function preferencePage(){
+  const regionRows=state.regionRows||[];
   return `<h1 class="page-heading">${t('preference')}</h1><section class="surface preference-grid">
   <label class="field"><span>${t('region')}</span><select data-preference="region">${regions.map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('language')}</span><select data-preference="language">${languages.map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('theme')}</span><select data-preference="theme">${themes.map(x=>`<option value="${x}" ${state.theme===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
   <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
-  </section>`;
+  </section>
+  ${canDo('region.create')?`<section class="surface"><h2>${t('regionManager')}</h2>${regionRows.map(r=>`<div class="list-row"><span>${esc(r.name)} · ${esc(r.code)}</span><span class="badge-text">${r.is_permanent?t('permanent'):'Editable'}</span></div>`).join('')}<form class="form-grid" data-form="create-region">${field(t('regionCode'),'code','text',true)}${field(t('name'),'name','text',true)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.map(r=>`<option value="${r.code}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${languages.map(l=>`<option value="${l.code}">${l.name}</option>`).join('')}</select></label><button class="primary-button">${t('createRegion')}</button></form></section>`:''}`;
 }
+
 async function settingsPage(){
   const s=state.settings||{};
   const selected=s.navigation_order||['home','profile','navigation'];
