@@ -1,0 +1,1 @@
+export { pageAccess, canOpenPage, can } from '../security.js';
