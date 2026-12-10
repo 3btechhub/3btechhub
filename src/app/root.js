@@ -47,6 +47,13 @@ const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs
 const pageLabel = page => t(pageKey(page)) || page;
 const notify = message => { const note=notificationRecord(message);state.notifications=[note,...(state.notifications||[])].slice(0,10);state.toast=message;renderShell();setTimeout(()=>{state.toast=null;renderShell();},3600); };
 const canDo = key => hasPermission(state.permissions,key,state.role);
+const safeErrorMessage = error => {
+  const message=String(error?.message||'');
+  const known=[t('notAllowed'),t('mediaSourceRequired'),t('mediaFormatError'),t('logoFormatError'),t('sourceModuleRequired'),t('sourceContentRequired'),t('requestFailed')];
+  if(known.includes(message))return message;
+  if(error?.code==='42501')return t('notAllowed');
+  return t('requestFailed');
+};
 const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || application.basePath;
 const availableLanguages=()=>state.languageRows?.length?state.languageRows:languages;
 const availableThemes=()=>state.themeRows?.length?state.themeRows:themes.map(code=>({code,name:code}));
@@ -448,7 +455,7 @@ async function renderPage(){
     document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
     renderShell();
   }
-  catch(error){console.error(error);body.innerHTML=`<section class="surface"><h2>3B TECH HUB</h2><p>${esc(error.message||'A request failed.')}</p></section>`;}
+  catch(error){console.error(error);body.innerHTML=`<section class="surface"><h2>3B TECH HUB</h2><p>${esc(safeErrorMessage(error))}</p></section>`;}
 }
 async function render(){
   state.route=currentRoute();
@@ -472,57 +479,57 @@ async function deleteContent(id){
   if((photos||[]).length&&!canDo('photo.delete'))return notify(t('notAllowed'));
   if((videos||[]).length&&!canDo('video.delete'))return notify(t('notAllowed'));
   const {error}=await deleteRow(supabase,'content',id);
-  if(error)return notify(error.message);
-  for(const p of photos||[])if(p.file_path){const {error:storageError}=await supabase.storage.from('photos').remove([p.file_path]);if(storageError)return notify(storageError.message);}
-  for(const v of videos||[])if(v.file_path){const {error:storageError}=await supabase.storage.from('videos').remove([v.file_path]);if(storageError)return notify(storageError.message);}
+  if(error)return notify(safeErrorMessage(error));
+  for(const p of photos||[])if(p.file_path){const {error:storageError}=await supabase.storage.from('photos').remove([p.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
+  for(const v of videos||[])if(v.file_path){const {error:storageError}=await supabase.storage.from('videos').remove([v.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
   notify(t('delete'));await renderPage();
 }
 async function deleteModule(id){
   if(!id||!canDo('module.delete'))return notify(t('notAllowed'));
   const {error}=await supabase.from('module').delete().eq('id',id);
-  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));notify(t('delete'));await renderPage();
 }
 async function assignRole(userId,roleId){
   if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
   const {data:existing,error:lookupError}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
-  if(lookupError)return notify(lookupError.message);
+  if(lookupError)return notify(safeErrorMessage(lookupError));
   if((existing||[]).some(item=>item.role?.name==='Owner'))return notify(t('notAllowed'));
   const {data:ownerRole}=await supabase.from('role').select('id').eq('name','Owner').maybeSingle();
   const {error:deleteError}=await supabase.from('user_role').delete().eq('user_id',userId).neq('role_id',ownerRole?.id||'00000000-0000-0000-0000-000000000000');
-  if(deleteError)return notify(deleteError.message);
+  if(deleteError)return notify(safeErrorMessage(deleteError));
   const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
-  if(error)return notify(error.message);notify(t('update'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));notify(t('update'));await renderPage();
 }
 async function deleteRecord(table,id,permission){
   if(!id||!canDo(permission))return notify(t('notAllowed'));
   const {error}=await deleteRow(supabase,table,id);
-  if(error)return notify(error.message);notify(t('delete'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));notify(t('delete'));await renderPage();
 }
 async function unassignPermission(roleId,permissionId){
   if(!roleId||!permissionId||!canDo('permission.update'))return notify(t('notAllowed'));
   const {error}=await supabase.from('role_permission').delete().eq('role_id',roleId).eq('permission_id',permissionId);
-  if(error)return notify(error.message);notify(t('unassign'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));notify(t('unassign'));await renderPage();
 }
 async function removeLogo(){
   if(!canDo('website_info.update'))return notify(t('notAllowed'));
   const path=state.settings?.logo_path;
   const {error}=await updateRow(supabase,'website_info',state.settings.id,{logo_path:null});
-  if(error)return notify(error.message);
-  if(path){const {error:storageError}=await supabase.storage.from('branding').remove([path]);if(storageError)return notify(storageError.message);}
+  if(error)return notify(safeErrorMessage(error));
+  if(path){const {error:storageError}=await supabase.storage.from('branding').remove([path]);if(storageError)return notify(safeErrorMessage(storageError));}
   await loadSettings();notify(t('removeLogo'));await renderPage();
 }
 async function deleteRegion(code){
   if(!code||!canDo('region.delete'))return notify(t('notAllowed'));
   const {data:children,error:childError}=await supabase.from('region').select('code').eq('parent_code',code);
-  if(childError)return notify(childError.message);
+  if(childError)return notify(safeErrorMessage(childError));
   if((children||[]).length)return notify(t('regionHasChildren'));
   const {data:website}=await supabase.from('website_info').select('id,default_region').maybeSingle();
-  if(website?.default_region===code){const {error}=await updateRow(supabase,'website_info',website.id,{default_region:'GLOBAL'});if(error)return notify(error.message);}
+  if(website?.default_region===code){const {error}=await updateRow(supabase,'website_info',website.id,{default_region:'GLOBAL'});if(error)return notify(safeErrorMessage(error));}
   const {data:affected,error:contentError}=await supabase.from('content').select('id,allowed_regions').contains('allowed_regions',[code]);
-  if(contentError)return notify(contentError.message);
-  for(const item of affected||[]){const allowed=(item.allowed_regions||[]).filter(x=>x!==code);if(!allowed.includes('GLOBAL'))allowed.unshift('GLOBAL');const {error}=await updateRow(supabase,'content',item.id,{allowed_regions:allowed});if(error)return notify(error.message);}
+  if(contentError)return notify(safeErrorMessage(contentError));
+  for(const item of affected||[]){const allowed=(item.allowed_regions||[]).filter(x=>x!==code);if(!allowed.includes('GLOBAL'))allowed.unshift('GLOBAL');const {error}=await updateRow(supabase,'content',item.id,{allowed_regions:allowed});if(error)return notify(safeErrorMessage(error));}
   const {error}=await supabase.from('region').delete().eq('code',code);
-  if(error)return notify(error.message);
+  if(error)return notify(safeErrorMessage(error));
   if(state.region===code){
     state.region='GLOBAL';setClientRegion('GLOBAL');localStorage.setItem('3b-region','GLOBAL');
     const globalLanguageCode=(state.regionRows||regions).find(r=>r.code==='GLOBAL')?.default_language_code||'en';
@@ -537,8 +544,8 @@ async function deleteIcon(id){
   if(!id||!canDo('icon.delete'))return notify(t('notAllowed'));
   const {data:icon}=await supabase.from('icon').select('file_path').eq('id',id).maybeSingle();
   const {error}=await supabase.from('icon').delete().eq('id',id);
-  if(error)return notify(error.message);
-  if(icon?.file_path){const {error:storageError}=await supabase.storage.from('icons').remove([icon.file_path]);if(storageError)return notify(storageError.message);}
+  if(error)return notify(safeErrorMessage(error));
+  if(icon?.file_path){const {error:storageError}=await supabase.storage.from('icons').remove([icon.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
   await loadIconUrls();notify(t('delete'));await renderPage();
 }
 async function deleteMedia(kind,id){
@@ -546,8 +553,8 @@ async function deleteMedia(kind,id){
   const {data:media}=await supabase.from(kind).select('file_path,content_id').eq('id',id).maybeSingle();
   if(!media)return;
   const {error}=await supabase.from('content').delete().eq('id',media.content_id);
-  if(error)return notify(error.message);
-  if(media.file_path){const {error:storageError}=await supabase.storage.from(kind==='photo'?'photos':'videos').remove([media.file_path]);if(storageError)return notify(storageError.message);}
+  if(error)return notify(safeErrorMessage(error));
+  if(media.file_path){const {error:storageError}=await supabase.storage.from(kind==='photo'?'photos':'videos').remove([media.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
   notify(t('delete'));await renderPage();
 }
 async function handleForm(form){
@@ -630,7 +637,7 @@ async function handleForm(form){
     }
     if(type==='upload-icon'){
       if(!canDo('icon.create'))throw new Error(t('notAllowed'));
-      const file=fd.get('file');if(!file||file.type!=='image/svg+xml'||file.size>2097152)throw new Error('Only SVG files up to 2 MB are accepted.');
+      const file=fd.get('file');if(!file||file.type!=='image/svg+xml'||file.size>2097152)throw new Error(t('mediaFormatError'));
       const path=`icons/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
       const {error:uploadError}=await supabase.storage.from('icons').upload(path,file,{contentType:'image/svg+xml'});
       if(uploadError)throw uploadError;
@@ -744,7 +751,7 @@ async function handleForm(form){
     }
     if(type==='save-style'){
       if(!canDo('style.update'))throw new Error(t('notAllowed'));
-      let styleValues;try{styleValues=JSON.parse(val('style_values'));}catch{throw new Error('Style JSON is not valid.');}
+      let styleValues;try{styleValues=JSON.parse(val('style_values'));}catch{throw new Error(t('requestFailed'));}
       const {error}=await supabase.from('style').update({style_values:styleValues}).eq('id',val('id'));
       if(error)throw error;notify(t('save'));await renderPage();return;
     }
@@ -773,7 +780,7 @@ async function handleForm(form){
       if(uploadedPath && state.settings.logo_path)await supabase.storage.from('branding').remove([state.settings.logo_path]);
       await loadSettings();notify(t('save'));await renderPage();return;
     }
-  }catch(error){notify(error.message||'Request failed.');}
+  }catch(error){notify(safeErrorMessage(error));}
   finally{state.busy=false;}
 }
 async function rotateHeader(){
