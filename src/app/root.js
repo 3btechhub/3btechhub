@@ -121,7 +121,7 @@ async function loadSettings(){
   }
 }
 async function loadNotificationActivities(){
-  const {data,error}=await supabase.from('activity').select('summary,created_at').order('created_at',{ascending:false}).limit(10);
+  const {data,error}=await supabase.from('notification').select('id,title,message,sent_at,created_at').eq('status','sent').order('sent_at',{ascending:false}).limit(10);
   state.notificationActivities=error?[]:(data||[]);
 }
 async function loadRegions(){
@@ -207,6 +207,15 @@ function bindEvents(){
     if(action==='delete-relation')await deleteRecord('relation',e.target.closest('[data-id]')?.dataset.id,'relation.delete');
     if(action==='delete-photo')await deleteMedia('photo',e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-video')await deleteMedia('video',e.target.closest('[data-id]')?.dataset.id);
+    if(action==='delete-gallery-media')await deleteRecord('gallery_media',e.target.closest('[data-id]')?.dataset.id,'relation.delete');
+    if(action==='send-notification'){
+      const id=e.target.closest('[data-id]')?.dataset.id;
+      if(!canDo('notification.send')){notify(t('notAllowed'));return;}
+      const {error}=await supabase.rpc('send_notification',{p_notification_id:id});
+      if(error)notify(safeErrorMessage(error));else notify(t('send'));
+      await renderPage();
+    }
+    if(action==='delete-notification')await deleteRecord('notification',e.target.closest('[data-id]')?.dataset.id,'notification.delete');
     if(action==='delete-icon')await deleteIcon(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-style')await deleteRecord('style',e.target.closest('[data-id]')?.dataset.id,'style.delete');
     if(action==='delete-region')await deleteRegion(e.target.closest('[data-code]')?.dataset.code);
@@ -274,45 +283,20 @@ async function pageContent(){
     if(error)throw error;if(!item)return pageContentFor('not-found');
     state.pageTitle=item.title;
     const related=await relatedContent(item.id);
-    const [{data:photo},{data:video}]=await Promise.all([
-      supabase.from('photo').select('*').eq('content_id',item.id).maybeSingle(),
-      supabase.from('video').select('*').eq('content_id',item.id).maybeSingle()
-    ]);
-    let media='';
     const itemIcon=item.icon_id?state.iconUrls?.get(item.icon_id):null;
-    if(photo){
-      let url=photo.external_url;
-      if(photo.file_path){url=await createPrivateUrl(supabase,'photos',photo.file_path);}
-      if(url)media=`<img class="content-media" src="${attr(url)}" alt="${attr(photo.title)}" loading="lazy">`;
-    }
-    if(video){
-      let url=video.external_url;
-      if(video.file_path){url=await createPrivateUrl(supabase,'videos',video.file_path);}
-      if(url){
-        let embed=null;
-        try{
-          const parsed=new URL(url);
-          if(parsed.hostname==='youtu.be')embed='https://www.youtube-nocookie.com/embed/'+parsed.pathname.slice(1);
-          else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(parsed.hostname)){
-            const id=parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1];
-            if(id)embed='https://www.youtube-nocookie.com/embed/'+id;
-          }else if(parsed.hostname==='drive.google.com'){
-            const id=parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1];
-            if(id)embed='https://drive.google.com/file/d/'+id+'/preview';
-          }
-        }catch{}
-        media=embed?`<iframe class="content-media media-frame" src="${attr(embed)}" title="${attr(video.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:
-          (video.file_path?`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`:`<p><a class="secondary-button" href="${attr(url)}" target="_blank" rel="noopener">${esc(video.title)}</a></p>`);
-      }
-    }
+    const {data:galleryModule}=await supabase.from('module').select('id').eq('slug','gallery').maybeSingle();
+    const {data:galleryLink}=galleryModule?await supabase.from('relation').select('id').eq('source_module_id',galleryModule.id).eq('target_content_id',item.id).maybeSingle():{data:null};
+    const media=galleryLink?await renderGalleryMedia(item.id):'';
     const details=[['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map_url',item.map_url]].filter(x=>x[1]);
-    return `<section class="surface"><h1 class="page-heading">${itemIcon?`<img class="item-icon" src="${attr(itemIcon)}" alt=""> `:''}${esc(item.title)}</h1>${media}${item.description?`<p>${esc(item.description)}</p>`:''}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map_url'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:k==='phone_number'? `<a href="tel:${attr(v)}">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
+    return `<section class="surface"><h1 class="page-heading">${itemIcon?`<img class="item-icon" src="${attr(itemIcon)}" alt=""> `:''}${esc(item.title)}</h1>${item.description?`<p>${esc(item.description)}</p>`:''}${media}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map_url'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:k==='phone_number'? `<a href="tel:${attr(v)}">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
   }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
   if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='dashboard')return await dashboardPage();
   if(page==='content')return await contentManagementPage();
+  if(page==='media')return await mediaManagementPage();
+  if(page==='notification')return await notificationManagementPage();
   if(page==='administration')return await administrationPage();
   if(page==='customization')return await customizationPage();
   if(page==='preference')return preferencePage();
@@ -349,21 +333,67 @@ async function dashboardPage(){
   </div></section>
   <section class="surface"><h2>${t('recentActivities')}</h2>${renderActivityRows(recent,state.language,esc)}</section>`;
 }
+async function renderGalleryMedia(contentId){
+  const {data:links,error}=await supabase.from('gallery_media').select('id,photo_id,video_id').eq('gallery_content_id',contentId).order('created_at');
+  if(error)throw error;
+  const parts=[];
+  for(const link of links||[]){
+    if(link.photo_id){
+      const {data:photo}=await supabase.from('photo').select('id,title,file_path,external_url').eq('id',link.photo_id).maybeSingle();
+      if(!photo)continue;
+      const url=photo.file_path?await createPrivateUrl(supabase,'photos',photo.file_path):photo.external_url;
+      if(url)parts.push(\`<img class="content-media" src="\${attr(url)}" alt="\${attr(photo.title)}" loading="lazy">\`);
+    }else if(link.video_id){
+      const {data:video}=await supabase.from('video').select('id,title,file_path,external_url').eq('id',link.video_id).maybeSingle();
+      if(!video)continue;
+      const url=video.file_path?await createPrivateUrl(supabase,'videos',video.file_path):video.external_url;
+      if(url)parts.push(video.file_path?\`<video class="content-media" controls preload="metadata" src="\${attr(url)}"></video>\`:\`<a class="secondary-button" href="\${attr(url)}" target="_blank" rel="noopener">\${esc(video.title)}</a>\`);
+    }
+  }
+  return parts.length?\`<div class="gallery-media-grid">\${parts.join('')}</div>\`:'';
+}
+async function mediaManagementPage(){
+  const {data:galleryModule}=await supabase.from('module').select('id').eq('slug','gallery').maybeSingle();
+  const [{data:photos},{data:videos},{data:galleryRelations},{data:mappings}]=await Promise.all([
+    supabase.from('photo').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}).limit(100),
+    supabase.from('video').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}).limit(100),
+    galleryModule?supabase.from('relation').select('target_content_id').eq('source_module_id',galleryModule.id):Promise.resolve({data:[]}),
+    supabase.from('gallery_media').select('id,gallery_content_id,photo_id,video_id,created_at').order('created_at',{ascending:false}).limit(200)
+  ]);
+  const galleryIds=(galleryRelations||[]).map(r=>r.target_content_id);
+  const {data:galleries}=galleryIds.length?await supabase.from('content').select('id,title,slug').in('id',galleryIds).order('title'):{data:[]};
+  const galleryById=new Map((galleries||[]).map(g=>[g.id,g.title]));
+  const photoById=new Map((photos||[]).map(v=>[v.id,v]));
+  const videoById=new Map((videos||[]).map(v=>[v.id,v]));
+  const mappingRows=(mappings||[]).map(m=>\`<div class="list-row"><span>\${esc(galleryById.get(m.gallery_content_id)||m.gallery_content_id)} → \${esc(m.photo_id?photoById.get(m.photo_id)?.title||'Photo':videoById.get(m.video_id)?.title||'Video')}</span>\${canDo('relation.delete')?\`<button class="danger-button" data-action="delete-gallery-media" data-id="\${m.id}">\${t('delete')}</button>\`:''}</div>\`).join('');
+  const photoRows=(photos||[]).map(v=>\`<div class="list-row"><span><strong>\${esc(v.title)}</strong><small class="muted"> / \${esc(v.slug)}</small></span><span class="actions">\${canDo('photo.update')?\`<details class="edit-panel"><summary>\${t('update')}</summary><form class="form-grid" data-form="update-photo"><input type="hidden" name="id" value="\${v.id}">\${field(t('title'),'title','text',true,v.title)}\${field(t('slug'),'slug','text',true,v.slug)}\${field(t('description'),'description','text',false,v.description||'')}\${field(t('externalUrl'),'external_url','url',false,v.external_url||'')}<button class="secondary-button">\${t('save')}</button></form></details>\`:''}\${canDo('photo.delete')?\`<button class="danger-button" data-action="delete-photo" data-id="\${v.id}">\${t('delete')}</button>\`:''}</span></div>\`).join('');
+  const videoRows=(videos||[]).map(v=>\`<div class="list-row"><span><strong>\${esc(v.title)}</strong><small class="muted"> / \${esc(v.slug)}</small></span><span class="actions">\${canDo('video.update')?\`<details class="edit-panel"><summary>\${t('update')}</summary><form class="form-grid" data-form="update-video"><input type="hidden" name="id" value="\${v.id}">\${field(t('title'),'title','text',true,v.title)}\${field(t('slug'),'slug','text',true,v.slug)}\${field(t('description'),'description','text',false,v.description||'')}\${field(t('externalUrl'),'external_url','url',false,v.external_url||'')}<button class="secondary-button">\${t('save')}</button></form></details>\`:''}\${canDo('video.delete')?\`<button class="danger-button" data-action="delete-video" data-id="\${v.id}">\${t('delete')}</button>\`:''}</span></div>\`).join('');
+  const galleryOptions=(galleries||[]).map(g=>\`<option value="\${g.id}">\${esc(g.title)}</option>\`).join('');
+  return \`<h1 class="page-heading">\${t('media')}</h1>
+  <section class="surface"><h2>\${t('photo')}</h2>\${photoRows}\${canDo('photo.create')?\`<form class="form-grid" data-form="create-photo">\${field(t('title'),'title','text',true)}\${field(t('slug'),'slug','text',true)}\${field(t('description'),'description')}<label class="field"><span>\${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>\${field(t('externalUrl'),'external_url','url')}<button class="primary-button">\${t('create')}</button></form>\`:''}</section>
+  <section class="surface"><h2>\${t('video')}</h2>\${videoRows}\${canDo('video.create')?\`<form class="form-grid" data-form="create-video">\${field(t('title'),'title','text',true)}\${field(t('slug'),'slug','text',true)}\${field(t('description'),'description')}<label class="field"><span>\${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>\${field(t('externalUrl'),'external_url','url')}<button class="primary-button">\${t('create')}</button></form>\`:''}</section>
+  <section class="surface"><h2>\${t('galleryMedia')}</h2>\${mappingRows}\${canDo('relation.create')&&galleryOptions?\`<form class="form-grid" data-form="gallery-media-relation"><label class="field"><span>\${t('gallery')}</span><select name="gallery_content_id" required>\${galleryOptions}</select></label><label class="field"><span>\${t('mediaType')}</span><select name="media_kind"><option value="photo">\${t('photo')}</option><option value="video">\${t('video')}</option></select></label><label class="field"><span>\${t('media')}</span><select name="media_id" required><optgroup label="\${t('photo')}">\${(photos||[]).map(v=>\`<option value="\${v.id}">\${esc(v.title)}</option>\`).join('')}</optgroup><optgroup label="\${t('video')}">\${(videos||[]).map(v=>\`<option value="\${v.id}">\${esc(v.title)}</option>\`).join('')}</optgroup></select></label><button class="primary-button">\${t('create')}</button></form>\`:''}</section>\`;
+}
+async function notificationManagementPage(){
+  const [{data:items},{data:roles},{data:regions}]=await Promise.all([
+    supabase.from('notification').select('id,title,message,target_roles,target_regions,status,created_at,updated_at,sent_at').order('created_at',{ascending:false}).limit(200),
+    supabase.from('role').select('name').order('name'),
+    supabase.from('region').select('code,name').order('name')
+  ]);
+  const roleOptions=(roles||[]).map(r=>\`<option value="\${esc(r.name)}">\${esc(r.name)}</option>\`).join('');
+  const regionOptions=(regions||[]).map(r=>\`<option value="\${esc(r.code)}">\${esc(r.name)}</option>\`).join('');
+  const rows=(items||[]).map(n=>\`<section class="surface"><div class="list-row"><strong>\${esc(n.title)}</strong><span class="badge-text">\${esc(n.status)}</span></div><p>\${esc(n.message)}</p><p class="muted">\${t('targetRoles')}: \${esc((n.target_roles||[]).join(', '))} · \${t('regions')}: \${esc((n.target_regions||[]).join(', '))}</p><small class="muted">\${new Date(n.created_at).toLocaleString(state.language)}\${n.sent_at?' · '+new Date(n.sent_at).toLocaleString(state.language):''}</small>\${n.status==='draft'?\`<div class="actions">\${canDo('notification.update')?\`<details class="edit-panel"><summary>\${t('update')}</summary><form class="form-grid" data-form="update-notification"><input type="hidden" name="id" value="\${n.id}">\${field(t('title'),'title','text',true,n.title)}<label class="field"><span>\${t('message')}</span><textarea name="message" required>\${esc(n.message)}</textarea></label><label class="field"><span>\${t('targetRoles')}</span><select name="target_roles" multiple size="4">\${(roles||[]).map(r=>\`<option value="\${esc(r.name)}" \${(n.target_roles||[]).includes(r.name)?'selected':''}>\${esc(r.name)}</option>\`).join('')}</select></label><label class="field"><span>\${t('regions')}</span><select name="target_regions" multiple size="4">\${(regions||[]).map(r=>\`<option value="\${esc(r.code)}" \${(n.target_regions||[]).includes(r.code)?'selected':''}>\${esc(r.name)}</option>\`).join('')}</select></label><button class="secondary-button">\${t('save')}</button></form></details>\`:''}\${canDo('notification.send')?\`<button class="primary-button" data-action="send-notification" data-id="\${n.id}">\${t('send')}</button>\`:''}\${canDo('notification.delete')?\`<button class="danger-button" data-action="delete-notification" data-id="\${n.id}">\${t('delete')}</button>\`:''}</div>\`:''}</section>\`).join('');
+  return \`<h1 class="page-heading">\${t('notification')}</h1>\${canDo('notification.create')?\`<section class="surface"><h2>\${t('createNotification')}</h2><form class="form-grid" data-form="create-notification">\${field(t('title'),'title','text',true)}<label class="field"><span>\${t('message')}</span><textarea name="message" required></textarea></label><label class="field"><span>\${t('targetRoles')}</span><select name="target_roles" multiple size="4" required>\${roleOptions}</select></label><label class="field"><span>\${t('regions')}</span><select name="target_regions" multiple size="4" required>\${regionOptions}</select></label><button class="primary-button">\${t('saveDraft')}</button></form></section>\`:''}
+  <section class="surface"><h2>\${t('notificationList')}</h2>\${rows}</section>\`;
+}
 async function contentManagementPage(){
   const modules=await getModules();
-  const [{data:rows},{data:photos},{data:videos},{data:allContent},{data:relations}]=await Promise.all([
+  const [{data:rows},{data:allContent},{data:relations}]=await Promise.all([
     supabase.from('content').select('id,name,title,slug,description,location,map_url,phone_number,whatsapp_link,allowed_regions,allowed_roles,created_at').order('created_at',{ascending:false}).limit(100),
-    supabase.from('photo').select('id,title,slug,description,content_id,file_path,external_url').order('title'),
-    supabase.from('video').select('id,title,slug,description,content_id,file_path,external_url').order('title'),
     supabase.from('content').select('id,name,title,slug,description,allowed_regions,allowed_roles').order('title'),
     supabase.from('relation').select('id,source_module_id,source_content_id,target_content_id').order('created_at',{ascending:false}).limit(100)
   ]);
   const canModule=canCreate(state.permissions,state.role,'module'),canContent=canCreate(state.permissions,state.role,'content');
-  const mediaModule=modules.find(m=>m.slug==='media');
-  const galleryModules=modules.filter(m=>m.slug==='gallery'||m.slug.startsWith('gallery-')||m.title.toLowerCase().includes('gallery'));
-  const mediaIds=(relations||[]).filter(r=>r.source_module_id===mediaModule?.id).map(r=>r.target_content_id);
-  const mediaContentIds=new Set([...(photos||[]).map(x=>x.content_id),...(videos||[]).map(x=>x.content_id)]);
-  const mediaItems=(allContent||[]).filter(x=>mediaIds.includes(x.id)&&mediaContentIds.has(x.id));
   const regionChecklist=(selected=['BD','SA'])=>renderVisibilityChecklist({label:t('regions'),name:'regions',items:(state.regionRows||regions).filter(r=>r.code!=='GLOBAL').map(r=>({value:r.code,label:r.name})),selected,escapeText:esc,description:t('globalOwnerIncluded')});
   const roleChecklist=(selected=['Visitor'])=>renderVisibilityChecklist({label:t('allowedRoles'),name:'roles',items:['Visitor','Member','Admin'].map(role=>({value:role,label:t(role.toLowerCase())})),selected,escapeText:esc,description:t('visitorPublicHint')});
   return `<h1 class="page-heading">${t('content')}</h1><p class="page-subtitle">${t('contentManage')}</p>
@@ -376,11 +406,9 @@ async function contentManagementPage(){
     return `<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}"><strong>${esc(x.title)}</strong><small class="muted"> /${esc(x.slug)}</small></a><span class="actions">${canDo('content.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-content"><input type="hidden" name="id" value="${x.id}">${field(t('name'),'name','text',true,x.name)}${field(t('title'),'title','text',true,x.title)}${field(t('slug'),'slug','text',true,x.slug)}${field(t('description'),'description','text',false,x.description||'')}${regionChecklist(x.allowed_regions||[])}${roleChecklist(x.allowed_roles||[])}${workshopFields}${technicianFields}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('content.delete')?`<button class="danger-button" data-action="delete-content" data-id="${x.id}">${t('delete')}</button>`:''}</span></div>`;
   }).join('')||empty()}
   ${canContent?`<h3>${t('createContent')}</h3><form class="form-grid" data-form="create-content">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('fieldProfile')}</span><select name="field_profile" data-field-profile><option value="general" selected>${t('generalFields')}</option><option value="workshop">${t('workshop')}</option><option value="technician">${t('technician')}</option></select><small class="muted">${t('relationNotCreatedHint')}</small></label><div data-profile-fields="workshop" hidden>${field(t('location'),'location')}${field(t('mapUrl'),'map_url','url')}</div><div data-profile-fields="technician" hidden>${field(t('phoneNumber'),'phone_number','tel')}${field(t('whatsappUrl'),'whatsapp_link','url')}</div>${regionChecklist()}${roleChecklist()}<button class="primary-button">${t('create')}</button></form>`:''}</section>
-  <section class="surface"><h2>${t('photo')}</h2>${(photos||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}">${esc(x.title)}</a><span class="actions"><span class="badge-text">${t('photo')}</span>${canDo('photo.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-photo"><input type="hidden" name="id" value="${x.id}">${field(t('title'),'title','text',true,x.title)}${field(t('slug'),'slug','text',true,x.slug)}${field(t('description'),'description','text',false,x.description||'')}${field(t('externalUrl'),'external_url','url',false,x.external_url||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('photo.delete')?`<button class="danger-button" data-action="delete-photo" data-id="${x.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}${regionChecklist()}${roleChecklist()}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
-  <section class="surface"><h2>${t('video')}</h2>${(videos||[]).map(x=>`<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}">${esc(x.title)}</a><span class="actions"><span class="badge-text">${t('video')}</span>${canDo('video.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-video"><input type="hidden" name="id" value="${x.id}">${field(t('title'),'title','text',true,x.title)}${field(t('slug'),'slug','text',true,x.slug)}${field(t('description'),'description','text',false,x.description||'')}${field(t('externalUrl'),'external_url','url',false,x.external_url||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('video.delete')?`<button class="danger-button" data-action="delete-video" data-id="${x.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}${canDo('video.create')?`<form class="form-grid" data-form="create-video">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('regions')}</span><select name="regions" multiple size="3">${regionOptions()}</select></label><label class="field"><span>${t('allowedRoles')}</span><select name="roles" multiple size="3"><option value="Visitor" selected>${t('visitor')}</option><option value="Member">${t('member')}</option><option value="Admin">${t('admin')}</option></select></label><label class="field"><span>${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('relations')}</h2><p class="muted">${t('moduleToContent')}: ${relations?.filter(r=>r.source_module_id).length||0} · ${t('contentToContent')}: ${relations?.filter(r=>r.source_content_id).length||0}</p>${(relations||[]).map(r=>`<div class="list-row"><span>${r.source_module_id?t('moduleToContent'):t('contentToContent')} · ${esc((allContent||[]).find(x=>x.id===r.target_content_id)?.title||r.target_content_id.slice(0,8))}</span><span class="actions">${canDo('relation.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-relation"><input type="hidden" name="id" value="${r.id}"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module" ${r.source_module_id?'selected':''}>${t('moduleToContent')}</option><option value="content" ${r.source_content_id?'selected':''}>${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}" ${r.source_module_id===m.id?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}" ${r.source_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id">${(allContent||[]).map(x=>`<option value="${x.id}" ${r.target_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('relation.delete')?`<button class="danger-button" data-action="delete-relation" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')}
   ${canDo('relation.create')?`<form class="form-grid" data-form="create-relation"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module">${t('moduleToContent')}</option><option value="content">${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id" required>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><button class="primary-button">${t('create')}</button></form>`:''}
-  ${galleryModules.length&&mediaModule&&canDo('relation.create')?`<h3>${t('galleryMedia')}</h3>${mediaItems.length?`<form class="form-grid" data-form="gallery-media-relation"><label class="field"><span>${t('gallery')}</span><select name="gallery_module_id" required>${galleryModules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('media')}</span><select name="media_id" required>${mediaItems.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><small class="muted">${t('galleryRelationHint')}</small><button class="primary-button">${t('create')}</button></form>`:`<p class="muted">${t('noMediaForGallery')}</p>`}`:''}</section>`;
+}</section>`;
 }
 async function administrationPage(){
   const [users,roles,perms,userRoles,rolePerms]=await Promise.all([
@@ -571,9 +599,9 @@ async function deleteIcon(id){
 }
 async function deleteMedia(kind,id){
   if(!id||!canDo(kind+'.delete'))return notify(t('notAllowed'));
-  const {data:media}=await supabase.from(kind).select('file_path,content_id').eq('id',id).maybeSingle();
+  const {data:media}=await supabase.from(kind).select('file_path').eq('id',id).maybeSingle();
   if(!media)return;
-  const {error}=await supabase.from('content').delete().eq('id',media.content_id);
+  const {error}=await supabase.from(kind).delete().eq('id',id);
   if(error)return notify(safeErrorMessage(error));
   if(media.file_path){const {error:storageError}=await supabase.storage.from(kind==='photo'?'photos':'videos').remove([media.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
   notify(t('delete'));await renderPage();
@@ -617,8 +645,23 @@ async function handleForm(form){
     }
     if(type==='gallery-media-relation'){
       if(!canDo('relation.create'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('relation').insert(moduleContentRelation(val('gallery_module_id'),val('media_id'),state.user.id));
+      const kind=val('media_kind');
+      const payload={gallery_content_id:val('gallery_content_id'),photo_id:kind==='photo'?val('media_id'):null,video_id:kind==='video'?val('media_id'):null,created_by:state.user.id};
+      const {error}=await supabase.from('gallery_media').insert(payload);
       if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='create-notification'){
+      if(!canDo('notification.create'))throw new Error(t('notAllowed'));
+      const targetRoles=fd.getAll('target_roles').filter(Boolean),targetRegions=fd.getAll('target_regions').filter(Boolean);
+      if(!targetRoles.length||!targetRegions.length)throw new Error(t('notAllowed'));
+      const {error}=await supabase.from('notification').insert({title:val('title'),message:val('message'),target_roles:targetRoles,target_regions:targetRegions,status:'draft',created_by:state.user.id});
+      if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='update-notification'){
+      if(!canDo('notification.update'))throw new Error(t('notAllowed'));
+      const targetRoles=fd.getAll('target_roles').filter(Boolean),targetRegions=fd.getAll('target_regions').filter(Boolean);
+      const {error}=await supabase.from('notification').update({title:val('title'),message:val('message'),target_roles:targetRoles,target_regions:targetRegions,updated_at:new Date().toISOString()}).eq('id',val('id')).eq('status','draft');
+      if(error)throw error;notify(t('update'));await renderPage();return;
     }
     if(type==='create-photo'||type==='create-video'){
       const kind=type==='create-photo'?'photo':'video';
@@ -628,30 +671,21 @@ async function handleForm(form){
       const max=kind==='photo'?5242880:10485760;
       const allowed=kind==='photo'?['image/jpeg','image/png','image/webp','image/gif']:['video/mp4','video/webm'];
       if(file&&file.size&&(!allowed.includes(file.type)||file.size>max))throw new Error(t('mediaFormatError'));
-      const modules=await getModules(),mediaModule=modules.find(m=>m.slug==='media');
-      if(!mediaModule)throw new Error(t('mediaModuleMissing'));
-      const validation=validateMedia(kind,file,externalUrl);if(!validation.ok)throw new Error(validation.reason==='url'?t('mediaFormatError'):t('mediaSourceRequired'));
+      const validation=validateMedia(kind,file,externalUrl);
+      if(!validation.ok)throw new Error(validation.reason==='url'?t('mediaFormatError'):t('mediaSourceRequired'));
       const title=val('title'),slug=slugifyValue(val('slug'));
-      const visibility=normalizeVisibility(fd.getAll('regions'),fd.getAll('roles'));
-      const {data:item,error:itemError}=await insertRow(supabase,'content',{name:title,title,slug,description:val('description')||null,...visibility,created_by:state.user.id},'id');
-      if(itemError)throw itemError;
       let filePath=null;
       try{
         if(file&&file.size){
-          filePath=`${kind}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
+          filePath=kind+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
           const {error:uploadError}=await supabase.storage.from(kind==='photo'?'photos':'videos').upload(filePath,file,{contentType:file.type});
           if(uploadError)throw uploadError;
         }
-        const payload={content_id:item.id,name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
-        const {error:mediaError}=await insertRow(supabase,kind,payload,'id');
-        if(mediaError)throw mediaError;
-        const {error:relationError}=await supabase.from('relation').insert(
-          moduleContentRelation(mediaModule.id,item.id,state.user.id)
-        );
-        if(relationError)throw relationError;
+        const payload={name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
+        const {error}=await insertRow(supabase,kind,payload,'id');
+        if(error)throw error;
       }catch(error){
         if(filePath)await supabase.storage.from(kind==='photo'?'photos':'videos').remove([filePath]);
-        await supabase.from('content').delete().eq('id',item.id);
         throw error;
       }
       notify(t('create'));await renderPage();return;
@@ -727,16 +761,14 @@ async function handleForm(form){
     if(type==='update-photo'||type==='update-video'){
       const kind=type==='update-photo'?'photo':'video';
       if(!canDo(kind+'.update'))throw new Error(t('notAllowed'));
-      const {data:media,error:lookupError}=await supabase.from(kind).select('content_id,file_path').eq('id',val('id')).maybeSingle();
+      const {data:media,error:lookupError}=await supabase.from(kind).select('file_path').eq('id',val('id')).maybeSingle();
       if(lookupError)throw lookupError;if(!media)throw new Error(t('noData'));
       const externalUrl=val('external_url')||null;
       if(!media.file_path&&!externalUrl)throw new Error(t('mediaSourceRequired'));
       if(externalUrl&&!validateMedia(kind,null,externalUrl).ok)throw new Error(t('mediaFormatError'));
-      const values={name:val('title'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,external_url:externalUrl};
+      const values={name:val('title'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,external_url:externalUrl};
       const {error}=await supabase.from(kind).update(values).eq('id',val('id'));
-      if(error)throw error;
-      const {error:contentError}=await updateRow(supabase,'content',media.content_id,{name:values.name,title:values.title,slug:values.slug,description:values.description});
-      if(contentError)throw contentError;notify(t('update'));await renderPage();return;
+      if(error)throw error;notify(t('update'));await renderPage();return;
     }
     if(type==='create-role'){
       if(!canDo('role.create'))throw new Error(t('notAllowed'));
