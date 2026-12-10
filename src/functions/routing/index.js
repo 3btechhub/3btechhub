@@ -1,1 +1,1 @@
-export { currentRoute, navigate } from '../routing.js';
+export { currentRoute, navigate, normalizeInternalRoute } from '../routing.js';
