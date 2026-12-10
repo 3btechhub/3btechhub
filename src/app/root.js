@@ -230,18 +230,21 @@ async function relatedContent(contentId){
 }
 async function pageContent(){
   const {page,slug}=state.route;
+  state.pageTitle=pageLabel(page);
   if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
   if(page==='list'){
     const modules=await getModules();
-    if(!slug)return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;
+    if(!slug){state.pageTitle=t('list');return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;}
     const module=modules.find(m=>m.slug===slug);
     if(!module)return pageContentFor('not-found');
+    state.pageTitle=module.title;
     const rows=await contentForModule(module.id);
     return `<h1 class="page-heading">${esc(module.title)}</h1><p class="page-subtitle">${esc(module.description||'')}</p><section class="grid-cards">${rows.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</section>`;
   }
   if(page==='detail'){
     const {data:item,error}=await supabase.from('content').select('*').eq('slug',slug||'').maybeSingle();
     if(error)throw error;if(!item)return pageContentFor('not-found');
+    state.pageTitle=item.title;
     const related=await relatedContent(item.id);
     const [{data:photo},{data:video}]=await Promise.all([
       supabase.from('photo').select('*').eq('content_id',item.id).maybeSingle(),
@@ -423,7 +426,11 @@ async function activitiesPage(){
 }
 async function renderPage(){
   const body=document.getElementById('page-body');if(!body)return;
-  try{body.innerHTML=await pageContent();}
+  try{
+    body.innerHTML=await pageContent();
+    document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
+    renderShell();
+  }
   catch(error){console.error(error);body.innerHTML=`<section class="surface"><h2>3B TECH HUB</h2><p>${esc(error.message||'A request failed.')}</p></section>`;}
 }
 async function render(){
@@ -435,7 +442,8 @@ async function render(){
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
   }
-  document.title=`${pageLabel(state.route.page)} | ${state.settings?.page_title||'3B TECH HUB'}`;
+  state.pageTitle=pageLabel(state.route.page);
+  document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
   renderShell();await renderPage();
 }
 async function deleteContent(id){
