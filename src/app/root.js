@@ -316,7 +316,7 @@ async function administrationPage(){
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
-  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="actions">${renderManagementRow({label:'',value:r.is_permanent?t('permanent'):'Editable',escapeText:esc,permanent:false})}${!r.is_permanent&&canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>renderManagementRow({label:r.name,value:r.is_permanent?t('permanent'):'Editable',escapeText:esc,actionHtml:!r.is_permanent&&canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:'',permanent:false})).join('')||empty()}
   ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('permission')}</h2>
   <div class="table-wrap"><table><thead><tr><th>${t('resource')}</th><th>${t('action')}</th><th>${t('permissionKey')}</th><th></th></tr></thead><tbody>${permissionRows.map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td><td>${canDo('permission.delete')?`<button class="danger-button" data-action="delete-permission" data-id="${p.id}">${t('delete')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
