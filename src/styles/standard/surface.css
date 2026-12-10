@@ -23,3 +23,9 @@
 
 .item-card{direction:ltr}
 .item-card>span{direction:var(--content-direction);text-align:start}
+
+.visibility-checklist{border:0;padding:0;margin:0;min-width:0}
+.visibility-checklist legend{font-weight:600;margin-bottom:.45rem}
+.checklist-items{display:flex;flex-wrap:wrap;gap:.55rem 1rem}
+.check-item{display:inline-flex;align-items:center;gap:.45rem;cursor:var(--cursor-interactive)}
+.check-item input{accent-color:var(--color-primary)}
