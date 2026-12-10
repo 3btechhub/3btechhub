@@ -1,0 +1,1 @@
+export function renderIcon({name='circle',label='',escapeText}){return `<span class="ui-icon" role="img" aria-label="${escapeText(label||name)}" data-icon="${escapeText(name)}">◇</span>`;}
