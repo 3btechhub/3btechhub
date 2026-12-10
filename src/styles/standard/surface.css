@@ -13,3 +13,5 @@
 .empty-state{padding:1.3rem;text-align:center;color:var(--text-muted)}
 .toast{background:var(--surface-raised);border:1px solid var(--border);box-shadow:var(--shadow-large);border-radius:var(--radius-medium);padding:.85rem}
 .content-media{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:var(--radius-medium);margin:1rem 0;background:var(--surface-muted)}
+
+.media-frame{aspect-ratio:16/9;border:0;padding:0}
