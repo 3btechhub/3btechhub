@@ -17,7 +17,7 @@
 .media-frame{aspect-ratio:16/9;border:0;padding:0}
 
 .edit-panel{position:relative;display:inline-block;max-width:min(88vw,360px)}
-.edit-panel summary{cursor:var(--theme-cursor-interactive);padding:.45rem .65rem;border-radius:var(--radius-medium);background:var(--surface-muted);font-size:.84rem;white-space:nowrap}
+.edit-panel summary{cursor:var(--cursor-interactive);padding:.45rem .65rem;border-radius:var(--radius-medium);background:var(--surface-muted);font-size:.84rem;white-space:nowrap}
 .edit-panel[open]{min-width:min(88vw,320px);padding:.65rem;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-medium);box-shadow:var(--shadow-medium)}
 .website-title-viewer{min-height:18rem;display:grid;place-items:center}
 
