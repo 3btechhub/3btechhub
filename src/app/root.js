@@ -727,5 +727,5 @@ export async function mountRoot(){
   await loadThemeValues();
   await Promise.all([getModules().catch(()=>{state.modules=[];}),loadIconUrls()]);
   await render();
-  startLifecycle(supabase,{render,loadIdentity,rotateHeader});
+  startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
 }
