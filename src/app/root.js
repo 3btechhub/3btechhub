@@ -4,7 +4,7 @@ import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
 import { currentRoute, navigate, normalizeInternalRoute } from '../functions/routing/index.js';
-import { resolvePageAccess } from '../functions/authorization/index.js';
+import { resolvePageAccess, canOpenPage } from '../functions/authorization/index.js';
 import { hasPermission } from '../functions/permission/index.js';
 import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
 import { normalizeVisibility } from '../functions/visibility/index.js';
