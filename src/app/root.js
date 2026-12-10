@@ -51,9 +51,10 @@ const currentBase = () => document.querySelector('meta[name="base-path"]')?.cont
 function applyPreferences(){
   document.documentElement.dataset.theme=state.theme;
   document.documentElement.dataset.colorMode=state.colorMode;
-  appRoot.style.setProperty('--content-direction',state.language==='ar'?'rtl':'ltr');
+  const direction=languages.find(language=>language.code===state.language)?.direction||'ltr';
+  appRoot.style.setProperty('--content-direction',direction);
   document.documentElement.lang=state.language;
-  document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
+  document.documentElement.dir=direction;
 }
 async function loadThemeValues(){
   applyPreferences();
