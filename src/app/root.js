@@ -51,6 +51,7 @@ const currentBase = () => document.querySelector('meta[name="base-path"]')?.cont
 function applyPreferences(){
   appRoot.dataset.theme=state.theme;
   appRoot.dataset.colorMode=state.colorMode;
+  appRoot.style.setProperty('--content-direction',state.language==='ar'?'rtl':'ltr');
   document.documentElement.lang=state.language;
   document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
 }
