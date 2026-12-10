@@ -36,7 +36,7 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,profileMenuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
+  settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
   pageTitle:'Home',headerTitleMode:'website',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
@@ -141,19 +141,18 @@ function shell(){
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
   const availableLinks=[...links,...moduleLinks];
   const navOrder=state.settings?.navigation_order||[];
-  const navigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
+  const configuredNavigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
+  const configuredPaths=new Set(configuredNavigationLinks.map(item=>item.path));
+  const navigationLinks=state.user?[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))]:configuredNavigationLinks;
   return `
   <div class="root-shell">
-    ${renderHeader({title:headerTitle,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
+    ${renderHeader({title:headerTitle,logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     ${renderBody(t('loading'))}
-    ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen})}
-    ${state.profileMenuOpen ? `<section class="profile-menu" id="profile-menu"><a class="menu-link" href="${attr(currentBase()+'sign-in')}" data-route="sign-in">${t('signIn')}</a><a class="menu-link" href="${attr(currentBase()+'sign-up')}" data-route="sign-up">${t('signUp')}</a></section>`:''}
+    ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen,homePath:currentBase(),profilePath:currentBase()+'profile',escapeText:esc})}
     ${state.menuOpen ? `
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
-        <div class="menu-section-title">${t('links')}</div>
-        <nav class="menu-grid">
-          ${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')||`<div class="empty-state">${t('noNavigationLinks')}</div>`}
-        </nav>
+        ${navigationLinks.length ? `<section class="navigation-link-section"><div class="menu-section-title">${t('links')}</div><nav class="menu-grid">${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')}</nav></section>` : ''}
+
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
           <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
@@ -162,7 +161,7 @@ function shell(){
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
         </div>
       </section>`:''}
-    ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),emptyText:t('noNotifications'),escapeText:esc,language:state.language}) :''}
+    ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
 }
@@ -178,15 +177,13 @@ function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
     if(state.menuOpen && !e.target.closest('#floating-menu') && !e.target.closest('[data-action="toggle-menu"]'))state.menuOpen=false;
-    if(state.profileMenuOpen && !e.target.closest('#profile-menu') && !e.target.closest('[data-action="profile"]'))state.profileMenuOpen=false;
     if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
-    if(!e.target.closest('#floating-menu')&&!e.target.closest('#profile-menu')&&!e.target.closest('.notification-panel')&&(state.menuOpen||state.profileMenuOpen||state.notificationsOpen))renderShell();
+    if(!e.target.closest('#floating-menu')&&!e.target.closest('.notification-panel')&&(state.menuOpen||state.notificationsOpen))renderShell();
     const routeLink=e.target.closest('[data-route]');
-    if(routeLink){e.preventDefault();state.menuOpen=false;state.profileMenuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
+    if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
-    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.profileMenuOpen=false;state.notificationsOpen=false;renderShell();}
-    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;state.profileMenuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
-    if(action==='profile'){state.menuOpen=false;state.notificationsOpen=false;if(state.user){state.profileMenuOpen=false;navigate('profile');}else{state.profileMenuOpen=!state.profileMenuOpen;renderShell();}}
+    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();}
+    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
     if(action==='back-home')navigate('');
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
@@ -501,7 +498,9 @@ async function assignRole(userId,roleId){
   const {error:deleteError}=await supabase.from('user_role').delete().eq('user_id',userId).neq('role_id',ownerRole?.id||'00000000-0000-0000-0000-000000000000');
   if(deleteError)return notify(safeErrorMessage(deleteError));
   const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
-  if(error)return notify(safeErrorMessage(error));notify(t('update'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));
+  if(userId===state.user?.id)await loadIdentity();
+  notify(t('update'));await renderPage();
 }
 async function deleteRecord(table,id,permission){
   if(!id||!canDo(permission))return notify(t('notAllowed'));
@@ -511,7 +510,7 @@ async function deleteRecord(table,id,permission){
 async function unassignPermission(roleId,permissionId){
   if(!roleId||!permissionId||!canDo('permission.update'))return notify(t('notAllowed'));
   const {error}=await supabase.from('role_permission').delete().eq('role_id',roleId).eq('permission_id',permissionId);
-  if(error)return notify(safeErrorMessage(error));notify(t('unassign'));await renderPage();
+  if(error)return notify(safeErrorMessage(error));await loadIdentity();notify(t('unassign'));await renderPage();
 }
 async function removeLogo(){
   if(!canDo('website_info.update'))return notify(t('notAllowed'));
