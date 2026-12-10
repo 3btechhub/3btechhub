@@ -9,9 +9,10 @@ export const pageAccess={
   admin:[...publicPages,...memberPages,...adminPages],
   owner:pageDefinitions.map(p=>p.route)
 };
-export function canOpenPage(role,page){
+export function canOpenPage(role,page,permissionSet=new Set()){
   if(page==='not-found'||page==='permission-denied')return true;
   const key=String(role||'Visitor').toLowerCase();
+  if(page==='activities-logs')return key==='owner'||permissionSet?.has('activity.read')===true;
   return (pageAccess[key]||pageAccess.visitor).includes(page);
 }
 export function can(permission,role,permissions){
