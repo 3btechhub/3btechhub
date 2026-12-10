@@ -193,6 +193,14 @@ function bindEvents(){
     if(action==='remove-logo')await removeLogo();
   };
   root.onchange=async e=>{
+    if(e.target.matches('[data-field-profile]')){
+      const form=e.target.closest('form'),profile=e.target.value;
+      form.querySelectorAll('[data-profile-fields]').forEach(group=>{
+        const active=group.dataset.profileFields===profile;
+        group.hidden=!active;
+        group.querySelectorAll('input').forEach(input=>input.disabled=!active);
+      });
+    }
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
