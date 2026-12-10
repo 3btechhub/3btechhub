@@ -612,7 +612,7 @@ async function handleForm(form){
     if(type==='update-content'){
       if(!canDo('content.update'))throw new Error(t('notAllowed'));
       const visibility=normalizeVisibility(fd.getAll('regions'),fd.getAll('roles'));
-      const {error}=await updateRow(supabase,'content',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility});
+      const {error}=await updateRow(supabase,'content',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map_url:val('map_url')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility});
       if(error)throw error;notify(t('update'));await renderPage();return;
     }
     if(type==='update-photo'||type==='update-video'){
