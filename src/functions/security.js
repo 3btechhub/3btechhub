@@ -9,11 +9,22 @@ export const pageAccess={
   admin:[...publicPages,...memberPages,...adminPages],
   owner:pageDefinitions.map(p=>p.route)
 };
+const pageReadPermissions={
+  content:['content.read'],
+  dashboard:['activity.read'],
+  administration:['user.read','role.read','permission.read'],
+  customization:['icon.read','style.read'],
+  preference:['region.read','language.read','theme.read'],
+  setting:['website_info.read'],
+  'activities-logs':['activity.read']
+};
 export function canOpenPage(role,page,permissionSet=new Set()){
   if(page==='not-found'||page==='permission-denied')return true;
   const key=String(role||'Visitor').toLowerCase();
-  if(page==='activities-logs')return key==='owner'||permissionSet?.has('activity.read')===true;
-  return (pageAccess[key]||pageAccess.visitor).includes(page);
+  if(key==='owner')return pageAccess.owner.includes(page);
+  if((pageAccess[key]||pageAccess.visitor).includes(page))return true;
+  const required=pageReadPermissions[page];
+  return Boolean(required?.length)&&required.every(permission=>permissionSet?.has(permission)===true);
 }
 export function can(permission,role,permissions){
   return String(role).toLowerCase()==='owner'||permissions.has(permission);
