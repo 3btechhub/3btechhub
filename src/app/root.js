@@ -15,6 +15,12 @@ import { renderItemCard } from '../components/cards/item-card.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
 import { renderFooter } from '../layouts/footer/index.js';
+import { renderIntroViewer } from '../components/viewers/index.js';
+import { renderNotificationList } from '../components/notifications/index.js';
+import { renderActivityRows } from '../components/lists/index.js';
+import { canCreate } from '../components/creators/index.js';
+import { renderJsonEditor } from '../components/editors/index.js';
+import { renderManagementRow } from '../components/management/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
 import { pageNames } from '../pages/index.js';
@@ -114,7 +120,7 @@ function shell(){
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
         </div>
       </section>`:''}
-    ${state.notificationsOpen ? `<section class="notification-panel"><div class="list-row"><strong>${t('notifications')}</strong><button class="icon-button" data-action="notifications" aria-label="Close">×</button></div>${(state.notifications||[]).map(n=>`<div class="list-row"><span>${esc(n.message)}</span><small class="muted">${new Date(n.createdAt).toLocaleTimeString(state.language)}</small></div>`).join('')||empty(t('noNotifications'))}</section>`:''}
+    ${state.notificationsOpen ? renderNotificationList({notifications:state.notifications,title:t('notifications'),emptyText:t('noNotifications'),escapeText:esc,language:state.language}) :''}
     ${state.toast ? `<div class="toast-area"><div class="toast" role="status">${esc(state.toast)}</div></div>`:''}
   </div>`;
 }
@@ -192,12 +198,7 @@ async function relatedContent(contentId){
 }
 async function pageContent(){
   const {page,slug}=state.route;
-  if(page==='home')return `
-    <section class="surface intro-preview" style="text-align:center;padding:clamp(2rem,8vw,4rem) 1.2rem">
-      <div class="intro-mark" aria-hidden="true">3B</div>
-      <h1 class="intro-title">${esc(state.settings?.title||'3B TECH HUB')}</h1>
-      ${state.settings?.website_intro?`<p class="intro-description">${esc(state.settings.website_intro)}</p>`:''}
-    </section>`;
+  if(page==='home')return renderIntroViewer({title:state.settings?.title,intro:state.settings?.website_intro,escapeText:esc});
   if(page==='list'){
     const modules=await getModules();
     if(!slug)return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;
@@ -280,7 +281,7 @@ async function contentManagementPage(){
     supabase.from('content').select('id,title,slug').order('title'),
     supabase.from('relation').select('id,source_module_id,source_content_id,target_content_id').order('created_at',{ascending:false}).limit(100)
   ]);
-  const canModule=canDo('module.create'),canContent=canDo('content.create');
+  const canModule=canCreate(state.permissions,state.role,'module'),canContent=canCreate(state.permissions,state.role,'content');
   const mediaModule=modules.find(m=>m.slug==='media');
   const galleryModule=modules.find(m=>m.slug==='gallery');
   const galleryIds=(relations||[]).filter(r=>r.source_module_id===galleryModule?.id).map(r=>r.target_content_id);
@@ -315,7 +316,7 @@ async function administrationPage(){
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
-  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="actions"><span class="badge-text">${r.is_permanent?t('permanent'):'Editable'}</span>${!r.is_permanent&&canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>`<div class="list-row"><span>${esc(r.name)}</span><span class="actions">${renderManagementRow({label:'',value:r.is_permanent?t('permanent'):'Editable',escapeText:esc,permanent:false})}${!r.is_permanent&&canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
   ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('permission')}</h2>
   <div class="table-wrap"><table><thead><tr><th>${t('resource')}</th><th>${t('action')}</th><th>${t('permissionKey')}</th><th></th></tr></thead><tbody>${permissionRows.map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td><td>${canDo('permission.delete')?`<button class="danger-button" data-action="delete-permission" data-id="${p.id}">${t('delete')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
@@ -338,7 +339,7 @@ async function customizationPage(){
   <section class="surface"><h2>SVG Icons</h2>${iconRows.map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="actions"><span class="badge-text">SVG</span>${canDo('icon.delete')?`<button class="danger-button" data-action="delete-icon" data-id="${i.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
   ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('assignIcon')}</h2>${assignmentRows.map(x=>`<form class="list-row" data-form="assign-icon"><input type="hidden" name="entity_type" value="${x.entity_type}"><input type="hidden" name="entity_id" value="${x.id}"><span>${esc(x.title)}</span><select name="icon_id">${iconOptions.replace(`value="${x.icon_id||''}"`,`value="${x.icon_id||''}" selected`)}</select><button class="secondary-button">${t('save')}</button></form>`).join('')||empty()}</section>
-  <section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="actions"><span class="badge-text">${esc(s.slug)}</span>${canDo('style.delete')?`<button class="danger-button" data-action="delete-style" data-id="${s.id}">${t('delete')}</button>`:''}</span></div>${canDo('style.update')?`<form class="form-grid" data-form="save-style"><input type="hidden" name="id" value="${s.id}"><label class="field"><span>${t('standardStyleValues')} (JSON)</span><textarea name="style_values" rows="8">${esc(JSON.stringify(s.style_values,null,2))}</textarea></label><button class="primary-button">${t('saveStyle')}</button></form>`:''}`).join('')||empty()}</section>`;
+  <section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="actions"><span class="badge-text">${esc(s.slug)}</span>${canDo('style.delete')?`<button class="danger-button" data-action="delete-style" data-id="${s.id}">${t('delete')}</button>`:''}</span></div>${canDo('style.update')?`<form class="form-grid" data-form="save-style"><input type="hidden" name="id" value="${s.id}">${renderJsonEditor({label:t('standardStyleValues'),name:'style_values',value:s.style_values,escapeText:esc})}<button class="primary-button">${t('saveStyle')}</button></form>`:''}`).join('')||empty()}</section>`;
 }
 
 async function preferencePage(){
@@ -363,7 +364,7 @@ async function settingsPage(){
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
-  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2><div class="intro-preview" style="text-align:center"><div class="intro-mark">3B</div><h2 class="intro-title">${esc(s.title||'3B TECH HUB')}</h2><p class="intro-description">${esc(s.website_intro||'')}</p></div></section>`;
+  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>`;
 }
 async function activitiesPage(){
   const {data,error}=await recentActivities(supabase,500);
