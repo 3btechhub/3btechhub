@@ -16,7 +16,7 @@ export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,g
       if(currentUserId&&actorId!==currentUserId&&payload.new?.summary)notify?.(payload.new.summary);
     }).subscribe();
   const notificationChannel=client.channel('targeted-notifications')
-    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notification'},payload=>{
+    .on('postgres_changes',{event:'*',schema:'public',table:'notification'},payload=>{
       if(payload.new?.status==='sent')onNotification?.(payload.new);
     }).subscribe();
   const accessChannel=client.channel('account-navigation-access')
