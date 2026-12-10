@@ -448,7 +448,7 @@ async function settingsPage(){
 }
 async function activitiesPage(){
   const {data,error}=await recentActivities(supabase,500);
-  return `<h1 class="page-heading">${t('activities')}</h1><section class="surface">${error?empty('Activity access is not granted.'):((data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty())}</section>`;
+  return `<h1 class="page-heading">${t('activities')}</h1><section class="surface">${error?empty(t('notAllowed')):((data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty())}</section>`;
 }
 async function renderPage(){
   const body=document.getElementById('page-body');if(!body)return;
