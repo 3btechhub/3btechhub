@@ -1,0 +1,7 @@
+.brand-title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity var(--motion-normal),transform var(--motion-normal)}
+.page-heading{font-family:var(--theme-font-heading);font-size:clamp(1.5rem,5vw,2.1rem);line-height:var(--theme-line-height-heading);margin:0 0 1rem}
+.page-subtitle{color:var(--text-muted);margin:-.4rem 0 1.3rem}
+.hero-title{font-family:var(--theme-font-heading);font-size:clamp(2rem,8vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:.5rem 0 1rem}
+.hero-mark{font-size:clamp(3rem,15vw,6rem);font-weight:900;letter-spacing:-.1em;color:var(--color-primary);line-height:1}
+.muted,.item-card small,.field small{color:var(--text-muted)}
+.field label,.field>span{font-size:.9rem;font-weight:600}
