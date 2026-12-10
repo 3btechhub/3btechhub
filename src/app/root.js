@@ -321,6 +321,7 @@ async function administrationPage(){
     return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?'Owner':esc(assigned.map(x=>x.role?.name).filter(Boolean).join(', ')||'Member')}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>!r.is_permanent).map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
+  ${canDo('user.create')?`<section class="surface"><h2>${t('inviteUser')}</h2><form class="form-grid" data-form="invite-user">${field(t('name'),'name','text',false)}${field(t('email'),'email','email',true)}<button class="primary-button">${t('inviteUser')}</button></form></section>`:''}
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
   <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>renderManagementRow({label:r.name,value:r.is_permanent?t('permanent'):'Editable',escapeText:esc,actionHtml:!r.is_permanent?`${canDo('role.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-role"><input type="hidden" name="id" value="${r.id}">${field(t('name'),'name','text',true,r.name)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}`:'',permanent:false})).join('')||empty()}
   ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
@@ -560,6 +561,12 @@ async function handleForm(form){
       if(!canDo('icon.update'))throw new Error(t('notAllowed'));
       const {error}=await updateRow(supabase,'icon',val('id'),{name:val('name'),title:val('title'),slug:slugify(val('slug'))});
       if(error)throw error;notify(t('update'));await renderPage();return;
+    }
+    if(type==='invite-user'){
+      if(!canDo('user.create'))throw new Error(t('notAllowed'));
+      const {data,error}=await supabase.functions.invoke('invite-user',{body:{email:val('email'),name:val('name')}});
+      if(error)throw error;
+      notify(t('inviteSent'));await renderPage();return;
     }
     if(type==='update-profile'){
       const {error}=await updateRow(supabase,'profile',state.user.id,{name:val('name')});
