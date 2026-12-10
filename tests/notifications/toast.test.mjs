@@ -12,3 +12,16 @@ test('Notification Toast is an independent accessible component',()=>{
 test('Notification Toast does not render when there is no message',()=>{
   assert.equal(renderNotificationToast({message:null,escapeText:value=>value}),'');
 });
+
+import {renderNotificationList} from '../../src/components/notifications/index.js';
+
+test('Notification List shows only supplied eligible notification title and message',()=>{
+  const html=renderNotificationList({notifications:[{title:'Service update',message:'New service hours',sent_at:'2026-12-11T00:00:00Z'}],title:'Notifications',escapeText:value=>value,language:'en'});
+  assert.match(html,/Service update/);
+  assert.match(html,/New service hours/);
+  assert.match(html,/notification-panel/);
+});
+
+test('Notification List stays hidden when no eligible notification exists',()=>{
+  assert.equal(renderNotificationList({notifications:[],title:'Notifications',escapeText:value=>value,language:'en'}),'');
+});
