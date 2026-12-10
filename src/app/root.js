@@ -127,7 +127,7 @@ function shell(){
   const route=state.route; const current=pageLabel(route.page);
   state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
-  const links=pageNames.filter(p=>canOpenPage(state.role,p)).map(p=>({label:pageLabel(p),path:p}));
+  const links=pageNames.filter(p=>canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
   const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
   const availableLinks=[...links,...moduleLinks];
   const navOrder=state.settings?.navigation_order||[];
@@ -454,7 +454,7 @@ async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
-  if(!canOpenPage(state.role,state.route.page)){
+  if(!canOpenPage(state.role,state.route.page,state.permissions)){
     state.route={page:'permission-denied'};
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
