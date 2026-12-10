@@ -1,7 +1,22 @@
 import { supabase, setClientRegion, getClientRegion } from '../services/supabase/client.js';
+import { signIn, signUp, signOut } from '../services/supabase/auth.js';
+import { createPrivateUrl } from '../services/supabase/storage.js';
 import { translate as tr } from '../locales/i18n.js';
-import { currentRoute, navigate } from '../functions/routing.js';
-import { canOpenPage, can } from '../functions/security.js';
+import { currentRoute, navigate } from '../functions/routing/index.js';
+import { canOpenPage } from '../functions/authorization/index.js';
+import { hasPermission } from '../functions/permission/index.js';
+import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
+import { normalizeVisibility } from '../functions/visibility/index.js';
+import { moduleContentRelation, contentRelation } from '../functions/relation/index.js';
+import { recentActivities } from '../functions/activities/index.js';
+import { notificationRecord } from '../functions/notification/index.js';
+import { renderField } from '../elements/input.js';
+import { renderItemCard } from '../components/cards/item-card.js';
+import { renderHeader } from '../layouts/header/index.js';
+import { renderBody } from '../layouts/body/index.js';
+import { renderFooter } from '../layouts/footer/index.js';
+import { startLifecycle } from './lifecycle.js';
+import { application } from '../configuration/application.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -9,20 +24,20 @@ const state = {
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
-  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
+  settings:null,logoUrl:null,regionRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,toast:null,route:currentRoute(),
   pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
-const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = escapeUtility;
 const attr = esc;
-const slugify = value => String(value||'').toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slugifyValue = slugify;
 const pageNames = ['home','list','detail','sign-in','sign-up','profile','dashboard','content','administration','customization','preference','setting','activities-logs'];
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
-const notify = message => { state.toast=message; renderShell(); setTimeout(()=>{state.toast=null;renderShell();},3600); };
-const canDo = key => can(key,state.role,state.permissions);
-const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/';
+const notify = message => { const note=notificationRecord(message);state.notifications=[note,...(state.notifications||[])].slice(0,10);state.toast=message;renderShell();setTimeout(()=>{state.toast=null;renderShell();},3600); };
+const canDo = key => hasPermission(state.permissions,key,state.role);
+const currentBase = () => document.querySelector('meta[name="base-path"]')?.content || application.basePath;
 
 function applyPreferences(){
   appRoot.dataset.theme=state.theme;
@@ -53,8 +68,7 @@ async function loadSettings(){
   state.settings=data || {title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
   state.logoUrl=null;
   if(state.settings.logo_path){
-    const {data:signed}=await supabase.storage.from('branding').createSignedUrl(state.settings.logo_path,3600);
-    state.logoUrl=signed?.signedUrl||null;
+    state.logoUrl=await createPrivateUrl(supabase,'branding',state.settings.logo_path);
   }
 }
 async function loadRegions(){
@@ -64,8 +78,8 @@ async function loadRegions(){
 async function loadIconUrls(){
   const {data}=await supabase.from('icon').select('id,file_path');
   const pairs=await Promise.all((data||[]).map(async icon=>{
-    const {data:signed}=await supabase.storage.from('icons').createSignedUrl(icon.file_path,3600);
-    return [icon.id,signed?.signedUrl||''];
+    const signedUrl=await createPrivateUrl(supabase,'icons',icon.file_path);
+    return [icon.id,signedUrl||''];
   }));
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
@@ -85,17 +99,10 @@ function shell(){
   <div class="root-shell">
     <header class="header-area" aria-label="Website header">
       <div class="header-brand">
-        ${state.logoUrl ? `<img class="logo-image" src="${attr(state.logoUrl)}" alt="3B TECH HUB">` : `<span class="logo-mark" id="logo-mark">${esc(state.logoStep)}</span>`}
-        <span class="brand-title" id="header-title">${esc(title)}</span>
-      </div>
-      <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications" title="Notifications">♢</button>
+        ${renderHeader({title,logoUrl:state.logoUrl,logoStep:state.logoStep,escapeText:esc})}
     </header>
-    <main class="body-area" id="page-body"><section class="surface"><p>${t('loading')}</p></section></main>
-    <footer class="footer-area" aria-label="Footer">
-      <button class="icon-button" data-route="" aria-label="${t('home')}">⌂</button>
-      <button class="icon-button" data-action="profile" aria-label="${t('profile')}">◉</button>
-      <button class="icon-button" data-action="toggle-menu" aria-label="${t('navigation')}" aria-expanded="${state.menuOpen}">${state.menuOpen?'×':'☰'}</button>
-    </footer>
+    ${renderBody(t('loading'))}
+    ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen})}
     ${state.menuOpen ? `
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
         <div class="menu-section-title">${t('links')}</div>
@@ -161,14 +168,11 @@ function bindEvents(){
   };
   root.onsubmit=async e=>{if(!e.target.matches('form[data-form]'))return;e.preventDefault();await handleForm(e.target);};
 }
-function field(label,name,type='text',required=false,value=''){
-  return `<label class="field"><span>${esc(label)}</span><input name="${attr(name)}" type="${attr(type)}" ${required?'required':''} value="${attr(value)}"></label>`;
-}
+const field=(...args)=>renderField(...args);
 function empty(message=t('noData')){return `<div class="empty-state">${esc(message)}</div>`;}
 function itemCard(item,path){
   const iconUrl=item.icon_id?state.iconUrls?.get(item.icon_id):null;
-  const icon=iconUrl?`<img class="item-icon" src="${attr(iconUrl)}" alt="" loading="lazy">`:`<span class="item-icon-placeholder" aria-hidden="true">◇</span>`;
-  return `<a class="item-card" href="${attr(currentBase()+path)}" data-route="${attr(path)}"><span><strong>${esc(item.title||item.name)}</strong>${item.description?`<br><small>${esc(item.description)}</small>`:''}</span>${icon}</a>`;
+  return renderItemCard({item,path,basePath:currentBase(),escapeText:esc,iconUrl});
 }
 async function getModules(){
   const {data,error}=await supabase.from('module').select('id,name,title,slug,description,icon_id').order('title');
@@ -215,12 +219,12 @@ async function pageContent(){
     let media='';
     if(photo){
       let url=photo.external_url;
-      if(photo.file_path){const {data:signed}=await supabase.storage.from('photos').createSignedUrl(photo.file_path,3600);url=signed?.signedUrl;}
+      if(photo.file_path){url=await createPrivateUrl(supabase,'photos',photo.file_path);}
       if(url)media=`<img class="content-media" src="${attr(url)}" alt="${attr(photo.title)}" loading="lazy">`;
     }
     if(video){
       let url=video.external_url;
-      if(video.file_path){const {data:signed}=await supabase.storage.from('videos').createSignedUrl(video.file_path,3600);url=signed?.signedUrl;}
+      if(video.file_path){url=await createPrivateUrl(supabase,'videos',video.file_path);}
       if(url)media=`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`;
     }
     const details=[['skill',item.skill],['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map',item.map]].filter(x=>x[1]);
@@ -348,7 +352,7 @@ async function settingsPage(){
   <button class="primary-button">${t('save')}</button></form></section>`;
 }
 async function activitiesPage(){
-  const {data,error}=await supabase.from('activity').select('id,action,entity,summary,created_at').order('created_at',{ascending:false}).limit(500);
+  const {data,error}=await recentActivities(supabase,500);
   return `<h1 class="page-heading">${t('activities')}</h1><section class="surface">${error?empty('Activity access is not granted.'):((data||[]).map(x=>`<div class="list-row"><span>${esc(x.summary)}</span><small class="muted">${new Date(x.created_at).toLocaleString(state.language)}</small></div>`).join('')||empty())}</section>`;
 }
 async function renderPage(){
@@ -414,11 +418,11 @@ async function handleForm(form){
   const val=k=>String(fd.get(k)||'').trim();
   try{
     if(type==='sign-in'){
-      const {error}=await supabase.auth.signInWithPassword({email:val('email'),password:val('password')});
+      const {error}=await signIn(supabase,{email:val('email'),password:val('password')});
       if(error)throw error;await loadIdentity();await loadSettings();notify(t('signIn'));navigate('');return;
     }
     if(type==='sign-up'){
-      const {data,error}=await supabase.auth.signUp({email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
+      const {data,error}=await signUp(supabase,{email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
       if(error)throw error;notify(data.session?'Account created.':'Check your email to confirm your account.');return;
     }
     if(type==='create-module'){
@@ -429,7 +433,8 @@ async function handleForm(form){
     if(type==='create-content'){
       if(!canDo('content.create'))throw new Error(t('notAllowed'));
       const selectedRegions=fd.getAll('regions').filter(Boolean);
-      const payload={name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,allowed_regions:['GLOBAL',...selectedRegions],allowed_roles:['Owner','Visitor'],created_by:state.user.id};
+      const visibility=normalizeVisibility(selectedRegions,['Visitor']);
+      const payload={name:val('name'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,skill:val('skill')||null,location:val('location')||null,map:val('map')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility,created_by:state.user.id};
       const {data:item,error}=await supabase.from('content').insert(payload).select('id').single();
       if(error)throw error;
       const {error:relError}=await supabase.from('relation').insert({source_module_id:val('module_id'),target_content_id:item.id,created_by:state.user.id});
@@ -446,7 +451,7 @@ async function handleForm(form){
     }
     if(type==='gallery-media-relation'){
       if(!canDo('relation.create'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('relation').insert({source_content_id:val('gallery_id'),target_content_id:val('media_id'),created_by:state.user.id});
+      const {error}=await supabase.from('relation').insert(contentRelation(val('gallery_id'),val('media_id'),state.user.id));
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
     if(type==='create-photo'||type==='create-video'){
@@ -459,7 +464,8 @@ async function handleForm(form){
       if(file&&file.size&&(!allowed.includes(file.type)||file.size>max))throw new Error(t('mediaFormatError'));
       const modules=await getModules(),mediaModule=modules.find(m=>m.slug==='media');
       if(!mediaModule)throw new Error('Media module is missing.');
-      const title=val('title'),slug=slugify(val('slug'));
+      const validation=validateMedia(kind,file,externalUrl);if(!validation.ok)throw new Error(validation.reason==='url'?t('mediaFormatError'):t('mediaSourceRequired'));
+      const title=val('title'),slug=slugifyValue(val('slug'));
       const {data:item,error:itemError}=await supabase.from('content').insert({name:title,title,slug,description:val('description')||null,allowed_regions:['GLOBAL'],allowed_roles:['Owner','Visitor'],created_by:state.user.id}).select('id').single();
       if(itemError)throw itemError;
       let filePath=null;
@@ -469,7 +475,7 @@ async function handleForm(form){
           const {error:uploadError}=await supabase.storage.from(kind==='photo'?'photos':'videos').upload(filePath,file,{contentType:file.type});
           if(uploadError)throw uploadError;
         }
-        const {error:relationError}=await supabase.from('relation').insert({source_module_id:mediaModule.id,target_content_id:item.id,created_by:state.user.id});
+        const {error:relationError}=await supabase.from('relation').insert(moduleContentRelation(mediaModule.id,item.id,state.user.id));
         if(relationError)throw relationError;
         const payload={content_id:item.id,name:title,title,slug,description:val('description')||null,file_path:filePath,external_url:externalUrl||null,size_bytes:file?.size||null,mime_type:file?.type||null};
         const {error:mediaError}=await supabase.from(kind).insert(payload);
@@ -577,7 +583,5 @@ export async function mountRoot(){
   await loadThemeValues();
   await Promise.all([getModules().catch(()=>{state.modules=[];}),loadRegions(),loadIconUrls()]);
   await render();
-  window.addEventListener('popstate',()=>render());
-  supabase.auth.onAuthStateChange(async()=>{await loadIdentity();await render();});
-  setInterval(rotateHeader,5000);
+  startLifecycle(supabase,{render,loadIdentity,rotateHeader});
 }
