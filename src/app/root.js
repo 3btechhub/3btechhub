@@ -18,6 +18,7 @@ import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
 import { renderFooter } from '../layouts/footer/index.js';
 import { renderIntroViewer } from '../components/viewers/index.js';
+import { renderWebsiteTitleViewer } from '../components/viewers/website-title.js';
 import { renderNotificationList } from '../components/notifications/index.js';
 import { renderActivityRows } from '../components/lists/index.js';
 import { canCreate } from '../components/creators/index.js';
@@ -207,7 +208,7 @@ async function relatedContent(contentId){
 }
 async function pageContent(){
   const {page,slug}=state.route;
-  if(page==='home')return renderIntroViewer({title:state.settings?.title,intro:state.settings?.website_intro,escapeText:esc});
+  if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
   if(page==='list'){
     const modules=await getModules();
     if(!slug)return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;
