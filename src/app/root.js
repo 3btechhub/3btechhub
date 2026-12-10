@@ -773,14 +773,14 @@ async function handleForm(form){
 }
 async function rotateHeader(){
   const logo=document.querySelector('.logo-mark'),title=document.getElementById('header-title');
-  if(!logo||!title)return;
-  logo.classList.add('swap');title.classList.add('swap');
+  if(!title)return;
+  if(logo)logo.classList.add('swap');
+  title.classList.add('swap');
   setTimeout(()=>{
-    state.logoStep=Math.random()<.5?'3':'B';
-    if(logo.classList.contains('logo-mark'))logo.textContent=state.logoStep;
+    if(logo){state.logoStep=Math.random()<.5?'3':'B';logo.textContent=state.logoStep;logo.classList.remove('swap');}
     const options=[state.settings?.title||'3B TECH HUB',state.pageTitle||'Home'];
     title.textContent=options[Math.floor(Math.random()*options.length)];
-    logo.classList.remove('swap');title.classList.remove('swap');
+    title.classList.remove('swap');
   },180);
 }
 export async function mountRoot(){
