@@ -639,7 +639,7 @@ async function handleForm(form){
     }
     if(type==='upload-icon'){
       if(!canDo('icon.create'))throw new Error(t('notAllowed'));
-      const file=fd.get('file');if(!file||file.type!=='image/svg+xml'||file.size>2097152)throw new Error(t('mediaFormatError'));
+      const file=fd.get('file');if(!file||file.type!=='image/svg+xml')throw new Error(t('mediaFormatError'));
       const path=`icons/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
       const {error:uploadError}=await supabase.storage.from('icons').upload(path,file,{contentType:'image/svg+xml'});
       if(uploadError)throw uploadError;
@@ -770,7 +770,7 @@ async function handleForm(form){
       let uploadedPath=null;
       if(file && file.size){
         const allowed=['image/svg+xml','image/png','image/jpeg','image/webp'];
-        if(!allowed.includes(file.type)||file.size>5242880)throw new Error(t('logoFormatError'));
+        if(!allowed.includes(file.type))throw new Error(t('logoFormatError'));
         uploadedPath=`logo/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'-')}`;
         const {error:uploadError}=await supabase.storage.from('branding').upload(uploadedPath,file,{contentType:file.type});
         if(uploadError)throw uploadError;
