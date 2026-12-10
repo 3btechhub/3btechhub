@@ -1,5 +1,9 @@
 export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,getUserId}){
   const onRoute=()=>render();
+  const refreshAccess=async()=>{
+    try{await loadIdentity();await render();}
+    catch(error){console.error('Account access refresh failed',error);}
+  };
   window.addEventListener('popstate',onRoute);
   const {data}=client.auth.onAuthStateChange(async()=>{
     await loadIdentity();
@@ -11,11 +15,19 @@ export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,g
       const currentUserId=getUserId?.();
       if(currentUserId&&actorId!==currentUserId&&payload.new?.summary)notify?.(payload.new.summary);
     }).subscribe();
+  const accessChannel=client.channel('account-navigation-access')
+    .on('postgres_changes',{event:'*',schema:'public',table:'user_role'},payload=>{
+      const affectedUser=payload.new?.user_id||payload.old?.user_id;
+      if(affectedUser&&affectedUser===getUserId?.())refreshAccess();
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'role_permission'},()=>refreshAccess())
+    .subscribe();
   const interval=window.setInterval(rotateHeader,5000);
   return ()=>{
     window.removeEventListener('popstate',onRoute);
     data?.subscription?.unsubscribe?.();
     client.removeChannel(activityChannel);
+    client.removeChannel(accessChannel);
     window.clearInterval(interval);
   };
 }
