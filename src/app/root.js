@@ -161,7 +161,7 @@ function shell(){
         </div>
       </section>`:''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),emptyText:t('noNotifications'),escapeText:esc,language:state.language}) :''}
-    ${state.toast ? `<div class="toast-area"><div class="toast" role="status">${esc(state.toast)}</div></div>`:''}
+    ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
 }
 function renderShell(){
