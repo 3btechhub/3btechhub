@@ -33,5 +33,5 @@ export function normalizeInternalRoute(path,knownPages=[]){
     if(rest.length===1&&slugPattern.test(rest[0]))return page+'/'+rest[0];
     return '';
   }
-  return rest.length===0?page:'';
+  return rest.length===0&&!['sign-in','sign-up'].includes(page)?page:'';
 }
