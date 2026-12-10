@@ -797,15 +797,57 @@ async function rotateHeader(){
     title.classList.remove('swap');
   },180);
 }
+async function withStartupTimeout(task, label, timeoutMs=7000){
+  let timer;
+  try{
+    return await Promise.race([
+      task(),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out')),timeoutMs);})
+    ]);
+  }finally{clearTimeout(timer);}
+}
 export async function mountRoot(){
   state.region=getClientRegion();
-  await Promise.all([loadRegions(),loadLanguages(),loadThemes()]);
-  await loadSettings();
+  applyPreferences();
+
+  // Preference and settings requests must not prevent the Root shell from appearing.
+  await Promise.allSettled([
+    withStartupTimeout(loadRegions,'Regions'),
+    withStartupTimeout(loadLanguages,'Languages'),
+    withStartupTimeout(loadThemes,'Themes')
+  ]);
+  try{
+    await withStartupTimeout(loadSettings,'Website settings');
+  }catch(error){
+    console.warn('Website settings unavailable during startup',error);
+    state.settings={title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
+    state.logoUrl=null;
+  }
   if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
   applyPreferences();
-  await loadIdentity();
-  await loadThemeValues();
-  await Promise.all([getModules().catch(()=>{state.modules=[];}),loadIconUrls()]);
+
+  // Resolve identity before rendering any protected route. If auth is unavailable,
+  // fail closed as Visitor rather than exposing a protected page.
+  try{
+    await withStartupTimeout(loadIdentity,'Identity');
+  }catch(error){
+    console.warn('Identity unavailable during startup; using Visitor access',error);
+    state.session=null;state.user=null;state.profile=null;state.role='Visitor';state.permissions=new Set();
+  }
+
+  // Render the permanent Root (Header, Body, Footer) without waiting for optional data.
   await render();
-  state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
+
+  // Theme values, module links and icon URLs enhance the shell but are not boot blockers.
+  const enhancements=await Promise.allSettled([
+    withStartupTimeout(loadThemeValues,'Theme values'),
+    withStartupTimeout(getModules,'Modules').catch(()=>{state.modules=[];}),
+    withStartupTimeout(loadIconUrls,'Icon URLs').catch(()=>{state.iconUrls=new Map();})
+  ]);
+  if(enhancements.some(x=>x.status==='rejected'))console.warn('Some optional website data could not be loaded',enhancements);
+  await render();
+
+  try{
+    state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id});
+  }catch(error){console.warn('Website lifecycle could not start',error);}
 }
