@@ -114,7 +114,7 @@ function shell(){
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
         </div>
       </section>`:''}
-    ${state.notificationsOpen ? `<section class="notification-panel"><div class="list-row"><strong> ${t('noNotifications')}</strong><button class="icon-button" data-action="notifications" aria-label="Close">×</button></div></section>`:''}
+    ${state.notificationsOpen ? `<section class="notification-panel"><div class="list-row"><strong>${t('notifications')}</strong><button class="icon-button" data-action="notifications" aria-label="Close">×</button></div>${(state.notifications||[]).map(n=>`<div class="list-row"><span>${esc(n.message)}</span><small class="muted">${new Date(n.createdAt).toLocaleTimeString(state.language)}</small></div>`).join('')||empty(t('noNotifications'))}</section>`:''}
     ${state.toast ? `<div class="toast-area"><div class="toast" role="status">${esc(state.toast)}</div></div>`:''}
   </div>`;
 }
