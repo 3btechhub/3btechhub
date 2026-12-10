@@ -1,0 +1,1 @@
+export const themeOptions=['classic','modern','future'];
