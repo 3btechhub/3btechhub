@@ -29,3 +29,27 @@ test('authenticated accounts with the required permission reach the requested pa
 test('public pages remain available without authentication',()=>{
   assert.deepEqual(resolvePageAccess(false,'home','Visitor',new Set()),{page:'home',redirect:null});
 });
+
+import {currentRoute} from '../../src/functions/routing.js';
+test('direct browser routes reject extra segments and malformed slugs',()=>{
+  const original=globalThis.location;
+  const cases=[
+    ['/3btechhub/','home'],
+    ['/3btechhub/list','list'],
+    ['/3btechhub/list/television','list'],
+    ['/3btechhub/detail/mobile-phone','detail'],
+    ['/3btechhub/dashboard/extra','not-found'],
+    ['/3btechhub/detail/mobile-phone/extra','not-found'],
+    ['/3btechhub/detail/Mobile-Phone','not-found'],
+    ['/elsewhere/dashboard','not-found']
+  ];
+  try{
+    for(const [pathname,expected] of cases){
+      globalThis.location={pathname};
+      assert.equal(currentRoute().page,expected,pathname);
+    }
+  }finally{
+    if(original===undefined)delete globalThis.location;
+    else globalThis.location=original;
+  }
+});
