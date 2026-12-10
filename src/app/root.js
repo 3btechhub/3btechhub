@@ -519,16 +519,8 @@ async function render(){
 }
 async function deleteContent(id){
   if(!id||!canDo('content.delete'))return notify(t('notAllowed'));
-  const [{data:photos},{data:videos}]=await Promise.all([
-    supabase.from('photo').select('file_path').eq('content_id',id),
-    supabase.from('video').select('file_path').eq('content_id',id)
-  ]);
-  if((photos||[]).length&&!canDo('photo.delete'))return notify(t('notAllowed'));
-  if((videos||[]).length&&!canDo('video.delete'))return notify(t('notAllowed'));
   const {error}=await deleteRow(supabase,'content',id);
   if(error)return notify(safeErrorMessage(error));
-  for(const p of photos||[])if(p.file_path){const {error:storageError}=await supabase.storage.from('photos').remove([p.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
-  for(const v of videos||[])if(v.file_path){const {error:storageError}=await supabase.storage.from('videos').remove([v.file_path]);if(storageError)return notify(safeErrorMessage(storageError));}
   notify(t('delete'));await renderPage();
 }
 async function deleteModule(id){
