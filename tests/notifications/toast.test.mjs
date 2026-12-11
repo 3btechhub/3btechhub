@@ -25,3 +25,21 @@ test('Notification List shows only supplied eligible notification title and mess
 test('Notification List stays hidden when no eligible notification exists',()=>{
   assert.equal(renderNotificationList({notifications:[],title:'Notifications',escapeText:value=>value,language:'en'}),'');
 });
+
+import {readFile} from 'node:fs/promises';
+const rootSource=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+const headerSource=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
+
+test('Notification management targets Roles and Regions and preserves Draft and Sent history',()=>{
+  assert.match(rootSource,/target_roles/);
+  assert.match(rootSource,/target_regions/);
+  assert.match(rootSource,/notification\.create/);
+  assert.match(rootSource,/notification\.send/);
+  assert.match(rootSource,/status:'draft'/);
+  assert.doesNotMatch(rootSource,/notification\.delete|delete-notification/);
+});
+
+test('Header Notification control is rendered without an account-state condition',()=>{
+  assert.match(headerSource,/data-action="notifications"/);
+  assert.doesNotMatch(headerSource,/state\.user|authenticated/);
+});
