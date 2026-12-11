@@ -47,7 +47,7 @@ test('Gallery selects Media from Content management while Media page only manage
   const contentStart=app.indexOf('async function contentManagementPage');
   const mediaStart=app.indexOf('async function mediaManagementPage');
   const notificationStart=app.indexOf('async function notificationManagementPage');
-  assert.ok(galleryStart>=0&&mediaStart>galleryStart&&notificationStart>mediaStart&&contentStart>notificationStart);
+  assert.ok(mediaStart>=0&&notificationStart>mediaStart&&galleryStart>notificationStart&&contentStart>galleryStart);
   const gallery=app.slice(galleryStart,contentStart);
   const media=app.slice(mediaStart,notificationStart);
   assert.match(gallery,/gallery-media-relation/);
