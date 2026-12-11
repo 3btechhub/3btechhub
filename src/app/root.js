@@ -347,7 +347,23 @@ async function renderGalleryMedia(contentId){
       const {data:video}=await supabase.from('video').select('id,title,file_path,external_url').eq('id',link.video_id).maybeSingle();
       if(!video)continue;
       const url=video.file_path?await createPrivateUrl(supabase,'videos',video.file_path):video.external_url;
-      if(url)parts.push(video.file_path?`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`:`<a class="secondary-button" href="${attr(url)}" target="_blank" rel="noopener">${esc(video.title)}</a>`);
+      if(url){
+        let embed=null;
+        if(!video.file_path){
+          try{
+            const parsed=new URL(url);
+            if(parsed.hostname==='youtu.be')embed='https://www.youtube-nocookie.com/embed/'+parsed.pathname.slice(1);
+            else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(parsed.hostname)){
+              const videoId=parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1];
+              if(videoId)embed='https://www.youtube-nocookie.com/embed/'+videoId;
+            }else if(parsed.hostname==='drive.google.com'){
+              const driveId=parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1];
+              if(driveId)embed='https://drive.google.com/file/d/'+driveId+'/preview';
+            }
+          }catch{}
+        }
+        parts.push(video.file_path?\`<video class="content-media" controls preload="metadata" src="\${attr(url)}"></video>\`:embed?\`<iframe class="content-media" src="\${attr(embed)}" title="\${attr(video.title)}" loading="lazy" allowfullscreen></iframe>\`:\`<a class="secondary-button" href="\${attr(url)}" target="_blank" rel="noopener">\${esc(video.title)}</a>\`);
+      }
     }
   }
   return parts.length?`<div class="gallery-media-grid">${parts.join('')}</div>`:'';
@@ -355,10 +371,10 @@ async function renderGalleryMedia(contentId){
 async function mediaManagementPage(){
   const {data:galleryModule}=await supabase.from('module').select('id').eq('slug','gallery').maybeSingle();
   const [{data:photos},{data:videos},{data:galleryRelations},{data:mappings}]=await Promise.all([
-    supabase.from('photo').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}).limit(100),
+    supabase.from('photo').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}),
     supabase.from('video').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}).limit(100),
     galleryModule?supabase.from('relation').select('target_content_id').eq('source_module_id',galleryModule.id):Promise.resolve({data:[]}),
-    supabase.from('gallery_media').select('id,gallery_content_id,photo_id,video_id,created_at').order('created_at',{ascending:false}).limit(200)
+    supabase.from('gallery_media').select('id,gallery_content_id,photo_id,video_id,created_at').order('created_at',{ascending:false})
   ]);
   const galleryIds=(galleryRelations||[]).map(r=>r.target_content_id);
   const {data:galleries}=galleryIds.length?await supabase.from('content').select('id,title,slug').in('id',galleryIds).order('title'):{data:[]};
