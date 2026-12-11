@@ -40,3 +40,19 @@ test('Photo and Video deletion uses their own resource permissions',async()=>{
   assert.doesNotMatch(app,/canDo\('photo\.delete'\)&&canDo\('content\.delete'\)/);
   assert.doesNotMatch(app,/canDo\('video\.delete'\)&&canDo\('content\.delete'\)/);
 });
+
+test('Gallery selects Media from Content management while Media page only manages Photo and Video',async()=>{
+  const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+  const galleryStart=app.indexOf('async function galleryMediaManagementSection');
+  const contentStart=app.indexOf('async function contentManagementPage');
+  const mediaStart=app.indexOf('async function mediaManagementPage');
+  const notificationStart=app.indexOf('async function notificationManagementPage');
+  assert.ok(galleryStart>=0&&contentStart>galleryStart&&mediaStart>contentStart&&notificationStart>mediaStart);
+  const gallery=app.slice(galleryStart,contentStart);
+  const media=app.slice(mediaStart,notificationStart);
+  assert.match(gallery,/gallery-media-relation/);
+  assert.match(gallery,/from\('gallery_media'\)/);
+  assert.doesNotMatch(media,/gallery_media|galleryMedia|gallery-media-relation/);
+  assert.match(media,/data-form="create-photo"/);
+  assert.match(media,/data-form="create-video"/);
+});
