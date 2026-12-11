@@ -362,7 +362,7 @@ async function renderGalleryMedia(contentId){
             }
           }catch{}
         }
-        parts.push(video.file_path?\`<video class="content-media" controls preload="metadata" src="\${attr(url)}"></video>\`:embed?\`<iframe class="content-media" src="\${attr(embed)}" title="\${attr(video.title)}" loading="lazy" allowfullscreen></iframe>\`:\`<a class="secondary-button" href="\${attr(url)}" target="_blank" rel="noopener">\${esc(video.title)}</a>\`);
+        parts.push(video.file_path?`<video class="content-media" controls preload="metadata" src="${attr(url)}"></video>`:embed?`<iframe class="content-media" src="${attr(embed)}" title="${attr(video.title)}" loading="lazy" allowfullscreen></iframe>`:`<a class="secondary-button" href="${attr(url)}" target="_blank" rel="noopener">${esc(video.title)}</a>`);
       }
     }
   }
