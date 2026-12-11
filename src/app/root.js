@@ -382,7 +382,16 @@ async function mediaManagementPage(){
   }))).join('');
   const videoRows=(await Promise.all((videos||[]).map(async v=>{
     const url=v.file_path?await createPrivateUrl(supabase,'videos',v.file_path):v.external_url;
-    return `<div class="list-row"><span>${url?`<video class="media-thumb" src="${attr(url)}" controls preload="metadata"></video>`:''}<strong>${esc(v.title)}</strong><small class="muted"> / ${esc(v.slug)}</small></span><span class="actions">${canDo('video.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-video"><input type="hidden" name="id" value="${v.id}">${field(t('title'),'title','text',true,v.title)}${field(t('slug'),'slug','text',true,v.slug)}${field(t('description'),'description','text',false,v.description||'')}${field(t('externalUrl'),'external_url','url',false,v.external_url||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('video.delete')?`<button class="danger-button" data-action="delete-video" data-id="${v.id}">${t('delete')}</button>`:''}</span></div>`;
+    let preview='';
+    if(url){
+      if(v.file_path)preview=`<video class="media-thumb" src="${attr(url)}" controls preload="metadata"></video>`;
+      else{
+        let embed=null;
+        try{const parsed=new URL(url);if(parsed.hostname==='youtu.be')embed='https://www.youtube-nocookie.com/embed/'+parsed.pathname.slice(1);else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(parsed.hostname)){const videoId=parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1];if(videoId)embed='https://www.youtube-nocookie.com/embed/'+videoId;}else if(parsed.hostname==='drive.google.com'){const driveId=parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1];if(driveId)embed='https://drive.google.com/file/d/'+driveId+'/preview';}}catch{}
+        preview=embed?`<iframe class="media-thumb" src="${attr(embed)}" title="${attr(v.title)}" loading="lazy" allowfullscreen></iframe>`:`<a class="secondary-button" href="${attr(url)}" target="_blank" rel="noopener">${t('view')}</a>`;
+      }
+    }
+    return `<div class="list-row"><span>${preview}<strong>${esc(v.title)}</strong><small class="muted"> / ${esc(v.slug)}</small></span><span class="actions">${canDo('video.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-video"><input type="hidden" name="id" value="${v.id}">${field(t('title'),'title','text',true,v.title)}${field(t('slug'),'slug','text',true,v.slug)}${field(t('description'),'description','text',false,v.description||'')}${field(t('externalUrl'),'external_url','url',false,v.external_url||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('video.delete')?`<button class="danger-button" data-action="delete-video" data-id="${v.id}">${t('delete')}</button>`:''}</span></div>`;
   }))).join('');
   return `<h1 class="page-heading">${t('media')}</h1>
   <section class="surface"><h2>${t('photo')}</h2>${photoRows}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
