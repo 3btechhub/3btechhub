@@ -1,4 +1,4 @@
-import { supabase, setClientRegion, getClientRegion } from '../services/supabase/client.js';
+import { supabase, setClientRegion } from '../services/supabase/client.js';
 import { signIn, signUp, signOut } from '../services/supabase/auth.js';
 import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
@@ -31,7 +31,7 @@ import { pageNames } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
-  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:getClientRegion(),
+  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
@@ -97,7 +97,11 @@ async function loadThemeValues(){
 async function loadIdentity(){
   const {data:{session}}=await supabase.auth.getSession();
   state.session=session; state.user=session?.user || null; state.profile=null; state.role='Visitor'; state.permissions=new Set();
-  if(!state.user) return;
+  if(!state.user){state.region='GLOBAL';setClientRegion('GLOBAL');return;}
+  const savedRegion=localStorage.getItem('3b-region');
+  if(savedRegion){state.region=savedRegion;setClientRegion(savedRegion,{persist:true});}
+  else if(state.settings?.default_region){state.region=state.settings.default_region;setClientRegion(state.region,{persist:true});}
+  else{state.region='GLOBAL';setClientRegion('GLOBAL');}
   const {data:profile}=await supabase.from('profile').select('id,email,name').eq('id',state.user.id).maybeSingle();
   state.profile=profile||null;
   const {data:roles}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',state.user.id);
@@ -112,7 +116,6 @@ async function loadIdentity(){
 async function loadSettings(){
   const {data}=await supabase.from('website_info').select('*').limit(1).maybeSingle();
   state.settings=data || {title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
-  if(!localStorage.getItem('3b-region')&&state.settings.default_region){state.region=state.settings.default_region;setClientRegion(state.region);}
   if(!localStorage.getItem('3b-language'))state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||state.settings.default_language||defaultLanguageByRegion[state.region]||'en';
   if(!localStorage.getItem('3b-theme'))state.theme=state.settings.default_theme||'classic';
   state.logoUrl=null;
@@ -236,7 +239,7 @@ function bindEvents(){
     const kind=e.target.dataset.preference;
     if(!kind)return;
     const value=e.target.value;
-    if(kind==='region'){state.region=value;setClientRegion(value);state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id,onNotification:async note=>{await loadNotificationActivities();if(state.notificationActivities.some(item=>item.id===note.id))notify(note.title||t('notifications'));}});await render();}
+    if(kind==='region'){state.region=value;setClientRegion(value,{persist:Boolean(state.user)});state.language=(state.regionRows||regions).find(x=>x.code===value)?.default_language_code||defaultLanguageByRegion[value]||'en';localStorage.setItem('3b-language',state.language);await loadSettings();await loadIdentity();await loadThemeValues();state.lifecycleCleanup?.();state.lifecycleCleanup=startLifecycle(supabase,{render,loadIdentity,rotateHeader,notify,getUserId:()=>state.user?.id,onNotification:async note=>{await loadNotificationActivities();if(state.notificationActivities.some(item=>item.id===note.id))notify(note.title||t('notifications'));}});await render();}
     if(kind==='language'){state.language=value;localStorage.setItem('3b-language',value);applyPreferences();renderShell();await renderPage();}
     if(kind==='theme'){state.theme=value;localStorage.setItem('3b-theme',value);await loadThemeValues();renderShell();await renderPage();}
     if(kind==='colorMode'){state.colorMode=value;localStorage.setItem('3b-color-mode',value);applyPreferences();renderShell();await renderPage();}
@@ -899,7 +902,7 @@ async function withStartupTimeout(task, label, timeoutMs=7000){
   }finally{clearTimeout(timer);}
 }
 export async function mountRoot(){
-  state.region=getClientRegion();
+  state.region='GLOBAL';
   state.settings={title:'3B TECH HUB',name:'3B TECH HUB',page_title:'3B TECH HUB',website_intro:''};
   state.regionRows=regions;
   state.languageRows=languages;
@@ -934,6 +937,14 @@ export async function mountRoot(){
   if(identityResult.status==='rejected'){
     console.warn('Identity unavailable during startup; using Visitor access',identityResult.reason);
     state.session=null;state.user=null;state.profile=null;state.role='Visitor';state.permissions=new Set();
+  }
+  if(state.user){
+    const savedRegion=localStorage.getItem('3b-region');
+    state.region=savedRegion||state.settings?.default_region||'GLOBAL';
+    setClientRegion(state.region,{persist:true});
+  }else{
+    state.region='GLOBAL';
+    setClientRegion('GLOBAL');
   }
   if(!localStorage.getItem('3b-language')){
     state.language=(state.regionRows||regions).find(x=>x.code===state.region)?.default_language_code||defaultLanguageByRegion[state.region]||state.settings?.default_language||'en';
