@@ -382,8 +382,7 @@ async function mediaManagementPage(){
   }))).join('');
   return `<h1 class="page-heading">${t('media')}</h1>
   <section class="surface"><h2>${t('photo')}</h2>${photoRows}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
-  <section class="surface"><h2>${t('video')}</h2>${videoRows}${canDo('video.create')?`<form class="form-grid" data-form="create-video">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
-;
+  <section class="surface"><h2>${t('video')}</h2>${videoRows}${canDo('video.create')?`<form class="form-grid" data-form="create-video">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>`;
 }
 async function notificationManagementPage(){
   const [{data:items},{data:roles},{data:regions}]=await Promise.all([
