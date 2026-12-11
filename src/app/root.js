@@ -170,7 +170,7 @@ function shell(){
 
         <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
         <div class="preference-grid">
-          <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+          ${state.user ? `<label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>` : ''}
           <label class="field"><span>${t('language')}</span><select data-preference="language">${availableLanguages().map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
           <label class="field"><span>${t('theme')}</span><select data-preference="theme">${availableThemes().map(x=>`<option value="${x.code}" ${state.theme===x.code?'selected':''}>${esc(t(x.code))}</option>`).join('')}</select></label>
           <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
