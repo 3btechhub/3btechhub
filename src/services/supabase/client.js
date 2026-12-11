@@ -6,18 +6,18 @@ const validRegion = value => /^[A-Z0-9_-]{2,16}$/.test(String(value||''));
 let region = localStorage.getItem('3b-region') || 'GLOBAL';
 if (!validRegion(region)) region = 'GLOBAL';
 
-export let supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+const createAppClient = () => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   global: { headers: { 'x-app-region': region } }
 });
 
-export function setClientRegion(nextRegion) {
+export let supabase = createAppClient();
+
+export function setClientRegion(nextRegion, {persist=false} = {}) {
   if (!validRegion(nextRegion)) return;
   region = nextRegion;
-  localStorage.setItem('3b-region', region);
-  supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-    global: { headers: { 'x-app-region': region } }
-  });
+  if (persist) localStorage.setItem('3b-region', region);
+  else localStorage.removeItem('3b-region');
+  supabase = createAppClient();
 }
 export function getClientRegion() { return region; }
