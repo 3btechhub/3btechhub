@@ -884,7 +884,7 @@ async function rotateHeader(){
   if(logo)logo.classList.add('swap');
   title.classList.add('swap');
   setTimeout(()=>{
-    if(logo){state.logoStep=Math.random()<.5?'3':'B';logo.textContent=state.logoStep;logo.classList.remove('swap');}
+    if(logo){state.logoStep=state.logoStep==='3'?'B':'3';logo.textContent=state.logoStep;logo.classList.remove('swap');}
     state.headerTitleMode=state.headerTitleMode==='website'?'page':'website';
     title.textContent=state.headerTitleMode==='page'?(state.pageTitle||'Home'):(state.settings?.title||'3B TECH HUB');
     title.classList.remove('swap');
