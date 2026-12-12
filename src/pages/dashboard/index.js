@@ -1,1 +1,1 @@
-export const page={route:'dashboard',access:'Owner',components:["Dashboard Card","Visibility Viewer"]};
+export const page={route:'dashboard',access:'Permission',components:["Dashboard Card","Visibility Viewer"]};
