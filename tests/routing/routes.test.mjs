@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pageDefinitions,pageNames} from '../../src/pages/index.js';
 test('all Notion-defined routes are registered once',()=>{assert.equal(new Set(pageNames).size,pageNames.length);for(const route of ['home','list','detail','sign-in','sign-up','profile','dashboard','content','media','notification','administration','customization','preference','setting','activities-logs'])assert.ok(pageNames.includes(route));});
-test('only the defined role tiers are used for page access',()=>{assert.deepEqual([...new Set(pageDefinitions.map(p=>p.access))].sort(),['Admin','Member','Owner','Visitor'].sort());});
+test('public and permission-protected access tiers are used for page registry',()=>{assert.deepEqual([...new Set(pageDefinitions.map(p=>p.access))].sort(),['Permission','Visitor'].sort());});
 import {normalizeInternalRoute} from '../../src/functions/routing.js';
 test('protected destination can be safely restored after sign in',()=>{
   const allowed=['home','list','detail','profile','dashboard','content','sign-in','sign-up'];
@@ -24,7 +24,7 @@ test('authenticated accounts without page permission are denied',()=>{
   assert.deepEqual(resolvePageAccess(true,'dashboard','Visitor',new Set()),{page:'permission-denied',redirect:'permission-denied'});
 });
 test('authenticated accounts with the required permission reach the requested page',()=>{
-  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set(['activity.read'])),{page:'dashboard',redirect:null});
+  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set(['dashboard.read'])),{page:'dashboard',redirect:null});
 });
 test('public pages remain available without authentication',()=>{
   assert.deepEqual(resolvePageAccess(false,'home','Visitor',new Set()),{page:'home',redirect:null});
