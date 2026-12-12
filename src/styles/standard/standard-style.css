@@ -48,3 +48,34 @@
     --text: var(--theme-text-light); --text-muted: var(--theme-text-muted-light); --border: var(--theme-border-light);
   }
 }
+
+:root {
+  --surface-blur: var(--theme-surface-blur);
+  --surface-transparency: var(--theme-surface-transparency);
+  --overlay-color: var(--theme-overlay-color);
+  --noise-opacity: var(--theme-noise-opacity);
+  --border-style: var(--theme-border-style);
+  --border-glow: var(--theme-border-glow);
+  --shadow-ambient: var(--theme-shadow-ambient);
+  --shadow-layer: var(--theme-shadow-layer);
+  --shadow-glow: var(--theme-shadow-glow);
+  --letter-spacing-body: var(--theme-letter-spacing-body);
+  --letter-spacing-heading: var(--theme-letter-spacing-heading);
+  --text-decoration-style: var(--theme-text-decoration-style);
+  --text-glow: var(--theme-text-glow);
+  --icon-background: var(--theme-icon-background);
+  --icon-glow: var(--theme-icon-glow);
+  --card-elevation: var(--theme-card-elevation);
+  --card-hover-transform: var(--theme-card-hover-transform);
+  --button-depth: var(--theme-button-depth);
+  --button-shine: var(--theme-button-shine);
+  --button-press-transform: var(--theme-button-press-transform);
+  --hover-intensity: var(--theme-hover-intensity);
+  --active-scale: var(--theme-active-scale);
+  --focus-effect: var(--theme-focus-effect);
+  --motion-enter: var(--theme-motion-enter);
+  --motion-exit: var(--theme-motion-exit);
+  --motion-reveal: var(--theme-motion-reveal);
+  --motion-stagger: var(--theme-motion-stagger);
+  --effect-blur: var(--theme-effect-blur);
+}
