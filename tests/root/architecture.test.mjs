@@ -36,3 +36,8 @@ test('navigation shows only valid pages approved for the current account',()=>{
   assert.match(root,/\(!state\.user\|\|!\['sign-in','sign-up'\]\.includes\(p\)\)/);
   assert.match(root,/const navigationLinks=\[\.\.\.configuredNavigationLinks,\.\.\.availableLinks\.filter/);
 });
+
+test('default logo alternates between 3 and B without random selection',()=>{
+  assert.match(root,/state\.logoStep=state\.logoStep==='3'\?'B':'3'/);
+  assert.doesNotMatch(root,/Math\.random\(\)/);
+});
