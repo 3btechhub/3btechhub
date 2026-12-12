@@ -148,8 +148,6 @@ async function loadIconUrls(){
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
 function shell(){
-  const route=state.route; const current=pageLabel(route.page);
-  state.pageTitle=current;
   const title=state.settings?.title || '3B TECH HUB';
   const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
   const links=pageNames.filter(p=>p!=='detail'&&(!state.user||!['sign-in','sign-up'].includes(p))&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
