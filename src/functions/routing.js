@@ -34,8 +34,7 @@ export function resolveRoutePath(inputPath = '') {
   const parts = path.split('/');
   if (parts.some(part => !part || part === '.' || part === '..' || !slugPattern.test(part))) return notFoundRoute(path);
 
-  // Public system routes are independent of the Notion Page/Layout registry.
-  if (path === 'sign-in' || path === 'sign-up') return { page: path, path };
+  // Fallback routes are system screens; authentication screens are Account layouts.
   if (path === 'permission-denied') return { page: 'permission-denied', path };
   if (path === 'not-found') return { page: 'not-found', path };
 
@@ -85,7 +84,7 @@ export function normalizeInternalRoute(path, knownPages = pageNames) {
   const value = cleanPath(path);
   if (!value || value.includes('?') || value.includes('#') || value.includes(String.fromCharCode(92))) return '';
   const route = resolveRoutePath(value);
-  if (['not-found', 'permission-denied', 'sign-in', 'sign-up'].includes(route.page)) return '';
+  if (['not-found', 'permission-denied'].includes(route.page)) return '';
   if (!knownPages.includes(route.page)) return '';
   return route.path === value ? value : '';
 }
