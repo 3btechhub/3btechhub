@@ -1,0 +1,1 @@
+export const layout={slug:'profile',codeName:'layout-profile',components:["Profile Viewer"]};
