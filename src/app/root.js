@@ -550,7 +550,7 @@ async function renderPage(){
 async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
-  if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
+  if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
   const pageAccess=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
   const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName===`layout-${state.route.layout}`):null;
   const layoutAllowed=!activeLayout||activeLayout.permissions.includes(state.role);
@@ -924,7 +924,10 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  if(['home','error','sign-in','sign-up','not-found'].includes(state.route.page)){
+  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['home','error','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page);
+  if(['home','error','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page)||initialRouteIsUnknown){
+    // Unknown direct URLs must render the Not Found fallback immediately,
+    // without waiting for unrelated startup requests to finish.
     await render();
   }
 
