@@ -29,6 +29,7 @@ import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
 import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
+import { websiteTabs } from '../configuration/website-tabs.js';
 
 const state = {
   session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',accessDenied:false,
@@ -36,7 +37,7 @@ const state = {
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
   settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
-  pageTitle:'Home',logoStep:'3',busy:false
+  pageTitle:'Home',logoStep:'3',mainTab:'Dashboard',subTab:null,busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
@@ -145,30 +146,11 @@ async function loadIconUrls(){
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
 function shell(){
-  const brandTitle=state.settings?.title || '3B TECH HUB';
-  const links=pageNames.filter(p=>p!=='detail'&&(!state.user||!['sign-in','sign-up'].includes(p))&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
-  const availableLinks=[...links];
-  const navOrder=state.settings?.navigation_order||[];
-  const configuredNavigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
-  const configuredPaths=new Set(configuredNavigationLinks.map(item=>item.path));
-  const navigationLinks=[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))];
   return `
   <div class="root-shell">
     ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     ${renderBody(t('loading'))}
-    ${renderFooter({homeLabel:t('home'),accountLabel:t('account'),navigationLabel:t('navigation'),menuOpen:state.menuOpen,homePath:currentBase(),accountPath:currentBase()+'account',escapeText:esc})}
-    ${state.menuOpen ? `
-      <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
-        ${navigationLinks.length ? `<section class="navigation-link-section"><div class="menu-section-title">${t('links')}</div><nav class="menu-grid">${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')}</nav></section>` : ''}
-
-        <div class="menu-section-title" style="margin-top:1rem">${t('preferences')}</div>
-        <div class="preference-grid">
-          ${state.user ? `<label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>` : ''}
-          <label class="field"><span>${t('language')}</span><select data-preference="language">${availableLanguages().map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-          <label class="field"><span>${t('theme')}</span><select data-preference="theme">${availableThemes().map(x=>`<option value="${x.code}" ${state.theme===x.code?'selected':''}>${esc(t(x.code))}</option>`).join('')}</select></label>
-          <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
-        </div>
-      </section>`:''}
+    ${renderFooter({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,escapeText:esc})}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
@@ -184,13 +166,14 @@ function renderShell(){
 function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
-    if(state.menuOpen && !e.target.closest('#floating-menu') && !e.target.closest('[data-action="toggle-menu"]'))state.menuOpen=false;
     if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
-    if(!e.target.closest('#floating-menu')&&!e.target.closest('.notification-panel')&&(state.menuOpen||state.notificationsOpen))renderShell();
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
+    const mainTab=e.target.closest('[data-main-tab]')?.dataset.mainTab;
+    if(mainTab){const selected=websiteTabs.find(tab=>tab.name===mainTab);if(selected){state.mainTab=selected.name;state.subTab=selected.subTabs[0]||null;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
+    const subTab=e.target.closest('[data-sub-tab]')?.dataset.subTab;
+    if(subTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);if(selected?.subTabs.includes(subTab)){state.subTab=subTab;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
-    if(action==='toggle-menu'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();}
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
     if(action==='back-home')navigate('');
@@ -296,8 +279,8 @@ async function pageContent(){
   if(state.accessDenied)return '';
   if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
   if(page==='home'&&layout==='detail')return await detailLayoutPage(state.route.itemSlug);
-  if(page==='home'&&layout==='overview')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
-  if(page==='home')return pageContentFor('not-found');
+  if(page==='home'&&layout==='overview')return await rootTabContent();
+  if(page==='home')return await rootTabContent();
   if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
   if(page==='account'&&layout==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
@@ -323,6 +306,19 @@ function pageContentFor(page){
   const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
+}
+async function rootTabContent(){
+  const selected=websiteTabs.find(tab=>tab.name===state.mainTab)||websiteTabs[0];
+  if(selected.subTabs.length&&!selected.subTabs.includes(state.subTab))state.subTab=selected.subTabs[0];
+  if(!selected.subTabs.length)state.subTab=null;
+  if(selected.name==='Dashboard')return await dashboardPage();
+  if(selected.name==='Structure')return `<h1 class="page-heading">${esc(state.subTab||selected.name)}</h1>`;
+  if(selected.name==='Administration')return await administrationPage();
+  if(selected.name==='Content')return state.subTab==='Icon'?await mediaManagementPage():await contentManagementPage();
+  if(selected.name==='Preference')return ['Theme','Color'].includes(state.subTab)?await customizationPage():await preferencePage();
+  if(selected.name==='Settings')return await settingsPage();
+  if(selected.name==='Activity Logs')return await activitiesPage();
+  return '';
 }
 async function dashboardPage(){
   const [database,storage,activity]=await Promise.all([

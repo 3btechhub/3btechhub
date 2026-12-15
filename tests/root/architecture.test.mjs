@@ -31,11 +31,15 @@ test('Permission Denied offers Home and a validated previously authorized route'
   assert.match(page,/data-route=/);
 });
 
-test('navigation shows only valid pages approved for the current account',()=>{
-  assert.match(root,/const availableLinks=\[\.\.\.links\]/);
-  assert.doesNotMatch(root,/list\/\$\{attr\(m\.slug\)\}|detail\/\$\{attr\(x\.slug\)\}/);
-  assert.match(root,/\(!state\.user\|\|!\['sign-in','sign-up'\]\.includes\(p\)\)/);
-  assert.match(root,/const navigationLinks=\[\.\.\.configuredNavigationLinks,\.\.\.availableLinks\.filter/);
+test('Root navigation uses the exact Main Tab and Sub Tab structure',async()=>{
+  const tabs=await readFile(new URL('../../src/configuration/website-tabs.js',import.meta.url),'utf8');
+  const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
+  for(const name of ['Dashboard','Structure','Administration','Content','Preference','Settings','Activity Logs'])assert.ok(tabs.includes(name));
+  for(const name of ['Branch','Page','Layout','Route','User','Role','Permission','Text','Photo','Video','Icon','Relation','Region','Language','Theme','Color','Brand','Navigation','Notification'])assert.ok(tabs.includes(name));
+  assert.match(footer,/footer-sub-tabs/);
+  assert.match(footer,/footer-main-tabs/);
+  assert.match(root,/mainTab:'Dashboard'/);
+  assert.match(root,/async function rootTabContent\(/);
 });
 
 test('default logo alternates between 3 and B without random selection',()=>{
@@ -55,11 +59,12 @@ test('Root header renders only Brand Logo, Page Title and Notification icon',asy
   assert.doesNotMatch(root,/brandTitle,pageTitle/);
 });
 
-test('Footer routes the Account icon to the Account Page',async()=>{
+test('Footer places Sub Tabs above Main Tabs and hides unavailable Sub Tabs',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  assert.match(footer,/accountPath/);
-  assert.match(footer,/data-route="account"/);
-  assert.ok(root.includes("accountPath:currentBase()+'account'"));
+  assert.ok(footer.indexOf('footer-sub-tabs')<footer.indexOf('footer-main-tabs'));
+  assert.match(footer,/subTabs\.length/);
+  assert.match(footer,/data-main-tab/);
+  assert.match(footer,/data-sub-tab/);
 });
 
 test('Permission Denied returns to the last authorized Page and displays a toast',()=>{
