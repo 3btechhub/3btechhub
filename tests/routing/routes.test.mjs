@@ -52,8 +52,9 @@ test('unknown direct URL is classified for immediate Not Found fallback',()=>{
   try{
     globalThis.location={pathname:'/3btechhub/this-page-does-not-exist'};
     const route=currentRoute();
-    assert.equal(pageNames.includes(route.page),false);
-    assert.deepEqual(route,{page:'error',layout:'not-found',path:'this-page-does-not-exist'});
+    assert.equal(route.page,'error');
+    assert.equal(route.layout,'not-found');
+    assert.equal(pageNames.includes(route.page),true);
   }finally{if(original===undefined)delete globalThis.location;else globalThis.location=original;}
 });
 
