@@ -32,7 +32,7 @@ export function resolvePageAccess(authenticated,page,role,permissionSet=new Set(
 
 export function resolveTargetAccess(authenticated,page,layout,role,permissionSet=new Set()){
   const layoutSlug=layout?.slug || '';
-  // Sign In and Sign Up are Account layouts and must remain reachable before authentication.
+  // Sign In is the explicit Account-layout exception for the public Visitor role.
   if(authenticationLayouts.has(layoutSlug)&&layout?.permissions.includes(String(role||'Visitor')))return {page,redirect:null};
   const pageAccess=resolvePageAccess(authenticated,page,role,permissionSet);
   if(pageAccess.redirect)return pageAccess;
