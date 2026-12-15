@@ -69,14 +69,31 @@ test('Root header renders only Brand Logo, Page Title and Notification icon',asy
   assert.doesNotMatch(root,/brandTitle,pageTitle/);
 });
 
-test('Footer places Layout Tabs above Layout Category Tabs and hides unavailable Layout Tabs',async()=>{
+test('Category Tab and Layout Tab are inside Root viewport directly below Header',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  assert.ok(footer.indexOf('footer-layout-tabs')<footer.indexOf('footer-category-tabs'));
+  const shellStart=root.indexOf('function shell(){');
+  const shellEnd=root.indexOf('function renderShell(){',shellStart);
+  const shell=root.slice(shellStart,shellEnd);
+  assert.ok(shell.indexOf('renderHeader')<shell.indexOf('renderLayoutNavigation'));
+  assert.ok(shell.indexOf('renderLayoutNavigation')<shell.indexOf('renderBody'));
+  assert.match(footer,/categoryRow\+layoutRow/);
   assert.match(footer,/layoutTabs\.length/);
+  assert.match(footer,/aria-label="Category Tab"/);
+  assert.match(footer,/aria-label="Layout Tab"/);
   assert.match(footer,/data-main-tab/);
   assert.match(footer,/data-sub-tab/);
+  assert.match(root,/mainTab:'Dashboard'/);
 });
 
+test('Root Footer keeps Home, Account and Navigation controls separate from tab navigation',async()=>{
+  const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
+  assert.match(footer,/data-action="back-home"/);
+  assert.match(footer,/data-action="account"/);
+  assert.match(footer,/data-action="navigation"/);
+  assert.match(footer,/Navigation Menu/);
+  assert.match(root,/if\(action==='account'\)/);
+  assert.match(root,/if\(action==='navigation'\)/);
+});
 test('Permission Denied returns to the last authorized Page and displays a toast',()=>{
   assert.match(root,/const previousPath=normalizeInternalRoute\(sessionStorage\.getItem\(lastAuthorizedRouteKey\)\|\|'home',pageNames\)\|\|'home'/);
   assert.match(root,/const safePath=previousAccess\.redirect\?'home':previousPath/);
