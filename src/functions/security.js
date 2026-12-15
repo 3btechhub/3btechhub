@@ -1,35 +1,21 @@
 import {pageDefinitions} from '../pages/index.js';
 
-const publicPages=pageDefinitions.filter(page=>page.access==='Visitor').map(page=>page.route);
+const publicPages=pageDefinitions.filter(page=>page.roles.includes('Visitor')).map(page=>page.route);
 const allPages=pageDefinitions.map(page=>page.route);
 
 export const pageAccess={
   visitor:[...publicPages],
-  member:[...publicPages],
-  admin:[...publicPages],
+  member:pageDefinitions.filter(page=>page.roles.includes('Member')).map(page=>page.route),
+  admin:pageDefinitions.filter(page=>page.roles.includes('Admin')).map(page=>page.route),
   owner:[...allPages]
 };
 
-const pageReadPermissions={
-  profile:['profile.read'],
-  dashboard:['dashboard.read'],
-  content:['content.read'],
-  media:['photo.read','video.read'],
-  notification:['notification.read'],
-  administration:['user.read','role.read','permission.read'],
-  customization:['icon.read','style.read'],
-  preference:['region.read','language.read','theme.read'],
-  setting:['website_info.read'],
-  'activities-logs':['activity.read']
-};
-
 export function canOpenPage(role,page,permissionSet=new Set()){
-  if(page==='not-found'||page==='permission-denied')return true;
-  const key=String(role||'Visitor').toLowerCase();
-  if(key==='owner')return pageAccess.owner.includes(page);
-  if(publicPages.includes(page))return true;
-  const required=pageReadPermissions[page];
-  return Boolean(required?.length)&&required.every(permission=>permissionSet?.has(permission)===true);
+  if(['not-found','permission-denied','sign-in','sign-up'].includes(page))return true;
+  const normalizedRole=String(role||'Visitor');
+  if(normalizedRole==='Owner')return allPages.includes(page);
+  const definition=pageDefinitions.find(item=>item.route===page);
+  return Boolean(definition?.roles.includes(normalizedRole));
 }
 
 export function can(permission,role,permissions){
@@ -37,7 +23,7 @@ export function can(permission,role,permissions){
 }
 
 export function resolvePageAccess(authenticated,page,role,permissionSet=new Set()){
-  const publicRoutes=['home','list','detail','sign-in','sign-up','not-found'];
+  const publicRoutes=[...publicPages,'sign-in','sign-up','not-found','permission-denied'];
   if(!authenticated&&!publicRoutes.includes(page))return {page:'sign-in',redirect:'sign-in'};
   if(!canOpenPage(role,page,permissionSet))return {page:'permission-denied',redirect:'permission-denied'};
   return {page,redirect:null};
