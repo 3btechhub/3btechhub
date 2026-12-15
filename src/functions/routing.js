@@ -1,24 +1,32 @@
 const basePath = typeof document!=='undefined' ? (document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/') : '/3btechhub/';
+const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const cleanPath=value=>String(value||'').replace(/^\/+|\/+$/g,'');
 export function currentRoute() {
   const pathname = String(location.pathname || '');
-  if (!pathname.startsWith(basePath)) return {page:'not-found'};
-  const path = pathname.slice(basePath.length).replace(/^\/+|\/+$/g,'');
-  if (!path) return {page:'home'};
+  if (!pathname.startsWith(basePath)) return {page:'not-found',path:''};
+  const path = cleanPath(pathname.slice(basePath.length));
+  if (!path) return {page:'home',path:'home'};
   const parts = path.split('/');
-  if (parts.some(part=>!part || part==='.' || part==='..')) return {page:'not-found'};
-  if (parts.length!==1 || !/^[a-z][a-z0-9-]*$/.test(parts[0])) return {page:'not-found'};
-  return {page:parts[0]};
+  if (parts.some(part=>!part || part==='.' || part==='..' || !slugPattern.test(part))) return {page:'not-found',path};
+  if (parts.length===1 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:null,path:'list'};
+  if (parts.length===2 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:parts[1],path};
+  if (parts.length===2 && parts[0]==='detail') return {page:'home',layout:'detail',itemSlug:parts[1],path};
+  if (parts.length===1) return {page:parts[0],path};
+  return {page:'not-found',path};
 }
 export function navigate(path='') {
-  const clean = String(path).replace(/^\/+|\/+$/g,'');
+  const clean = cleanPath(path);
   history.pushState({},'',basePath+clean);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 export function normalizeInternalRoute(path,knownPages=[]){
-  const value=String(path||'').replace(/^\/+|\/+$/g,'');
+  const value=cleanPath(path);
   if(!value||value.includes('?')||value.includes('#')||value.includes(String.fromCharCode(92)))return '';
   const parts=value.split('/');
-  if(parts.some(part=>!part||part==='.'||part==='..'))return '';
+  if(parts.some(part=>!part||part==='.'||part==='..'||!slugPattern.test(part)))return '';
+  if(parts.length===1 && parts[0]==='list')return value;
+  if(parts.length===2 && parts[0]==='list')return value;
+  if(parts.length===2 && parts[0]==='detail')return value;
   const [page,...rest]=parts;
   if(!knownPages.includes(page))return '';
   return rest.length===0&&!['sign-in','sign-up'].includes(page)?page:'';
