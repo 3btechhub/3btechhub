@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageDefinitions,pageNames} from '../../src/pages/index.js';
+import {pageDefinitions,pageNames,layoutDefinitions} from '../../src/pages/index.js';
 import {normalizeInternalRoute,currentRoute} from '../../src/functions/routing.js';
 import {resolvePageAccess,canOpenPage} from '../../src/functions/security.js';
 
@@ -17,7 +17,12 @@ test('route normalization accepts database pages and rejects layouts or unknown 
   assert.equal(normalizeInternalRoute('home',allowed),'home');
   assert.equal(normalizeInternalRoute('account',allowed),'account');
   assert.equal(normalizeInternalRoute('sign-in',allowed),'');
-  for(const path of ['dashboard','profile','list','detail','notification','unknown','account/extra','../home','home?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
+  for(const path of ['dashboard','profile','detail','notification','unknown','account/extra','../home','home?next=evil','list/Bad-Slug','list/category/extra','detail','detail/item/extra'])assert.equal(normalizeInternalRoute(path,allowed),'');
+  assert.equal(normalizeInternalRoute('list',allowed),'list');
+  assert.equal(normalizeInternalRoute('list/television',allowed),'list/television');
+  assert.equal(normalizeInternalRoute('detail/mobile-phone',allowed),'detail/mobile-phone');
+  assert.equal(layoutDefinitions.find(layout=>layout.codeName==='layout-list').slug,'list/(category-slug)');
+  assert.equal(layoutDefinitions.find(layout=>layout.codeName==='layout-detail').slug,'detail/(item-slug)');
 });
 
 test('protected destination is restored only when it is a valid page route',()=>{
@@ -45,11 +50,15 @@ test('unauthenticated protected pages require sign in; public pages remain publi
 test('browser parser recognizes path shape; renderer validates it against Notion Page registry',()=>{
   const original=globalThis.location;
   try{
-    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','list'],['/3btechhub/detail/mobile-phone','not-found'],['/3btechhub/maintenance/extra','not-found']]){
+    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','home'],['/3btechhub/list/television','home'],['/3btechhub/detail/mobile-phone','home'],['/3btechhub/detail','not-found'],['/3btechhub/list/television/extra','not-found'],['/3btechhub/maintenance/extra','not-found']]){
       globalThis.location={pathname};
       assert.equal(currentRoute().page,expected,pathname);
       if(!pageNames.includes(expected)&&!['not-found','permission-denied'].includes(expected))assert.equal(canOpenPage('Visitor',expected),false);
     }
+    globalThis.location={pathname:'/3btechhub/list/television'};
+    assert.deepEqual(currentRoute(),{page:'home',layout:'list',categorySlug:'television',path:'list/television'});
+    globalThis.location={pathname:'/3btechhub/detail/mobile-phone'};
+    assert.deepEqual(currentRoute(),{page:'home',layout:'detail',itemSlug:'mobile-phone',path:'detail/mobile-phone'});
   }finally{
     if(original===undefined)delete globalThis.location;else globalThis.location=original;
   }
