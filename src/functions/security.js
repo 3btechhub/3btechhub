@@ -2,6 +2,7 @@ import {pageDefinitions} from '../pages/index.js';
 
 const publicPages=pageDefinitions.filter(page=>page.roles.includes('Visitor')).map(page=>page.route);
 const allPages=pageDefinitions.map(page=>page.route);
+const authenticationLayouts=new Set(['sign-in','sign-up']);
 
 export const pageAccess={
   visitor:[...publicPages],
@@ -11,7 +12,7 @@ export const pageAccess={
 };
 
 export function canOpenPage(role,page,permissionSet=new Set()){
-  if(['not-found','permission-denied','sign-in','sign-up'].includes(page))return true;
+  if(['not-found','permission-denied'].includes(page))return true;
   const normalizedRole=String(role||'Visitor');
   if(normalizedRole==='Owner')return allPages.includes(page);
   const definition=pageDefinitions.find(item=>item.route===page);
@@ -23,17 +24,17 @@ export function can(permission,role,permissions){
 }
 
 export function resolvePageAccess(authenticated,page,role,permissionSet=new Set()){
-  const publicRoutes=[...publicPages,'sign-in','sign-up','not-found','permission-denied'];
+  const publicRoutes=[...publicPages,'not-found','permission-denied'];
   if(!authenticated&&!publicRoutes.includes(page))return {page:'sign-in',redirect:'sign-in'};
   if(!canOpenPage(role,page,permissionSet))return {page:'permission-denied',redirect:'permission-denied'};
   return {page,redirect:null};
 }
 
-
 export function resolveTargetAccess(authenticated,page,layout,role,permissionSet=new Set()){
+  const layoutSlug=layout?.slug || '';
+  // Sign In and Sign Up are Account layouts and must remain reachable before authentication.
+  if(!authenticated&&authenticationLayouts.has(layoutSlug))return {page,redirect:null};
   const pageAccess=resolvePageAccess(authenticated,page,role,permissionSet);
-  // Authentication is evaluated first. Protected targets go to Sign In;
-  // Layout authorization is checked after identity has been established.
   if(pageAccess.redirect)return pageAccess;
   if(layout&&!layout.permissions.includes(String(role||'Visitor'))){
     return {page:'permission-denied',redirect:'permission-denied'};
