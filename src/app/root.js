@@ -3,7 +3,7 @@ import { signIn, signUp, signOut } from '../services/supabase/auth.js';
 import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
-import { currentRoute, navigate, normalizeInternalRoute } from '../functions/routing/index.js';
+import { currentRoute, navigate, normalizeInternalRoute, resolveRoutePath } from '../functions/routing/index.js';
 import { resolveTargetAccess, canOpenPage } from '../functions/authorization/index.js';
 import { hasPermission } from '../functions/permission/index.js';
 import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
@@ -563,9 +563,19 @@ async function render(){
     const url=currentBase()+'account/sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
     state.accessDenied=false;
+  }else if(access.redirect==='permission-denied'){
+    const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'home',pageNames)||'home';
+    const previousRoute=resolveRoutePath(previousPath);
+    const previousLayout=previousRoute.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+previousRoute.layout):null;
+    const previousAccess=resolveTargetAccess(Boolean(state.user),previousRoute.page,previousLayout,state.role,state.permissions);
+    const safePath=previousAccess.redirect?'home':previousPath;
+    const safeUrl=currentBase()+safePath;
+    if(location.pathname!==safeUrl)history.replaceState({},'',safeUrl);
+    state.route=resolveRoutePath(safePath);
+    state.accessDenied=false;
+    if(!wasAccessDenied)notify(t('denied'));
   }else{
-    state.accessDenied=access.redirect==='permission-denied';
-    if(state.accessDenied&&!wasAccessDenied)notify(t('denied'));
+    state.accessDenied=false;
   }
   if(!state.accessDenied && !['not-found','permission-denied'].includes(state.route.page)){
     sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
