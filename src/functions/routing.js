@@ -1,19 +1,21 @@
+import {pageNames} from '../pages/index.js';
+
 const basePath = typeof document!=='undefined' ? (document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/') : '/3btechhub/';
 const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const cleanPath=value=>String(value||'').replace(/^\/+|\/+$/g,'');
 export function currentRoute() {
   const pathname = String(location.pathname || '');
-  if (!pathname.startsWith(basePath)) return {page:'not-found',path:''};
+  if (!pathname.startsWith(basePath)) return notFoundRoute('');
   const path = cleanPath(pathname.slice(basePath.length));
   if (!path) return {page:'home',path:'home'};
   const parts = path.split('/');
-  if (parts.some(part=>!part || part==='.' || part==='..' || !slugPattern.test(part))) return {page:'not-found',path};
+  if (parts.some(part=>!part || part==='.' || part==='..' || !slugPattern.test(part))) return notFoundRoute(path);
   if (parts.length===1 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:null,path:'list'};
-  if (parts.length===1 && parts[0]==='detail') return {page:'not-found',path};
+  if (parts.length===1 && parts[0]==='detail') return notFoundRoute(path);
   if (parts.length===2 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:parts[1],path};
   if (parts.length===2 && parts[0]==='detail') return {page:'home',layout:'detail',itemSlug:parts[1],path};
-  if (parts.length===1) return {page:parts[0],path};
-  return {page:'not-found',path};
+  if (parts.length===1 && pageNames.includes(parts[0])) return {page:parts[0],path};
+  return notFoundRoute(path);
 }
 export function navigate(path='') {
   const clean = cleanPath(path);
