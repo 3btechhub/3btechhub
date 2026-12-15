@@ -43,7 +43,7 @@ const t = key => tr(state.language,key);
 const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
-const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','not-found':'notFound','permission-denied':'denied'}[page] || page);
+const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','activity-log':'activities','account':'profile','maintenance':'dashboard','error':'notFound','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
@@ -273,6 +273,7 @@ async function pageContent(){
   const {page,slug}=state.route;
   state.pageTitle=pageLabel(page);
   if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
+  if(page==='error')return pageContentFor('not-found');
   if(page==='list'){
     const modules=await getModules();
     if(!slug){state.pageTitle=t('list');return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;}
@@ -296,8 +297,8 @@ async function pageContent(){
   }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
-  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
-  if(page==='dashboard')return await dashboardPage();
+  if(page==='account'||page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='dashboard'||page==='maintenance')return await dashboardPage();
   if(page==='content')return await contentManagementPage();
   if(page==='media')return await mediaManagementPage();
   if(page==='notification')return await notificationManagementPage();
@@ -305,7 +306,7 @@ async function pageContent(){
   if(page==='customization')return await customizationPage();
   if(page==='preference')return preferencePage();
   if(page==='setting')return await settingsPage();
-  if(page==='activities-logs')return await activitiesPage();
+  if(page==='activities-logs'||page==='activity-log')return await activitiesPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
   return pageContentFor('not-found');
