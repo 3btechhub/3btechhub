@@ -1,19 +1,17 @@
-import {page as home} from './home/index.js';
-import {page as list} from './list/index.js';
-import {page as detail} from './detail/index.js';
-import {page as signIn} from './sign-in/index.js';
-import {page as signUp} from './sign-up/index.js';
-import {page as profile} from './profile/index.js';
-import {page as dashboard} from './dashboard/index.js';
-import {page as content} from './content/index.js';
-import {page as media} from './media/index.js';
-import {page as notification} from './notification/index.js';
-import {page as administration} from './administration/index.js';
-import {page as customization} from './customization/index.js';
-import {page as preference} from './preference/index.js';
-import {page as setting} from './setting/index.js';
-import {page as activitiesLogs} from './activities-logs/index.js';
-import {page as notFound} from './not-found/index.js';
-import {page as permissionDenied} from './permission-denied/index.js';
-export const pageDefinitions=[home,list,detail,signIn,signUp,profile,dashboard,content,media,notification,administration,customization,preference,setting,activitiesLogs,notFound,permissionDenied];
-export const pageNames=pageDefinitions.map(x=>x.route).filter(x=>!['not-found','permission-denied'].includes(x));
+import { pageRecords, pagesAndLayouts } from '../configuration/pages-layouts.js';
+
+// Runtime route metadata is derived from the Notion Page records. Layout records
+// remain distinct and retain their parent relationship in pagesAndLayouts.
+export const pageDefinitions = pageRecords.map(record => ({
+  route: record.slug,
+  access: record.permissions.includes('Visitor') ? 'Visitor' : 'Permission',
+  roles: [...record.permissions],
+  codeName: record.codeName,
+  name: record.name,
+  components: []
+}));
+
+// Sign In and Sign Up are Account layouts with internal route adapters, not
+// additional Page records in the Notion database.
+export const pageNames = [...pageDefinitions.map(page => page.route), 'sign-in', 'sign-up'];
+export { pagesAndLayouts };
