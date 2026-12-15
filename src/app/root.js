@@ -16,7 +16,7 @@ import { renderItemCard } from '../components/cards/item-card.js';
 import { renderVisibilityChecklist } from '../components/forms/visibility-checklist.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
-import { renderFooter } from '../layouts/footer/index.js';
+import { renderFooter, renderLayoutNavigation, renderNavigationMenu } from '../layouts/footer/index.js';
 import { renderIntroViewer } from '../components/viewers/index.js';
 import { renderWebsiteTitleViewer } from '../components/viewers/website-title.js';
 import { renderNotificationList } from '../components/notifications/index.js';
@@ -149,8 +149,12 @@ function shell(){
   return `
   <div class="root-shell">
     ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
-    ${renderBody(t('loading'))}
-    ${renderFooter({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,escapeText:esc})}
+    <div class="viewport-area">
+      ${renderLayoutNavigation({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,escapeText:esc})}
+      ${renderBody(t('loading'))}
+    </div>
+    ${renderFooter({menuOpen:state.menuOpen})}
+    ${state.menuOpen ? renderNavigationMenu() : ''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
@@ -166,6 +170,7 @@ function renderShell(){
 function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
+    if(state.menuOpen && !e.target.closest('.floating-menu') && !e.target.closest('[data-action="navigation"]')){state.menuOpen=false;renderShell();return;}
     if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
@@ -174,9 +179,11 @@ function bindEvents(){
     const subTab=e.target.closest('[data-sub-tab]')?.dataset.subTab;
     if(subTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);if(selected?.subTabs.includes(subTab)){state.subTab=subTab;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
-    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
-    if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
-    if(action==='back-home')navigate('');
+    if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
+    if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
+    if(action==='account'){state.menuOpen=false;navigate(state.user?'account/profile':'account/sign-in');return;}
+    if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
+    if(action==='back-home'){state.menuOpen=false;navigate('');return;}
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-module')await deleteModule(e.target.closest('[data-id]')?.dataset.id);
     if(action==='grant-role')await assignRole(e.target.closest('[data-user]')?.dataset.user,e.target.closest('[data-user]')?.dataset.role);
