@@ -43,7 +43,7 @@ const t = key => tr(state.language,key);
 const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
-const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activities-logs':'activities','activity-log':'activities','account':'profile','maintenance':'dashboard','error':'notFound','not-found':'notFound','permission-denied':'denied'}[page] || page);
+const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activity-log':'activities','account':'profile','maintenance':'dashboard','error':'notFound','not-found':'notFound','permission-denied':'denied'}[page] || page);
 const pageLabel = page => t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
@@ -281,7 +281,7 @@ async function pageContent(){
   if(page==='customization')return await customizationPage();
   if(page==='preference')return preferencePage();
   if(page==='setting')return await settingsPage();
-  if(page==='activities-logs'||page==='activity-log')return await activitiesPage();
+  if(page==='activity-log')return await activitiesPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
   return pageContentFor('not-found');
