@@ -5,7 +5,7 @@ import {normalizeInternalRoute,currentRoute} from '../../src/functions/routing.j
 import {resolvePageAccess,canOpenPage} from '../../src/functions/security.js';
 
 test('only Notion Page records and Account auth layout adapters are routable',()=>{
-  assert.deepEqual(pageNames,['error','administration','media','home','preference','account','customization','maintenance','content','activity-log','setting','sign-in','sign-up']);
+  assert.deepEqual(pageNames,['account','activity-log','administration','content','customization','error','home','maintenance','media','preference','setting','sign-in','sign-up']);
   assert.equal(new Set(pageNames).size,pageNames.length);
   assert.equal(pageDefinitions.length,11);
   assert.ok(!pageNames.includes('list'));

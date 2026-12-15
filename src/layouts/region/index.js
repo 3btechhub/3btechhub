@@ -1,0 +1,1 @@
+export const layout={slug:"region",codeName:"layout-region",components:[],recordIds:["437ad32e357481bcbe86db486d4d57c1","437ad32e357481deae74ec9109a45410"],parentPageIds:["437ad32e3574814b80cbf84f852cce2e"]};

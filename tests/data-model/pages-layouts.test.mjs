@@ -39,3 +39,11 @@ test('protected pages require authentication and role authorization',()=>{
   assert.deepEqual(resolvePageAccess(true,'maintenance','Member'),{page:'permission-denied',redirect:'permission-denied'});
   assert.deepEqual(resolvePageAccess(false,'home','Visitor'),{page:'home',redirect:null});
 });
+
+
+test('Purpose and Parent are preserved for each Notion Page and Layout record',()=>{
+  assert.ok(pagesAndLayouts.every(record=>['Presentation','Management','Statement','Authentication'].includes(record.purpose)));
+  assert.deepEqual(layoutRecords.find(record=>record.pageId==='437ad32e3574811d9721f787d9fb625c').parentPageIds,['437ad32e3574813bba46dac6577d6ee5']);
+  assert.equal(layoutRecords.filter(record=>record.slug==='item').length,2);
+  assert.equal(layoutRecords.filter(record=>record.slug==='region').length,2);
+});

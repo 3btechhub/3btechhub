@@ -1,0 +1,1 @@
+export const layout={slug:"catagory",codeName:"layout-catagory",components:[],recordIds:["437ad32e35748154b77bfcf05572c2c0","437ad32e357481ce9256d09f2ef2cafd"],parentPageIds:["437ad32e3574813eb11bdabba5994f34","437ad32e357481cd9ab4fc0a3882d46c"]};

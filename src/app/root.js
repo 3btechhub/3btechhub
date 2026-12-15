@@ -27,7 +27,7 @@ import { renderJsonEditor } from '../components/editors/index.js';
 import { renderManagementRow } from '../components/management/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
-import { pageNames } from '../pages/index.js';
+import { pageNames, pageDefinitions } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -43,8 +43,8 @@ const t = key => tr(state.language,key);
 const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
-const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','activity-log':'activities','account':'profile','maintenance':'dashboard','error':'notFound','not-found':'notFound','permission-denied':'denied'}[page] || page);
-const pageLabel = page => t(pageKey(page)) || page;
+const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','not-found':'notFound','permission-denied':'denied'}[page] || page);
+const pageLabel = page => pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
@@ -272,12 +272,11 @@ async function pageContent(){
   if(page==='error')return pageContentFor('not-found');
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
-  if(page==='account'||page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
-  if(page==='dashboard'||page==='maintenance')return await dashboardPage();
+  if(page==='account')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='maintenance')return await dashboardPage();
   if(page==='content')return await contentManagementPage();
   if(page==='media')return await mediaManagementPage();
-  if(page==='notification')return await notificationManagementPage();
-  if(page==='administration')return await administrationPage();
+    if(page==='administration')return await administrationPage();
   if(page==='customization')return await customizationPage();
   if(page==='preference')return preferencePage();
   if(page==='setting')return await settingsPage();
@@ -349,6 +348,20 @@ async function renderGalleryMedia(contentId){
   return parts.length?`<div class="gallery-media-grid">${parts.join('')}</div>`:'';
 }
 async function mediaManagementPage(){
+  const [{data:icons},{data:modules},{data:contents}]=await Promise.all([
+    supabase.from('icon').select('id,name,title,slug,file_path').order('title'),
+    supabase.from('module').select('id,title,slug,icon_id').order('title'),
+    supabase.from('content').select('id,title,slug,icon_id').order('title').limit(200)
+  ]);
+  const iconRows=icons||[];
+  const iconOptions=`<option value="">${t('noIcon')}</option>`+iconRows.map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('');
+  const assignmentRows=[...(modules||[]).map(x=>({...x,entity_type:'module'})),...(contents||[]).map(x=>({...x,entity_type:'content'}))];
+  return `<h1 class="page-heading">${esc(pageLabel('media'))}</h1>
+  <section class="surface"><h2>SVG Icons</h2>${iconRows.map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="actions"><span class="badge-text">SVG</span>${canDo('icon.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-icon"><input type="hidden" name="id" value="${i.id}">${field(t('name'),'name','text',true,i.name)}${field(t('title'),'title','text',true,i.title)}${field(t('slug'),'slug','text',true,i.slug)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('icon.delete')?`<button class="danger-button" data-action="delete-icon" data-id="${i.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('assignIcon')}</h2>${assignmentRows.map(x=>`<form class="list-row" data-form="assign-icon"><input type="hidden" name="entity_type" value="${x.entity_type}"><input type="hidden" name="entity_id" value="${x.id}"><span>${esc(x.title)}</span><select name="icon_id">${iconOptions.replace(`value="${x.icon_id||''}"`,`value="${x.icon_id||''}" selected`)}</select><button class="secondary-button">${t('save')}</button></form>`).join('')||empty()}</section>`;
+}
+async function photoVideoManagementLayouts(){
   const [{data:photos},{data:videos}]=await Promise.all([
     supabase.from('photo').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}),
     supabase.from('video').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false})
@@ -370,8 +383,7 @@ async function mediaManagementPage(){
     }
     return `<div class="list-row"><span>${preview}<strong>${esc(v.title)}</strong><small class="muted"> / ${esc(v.slug)}</small></span><span class="actions">${canDo('video.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-video"><input type="hidden" name="id" value="${v.id}">${field(t('title'),'title','text',true,v.title)}${field(t('slug'),'slug','text',true,v.slug)}${field(t('description'),'description','text',false,v.description||'')}${field(t('externalUrl'),'external_url','url',false,v.external_url||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('video.delete')?`<button class="danger-button" data-action="delete-video" data-id="${v.id}">${t('delete')}</button>`:''}</span></div>`;
   }))).join('');
-  return `<h1 class="page-heading">${t('media')}</h1>
-  <section class="surface"><h2>${t('photo')}</h2>${photoRows}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
+  return `<section class="surface"><h2>${t('photo')}</h2>${photoRows}${canDo('photo.create')?`<form class="form-grid" data-form="create-photo">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('video')}</h2>${videoRows}${canDo('video.create')?`<form class="form-grid" data-form="create-video">${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('file')}</span><input type="file" name="file" accept="video/mp4,video/webm"></label>${field(t('externalUrl'),'external_url','url')}<button class="primary-button">${t('create')}</button></form>`:''}</section>`;
 }
 async function notificationManagementPage(){
@@ -383,7 +395,7 @@ async function notificationManagementPage(){
   const roleOptions=(roles||[]).map(r=>`<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('');
   const regionOptions=(regions||[]).map(r=>`<option value="${esc(r.code)}">${esc(r.name)}</option>`).join('');
   const rows=(items||[]).map(n=>`<section class="surface"><div class="list-row"><strong>${esc(n.title)}</strong><span class="badge-text">${esc(n.status)}</span></div><p>${esc(n.message)}</p><p class="muted">${t('targetRoles')}: ${esc((n.target_roles||[]).join(', '))} · ${t('regions')}: ${esc((n.target_regions||[]).join(', '))}</p><small class="muted">${new Date(n.created_at).toLocaleString(state.language)}${n.sent_at?' · '+new Date(n.sent_at).toLocaleString(state.language):''}</small>${n.status==='draft'?`<div class="actions">${canDo('notification.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-notification"><input type="hidden" name="id" value="${n.id}">${field(t('title'),'title','text',true,n.title)}<label class="field"><span>${t('message')}</span><textarea name="message" required>${esc(n.message)}</textarea></label><label class="field"><span>${t('targetRoles')}</span><select name="target_roles" multiple size="4">${(roles||[]).map(r=>`<option value="${esc(r.name)}" ${(n.target_roles||[]).includes(r.name)?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('regions')}</span><select name="target_regions" multiple size="4">${(regions||[]).map(r=>`<option value="${esc(r.code)}" ${(n.target_regions||[]).includes(r.code)?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('notification.send')?`<button class="primary-button" data-action="send-notification" data-id="${n.id}">${t('send')}</button>`:''}</div>`:''}</section>`).join('');
-  return `<h1 class="page-heading">${t('notification')}</h1>${canDo('notification.create')?`<section class="surface"><h2>${t('createNotification')}</h2><form class="form-grid" data-form="create-notification">${field(t('title'),'title','text',true)}<label class="field"><span>${t('message')}</span><textarea name="message" required></textarea></label><label class="field"><span>${t('targetRoles')}</span><select name="target_roles" multiple size="4" required>${roleOptions}</select></label><label class="field"><span>${t('regions')}</span><select name="target_regions" multiple size="4" required>${regionOptions}</select></label><button class="primary-button">${t('saveDraft')}</button></form></section>`:''}
+  return `<h2 class="page-heading">${t('notification')}</h2>${canDo('notification.create')?`<section class="surface"><h2>${t('createNotification')}</h2><form class="form-grid" data-form="create-notification">${field(t('title'),'title','text',true)}<label class="field"><span>${t('message')}</span><textarea name="message" required></textarea></label><label class="field"><span>${t('targetRoles')}</span><select name="target_roles" multiple size="4" required>${roleOptions}</select></label><label class="field"><span>${t('regions')}</span><select name="target_regions" multiple size="4" required>${regionOptions}</select></label><button class="primary-button">${t('saveDraft')}</button></form></section>`:''}
   <section class="surface"><h2>${t('notificationList')}</h2>${rows}</section>`;
 }
 async function galleryMediaManagementSection(modules,relations,allContent){
@@ -417,6 +429,7 @@ async function contentManagementPage(){
   const regionChecklist=(selected=['BD','SA'])=>renderVisibilityChecklist({label:t('regions'),name:'regions',items:(state.regionRows||regions).filter(r=>r.code!=='GLOBAL').map(r=>({value:r.code,label:r.name})),selected,escapeText:esc,description:t('globalOwnerIncluded')});
   const roleChecklist=(selected=['Visitor'])=>renderVisibilityChecklist({label:t('allowedRoles'),name:'roles',items:['Visitor','Member','Admin'].map(role=>({value:role,label:t(role.toLowerCase())})),selected,escapeText:esc,description:t('visitorPublicHint')});
   const galleryManagement=await galleryMediaManagementSection(modules,relations,allContent);
+  const mediaLayouts=await photoVideoManagementLayouts();
   return `<h1 class="page-heading">${t('content')}</h1><p class="page-subtitle">${t('contentManage')}</p>
   <section class="surface"><h2>${t('modules')}</h2>${modules.map(m=>`<div class="list-row"><span><strong>${esc(m.title)}</strong> <small class="muted">/${esc(m.slug)}</small></span><span class="actions">${canDo('module.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-module"><input type="hidden" name="id" value="${m.id}">${field(t('name'),'name','text',true,m.name)}${field(t('title'),'title','text',true,m.title)}${field(t('slug'),'slug','text',true,m.slug)}${field(t('description'),'description','text',false,m.description||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('module.delete')?`<button class="danger-button" data-action="delete-module" data-id="${m.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
   ${canModule?`<h3>${t('createModule')}</h3><form class="form-grid" data-form="create-module">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
@@ -429,7 +442,7 @@ async function contentManagementPage(){
   ${canContent?`<h3>${t('createContent')}</h3><form class="form-grid" data-form="create-content">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('fieldProfile')}</span><select name="field_profile" data-field-profile><option value="general" selected>${t('generalFields')}</option><option value="workshop">${t('workshop')}</option><option value="technician">${t('technician')}</option></select><small class="muted">${t('relationNotCreatedHint')}</small></label><div data-profile-fields="workshop" hidden>${field(t('location'),'location')}${field(t('mapUrl'),'map_url','url')}</div><div data-profile-fields="technician" hidden>${field(t('phoneNumber'),'phone_number','tel')}${field(t('whatsappUrl'),'whatsapp_link','url')}</div>${regionChecklist()}${roleChecklist()}<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('relations')}</h2><p class="muted">${t('moduleToContent')}: ${relations?.filter(r=>r.source_module_id).length||0} · ${t('contentToContent')}: ${relations?.filter(r=>r.source_content_id).length||0}</p>${(relations||[]).map(r=>`<div class="list-row"><span>${r.source_module_id?t('moduleToContent'):t('contentToContent')} · ${esc((allContent||[]).find(x=>x.id===r.target_content_id)?.title||r.target_content_id.slice(0,8))}</span><span class="actions">${canDo('relation.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-relation"><input type="hidden" name="id" value="${r.id}"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module" ${r.source_module_id?'selected':''}>${t('moduleToContent')}</option><option value="content" ${r.source_content_id?'selected':''}>${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}" ${r.source_module_id===m.id?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}" ${r.source_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id">${(allContent||[]).map(x=>`<option value="${x.id}" ${r.target_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('relation.delete')?`<button class="danger-button" data-action="delete-relation" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')}
   ${canDo('relation.create')?`<form class="form-grid" data-form="create-relation"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module">${t('moduleToContent')}</option><option value="content">${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id" required>${(allContent||[]).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label><button class="primary-button">${t('create')}</button></form>`:''}
-${galleryManagement}
+${galleryManagement}${mediaLayouts}
 }</section>`;
 }
 async function administrationPage(){
@@ -460,30 +473,23 @@ async function administrationPage(){
 }
 
 async function customizationPage(){
-  const [{data:icons},{data:styles},{data:modules},{data:contents}]=await Promise.all([
-    supabase.from('icon').select('id,name,title,slug,file_path').order('title'),
-    supabase.from('style').select('id,name,title,slug,style_values').order('title'),
-    supabase.from('module').select('id,title,slug,icon_id').order('title'),
-    supabase.from('content').select('id,title,slug,icon_id').order('title').limit(200)
+  const [{data:styles}]=await Promise.all([
+    supabase.from('style').select('id,name,title,slug,style_values').order('title')
   ]);
-  const iconRows=icons||[];
-  const iconOptions=`<option value="">${t('noIcon')}</option>`+iconRows.map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('');
-  const assignmentRows=[...(modules||[]).map(x=>({...x,entity_type:'module'})),...(contents||[]).map(x=>({...x,entity_type:'content'}))];
-  return `<h1 class="page-heading">${t('customization')}</h1>
-  <section class="surface"><h2>SVG Icons</h2>${iconRows.map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="actions"><span class="badge-text">SVG</span>${canDo('icon.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-icon"><input type="hidden" name="id" value="${i.id}">${field(t('name'),'name','text',true,i.name)}${field(t('title'),'title','text',true,i.title)}${field(t('slug'),'slug','text',true,i.slug)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('icon.delete')?`<button class="danger-button" data-action="delete-icon" data-id="${i.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
-  ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section>
-  <section class="surface"><h2>${t('assignIcon')}</h2>${assignmentRows.map(x=>`<form class="list-row" data-form="assign-icon"><input type="hidden" name="entity_type" value="${x.entity_type}"><input type="hidden" name="entity_id" value="${x.id}"><span>${esc(x.title)}</span><select name="icon_id">${iconOptions.replace(`value="${x.icon_id||''}"`,`value="${x.icon_id||''}" selected`)}</select><button class="secondary-button">${t('save')}</button></form>`).join('')||empty()}</section>
+  return `<h1 class="page-heading">${esc(pageLabel('customization'))}</h1>
+  <section class="surface preference-grid">
+    <label class="field"><span>${t('theme')}</span><select data-preference="theme">${availableThemes().map(x=>`<option value="${x.code}" ${state.theme===x.code?'selected':''}>${esc(t(x.code))}</option>`).join('')}</select></label>
+    <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
+  </section>
   <section class="surface"><h2>${t('standardStyle')}</h2>${(styles||[]).map(s=>`<div class="list-row"><strong>${esc(s.title)}</strong><span class="actions"><span class="badge-text">${esc(s.slug)}</span>${canDo('style.delete')?`<button class="danger-button" data-action="delete-style" data-id="${s.id}">${t('delete')}</button>`:''}</span></div>${canDo('style.update')?`<form class="form-grid" data-form="save-style"><input type="hidden" name="id" value="${s.id}">${renderJsonEditor({label:t('standardStyleValues'),name:'style_values',value:s.style_values,escapeText:esc})}<button class="primary-button">${t('saveStyle')}</button></form>`:''}`).join('')||empty()}</section>`;
 }
 
 async function preferencePage(){
-  await Promise.all([loadRegions(),loadLanguages(),loadThemes()]);
+  await Promise.all([loadRegions(),loadLanguages()]);
   const regionRows=state.regionRows||[];
   return `<h1 class="page-heading">${t('preference')}</h1><section class="surface preference-grid">
   <label class="field"><span>${t('region')}</span><select data-preference="region">${(state.regionRows||regions).map(x=>`<option value="${x.code}" ${state.region===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
   <label class="field"><span>${t('language')}</span><select data-preference="language">${availableLanguages().map(x=>`<option value="${x.code}" ${state.language===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-  <label class="field"><span>${t('theme')}</span><select data-preference="theme">${availableThemes().map(x=>`<option value="${x.code}" ${state.theme===x.code?'selected':''}>${esc(t(x.code))}</option>`).join('')}</select></label>
-  <label class="field"><span>${t('colorMode')}</span><select data-preference="colorMode">${colorModes.map(x=>`<option value="${x}" ${state.colorMode===x?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>
   </section>
   ${canDo('region.create')?`<section class="surface"><h2>${t('regionManager')}</h2>${regionRows.map(r=>`<div class="list-row"><span>${esc(r.name)} · ${esc(r.code)}</span><span class="actions"><span class="badge-text">${r.is_permanent?t('permanent') :t('editable')}</span>${!r.is_permanent&&canDo('region.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-region"><input type="hidden" name="code" value="${r.code}">${field(t('name'),'name','text',true,r.name)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.filter(x=>x.code!==r.code).map(x=>`<option value="${x.code}" ${r.parent_code===x.code?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${availableLanguages().map(l=>`<option value="${l.code}" ${r.default_language_code===l.code?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${!r.is_permanent&&canDo('region.delete')?`<button class="danger-button" data-action="delete-region" data-code="${r.code}">${t('delete')}</button>`:''}</span></div>`).join('')}<form class="form-grid" data-form="create-region">${field(t('regionCode'),'code','text',true)}${field(t('name'),'name','text',true)}<label class="field"><span>${t('parentRegion')}</span><select name="parent_code"><option value="">—</option>${regionRows.map(r=>`<option value="${r.code}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>${t('defaultLanguage')}</span><select name="default_language_code">${availableLanguages().map(l=>`<option value="${l.code}" ${state.language===l.code?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><button class="primary-button">${t('createRegion')}</button></form></section>`:''}`;
 }
@@ -491,17 +497,15 @@ async function preferencePage(){
 async function settingsPage(){
   const s=state.settings||{};
   const selected=s.navigation_order||[];
-  const options=[...pageNames];
+  const options=pageDefinitions.map(page=>page.route);
   return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
   <label class="field"><span>${t('websiteIntro')}</span><textarea name="website_intro">${esc(s.website_intro||'')}</textarea></label>
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>${s.logo_path?`<button type="button" class="secondary-button" data-action="remove-logo">${t('removeLogo')}</button>`:''}
-  <label class="field"><span>${t('defaultLanguage')}</span><select name="default_language">${availableLanguages().map(l=>`<option value="${l.code}" ${s.default_language===l.code?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>
-  <label class="field"><span>${t('defaultRegion')}</span><select name="default_region">${(state.regionRows||regions).map(r=>`<option value="${r.code}" ${s.default_region===r.code?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
-  <label class="field"><span>${t('defaultTheme')}</span><select name="default_theme">${availableThemes().map(theme=>`<option value="${theme.code}" ${s.default_theme===theme.code?'selected':''}>${esc(t(theme.code))}</option>`).join('')}</select></label>
+  <input type="hidden" name="default_language" value="${attr(s.default_language||'en')}"><input type="hidden" name="default_region" value="${attr(s.default_region||'GLOBAL')}"><input type="hidden" name="default_theme" value="${attr(s.default_theme||'classic')}">
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
-  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>`;
+  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>${await notificationManagementPage()}`;
 }
 async function activitiesPage(){
   const {data,error}=await recentActivities(supabase,500);
@@ -891,7 +895,7 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  if(['home','sign-in','sign-up','not-found'].includes(state.route.page)){
+  if(['home','error','sign-in','sign-up','not-found'].includes(state.route.page)){
     await render();
   }
 

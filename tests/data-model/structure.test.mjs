@@ -20,18 +20,16 @@ test('repository does not retain Supabase migration files',async()=>{
   await assert.rejects(readdir(new URL('../../supabase/migrations/',import.meta.url)));
 });
 
-test('Media resources are independent of Content and only managed on Media page',async()=>{
+test('Notion Parent hierarchy places Icon in Media, Photo and Video in Content, and Notification in Setting',async()=>{
   const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
-  const contentStart=app.indexOf('async function contentManagementPage(){');
-  const mediaStart=app.indexOf('async function mediaManagementPage(){');
-  const pageEnd=app.indexOf('async function administrationPage()',contentStart);
-  assert.ok(contentStart>=0&&mediaStart>=0&&pageEnd>contentStart);
-  assert.doesNotMatch(app,/if\(page==='detail'\)|if\(page==='list'\)/);
-  const content=app.slice(contentStart,pageEnd);
-  assert.doesNotMatch(content,/from\('photo'\)|from\('video'\)|data-form="create-photo"|data-form="create-video"/);
-  assert.match(app,/from\('gallery_media'\)/);
+  const registry=await readFile(new URL('../../src/configuration/pages-layouts.js',import.meta.url),'utf8');
+  assert.match(registry,/"purpose": "Management"/);
+  assert.match(registry,/"parentPageIds": \[\s*"437ad32e3574813bba46dac6577d6ee5"/);
   assert.match(app,/if\(page==='media'\)return await mediaManagementPage\(\)/);
-  assert.match(app,/if\(page==='notification'\)return await notificationManagementPage\(\)/);
+  assert.match(app,/if\(page==='content'\)return await contentManagementPage\(\)/);
+  assert.match(app,/const mediaLayouts=await photoVideoManagementLayouts\(\)/);
+  assert.match(app,/\$\{await notificationManagementPage\(\)\}/);
+  assert.doesNotMatch(app,/if\(page==='notification'\)/);
 });
 
 test('Photo and Video deletion uses their own resource permissions',async()=>{
@@ -41,18 +39,17 @@ test('Photo and Video deletion uses their own resource permissions',async()=>{
   assert.doesNotMatch(app,/canDo\('video\.delete'\)&&canDo\('content\.delete'\)/);
 });
 
-test('Gallery selects Media from Content management while Media page only manages Photo and Video',async()=>{
+test('Media manages Icon; Content manages Photo and Video',async()=>{
   const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
-  const galleryStart=app.indexOf('async function galleryMediaManagementSection');
-  const contentStart=app.indexOf('async function contentManagementPage');
-  const mediaStart=app.indexOf('async function mediaManagementPage');
-  const notificationStart=app.indexOf('async function notificationManagementPage');
-  assert.ok(mediaStart>=0&&notificationStart>mediaStart&&galleryStart>notificationStart&&contentStart>galleryStart);
-  const gallery=app.slice(galleryStart,contentStart);
-  const media=app.slice(mediaStart,notificationStart);
-  assert.match(gallery,/gallery-media-relation/);
-  assert.match(gallery,/from\('gallery_media'\)/);
-  assert.doesNotMatch(media,/gallery_media|galleryMedia|gallery-media-relation/);
-  assert.match(media,/data-form="create-photo"/);
-  assert.match(media,/data-form="create-video"/);
+  const iconStart=app.indexOf('async function mediaManagementPage(){');
+  const photoStart=app.indexOf('async function photoVideoManagementLayouts(){');
+  const contentStart=app.indexOf('async function contentManagementPage(){');
+  const administrationStart=app.indexOf('async function administrationPage(){');
+  assert.ok(iconStart>=0&&photoStart>iconStart&&contentStart>photoStart&&administrationStart>contentStart);
+  const icon=app.slice(iconStart,photoStart);
+  const content=app.slice(contentStart,administrationStart);
+  assert.match(icon,/from\('icon'\)/);
+  assert.doesNotMatch(icon,/from\('photo'\)|from\('video'\)/);
+  assert.match(content,/photoVideoManagementLayouts/);
+  assert.match(content,/galleryMediaManagementSection/);
 });

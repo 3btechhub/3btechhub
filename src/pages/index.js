@@ -1,17 +1,19 @@
-import { pageRecords, pagesAndLayouts } from '../configuration/pages-layouts.js';
+import { pageRecords, layoutRecords, pagesAndLayouts } from '../configuration/pages-layouts.js';
 
-// Runtime route metadata is derived from the Notion Page records. Layout records
-// remain distinct and retain their parent relationship in pagesAndLayouts.
+// Routes come only from Notion Page records. Layouts are nested under their Parent pages.
 export const pageDefinitions = pageRecords.map(record => ({
+  pageId: record.pageId,
   route: record.slug,
   access: record.permissions.includes('Visitor') ? 'Visitor' : 'Permission',
   roles: [...record.permissions],
   codeName: record.codeName,
   name: record.name,
-  components: []
+  purpose: record.purpose,
+  parentPageIds: [...record.parentPageIds],
+  layouts: layoutRecords.filter(layout => layout.parentPageIds.includes(record.pageId))
 }));
 
-// Sign In and Sign Up are Account layouts with internal route adapters, not
-// additional Page records in the Notion database.
+export const layoutDefinitions = layoutRecords;
+export const layoutsForPage = pageId => layoutRecords.filter(layout => layout.parentPageIds.includes(pageId));
 export const pageNames = [...pageDefinitions.map(page => page.route), 'sign-in', 'sign-up'];
 export { pagesAndLayouts };
