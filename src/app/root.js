@@ -291,7 +291,8 @@ async function detailLayoutPage(itemSlug){
 }
 async function pageContent(){
   const {page,slug}=state.route;
-  state.pageTitle=pageLabel(page);
+  const layout=state.route.layout;
+  state.pageTitle=pageLabel(page,layout);
   if(state.accessDenied)return '';
   const layout=state.route.layout;
   if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
@@ -303,14 +304,14 @@ async function pageContent(){
   if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
   if(page==='account'&&layout==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='account')return pageContentFor('not-found');
-  if(page==='maintenance')return await dashboardPage();
-  if(page==='content')return await contentManagementPage();
-  if(page==='media')return await mediaManagementPage();
-    if(page==='administration')return await administrationPage();
-  if(page==='customization')return await customizationPage();
-  if(page==='preference')return preferencePage();
-  if(page==='setting')return await settingsPage();
-  if(page==='activity-log')return await activitiesPage();
+  if(page==='maintenance'&&layout==='dashboard')return await dashboardPage();
+  if(page==='content'&&['relation','item','catagory','photo','video'].includes(layout))return await contentManagementPage();
+  if(page==='media'&&(!layout||layout==='icon'))return await mediaManagementPage();
+  if(page==='administration'&&['user','role','permission'].includes(layout))return await administrationPage();
+  if(page==='customization'&&['theme','color-mode'].includes(layout))return await customizationPage();
+  if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
+  if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
+  if(page==='activity-log'&&['activity','log'].includes(layout))return await activitiesPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
   return pageContentFor('not-found');
