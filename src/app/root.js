@@ -44,7 +44,7 @@ const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','not-found':'notFound','permission-denied':'denied'}[page] || page);
-const pageLabel = (page,layout) => (layout ? layoutDefinitions.find(record=>record.codeName==='layout-'+layout)?.name : null) || pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
+const pageLabel = page => pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
@@ -292,7 +292,7 @@ async function detailLayoutPage(itemSlug){
 async function pageContent(){
   const {page,slug}=state.route;
   const layout=state.route.layout;
-  state.pageTitle=pageLabel(page,layout);
+  state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
   if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
   if(page==='home'&&layout==='detail')return await detailLayoutPage(state.route.itemSlug);
@@ -570,7 +570,7 @@ async function render(){
   if(!state.accessDenied && !['not-found','permission-denied'].includes(state.route.page)){
     sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
   }
-  state.pageTitle=pageLabel(state.route.page,state.route.layout);
+  state.pageTitle=pageLabel(state.route.page);
   document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
   renderShell();await renderPage();
 }
