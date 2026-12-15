@@ -3,6 +3,7 @@ import {pageNames} from '../pages/index.js';
 const basePath = typeof document!=='undefined' ? (document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/') : '/3btechhub/';
 const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const cleanPath=value=>String(value||'').replace(/^\/+|\/+$/g,'');
+const notFoundRoute=path=>({page:'error',layout:'not-found',path:path||''});
 export function currentRoute() {
   const pathname = String(location.pathname || '');
   if (!pathname.startsWith(basePath)) return notFoundRoute('');
