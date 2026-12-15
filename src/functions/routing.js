@@ -9,6 +9,7 @@ export function currentRoute() {
   const parts = path.split('/');
   if (parts.some(part=>!part || part==='.' || part==='..' || !slugPattern.test(part))) return {page:'not-found',path};
   if (parts.length===1 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:null,path:'list'};
+  if (parts.length===1 && parts[0]==='detail') return {page:'not-found',path};
   if (parts.length===2 && parts[0]==='list') return {page:'home',layout:'list',categorySlug:parts[1],path};
   if (parts.length===2 && parts[0]==='detail') return {page:'home',layout:'detail',itemSlug:parts[1],path};
   if (parts.length===1) return {page:parts[0],path};
