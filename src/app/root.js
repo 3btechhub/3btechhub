@@ -16,7 +16,7 @@ import { renderItemCard } from '../components/cards/item-card.js';
 import { renderVisibilityChecklist } from '../components/forms/visibility-checklist.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
-import { renderFooter, renderLayoutNavigation, renderNavigationMenu } from '../layouts/footer/index.js';
+import { renderFooter, renderNavigationMenu } from '../layouts/footer/index.js';
 import { renderIntroViewer } from '../components/viewers/index.js';
 import { renderWebsiteTitleViewer } from '../components/viewers/website-title.js';
 import { renderNotificationList } from '../components/notifications/index.js';
@@ -29,7 +29,6 @@ import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
 import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
-import { websiteTabs } from '../configuration/website-tabs.js';
 
 const state = {
   session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',accessDenied:false,
@@ -37,7 +36,7 @@ const state = {
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
   settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
-  pageTitle:'Home',logoStep:'3',mainTab:'Dashboard',subTab:null,busy:false
+  pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
@@ -150,7 +149,6 @@ function shell(){
   <div class="root-shell">
     ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     <div class="viewport-area">
-      ${renderLayoutNavigation({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,escapeText:esc})}
       ${renderBody(t('loading'))}
     </div>
     ${renderFooter({menuOpen:state.menuOpen})}
@@ -174,10 +172,6 @@ function bindEvents(){
     if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
-    const mainTab=e.target.closest('[data-main-tab]')?.dataset.mainTab;
-    if(mainTab){const selected=websiteTabs.find(tab=>tab.name===mainTab);if(selected){state.mainTab=selected.name;state.subTab=selected.subTabs[0]||null;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
-    const subTab=e.target.closest('[data-sub-tab]')?.dataset.subTab;
-    if(subTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);if(selected?.subTabs.includes(subTab)){state.subTab=subTab;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
     if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
@@ -284,10 +278,7 @@ async function pageContent(){
   const layout=state.route.layout;
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
-  if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
-  if(page==='home'&&layout==='detail')return await detailLayoutPage(state.route.itemSlug);
-  if(page==='home'&&layout==='overview')return await rootTabContent();
-  if(page==='home')return await rootTabContent();
+  if(page==='home')return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
   if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
   if(page==='account'&&layout==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
@@ -313,21 +304,6 @@ function pageContentFor(page){
   const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
-}
-async function rootTabContent(){
-  const selected=websiteTabs.find(tab=>tab.name===state.mainTab)||websiteTabs[0];
-  if(selected.subTabs.length&&!selected.subTabs.includes(state.subTab))state.subTab=selected.subTabs[0];
-  if(!selected.subTabs.length)state.subTab=null;
-  if(selected.name==='Dashboard')return await dashboardPage();
-  if(selected.name==='Structure')return `<h1 class="page-heading">${esc(state.subTab||selected.name)}</h1>`;
-  if(selected.name==='Administration')return await administrationPage();
-  if(selected.name==='Relation')return await contentManagementPage('relation');
-  if(selected.name==='Content')return await contentManagementPage(state.subTab==='Category'?'category':'item');
-  if(selected.name==='Media')return state.subTab==='Icon'?await mediaManagementPage():await photoVideoManagementLayouts(state.subTab==='Photo'?'photo':'video');
-  if(selected.name==='Preference')return ['Theme','Color'].includes(state.subTab)?await customizationPage():await preferencePage();
-  if(selected.name==='Settings')return await settingsPage();
-  if(selected.name==='Activity Logs')return await activitiesPage();
-  return '';
 }
 async function dashboardPage(){
   const [database,storage,activity]=await Promise.all([
