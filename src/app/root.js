@@ -36,7 +36,7 @@ const state = {
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
   settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
-  pageTitle:'Home',headerTitleMode:'website',logoStep:'3',busy:false
+  pageTitle:'Home',logoStep:'3',busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
@@ -145,8 +145,7 @@ async function loadIconUrls(){
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
 function shell(){
-  const title=state.settings?.title || '3B TECH HUB';
-  const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
+  const brandTitle=state.settings?.title || '3B TECH HUB';
   const links=pageNames.filter(p=>p!=='detail'&&(!state.user||!['sign-in','sign-up'].includes(p))&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
   const availableLinks=[...links];
   const navOrder=state.settings?.navigation_order||[];
@@ -155,7 +154,7 @@ function shell(){
   const navigationLinks=[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))];
   return `
   <div class="root-shell">
-    ${renderHeader({title:headerTitle,logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
+    ${renderHeader({brandTitle,pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     ${renderBody(t('loading'))}
     ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen,homePath:currentBase(),profilePath:currentBase()+'profile',escapeText:esc})}
     ${state.menuOpen ? `
@@ -550,7 +549,7 @@ async function renderPage(){
 async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
-  if(!knownPages.has(state.route.page)) state.route={page:'error',layout:'not-found',path:state.route.path||''};
+  if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
   const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+state.route.layout):null;
   const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
   if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
@@ -886,15 +885,13 @@ async function handleForm(form){
   finally{state.busy=false;}
 }
 async function rotateHeader(){
-  const logo=document.querySelector('.logo-mark'),title=document.getElementById('header-title');
-  if(!title)return;
-  if(logo)logo.classList.add('swap');
-  title.classList.add('swap');
+  const logo=document.querySelector('.logo-mark');
+  if(!logo)return;
+  logo.classList.add('swap');
   setTimeout(()=>{
-    if(logo){state.logoStep=state.logoStep==='3'?'B':'3';logo.textContent=state.logoStep;logo.classList.remove('swap');}
-    state.headerTitleMode=state.headerTitleMode==='website'?'page':'website';
-    title.textContent=state.headerTitleMode==='page'?(state.pageTitle||'Home'):(state.settings?.title||'3B TECH HUB');
-    title.classList.remove('swap');
+    state.logoStep=state.logoStep==='3'?'B':'3';
+    logo.textContent=state.logoStep;
+    logo.classList.remove('swap');
   },180);
 }
 async function withStartupTimeout(task, label, timeoutMs=7000){
