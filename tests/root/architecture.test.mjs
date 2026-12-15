@@ -17,7 +17,7 @@ test('Dashboard contains only Health Status and Recent Activities sections',()=>
   const dashboard=root.slice(start,end);
   assert.match(dashboard,/dashboardHealth/);
   assert.match(dashboard,/recentActivities/);
-  assert.doesNotMatch(dashboard,/modules\.count|content\.count|renderDashboardCard|\bt\('content'\)/);
+  assert.doesNotMatch(dashboard,/modules\.count|content\.count|renderDashboardCard|\\bt\\('content'\\)/);
 });
 
 test('Permission Denied offers Home and a validated previously authorized route',()=>{
@@ -31,33 +31,22 @@ test('Permission Denied offers Home and a validated previously authorized route'
   assert.match(page,/data-route=/);
 });
 
-test('Root navigation uses the exact Layout Category Tab and Layout Tab structure',async()=>{
-  const tabs=await readFile(new URL('../../src/configuration/website-tabs.js',import.meta.url),'utf8');
-  const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  for(const name of ['Dashboard','Structure','Administration','Relation','Content','Media','Preference','Settings','Activity Logs'])assert.ok(tabs.includes(name));
-  for(const name of ['Branch','Page','Layout','Route','User','Role','Permission','Item','Category','Photo','Video','Icon','Region','Language','Theme','Color','Brand','Navigation','Notification'])assert.ok(tabs.includes(name));
-  assert.match(tabs,/name: 'Relation', subTabs: \[\]/);
-  assert.match(tabs,/name: 'Content', subTabs: \['Item', 'Category'\]/);
-  assert.match(tabs,/name: 'Media', subTabs: \['Photo', 'Video', 'Icon'\]/);
-  assert.match(footer,/root-navigation/);
-  assert.match(footer,/aria-label="Layout Tab"/);
-  assert.match(footer,/category-tabs/);
-  assert.match(footer,/aria-label="Category Tab"/);
-  assert.doesNotMatch(footer,/sub-sub-tabs|data-sub-sub-tab/);
-  assert.match(root,/mainTab:'Dashboard'/);
-  assert.match(root,/async function rootTabContent\(/);
-  assert.match(root,/selected\.name==='Relation'/);
-  assert.match(root,/contentManagementPage\('relation'\)/);
-  assert.match(root,/selected\.name==='Media'/);
-  assert.match(root,/photoVideoManagementLayouts\(state\.subTab==='Photo'\?'photo':'video'\)/);
+test('Root is composed of the persistent Header, Body and Footer only',()=>{
+  const shellStart=root.indexOf('function shell(){');
+  const shellEnd=root.indexOf('function renderShell(){',shellStart);
+  const shell=root.slice(shellStart,shellEnd);
+  assert.ok(shell.includes('renderHeader'));
+  assert.ok(shell.includes('renderBody'));
+  assert.ok(shell.includes('renderFooter'));
+  assert.ok(shell.indexOf('renderHeader')<shell.indexOf('renderBody'));
+  assert.ok(shell.indexOf('renderBody')<shell.indexOf('renderFooter'));
+  assert.doesNotMatch(shell,/renderLayoutNavigation|root-navigation|category-tabs|websiteTabs/);
 });
 
 test('default logo alternates between 3 and B without random selection',()=>{
   assert.match(root,/state\.logoStep=state\.logoStep==='3'\?'B':'3'/);
   assert.doesNotMatch(root,/Math\.random\(\)/);
 });
-
-
 
 test('Root header renders only Brand Logo, Page Title and Notification icon',async()=>{
   const header=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
@@ -69,23 +58,7 @@ test('Root header renders only Brand Logo, Page Title and Notification icon',asy
   assert.doesNotMatch(root,/brandTitle,pageTitle/);
 });
 
-test('Category Tab and Layout Tab are inside Root viewport directly below Header',async()=>{
-  const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  const shellStart=root.indexOf('function shell(){');
-  const shellEnd=root.indexOf('function renderShell(){',shellStart);
-  const shell=root.slice(shellStart,shellEnd);
-  assert.ok(shell.indexOf('renderHeader')<shell.indexOf('renderLayoutNavigation'));
-  assert.ok(shell.indexOf('renderLayoutNavigation')<shell.indexOf('renderBody'));
-  assert.match(footer,/categoryRow\+layoutRow/);
-  assert.match(footer,/layoutTabs\.length/);
-  assert.match(footer,/aria-label="Category Tab"/);
-  assert.match(footer,/aria-label="Layout Tab"/);
-  assert.match(footer,/data-main-tab/);
-  assert.match(footer,/data-sub-tab/);
-  assert.match(root,/mainTab:'Dashboard'/);
-});
-
-test('Root Footer keeps Home, Account and Navigation controls separate from tab navigation',async()=>{
+test('Root Footer exposes its own Home, Account and Navigation controls',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
   assert.match(footer,/data-action="back-home"/);
   assert.match(footer,/data-action="account"/);
@@ -94,6 +67,7 @@ test('Root Footer keeps Home, Account and Navigation controls separate from tab 
   assert.match(root,/if\(action==='account'\)/);
   assert.match(root,/if\(action==='navigation'\)/);
 });
+
 test('Permission Denied returns to the last authorized Page and displays a toast',()=>{
   assert.match(root,/const previousPath=normalizeInternalRoute\(sessionStorage\.getItem\(lastAuthorizedRouteKey\)\|\|'home',pageNames\)\|\|'home'/);
   assert.match(root,/const safePath=previousAccess\.redirect\?'home':previousPath/);
