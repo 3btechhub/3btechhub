@@ -37,13 +37,6 @@ export function resolveRoutePath(inputPath = '') {
   // Fallback routes are system screens; authentication screens are Account layouts.
   if (path === 'permission-denied') return { page: 'permission-denied', path };
   if (path === 'not-found') return { page: 'not-found', path };
-
-  // The List layout supports an unfiltered route as well as its category route.
-  if (path === 'list' && landingPage) {
-    const layout = layoutDefinitions.find(item => item.parentPageIds.includes(landingPage.pageId) && item.slug === 'list/(category-slug)');
-    return layout ? { page: landingPage.slug, layout: layoutKey(layout), categorySlug: null, path } : notFoundRoute(path);
-  }
-
   // Resolve each Layout only beneath its registered parent Page. Landing Page
   // layouts keep root-relative routes; all other Layout routes are Page-scoped.
   for (const page of pageDefinitions) {
