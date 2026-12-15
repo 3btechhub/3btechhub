@@ -48,10 +48,7 @@ const pageLabel = page => t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
-  const path=route.page==='list'||route.page==='detail'
-    ? (route.slug?route.page+'/'+route.slug:route.page)
-    : route.page;
-  sessionStorage.setItem(pendingRouteKey,path);
+  sessionStorage.setItem(pendingRouteKey,route.page);
 }
 function consumePendingRoute(){
   const path=sessionStorage.getItem(pendingRouteKey)||'';
@@ -151,8 +148,7 @@ function shell(){
   const title=state.settings?.title || '3B TECH HUB';
   const headerTitle=state.headerTitleMode==='page'?(state.pageTitle||'Home'):title;
   const links=pageNames.filter(p=>p!=='detail'&&(!state.user||!['sign-in','sign-up'].includes(p))&&canOpenPage(state.role,p,state.permissions)).map(p=>({label:pageLabel(p),path:p}));
-  const moduleLinks=(state.modules||[]).map(m=>({label:m.title,path:'list/'+m.slug}));
-  const availableLinks=[...links,...moduleLinks];
+  const availableLinks=[...links];
   const navOrder=state.settings?.navigation_order||[];
   const configuredNavigationLinks=navOrder.map(path=>availableLinks.find(item=>item.path===path)).filter(Boolean);
   const configuredPaths=new Set(configuredNavigationLinks.map(item=>item.path));
@@ -274,27 +270,6 @@ async function pageContent(){
   state.pageTitle=pageLabel(page);
   if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
   if(page==='error')return pageContentFor('not-found');
-  if(page==='list'){
-    const modules=await getModules();
-    if(!slug){state.pageTitle=t('list');return `<h1 class="page-heading">${t('list')}</h1><div class="grid-cards">${modules.map(m=>itemCard(m,'list/'+m.slug)).join('')||empty()}</div>`;}
-    const module=modules.find(m=>m.slug===slug);
-    if(!module)return pageContentFor('not-found');
-    state.pageTitle=module.title;
-    const rows=await contentForModule(module.id);
-    return `<h1 class="page-heading">${esc(module.title)}</h1><p class="page-subtitle">${esc(module.description||'')}</p><section class="grid-cards">${rows.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</section>`;
-  }
-  if(page==='detail'){
-    const {data:item,error}=await supabase.from('content').select('*').eq('slug',slug||'').maybeSingle();
-    if(error)throw error;if(!item)return pageContentFor('not-found');
-    state.pageTitle=item.title;
-    const related=await relatedContent(item.id);
-    const itemIcon=item.icon_id?state.iconUrls?.get(item.icon_id):null;
-    const {data:galleryModule}=await supabase.from('module').select('id').eq('slug','gallery').maybeSingle();
-    const {data:galleryLink}=galleryModule?await supabase.from('relation').select('id').eq('source_module_id',galleryModule.id).eq('target_content_id',item.id).maybeSingle():{data:null};
-    const media=galleryLink?await renderGalleryMedia(item.id):'';
-    const details=[['location',item.location],['phone_number',item.phone_number],['whatsapp_link',item.whatsapp_link],['map_url',item.map_url]].filter(x=>x[1]);
-    return `<section class="surface"><h1 class="page-heading">${itemIcon?`<img class="item-icon" src="${attr(itemIcon)}" alt=""> `:''}${esc(item.title)}</h1>${item.description?`<p>${esc(item.description)}</p>`:''}${media}${details.map(([k,v])=>`<div class="list-row"><span class="muted">${esc(k.replaceAll('_',' '))}</span><strong>${k==='map_url'||k==='whatsapp_link'? `<a href="${attr(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:k==='phone_number'? `<a href="tel:${attr(v)}">${esc(v)}</a>`:esc(v)}</strong></div>`).join('')}</section><h2 class="page-heading">${t('related')}</h2><div class="grid-cards">${related.map(x=>itemCard(x,'detail/'+x.slug)).join('')||empty()}</div>`;
-  }
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
   if(page==='account'||page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
@@ -443,13 +418,13 @@ async function contentManagementPage(){
   const roleChecklist=(selected=['Visitor'])=>renderVisibilityChecklist({label:t('allowedRoles'),name:'roles',items:['Visitor','Member','Admin'].map(role=>({value:role,label:t(role.toLowerCase())})),selected,escapeText:esc,description:t('visitorPublicHint')});
   const galleryManagement=await galleryMediaManagementSection(modules,relations,allContent);
   return `<h1 class="page-heading">${t('content')}</h1><p class="page-subtitle">${t('contentManage')}</p>
-  <section class="surface"><h2>${t('modules')}</h2>${modules.map(m=>`<div class="list-row"><span><strong>${esc(m.title)}</strong> <small class="muted">/${esc(m.slug)}</small></span><span class="actions"><a class="secondary-button" data-route="list/${attr(m.slug)}" href="${attr(currentBase()+'list/'+m.slug)}">${t('list')}</a>${canDo('module.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-module"><input type="hidden" name="id" value="${m.id}">${field(t('name'),'name','text',true,m.name)}${field(t('title'),'title','text',true,m.title)}${field(t('slug'),'slug','text',true,m.slug)}${field(t('description'),'description','text',false,m.description||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('module.delete')?`<button class="danger-button" data-action="delete-module" data-id="${m.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
+  <section class="surface"><h2>${t('modules')}</h2>${modules.map(m=>`<div class="list-row"><span><strong>${esc(m.title)}</strong> <small class="muted">/${esc(m.slug)}</small></span><span class="actions">${canDo('module.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-module"><input type="hidden" name="id" value="${m.id}">${field(t('name'),'name','text',true,m.name)}${field(t('title'),'title','text',true,m.title)}${field(t('slug'),'slug','text',true,m.slug)}${field(t('description'),'description','text',false,m.description||'')}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('module.delete')?`<button class="danger-button" data-action="delete-module" data-id="${m.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
   ${canModule?`<h3>${t('createModule')}</h3><form class="form-grid" data-form="create-module">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('content')}</h2>${(rows||[]).map(x=>{
     const linkedSlugs=(relations||[]).filter(r=>r.source_module_id&&r.target_content_id===x.id).map(r=>modules.find(m=>m.id===r.source_module_id)?.slug);
     const workshopFields=linkedSlugs.includes('workshop')||x.location||x.map_url?`${field(t('location'),'location','text',false,x.location||'')}${field(t('mapUrl'),'map_url','url',false,x.map_url||'')}`:'';
     const technicianFields=linkedSlugs.includes('technician')||x.phone_number||x.whatsapp_link?`${field(t('phoneNumber'),'phone_number','tel',false,x.phone_number||'')}${field(t('whatsappUrl'),'whatsapp_link','url',false,x.whatsapp_link||'')}`:'';
-    return `<div class="list-row"><a data-route="detail/${attr(x.slug)}" href="${attr(currentBase()+'detail/'+x.slug)}"><strong>${esc(x.title)}</strong><small class="muted"> /${esc(x.slug)}</small></a><span class="actions">${canDo('content.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-content"><input type="hidden" name="id" value="${x.id}">${field(t('name'),'name','text',true,x.name)}${field(t('title'),'title','text',true,x.title)}${field(t('slug'),'slug','text',true,x.slug)}${field(t('description'),'description','text',false,x.description||'')}${regionChecklist(x.allowed_regions||[])}${roleChecklist(x.allowed_roles||[])}${workshopFields}${technicianFields}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('content.delete')?`<button class="danger-button" data-action="delete-content" data-id="${x.id}">${t('delete')}</button>`:''}</span></div>`;
+    return `<div class="list-row"><span><strong>${esc(x.title)}</strong><small class="muted"> /${esc(x.slug)}</small></span><span class="actions">${canDo('content.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-content"><input type="hidden" name="id" value="${x.id}">${field(t('name'),'name','text',true,x.name)}${field(t('title'),'title','text',true,x.title)}${field(t('slug'),'slug','text',true,x.slug)}${field(t('description'),'description','text',false,x.description||'')}${regionChecklist(x.allowed_regions||[])}${roleChecklist(x.allowed_roles||[])}${workshopFields}${technicianFields}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('content.delete')?`<button class="danger-button" data-action="delete-content" data-id="${x.id}">${t('delete')}</button>`:''}</span></div>`;
   }).join('')||empty()}
   ${canContent?`<h3>${t('createContent')}</h3><form class="form-grid" data-form="create-content">${field(t('name'),'name','text',true)}${field(t('title'),'title','text',true)}${field(t('slug'),'slug','text',true)}${field(t('description'),'description')}<label class="field"><span>${t('fieldProfile')}</span><select name="field_profile" data-field-profile><option value="general" selected>${t('generalFields')}</option><option value="workshop">${t('workshop')}</option><option value="technician">${t('technician')}</option></select><small class="muted">${t('relationNotCreatedHint')}</small></label><div data-profile-fields="workshop" hidden>${field(t('location'),'location')}${field(t('mapUrl'),'map_url','url')}</div><div data-profile-fields="technician" hidden>${field(t('phoneNumber'),'phone_number','tel')}${field(t('whatsappUrl'),'whatsapp_link','url')}</div>${regionChecklist()}${roleChecklist()}<button class="primary-button">${t('create')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('relations')}</h2><p class="muted">${t('moduleToContent')}: ${relations?.filter(r=>r.source_module_id).length||0} · ${t('contentToContent')}: ${relations?.filter(r=>r.source_content_id).length||0}</p>${(relations||[]).map(r=>`<div class="list-row"><span>${r.source_module_id?t('moduleToContent'):t('contentToContent')} · ${esc((allContent||[]).find(x=>x.id===r.target_content_id)?.title||r.target_content_id.slice(0,8))}</span><span class="actions">${canDo('relation.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-relation"><input type="hidden" name="id" value="${r.id}"><label class="field"><span>${t('sourceType')}</span><select name="source_type"><option value="module" ${r.source_module_id?'selected':''}>${t('moduleToContent')}</option><option value="content" ${r.source_content_id?'selected':''}>${t('contentToContent')}</option></select></label><label class="field"><span>${t('sourceModule')}</span><select name="source_module_id"><option value="">—</option>${modules.map(m=>`<option value="${m.id}" ${r.source_module_id===m.id?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label><label class="field"><span>${t('sourceContent')}</span><select name="source_content_id"><option value="">—</option>${(allContent||[]).map(x=>`<option value="${x.id}" ${r.source_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><label class="field"><span>${t('targetContent')}</span><select name="target_content_id">${(allContent||[]).map(x=>`<option value="${x.id}" ${r.target_content_id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('relation.delete')?`<button class="danger-button" data-action="delete-relation" data-id="${r.id}">${t('delete')}</button>`:''}</span></div>`).join('')}
@@ -516,7 +491,7 @@ async function preferencePage(){
 async function settingsPage(){
   const s=state.settings||{};
   const selected=s.navigation_order||[];
-  const options=[...pageNames.filter(page=>page!=='detail'),...(state.modules||[]).map(m=>'list/'+m.slug)];
+  const options=[...pageNames];
   return `<h1 class="page-heading">${t('setting')}</h1><section class="surface"><form class="form-grid" data-form="save-settings">
   ${field(t('websiteTitle'),'title','text',true,s.title||'3B TECH HUB')}
   ${field(t('pageTitle'),'page_title','text',true,s.page_title||'3B TECH HUB')}
@@ -547,7 +522,7 @@ async function render(){
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
   const access=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
   if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
-    const path=state.route.page==='list'||state.route.page==='detail'?(state.route.slug?state.route.page+'/'+state.route.slug:state.route.page):state.route.page;
+    const path=state.route.page;
     sessionStorage.setItem(lastAuthorizedRouteKey,path);
   }
   if(access.redirect==='sign-in'){
@@ -916,7 +891,7 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  if(['home','list','detail','sign-in','sign-up','not-found'].includes(state.route.page)){
+  if(['home','sign-in','sign-up','not-found'].includes(state.route.page)){
     await render();
   }
 
