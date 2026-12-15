@@ -1,0 +1,1 @@
+export const layout={slug:'notification',codeName:'layout-notification',components:['Notification Creator','Notification Management List Viewer']};
