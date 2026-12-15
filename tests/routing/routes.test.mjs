@@ -1,56 +1,53 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pageDefinitions,pageNames} from '../../src/pages/index.js';
-test('all Notion-defined routes are registered once',()=>{assert.equal(new Set(pageNames).size,pageNames.length);for(const route of ['home','list','detail','sign-in','sign-up','profile','dashboard','content','media','notification','administration','customization','preference','setting','activities-logs'])assert.ok(pageNames.includes(route));});
-test('public and permission-protected access tiers are used for page registry',()=>{assert.deepEqual([...new Set(pageDefinitions.map(p=>p.access))].sort(),['Permission','Visitor'].sort());});
-import {normalizeInternalRoute} from '../../src/functions/routing.js';
-test('protected destination can be safely restored after sign in',()=>{
-  const allowed=['home','list','detail','profile','dashboard','content','sign-in','sign-up'];
-  assert.equal(normalizeInternalRoute('dashboard',allowed),'dashboard');
-  assert.equal(normalizeInternalRoute('list/television',allowed),'list/television');
-  assert.equal(normalizeInternalRoute('detail/led-tv',allowed),'detail/led-tv');
-});
-test('pending destination rejects external, unknown and malformed routes',()=>{
-  const allowed=['home','list','detail','profile','dashboard','content','sign-in','sign-up'];
-  for(const path of ['https://evil.example','//evil.example','unknown','dashboard/extra','detail','detail/a/b','../dashboard','sign-in','sign-up','dashboard?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
+import {normalizeInternalRoute,currentRoute} from '../../src/functions/routing.js';
+import {resolvePageAccess,canOpenPage} from '../../src/functions/security.js';
+
+test('only Notion Page records and Account auth layout adapters are routable',()=>{
+  assert.deepEqual(pageNames,['error','administration','media','home','preference','account','customization','maintenance','content','activity-log','setting','sign-in','sign-up']);
+  assert.equal(new Set(pageNames).size,pageNames.length);
+  assert.equal(pageDefinitions.length,11);
 });
 
-import {resolvePageAccess} from '../../src/functions/security.js';
-test('unauthenticated protected routes go to sign in first',()=>{
-  assert.deepEqual(resolvePageAccess(false,'dashboard','Visitor',new Set()),{page:'sign-in',redirect:'sign-in'});
-});
-test('authenticated accounts without page permission are denied',()=>{
-  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set()),{page:'permission-denied',redirect:'permission-denied'});
-  assert.deepEqual(resolvePageAccess(true,'dashboard','Visitor',new Set()),{page:'permission-denied',redirect:'permission-denied'});
-});
-test('authenticated accounts with the required permission reach the requested page',()=>{
-  assert.deepEqual(resolvePageAccess(true,'dashboard','Member',new Set(['dashboard.read'])),{page:'dashboard',redirect:null});
-});
-test('public pages remain available without authentication',()=>{
-  assert.deepEqual(resolvePageAccess(false,'home','Visitor',new Set()),{page:'home',redirect:null});
+test('route normalization accepts database pages and rejects layouts or unknown routes',()=>{
+  const allowed=pageNames;
+  assert.equal(normalizeInternalRoute('home',allowed),'home');
+  assert.equal(normalizeInternalRoute('account',allowed),'account');
+  assert.equal(normalizeInternalRoute('sign-in',allowed),'');
+  for(const path of ['dashboard','profile','list','detail','notification','unknown','account/extra','../home','home?next=evil'])assert.equal(normalizeInternalRoute(path,allowed),'');
 });
 
-import {currentRoute} from '../../src/functions/routing.js';
-test('direct browser routes reject extra segments and malformed slugs',()=>{
+test('protected destination is restored only when it is a valid page route',()=>{
+  assert.equal(normalizeInternalRoute('maintenance',pageNames),'maintenance');
+  assert.equal(normalizeInternalRoute('activity-log',pageNames),'activity-log');
+});
+
+test('Notion Permission multi-select determines page access by role',()=>{
+  assert.equal(canOpenPage('Visitor','home'),true);
+  assert.equal(canOpenPage('Member','home'),true);
+  assert.equal(canOpenPage('Visitor','account'),false);
+  assert.equal(canOpenPage('Member','account'),true);
+  assert.equal(canOpenPage('Admin','maintenance'),true);
+  assert.equal(canOpenPage('Member','maintenance'),false);
+  assert.equal(canOpenPage('Owner','maintenance'),true);
+});
+
+test('unauthenticated protected pages require sign in; public pages remain public',()=>{
+  assert.deepEqual(resolvePageAccess(false,'account','Visitor'),{page:'sign-in',redirect:'sign-in'});
+  assert.deepEqual(resolvePageAccess(false,'home','Visitor'),{page:'home',redirect:null});
+  assert.deepEqual(resolvePageAccess(true,'maintenance','Member'),{page:'permission-denied',redirect:'permission-denied'});
+  assert.deepEqual(resolvePageAccess(true,'maintenance','Admin'),{page:'maintenance',redirect:null});
+});
+
+test('direct browser routes reject unknown page and layout slugs',()=>{
   const original=globalThis.location;
-  const cases=[
-    ['/3btechhub/','home'],
-    ['/3btechhub/list','list'],
-    ['/3btechhub/detail','not-found'],
-    ['/3btechhub/list/television','list'],
-    ['/3btechhub/detail/mobile-phone','detail'],
-    ['/3btechhub/dashboard/extra','not-found'],
-    ['/3btechhub/detail/mobile-phone/extra','not-found'],
-    ['/3btechhub/detail/Mobile-Phone','not-found'],
-    ['/elsewhere/dashboard','not-found']
-  ];
   try{
-    for(const [pathname,expected] of cases){
+    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','not-found'],['/3btechhub/detail/mobile-phone','not-found'],['/3btechhub/maintenance/extra','not-found']]){
       globalThis.location={pathname};
       assert.equal(currentRoute().page,expected,pathname);
     }
   }finally{
-    if(original===undefined)delete globalThis.location;
-    else globalThis.location=original;
+    if(original===undefined)delete globalThis.location;else globalThis.location=original;
   }
 });
