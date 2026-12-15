@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {canOpenPage,can,pageAccess,resolvePageAccess} from '../../src/functions/security.js';
 
 test('Visitor can access only database pages that include Visitor plus system fallback screens',()=>{
-  for(const page of ['home','error','not-found','permission-denied','sign-in','sign-up'])assert.equal(canOpenPage('Visitor',page),true);
+  for(const page of ['home','not-found','permission-denied','sign-in','sign-up'])assert.equal(canOpenPage('Visitor',page),true);
+  assert.equal(canOpenPage('Visitor','error'),false);
   for(const page of ['account','administration','media','preference','customization','maintenance','content','activity-log','setting'])assert.equal(canOpenPage('Visitor',page),false);
 });
 
