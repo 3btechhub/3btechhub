@@ -37,7 +37,7 @@ const state = {
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
   settings:null,standardStyle:null,logoUrl:null,regionRows:[],languageRows:[],themeRows:[],iconUrls:new Map(),notifications:[],menuOpen:false,notificationsOpen:false,notificationActivities:[],toast:null,lifecycleCleanup:null,route:currentRoute(),
-  pageTitle:'Home',logoStep:'3',mainTab:'Dashboard',subTab:null,subSubTab:null,busy:false
+  pageTitle:'Home',logoStep:'3',mainTab:'Dashboard',subTab:null,busy:false
 };
 const appRoot = document.documentElement;
 const t = key => tr(state.language,key);
@@ -150,7 +150,7 @@ function shell(){
   <div class="root-shell">
     ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     ${renderBody(t('loading'))}
-    ${renderFooter({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,subSubTab:state.subSubTab,escapeText:esc})}
+    ${renderFooter({tabs:websiteTabs,mainTab:state.mainTab,subTab:state.subTab,escapeText:esc})}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
@@ -170,11 +170,9 @@ function bindEvents(){
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const mainTab=e.target.closest('[data-main-tab]')?.dataset.mainTab;
-    if(mainTab){const selected=websiteTabs.find(tab=>tab.name===mainTab);if(selected){state.mainTab=selected.name;const first=selected.subTabs[0];state.subTab=first?(typeof first==='string'?first:first.name):null;const selectedSub=selected.subTabs.map(tab=>typeof tab==='string'?{name:tab,children:[]}:tab).find(tab=>tab.name===state.subTab);state.subSubTab=selectedSub?.children?.[0]||null;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
+    if(mainTab){const selected=websiteTabs.find(tab=>tab.name===mainTab);if(selected){state.mainTab=selected.name;state.subTab=selected.subTabs[0]||null;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
     const subTab=e.target.closest('[data-sub-tab]')?.dataset.subTab;
-    if(subTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);const match=selected?.subTabs.map(tab=>typeof tab==='string'?{name:tab,children:[]}:tab).find(tab=>tab.name===subTab);if(match){state.subTab=subTab;state.subSubTab=match.children?.[0]||null;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
-    const subSubTab=e.target.closest('[data-sub-sub-tab]')?.dataset.subSubTab;
-    if(subSubTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);const selectedSub=selected?.subTabs.map(tab=>typeof tab==='string'?{name:tab,children:[]}:tab).find(tab=>tab.name===state.subTab);if(selectedSub?.children?.includes(subSubTab)){state.subSubTab=subSubTab;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
+    if(subTab){const selected=websiteTabs.find(tab=>tab.name===state.mainTab);if(selected?.subTabs.includes(subTab)){state.subTab=subTab;if(state.route?.page!=='home'||['list','detail'].includes(state.route.layout))navigate('');else await renderPage();}return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');}
@@ -311,17 +309,14 @@ function pageContentFor(page){
 }
 async function rootTabContent(){
   const selected=websiteTabs.find(tab=>tab.name===state.mainTab)||websiteTabs[0];
-  const subTabs=selected.subTabs.map(tab=>typeof tab==='string'?{name:tab,children:[]}:tab);
-  const selectedSub=subTabs.find(tab=>tab.name===state.subTab);
-  if(subTabs.length&&!selectedSub){state.subTab=subTabs[0].name;state.subSubTab=subTabs[0].children?.[0]||null;}
-  if(!subTabs.length){state.subTab=null;state.subSubTab=null;}
+  if(selected.subTabs.length&&!selected.subTabs.includes(state.subTab))state.subTab=selected.subTabs[0];
+  if(!selected.subTabs.length)state.subTab=null;
   if(selected.name==='Dashboard')return await dashboardPage();
   if(selected.name==='Structure')return `<h1 class="page-heading">${esc(state.subTab||selected.name)}</h1>`;
   if(selected.name==='Administration')return await administrationPage();
-  if(selected.name==='Content'){
-    if(state.subTab==='Media')return state.subSubTab==='Icon'?await mediaManagementPage():await photoVideoManagementLayouts();
-    return await contentManagementPage();
-  }
+  if(selected.name==='Relation')return await contentManagementPage();
+  if(selected.name==='Content')return await contentManagementPage();
+  if(selected.name==='Media')return state.subTab==='Icon'?await mediaManagementPage():await contentManagementPage();
   if(selected.name==='Preference')return ['Theme','Color'].includes(state.subTab)?await customizationPage():await preferencePage();
   if(selected.name==='Settings')return await settingsPage();
   if(selected.name==='Activity Logs')return await activitiesPage();
