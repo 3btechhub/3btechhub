@@ -294,7 +294,6 @@ async function pageContent(){
   const layout=state.route.layout;
   state.pageTitle=pageLabel(page,layout);
   if(state.accessDenied)return '';
-  const layout=state.route.layout;
   if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
   if(page==='home'&&layout==='detail')return await detailLayoutPage(state.route.itemSlug);
   if(page==='home'&&layout==='overview')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
