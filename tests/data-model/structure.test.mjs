@@ -20,21 +20,17 @@ test('repository does not retain Supabase migration files',async()=>{
   await assert.rejects(readdir(new URL('../../supabase/migrations/',import.meta.url)));
 });
 
-test('Notion Root navigation keeps Relation, Content and Media at the correct Layout Category level',async()=>{
+test('Root shell follows the Root & Shell records from Notion',async()=>{
   const app=await readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
-  const tabs=await readFile(new URL('../../src/configuration/website-tabs.js',import.meta.url),'utf8');
-  const registry=await readFile(new URL('../../src/configuration/pages-layouts.js',import.meta.url),'utf8');
-  assert.match(registry,/"purpose": "Management"/);
-  assert.match(registry,/"parentPageIds": \[\s*"437ad32e3574813bba46dac6577d6ee5"/);
-  assert.match(tabs,/\{ name: 'Relation', subTabs: \[\] \}/);
-  assert.match(tabs,/\{ name: 'Content', subTabs: \['Item', 'Category'\] \}/);
-  assert.match(tabs,/\{ name: 'Media', subTabs: \['Photo', 'Video', 'Icon'\] \}/);
-  assert.match(app,/contentManagementPage\('relation'\)/);
-  assert.match(app,/contentManagementPage\(state\.subTab==='Category'\?'category':'item'\)/);
-  assert.match(app,/photoVideoManagementLayouts\(state\.subTab==='Photo'\?'photo':'video'\)/);
-  assert.match(app,/state\.subTab==='Icon'\?await mediaManagementPage\(\)/);
-  assert.match(app,/\$\{await notificationManagementPage\(\)\}/);
-  assert.doesNotMatch(app,/if\(page==='notification'\)/);
+  const shellStart=app.indexOf('function shell(){');
+  const shellEnd=app.indexOf('function renderShell(){',shellStart);
+  const shell=app.slice(shellStart,shellEnd);
+  assert.match(shell,/renderHeader/);
+  assert.match(shell,/renderBody/);
+  assert.match(shell,/renderFooter/);
+  assert.doesNotMatch(shell,/renderLayoutNavigation|websiteTabs|root-navigation/);
+  assert.match(app,/if\(page==='dashboard'\)return await dashboardPage\(\)/);
+  assert.match(app,/if\(page==='activity-log'\)return await activitiesPage\(\)/);
 });
 
 test('Photo and Video deletion uses their own resource permissions',async()=>{
