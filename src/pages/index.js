@@ -23,5 +23,5 @@ export const pageDefinitions = pageRecords.map(record => {
 });
 
 export const layoutDefinitions = layoutRecords;
-export const pageNames = [...pageDefinitions.map(page => page.route), 'sign-in', 'sign-up'];
+export const pageNames = pageDefinitions.map(page => page.route);
 export { pagesAndLayouts };
