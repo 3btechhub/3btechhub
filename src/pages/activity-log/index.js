@@ -1,0 +1,1 @@
+export const page={route:'activity-log',codeName:'page-activity-log',access:'Permission',components:["Activity Log Viewer"]};
