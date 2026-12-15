@@ -1,1 +1,1 @@
-export { pageAccess, canOpenPage, resolvePageAccess, can } from '../security.js';
+export { pageAccess, canOpenPage, resolvePageAccess, resolveTargetAccess, can } from '../security.js';
