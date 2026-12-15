@@ -1,0 +1,1 @@
+export const layout={slug:'access-denied',codeName:'layout-access-denied',components:['Permission Denied Message']};
