@@ -31,7 +31,7 @@ import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
-  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',
+  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',accessDenied:false,
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
@@ -44,7 +44,7 @@ const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
 const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','not-found':'notFound','permission-denied':'denied'}[page] || page);
-const pageLabel = page => pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
+const pageLabel = (page,layout) => (layout ? layoutDefinitions.find(record=>record.codeName==='layout-'+layout)?.name : null) || pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
@@ -154,9 +154,9 @@ function shell(){
   const navigationLinks=[...configuredNavigationLinks,...availableLinks.filter(item=>!configuredPaths.has(item.path))];
   return `
   <div class="root-shell">
-    ${renderHeader({brandTitle,pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
+    ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     ${renderBody(t('loading'))}
-    ${renderFooter({homeLabel:t('home'),profileLabel:t('profile'),navigationLabel:t('navigation'),menuOpen:state.menuOpen,homePath:currentBase(),profilePath:currentBase()+'profile',escapeText:esc})}
+    ${renderFooter({homeLabel:t('home'),accountLabel:t('account'),navigationLabel:t('navigation'),menuOpen:state.menuOpen,homePath:currentBase(),accountPath:currentBase()+'account',escapeText:esc})}
     ${state.menuOpen ? `
       <section class="floating-menu" id="floating-menu" aria-label="${t('navigation')}">
         ${navigationLinks.length ? `<section class="navigation-link-section"><div class="menu-section-title">${t('links')}</div><nav class="menu-grid">${navigationLinks.map(item=>`<a class="menu-link" href="${attr(currentBase()+item.path)}" data-route="${attr(item.path)}">${esc(item.label)}</a>`).join('')}</nav></section>` : ''}
@@ -292,13 +292,17 @@ async function detailLayoutPage(itemSlug){
 async function pageContent(){
   const {page,slug}=state.route;
   state.pageTitle=pageLabel(page);
-  if(page==='home'&&state.route.layout==='list')return await listLayoutPage(state.route.categorySlug);
-  if(page==='home'&&state.route.layout==='detail')return await detailLayoutPage(state.route.itemSlug);
-  if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
+  if(state.accessDenied)return '';
+  const layout=state.route.layout;
+  if(page==='home'&&layout==='list')return await listLayoutPage(state.route.categorySlug);
+  if(page==='home'&&layout==='detail')return await detailLayoutPage(state.route.itemSlug);
+  if(page==='home'&&layout==='overview')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
+  if(page==='home')return pageContentFor('not-found');
   if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
-  if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
-  if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
-  if(page==='account')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='account'&&layout==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
+  if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
+  if(page==='account'&&layout==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='account')return pageContentFor('not-found');
   if(page==='maintenance')return await dashboardPage();
   if(page==='content')return await contentManagementPage();
   if(page==='media')return await mediaManagementPage();
@@ -540,32 +544,33 @@ async function activitiesPage(){
 async function renderPage(){
   const body=document.getElementById('page-body');if(!body)return;
   try{
-    body.innerHTML=await pageContent();
+    body.innerHTML=state.accessDenied?'':await pageContent();
     document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
     renderShell();
   }
   catch(error){console.error(error);body.innerHTML=`<section class="surface"><h2>3B TECH HUB</h2><p>${esc(safeErrorMessage(error))}</p></section>`;}
 }
 async function render(){
+  const wasAccessDenied=state.accessDenied;
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
   const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+state.route.layout):null;
   const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
-  if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
-    sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
-  }
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
-    state.route={page:'sign-in',path:'sign-in'};
-    const url=currentBase()+'sign-in';
+    state.route={page:'account',layout:'sign-in',path:'account/sign-in'};
+    const url=currentBase()+'account/sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
-  }else if(access.redirect==='permission-denied'){
-    state.route={page:'permission-denied',path:'permission-denied'};
-    const url=currentBase()+'permission-denied';
-    if(location.pathname!==url)history.replaceState({},'',url);
+    state.accessDenied=false;
+  }else{
+    state.accessDenied=access.redirect==='permission-denied';
+    if(state.accessDenied&&!wasAccessDenied)notify(t('denied'));
   }
-  state.pageTitle=pageLabel(state.route.page);
+  if(!state.accessDenied && !['not-found','permission-denied'].includes(state.route.page)){
+    sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
+  }
+  state.pageTitle=pageLabel(state.route.page,state.route.layout);
   document.title=`${state.pageTitle} | ${state.settings?.page_title||'3B TECH HUB'}`;
   renderShell();await renderPage();
 }
@@ -657,7 +662,7 @@ async function handleForm(form){
   try{
     if(type==='sign-in'){
       const {error}=await signIn(supabase,{email:val('email'),password:val('password')});
-      if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute();notify(t('signIn'));navigate(intendedRoute);return;
+      if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute()||'account';notify(t('signIn'));navigate(intendedRoute);return;
     }
     if(type==='sign-up'){
       const {data,error}=await signUp(supabase,{email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
@@ -919,8 +924,9 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page);
-  if(['home','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page)||initialRouteIsUnknown){
+  const isAuthenticationLayout=state.route.page==='account'&&['sign-in','sign-up'].includes(state.route.layout);
+  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','permission-denied'].includes(state.route.page);
+  if(['home','not-found','permission-denied'].includes(state.route.page)||isAuthenticationLayout||initialRouteIsUnknown){
     // Unknown direct URLs must render the Not Found fallback immediately,
     // without waiting for unrelated startup requests to finish.
     await render();
