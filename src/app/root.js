@@ -292,7 +292,6 @@ async function pageContent(){
   if(page==='customization'&&layout==='theme')return await customizationPage();
   if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
   if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
-  if(page==='activity-log'&&['activity','log'].includes(layout))return await activitiesPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
   if(pageDefinitions.some(record=>record.route===page))return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
