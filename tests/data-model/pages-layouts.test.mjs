@@ -17,7 +17,7 @@ test('source records are preserved by Notion page ID, not inferred from names or
 });
 
 test('only Page records are exposed as page routes',()=>{
-  assert.deepEqual(pageNames.slice(0,-2),pageRecords.map(item=>item.slug));
+  assert.deepEqual(pageNames,pageRecords.map(item=>item.slug));
   assert.equal(pageDefinitions.length,pageRecords.length);
   assert.ok(!pageNames.includes('dashboard'));
   assert.ok(!pageNames.includes('list'));
