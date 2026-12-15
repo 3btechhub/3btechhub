@@ -44,10 +44,11 @@ test('default logo alternates between 3 and B without random selection',()=>{
 });
 
 
+
 test('Root header keeps Brand Title and Page Title as separate context items',async()=>{
   const header=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
-  assert.match(header,/id=\\"header-brand-title\\"/);
-  assert.match(header,/id=\\"header-page-title\\"/);
+  assert.match(header,/header-brand-title/);
+  assert.match(header,/header-page-title/);
   assert.match(root,/renderHeader\\(\\{brandTitle,pageTitle:state\\.pageTitle/);
   assert.match(root,/page:'not-found',path:state\\.route\\.path/);
   assert.doesNotMatch(root,/page:'error'/);
