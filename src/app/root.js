@@ -284,16 +284,18 @@ async function pageContent(){
   if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
   if(page==='account'&&layout==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='account')return pageContentFor('not-found');
-  if(page==='maintenance'&&layout==='dashboard')return await dashboardPage();
-  if(page==='content'&&['relation','item','catagory','photo','video'].includes(layout))return await contentManagementPage();
+  if(page==='dashboard')return await dashboardPage();
+  if(page==='activity-log')return await activitiesPage();
+  if(page==='content'&&['relation','photo','video'].includes(layout))return await contentManagementPage();
   if(page==='media'&&(!layout||layout==='icon'))return await mediaManagementPage();
   if(page==='administration'&&['user','role','permission'].includes(layout))return await administrationPage();
-  if(page==='customization'&&['theme','color-mode'].includes(layout))return await customizationPage();
+  if(page==='customization'&&layout==='theme')return await customizationPage();
   if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
   if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
   if(page==='activity-log'&&['activity','log'].includes(layout))return await activitiesPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
+  if(pageDefinitions.some(record=>record.route===page))return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
   return pageContentFor('not-found');
 }
 function pageContentFor(page){
