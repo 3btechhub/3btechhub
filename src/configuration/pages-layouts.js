@@ -1,23 +1,6 @@
-// Generated from the live Notion "Pages & Layouts" data source.
-// Page IDs preserve row identity; repeated names, code names and slugs are distinct records.
+// Generated from the live Notion "Page & Layout" data source.
+// Notion is the source of truth; only current source records are included.
 export const pagesAndLayouts = [
-  {
-    "pageId": "437ad32e3574819d886ceedfd1237911",
-    "name": "Access Denied",
-    "type": "Layout",
-    "codeName": "layout-access-denied",
-    "slug": "access-denied",
-    "purpose": "Statement",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
-    ],
-    "parentPageIds": [
-      "437ad32e357481158109c1b4e504cf1a"
-    ]
-  },
   {
     "pageId": "437ad32e357481779f21efce0594fa08",
     "name": "Account",
@@ -30,7 +13,8 @@ export const pagesAndLayouts = [
       "Admin",
       "Member"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748150aa79c0234827cbd6",
@@ -45,6 +29,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ec99b0df199d1c7dd5"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -58,7 +45,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748115a974e24d69bae365",
@@ -71,7 +59,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574810da34dcbc929ba3537",
@@ -86,6 +75,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ffb24fc5c7130b7207"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -101,7 +93,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481cd9ab4fc0a3882d46c"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748137b729db962083e169",
@@ -116,7 +109,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ba8449d8e3d0a83dd9"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481cd9ab4fc0a3882d46c",
@@ -129,7 +123,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481ba8449d8e3d0a83dd9",
@@ -142,7 +137,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748156a655f244928c593c",
@@ -157,6 +153,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481bfbd96eaefdfca0fd7"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -174,22 +173,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574813eb11bdabba5994f34"
-    ]
-  },
-  {
-    "pageId": "437ad32e357481158109c1b4e504cf1a",
-    "name": "Error",
-    "type": "Page",
-    "codeName": "page-error",
-    "slug": "error",
-    "purpose": "Statement",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
     ],
-    "parentPageIds": []
+    "tags": []
   },
   {
     "pageId": "437ad32e3574813eb11bdabba5994f34",
@@ -204,7 +189,10 @@ export const pagesAndLayouts = [
       "Member",
       "Visitor"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": [
+      "Landing Page"
+    ]
   },
   {
     "pageId": "437ad32e3574811d9721f787d9fb625c",
@@ -219,7 +207,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574813bba46dac6577d6ee5"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748151aa6cc4bd644e16f9",
@@ -234,7 +223,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481cd9ab4fc0a3882d46c"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574817683f0cbd4177dd9c2",
@@ -249,7 +239,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574814b80cbf84f852cce2e"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748154b77bfcf05572c2c0",
@@ -266,7 +257,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574813eb11bdabba5994f34"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481c7b64fda986c516077",
@@ -281,7 +273,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ec99b0df199d1c7dd5"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481bfbd96eaefdfca0fd7",
@@ -294,7 +287,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574813bba46dac6577d6ee5",
@@ -307,7 +301,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481bbb6eec35940ddbefb",
@@ -322,24 +317,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ffb24fc5c7130b7207"
-    ]
-  },
-  {
-    "pageId": "437ad32e357481249053e3765900abdc",
-    "name": "Not Found",
-    "type": "Layout",
-    "codeName": "layout-not-found",
-    "slug": "not-found",
-    "purpose": "Statement",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
     ],
-    "parentPageIds": [
-      "437ad32e357481158109c1b4e504cf1a"
-    ]
+    "tags": []
   },
   {
     "pageId": "437ad32e357481d9a97bdb54bb0f3f0e",
@@ -354,7 +333,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ffb24fc5c7130b7207"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574811d8db6ffd68411060f",
@@ -371,6 +351,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574813eb11bdabba5994f34"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -386,7 +369,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e35748115a974e24d69bae365"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e35748153aaffe7172bc3a4cf",
@@ -401,7 +385,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481cd9ab4fc0a3882d46c"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574814b80cbf84f852cce2e",
@@ -414,7 +399,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481bd9e78ea46b26ec869",
@@ -430,6 +416,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481779f21efce0594fa08"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -445,6 +434,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574814b80cbf84f852cce2e"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -460,6 +452,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481cd9ab4fc0a3882d46c"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -475,7 +470,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e35748115a974e24d69bae365"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481ffb24fc5c7130b7207",
@@ -488,7 +484,8 @@ export const pagesAndLayouts = [
       "Owner",
       "Admin"
     ],
-    "parentPageIds": []
+    "parentPageIds": [],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574816aa822e70ca9ef5f6c",
@@ -504,7 +501,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481779f21efce0594fa08"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e3574813aa339dafc4c7f0437",
@@ -520,7 +518,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481779f21efce0594fa08"
-    ]
+    ],
+    "tags": []
   },
   {
     "pageId": "437ad32e357481e4be3ecad0b3a4d782",
@@ -535,6 +534,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481ba8449d8e3d0a83dd9"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -550,6 +552,9 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e35748115a974e24d69bae365"
+    ],
+    "tags": [
+      "Default"
     ]
   },
   {
@@ -565,7 +570,8 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e357481cd9ab4fc0a3882d46c"
-    ]
+    ],
+    "tags": []
   }
 ];
 
