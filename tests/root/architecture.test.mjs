@@ -39,10 +39,10 @@ test('Root navigation uses the exact Layout Category Tab and Layout Tab structur
   assert.match(tabs,/name: 'Relation', subTabs: \[\]/);
   assert.match(tabs,/name: 'Content', subTabs: \['Item', 'Category'\]/);
   assert.match(tabs,/name: 'Media', subTabs: \['Photo', 'Video', 'Icon'\]/);
-  assert.match(footer,/footer-layout-tabs/);
-  assert.match(footer,/aria-label="Layout Tabs"/);
-  assert.match(footer,/footer-category-tabs/);
-  assert.match(footer,/aria-label="Layout Category Tabs"/);
+  assert.match(footer,/root-navigation/);
+  assert.match(footer,/aria-label="Layout Tab"/);
+  assert.match(footer,/category-tabs/);
+  assert.match(footer,/aria-label="Category Tab"/);
   assert.doesNotMatch(footer,/sub-sub-tabs|data-sub-sub-tab/);
   assert.match(root,/mainTab:'Dashboard'/);
   assert.match(root,/async function rootTabContent\(/);
