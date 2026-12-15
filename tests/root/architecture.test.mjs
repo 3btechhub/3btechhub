@@ -49,7 +49,7 @@ test('Root header keeps Brand Title and Page Title as separate context items',as
   const header=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
   assert.match(header,/header-brand-title/);
   assert.match(header,/header-page-title/);
-  assert.match(root,/renderHeader\\(\\{brandTitle,pageTitle:state\\.pageTitle/);
-  assert.match(root,/page:'not-found',path:state\\.route\\.path/);
+  assert.ok(root.includes('renderHeader({brandTitle,pageTitle:state.pageTitle'));
+  assert.ok(root.includes("page:'not-found',path:state.route.path"));
   assert.doesNotMatch(root,/page:'error'/);
 });
