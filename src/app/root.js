@@ -296,7 +296,7 @@ async function pageContent(){
   if(page==='home'&&state.route.layout==='list')return await listLayoutPage(state.route.categorySlug);
   if(page==='home'&&state.route.layout==='detail')return await detailLayoutPage(state.route.itemSlug);
   if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
-  if(page==='error')return pageContentFor('not-found');
+  if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')}</p></section>`;
   if(page==='account')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
@@ -549,8 +549,8 @@ async function renderPage(){
 }
 async function render(){
   state.route=currentRoute();
-  const knownPages=new Set([...pageNames,'not-found','permission-denied']);
-  if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
+  const knownPages=new Set([...pageNames,'permission-denied']);
+  if(!knownPages.has(state.route.page)) state.route={page:'error',layout:'not-found',path:state.route.path||''};
   const pageAccess=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
   const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName===`layout-${state.route.layout}`):null;
   const layoutAllowed=!activeLayout||activeLayout.permissions.includes(state.role);
