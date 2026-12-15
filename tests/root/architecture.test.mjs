@@ -31,7 +31,7 @@ test('Permission Denied offers Home and a validated previously authorized route'
   assert.match(page,/data-route=/);
 });
 
-test('Root navigation uses the exact Main Tab and Sub Tab structure',async()=>{
+test('Root navigation uses the exact Layout Category Tab and Layout Tab structure',async()=>{
   const tabs=await readFile(new URL('../../src/configuration/website-tabs.js',import.meta.url),'utf8');
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
   for(const name of ['Dashboard','Structure','Administration','Relation','Content','Media','Preference','Settings','Activity Logs'])assert.ok(tabs.includes(name));
@@ -39,13 +39,17 @@ test('Root navigation uses the exact Main Tab and Sub Tab structure',async()=>{
   assert.match(tabs,/name: 'Relation', subTabs: \[\]/);
   assert.match(tabs,/name: 'Content', subTabs: \['Item', 'Category'\]/);
   assert.match(tabs,/name: 'Media', subTabs: \['Photo', 'Video', 'Icon'\]/);
-  assert.match(footer,/footer-sub-tabs/);
-  assert.match(footer,/footer-main-tabs/);
+  assert.match(footer,/footer-layout-tabs/);
+  assert.match(footer,/aria-label="Layout Tabs"/);
+  assert.match(footer,/footer-category-tabs/);
+  assert.match(footer,/aria-label="Layout Category Tabs"/);
   assert.doesNotMatch(footer,/sub-sub-tabs|data-sub-sub-tab/);
   assert.match(root,/mainTab:'Dashboard'/);
   assert.match(root,/async function rootTabContent\(/);
   assert.match(root,/selected\.name==='Relation'/);
+  assert.match(root,/contentManagementPage\('relation'\)/);
   assert.match(root,/selected\.name==='Media'/);
+  assert.match(root,/photoVideoManagementLayouts\(state\.subTab==='Photo'\?'photo':'video'\)/);
 });
 
 test('default logo alternates between 3 and B without random selection',()=>{
@@ -65,9 +69,9 @@ test('Root header renders only Brand Logo, Page Title and Notification icon',asy
   assert.doesNotMatch(root,/brandTitle,pageTitle/);
 });
 
-test('Footer places Sub Tabs above Main Tabs and hides unavailable Sub Tabs',async()=>{
+test('Footer places Layout Tabs above Layout Category Tabs and hides unavailable Layout Tabs',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  assert.ok(footer.indexOf('footer-sub-tabs')<footer.indexOf('footer-main-tabs'));
+  assert.ok(footer.indexOf('footer-layout-tabs')<footer.indexOf('footer-category-tabs'));
   assert.match(footer,/subTabs\.length/);
   assert.match(footer,/data-main-tab/);
   assert.match(footer,/data-sub-tab/);
