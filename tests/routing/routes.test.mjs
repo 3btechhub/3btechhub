@@ -47,6 +47,17 @@ test('unauthenticated protected pages require sign in; public pages remain publi
   assert.deepEqual(resolvePageAccess(true,'maintenance','Admin'),{page:'maintenance',redirect:null});
 });
 
+test('unknown direct URL is classified for immediate Not Found fallback',()=>{
+  const original=globalThis.location;
+  try{
+    globalThis.location={pathname:'/3btechhub/this-page-does-not-exist'};
+    const route=currentRoute();
+    assert.equal(pageNames.includes(route.page),false);
+    assert.equal(route.page,'this-page-does-not-exist');
+    // The app startup maps any route outside the Notion Page registry to not-found.
+  }finally{if(original===undefined)delete globalThis.location;else globalThis.location=original;}
+});
+
 test('browser parser recognizes path shape; renderer validates it against Notion Page registry',()=>{
   const original=globalThis.location;
   try{
