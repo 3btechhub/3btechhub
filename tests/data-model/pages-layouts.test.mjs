@@ -8,6 +8,7 @@ test('Notion Pages & Layouts registry preserves all 39 source rows',()=>{
   assert.equal(pagesAndLayouts.length,39);
   assert.equal(pageRecords.length,11);
   assert.equal(layoutRecords.length,28);
+  assert.equal(new Set(pagesAndLayouts.map(item=>item.pageId)).size,39);
 });
 
 test('duplicate names and slugs remain separate source records',()=>{
