@@ -62,8 +62,10 @@ test('Footer routes the Account icon to the Account Page',async()=>{
   assert.ok(root.includes("accountPath:currentBase()+'account'"));
 });
 
-test('Permission Denied preserves the requested route and displays a toast',()=>{
-  assert.match(root,/state\.accessDenied=access\.redirect==='permission-denied'/);
-  assert.match(root,/if\(state\.accessDenied&&!wasAccessDenied\)notify\(t\('denied'\)\)/);
+test('Permission Denied returns to the last authorized Page and displays a toast',()=>{
+  assert.match(root,/const previousPath=normalizeInternalRoute\(sessionStorage\.getItem\(lastAuthorizedRouteKey\)\|\|'home',pageNames\)\|\|'home'/);
+  assert.match(root,/const safePath=previousAccess\.redirect\?'home':previousPath/);
+  assert.match(root,/history\.replaceState\(\{\},'',safeUrl\)/);
+  assert.match(root,/if\(!wasAccessDenied\)notify\(t\('denied'\)\)/);
   assert.doesNotMatch(root,/state\.route=\{page:'permission-denied',path:'permission-denied'\}/);
 });
