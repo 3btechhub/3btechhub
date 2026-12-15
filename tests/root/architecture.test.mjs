@@ -32,7 +32,8 @@ test('Permission Denied offers Home and a validated previously authorized route'
 });
 
 test('navigation shows only valid pages approved for the current account',()=>{
-  assert.match(root,/p!=='detail'/);
+  assert.match(root,/const availableLinks=\[\.\.\.links\]/);
+  assert.doesNotMatch(root,/list\/\$\{attr\(m\.slug\)\}|detail\/\$\{attr\(x\.slug\)\}/);
   assert.match(root,/\(!state\.user\|\|!\['sign-in','sign-up'\]\.includes\(p\)\)/);
   assert.match(root,/const navigationLinks=\[\.\.\.configuredNavigationLinks,\.\.\.availableLinks\.filter/);
 });
