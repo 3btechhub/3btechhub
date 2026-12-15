@@ -45,11 +45,25 @@ test('default logo alternates between 3 and B without random selection',()=>{
 
 
 
-test('Root header keeps Brand Title and Page Title as separate context items',async()=>{
+test('Root header renders only Brand Logo, Page Title and Notification icon',async()=>{
   const header=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
-  assert.match(header,/header-brand-title/);
+  assert.match(header,/logo-mark/);
   assert.match(header,/header-page-title/);
-  assert.ok(root.includes('renderHeader({brandTitle,pageTitle:state.pageTitle'));
-  assert.ok(root.includes("page:'not-found',path:state.route.path"));
-  assert.doesNotMatch(root,/page:'error'/);
+  assert.match(header,/data-action="notifications"/);
+  assert.doesNotMatch(header,/brand-title|header-brand-title/);
+  assert.ok(root.includes('renderHeader({pageTitle:state.pageTitle'));
+  assert.doesNotMatch(root,/brandTitle,pageTitle/);
+});
+
+test('Footer routes the Account icon to the Account Page',async()=>{
+  const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
+  assert.match(footer,/accountPath/);
+  assert.match(footer,/data-route="account"/);
+  assert.ok(root.includes("accountPath:currentBase()+'account'"));
+});
+
+test('Permission Denied preserves the requested route and displays a toast',()=>{
+  assert.match(root,/state\.accessDenied=access\.redirect==='permission-denied'/);
+  assert.match(root,/if\(state\.accessDenied&&!wasAccessDenied\)notify\(t\('denied'\)\)/);
+  assert.doesNotMatch(root,/state\.route=\{page:'permission-denied',path:'permission-denied'\}/);
 });
