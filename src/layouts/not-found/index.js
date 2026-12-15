@@ -1,0 +1,1 @@
+export const layout={slug:'not-found',codeName:'layout-not-found',components:['Not Found Message']};
