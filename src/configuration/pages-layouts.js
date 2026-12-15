@@ -164,7 +164,7 @@ export const pagesAndLayouts = [
     "name": "Detail",
     "type": "Layout",
     "codeName": "layout-detail",
-    "slug": "detail",
+    "slug": "detail/(item-slug)",
     "purpose": "Presentation",
     "permissions": [
       "Owner",
@@ -256,7 +256,7 @@ export const pagesAndLayouts = [
     "name": "List",
     "type": "Layout",
     "codeName": "layout-list",
-    "slug": "list",
+    "slug": "list/(category-slug)",
     "purpose": "Presentation",
     "permissions": [
       "Owner",
