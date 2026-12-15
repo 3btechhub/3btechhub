@@ -35,9 +35,12 @@ test('Root navigation uses the exact Main Tab and Sub Tab structure',async()=>{
   const tabs=await readFile(new URL('../../src/configuration/website-tabs.js',import.meta.url),'utf8');
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
   for(const name of ['Dashboard','Structure','Administration','Content','Preference','Settings','Activity Logs'])assert.ok(tabs.includes(name));
-  for(const name of ['Branch','Page','Layout','Route','User','Role','Permission','Text','Photo','Video','Icon','Relation','Region','Language','Theme','Color','Brand','Navigation','Notification'])assert.ok(tabs.includes(name));
+  for(const name of ['Branch','Page','Layout','Route','User','Role','Permission','Relation','Content','Item','Category','Media','Photo','Video','Icon','Region','Language','Theme','Color','Brand','Navigation','Notification'])assert.ok(tabs.includes(name));
+  assert.match(tabs,/name: 'Relation', children: \[\]/);
+  assert.match(tabs,/name: 'Content', children: \['Item', 'Category'\]/);
+  assert.match(tabs,/name: 'Media', children: \['Photo', 'Video', 'Icon'\]/);
   assert.match(footer,/footer-sub-tabs/);
-  assert.match(footer,/footer-main-tabs/);
+  assert.match(footer,/footer-main-tabs/);\n  assert.match(footer,/footer-sub-sub-tabs/);\n  assert.match(footer,/data-sub-sub-tab/);
   assert.match(root,/mainTab:'Dashboard'/);
   assert.match(root,/async function rootTabContent\(/);
 });
