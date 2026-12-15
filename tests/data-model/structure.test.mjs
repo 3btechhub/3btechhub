@@ -25,8 +25,8 @@ test('Notion Parent hierarchy places Icon in Media, Photo and Video in Content, 
   const registry=await readFile(new URL('../../src/configuration/pages-layouts.js',import.meta.url),'utf8');
   assert.match(registry,/"purpose": "Management"/);
   assert.match(registry,/"parentPageIds": \[\s*"437ad32e3574813bba46dac6577d6ee5"/);
-  assert.match(app,/if\(page==='media'\)return await mediaManagementPage\(\)/);
-  assert.match(app,/if\(page==='content'\)return await contentManagementPage\(\)/);
+  assert.match(app,/if\(page==='media'&&\(!layout\|\|layout==='icon'\)\)return await mediaManagementPage\(\)/);
+  assert.match(app,/if\(page==='content'&&\['relation','item','catagory','photo','video'\]\.includes\(layout\)\)return await contentManagementPage\(\)/);
   assert.match(app,/const mediaLayouts=await photoVideoManagementLayouts\(\)/);
   assert.match(app,/\$\{await notificationManagementPage\(\)\}/);
   assert.doesNotMatch(app,/if\(page==='notification'\)/);
