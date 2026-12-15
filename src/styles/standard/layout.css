@@ -25,3 +25,6 @@ th{background:var(--surface-muted);font-size:.82rem}
 
 
 .media-thumb{width:4rem;height:4rem;max-width:100%;object-fit:cover;border-radius:var(--radius-medium);vertical-align:middle}
+
+.header-page-title{min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;font-weight:600;color:var(--text-muted);text-align:end}
+.header-brand .brand-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
