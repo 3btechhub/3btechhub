@@ -170,7 +170,7 @@ function renderShell(){
 function bindEvents(){
   const root=document.getElementById('app');
   root.onclick=async e=>{
-    if(state.menuOpen && !e.target.closest('.floating-menu') && !e.target.closest('[data-action="navigation"]')){state.menuOpen=false;renderShell();return;}
+    if(state.menuOpen && !e.target.closest('.floating-menu') && !e.target.closest('[data-action="navigation"]')){state.menuOpen=false;renderShell();}
     if(state.notificationsOpen && !e.target.closest('.notification-panel') && !e.target.closest('[data-action="notifications"]'))state.notificationsOpen=false;
     const routeLink=e.target.closest('[data-route]');
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
