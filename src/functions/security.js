@@ -2,7 +2,7 @@ import {pageDefinitions} from '../pages/index.js';
 
 const publicPages=pageDefinitions.filter(page=>page.roles.includes('Visitor')).map(page=>page.route);
 const allPages=pageDefinitions.map(page=>page.route);
-const authenticationLayouts=new Set(['sign-in','sign-up']);
+const authenticationLayouts=new Set(['sign-in']);
 
 export const pageAccess={
   visitor:[...publicPages],
@@ -33,7 +33,7 @@ export function resolvePageAccess(authenticated,page,role,permissionSet=new Set(
 export function resolveTargetAccess(authenticated,page,layout,role,permissionSet=new Set()){
   const layoutSlug=layout?.slug || '';
   // Sign In and Sign Up are Account layouts and must remain reachable before authentication.
-  if(!authenticated&&authenticationLayouts.has(layoutSlug))return {page,redirect:null};
+  if(authenticationLayouts.has(layoutSlug)&&layout?.permissions.includes(String(role||'Visitor')))return {page,redirect:null};
   const pageAccess=resolvePageAccess(authenticated,page,role,permissionSet);
   if(pageAccess.redirect)return pageAccess;
   if(layout&&!layout.permissions.includes(String(role||'Visitor'))){
