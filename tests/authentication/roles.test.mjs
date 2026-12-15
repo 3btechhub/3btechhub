@@ -9,7 +9,7 @@ test('new accounts are created through the Supabase Auth sign-up API',async()=>{
 });
 
 test('Account authentication screens are internal layouts, not public Page records',async()=>{
-  const signup=await readFile(new URL('../../src/pages/sign-up/index.js',import.meta.url),'utf8');
+  const signup=await readFile(new URL('../../src/layouts/sign-up/index.js',import.meta.url),'utf8');
   assert.match(signup,/access:'Visitor'/);
   assert.ok(!pageDefinitions.some(page=>page.route==='sign-up'));
   assert.ok(!pageDefinitions.some(page=>page.route==='sign-in'));
