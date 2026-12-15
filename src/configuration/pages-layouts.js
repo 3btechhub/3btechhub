@@ -1,5 +1,5 @@
-// Generated from the live Notion "Page & Layout" data source.
-// Notion is the source of truth; only current source records are included.
+// Generated from the authoritative Notion Page & Layout data source.
+// Only active Notion records are included.
 export const pagesAndLayouts = [
   {
     "pageId": "437ad32e357481779f21efce0594fa08",
@@ -15,24 +15,6 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [],
     "tags": []
-  },
-  {
-    "pageId": "437ad32e35748150aa79c0234827cbd6",
-    "name": "Activity",
-    "type": "Layout",
-    "codeName": "layout-activity",
-    "slug": "activity",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e357481ec99b0df199d1c7dd5"
-    ],
-    "tags": [
-      "Default"
-    ]
   },
   {
     "pageId": "437ad32e357481ec99b0df199d1c7dd5",
@@ -81,38 +63,6 @@ export const pagesAndLayouts = [
     ]
   },
   {
-    "pageId": "437ad32e357481ce9256d09f2ef2cafd",
-    "name": "Catagory",
-    "type": "Layout",
-    "codeName": "layout-catagory",
-    "slug": "catagory",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e357481cd9ab4fc0a3882d46c"
-    ],
-    "tags": []
-  },
-  {
-    "pageId": "437ad32e35748137b729db962083e169",
-    "name": "Color Mode",
-    "type": "Layout",
-    "codeName": "layout-color-mode",
-    "slug": "color-mode",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e357481ba8449d8e3d0a83dd9"
-    ],
-    "tags": []
-  },
-  {
     "pageId": "437ad32e357481cd9ab4fc0a3882d46c",
     "name": "Content",
     "type": "Page",
@@ -143,8 +93,8 @@ export const pagesAndLayouts = [
   {
     "pageId": "437ad32e35748156a655f244928c593c",
     "name": "Dashboard",
-    "type": "Layout",
-    "codeName": "layout-dashboard",
+    "type": "Page",
+    "codeName": "page-dashboard",
     "slug": "dashboard",
     "purpose": "Presentation",
     "permissions": [
@@ -157,24 +107,6 @@ export const pagesAndLayouts = [
     "tags": [
       "Default"
     ]
-  },
-  {
-    "pageId": "437ad32e357481a8a162c7f2259c864b",
-    "name": "Detail",
-    "type": "Layout",
-    "codeName": "layout-detail",
-    "slug": "detail/(item-slug)",
-    "purpose": "Presentation",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
-    ],
-    "parentPageIds": [
-      "437ad32e3574813eb11bdabba5994f34"
-    ],
-    "tags": []
   },
   {
     "pageId": "437ad32e3574813eb11bdabba5994f34",
@@ -211,22 +143,6 @@ export const pagesAndLayouts = [
     "tags": []
   },
   {
-    "pageId": "437ad32e35748151aa6cc4bd644e16f9",
-    "name": "Item",
-    "type": "Layout",
-    "codeName": "layout-item",
-    "slug": "item",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e357481cd9ab4fc0a3882d46c"
-    ],
-    "tags": []
-  },
-  {
     "pageId": "437ad32e3574817683f0cbd4177dd9c2",
     "name": "language",
     "type": "Layout",
@@ -240,54 +156,6 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "437ad32e3574814b80cbf84f852cce2e"
     ],
-    "tags": []
-  },
-  {
-    "pageId": "437ad32e35748154b77bfcf05572c2c0",
-    "name": "List",
-    "type": "Layout",
-    "codeName": "layout-list",
-    "slug": "list/(category-slug)",
-    "purpose": "Presentation",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
-    ],
-    "parentPageIds": [
-      "437ad32e3574813eb11bdabba5994f34"
-    ],
-    "tags": []
-  },
-  {
-    "pageId": "437ad32e357481c7b64fda986c516077",
-    "name": "Log",
-    "type": "Layout",
-    "codeName": "layout-log",
-    "slug": "log",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e357481ec99b0df199d1c7dd5"
-    ],
-    "tags": []
-  },
-  {
-    "pageId": "437ad32e357481bfbd96eaefdfca0fd7",
-    "name": "Maintenance",
-    "type": "Page",
-    "codeName": "page-maintenance",
-    "slug": "maintenance",
-    "purpose": "Presentation",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [],
     "tags": []
   },
   {
@@ -497,7 +365,8 @@ export const pagesAndLayouts = [
     "permissions": [
       "Owner",
       "Admin",
-      "Member"
+      "Member",
+      "Visitor"
     ],
     "parentPageIds": [
       "437ad32e357481779f21efce0594fa08"
@@ -514,7 +383,8 @@ export const pagesAndLayouts = [
     "permissions": [
       "Owner",
       "Admin",
-      "Member"
+      "Member",
+      "Visitor"
     ],
     "parentPageIds": [
       "437ad32e357481779f21efce0594fa08"
