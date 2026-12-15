@@ -52,6 +52,7 @@ test('Media manages Photo, Video and Icon; Content manages Item and Category; Re
   const administrationStart=app.indexOf('async function administrationPage(){');
   assert.ok(iconStart>=0&&photoStart>iconStart&&contentStart>photoStart&&administrationStart>contentStart);
   const icon=app.slice(iconStart,photoStart);
+  const media=app.slice(photoStart,contentStart);
   const content=app.slice(contentStart,administrationStart);
   assert.match(icon,/from\('icon'\)/);
   assert.doesNotMatch(icon,/from\('photo'\)|from\('video'\)/);
@@ -59,6 +60,6 @@ test('Media manages Photo, Video and Icon; Content manages Item and Category; Re
   assert.match(content,/view==='category'/);
   assert.match(content,/view==='item'/);
   assert.match(content,/galleryMediaManagementSection/);
-  assert.match(content,/kind==='photo'/);
-  assert.match(content,/kind==='video'/);
+  assert.match(media,/kind==='photo'/);
+  assert.match(media,/kind==='video'/);
 });
