@@ -45,7 +45,7 @@ test('unauthenticated protected pages require sign in; public pages remain publi
 test('browser parser recognizes path shape; renderer validates it against Notion Page registry',()=>{
   const original=globalThis.location;
   try{
-    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','not-found'],['/3btechhub/detail/mobile-phone','not-found'],['/3btechhub/maintenance/extra','not-found']]){
+    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','list'],['/3btechhub/detail/mobile-phone','not-found'],['/3btechhub/maintenance/extra','not-found']]){
       globalThis.location={pathname};
       assert.equal(currentRoute().page,expected,pathname);
       if(!pageNames.includes(expected)&&!['not-found','permission-denied'].includes(expected))assert.equal(canOpenPage('Visitor',expected),false);
