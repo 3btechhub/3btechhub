@@ -1,4 +1,4 @@
-// Generated from the Notion "Pages & Layouts" data source.
+// Generated from the live Notion "Pages & Layouts" data source.
 // Page IDs preserve row identity; repeated names, code names and slugs are distinct records.
 export const pagesAndLayouts = [
   {
@@ -89,23 +89,6 @@ export const pagesAndLayouts = [
     ]
   },
   {
-    "pageId": "437ad32e35748154b77bfcf05572c2c0",
-    "name": "Catagory",
-    "type": "Layout",
-    "codeName": "layout-catagory",
-    "slug": "catagory",
-    "purpose": "Presentation",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
-    ],
-    "parentPageIds": [
-      "437ad32e3574813eb11bdabba5994f34"
-    ]
-  },
-  {
     "pageId": "437ad32e357481ce9256d09f2ef2cafd",
     "name": "Catagory",
     "type": "Layout",
@@ -177,6 +160,23 @@ export const pagesAndLayouts = [
     ]
   },
   {
+    "pageId": "437ad32e357481a8a162c7f2259c864b",
+    "name": "Detail",
+    "type": "Layout",
+    "codeName": "layout-detail",
+    "slug": "detail",
+    "purpose": "Presentation",
+    "permissions": [
+      "Owner",
+      "Admin",
+      "Member",
+      "Visitor"
+    ],
+    "parentPageIds": [
+      "437ad32e3574813eb11bdabba5994f34"
+    ]
+  },
+  {
     "pageId": "437ad32e357481158109c1b4e504cf1a",
     "name": "Error",
     "type": "Page",
@@ -237,23 +237,6 @@ export const pagesAndLayouts = [
     ]
   },
   {
-    "pageId": "437ad32e357481a8a162c7f2259c864b",
-    "name": "Item",
-    "type": "Layout",
-    "codeName": "layout-item",
-    "slug": "item",
-    "purpose": "Presentation",
-    "permissions": [
-      "Owner",
-      "Admin",
-      "Member",
-      "Visitor"
-    ],
-    "parentPageIds": [
-      "437ad32e3574813eb11bdabba5994f34"
-    ]
-  },
-  {
     "pageId": "437ad32e3574817683f0cbd4177dd9c2",
     "name": "language",
     "type": "Layout",
@@ -266,6 +249,23 @@ export const pagesAndLayouts = [
     ],
     "parentPageIds": [
       "437ad32e3574814b80cbf84f852cce2e"
+    ]
+  },
+  {
+    "pageId": "437ad32e35748154b77bfcf05572c2c0",
+    "name": "List",
+    "type": "Layout",
+    "codeName": "layout-list",
+    "slug": "list",
+    "purpose": "Presentation",
+    "permissions": [
+      "Owner",
+      "Admin",
+      "Member",
+      "Visitor"
+    ],
+    "parentPageIds": [
+      "437ad32e3574813eb11bdabba5994f34"
     ]
   },
   {
@@ -434,21 +434,6 @@ export const pagesAndLayouts = [
   },
   {
     "pageId": "437ad32e357481bcbe86db486d4d57c1",
-    "name": "Region",
-    "type": "Layout",
-    "codeName": "layout-region",
-    "slug": "region",
-    "purpose": "Management",
-    "permissions": [
-      "Owner",
-      "Admin"
-    ],
-    "parentPageIds": [
-      "437ad32e3574814b80cbf84f852cce2e"
-    ]
-  },
-  {
-    "pageId": "437ad32e357481deae74ec9109a45410",
     "name": "Region",
     "type": "Layout",
     "codeName": "layout-region",
