@@ -72,7 +72,7 @@ test('Root header renders only Brand Logo, Page Title and Notification icon',asy
 test('Footer places Layout Tabs above Layout Category Tabs and hides unavailable Layout Tabs',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
   assert.ok(footer.indexOf('footer-layout-tabs')<footer.indexOf('footer-category-tabs'));
-  assert.match(footer,/subTabs\.length/);
+  assert.match(footer,/layoutTabs\.length/);
   assert.match(footer,/data-main-tab/);
   assert.match(footer,/data-sub-tab/);
 });
