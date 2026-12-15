@@ -12,7 +12,7 @@ test('the permanent Root mounts without a static splash screen',()=>{
 
 test('Dashboard contains only Health Status and Recent Activities sections',()=>{
   const start=root.indexOf('async function dashboardPage(){');
-  const end=root.indexOf('async function contentManagementPage(){',start);
+  const end=root.indexOf('async function contentManagementPage(view=\'all\'){',start);
   assert.ok(start>=0&&end>start);
   const dashboard=root.slice(start,end);
   assert.match(dashboard,/dashboardHealth/);
