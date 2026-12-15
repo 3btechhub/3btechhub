@@ -53,19 +53,20 @@ test('unknown direct URL is classified for immediate Not Found fallback',()=>{
     globalThis.location={pathname:'/3btechhub/this-page-does-not-exist'};
     const route=currentRoute();
     assert.equal(pageNames.includes(route.page),false);
-    assert.equal(route.page,'this-page-does-not-exist');
-    // The app startup maps any route outside the Notion Page registry to not-found.
+    assert.deepEqual(route,{page:'error',layout:'not-found',path:'this-page-does-not-exist'});
   }finally{if(original===undefined)delete globalThis.location;else globalThis.location=original;}
 });
 
 test('browser parser recognizes path shape; renderer validates it against Notion Page registry',()=>{
   const original=globalThis.location;
   try{
-    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','home'],['/3btechhub/list/television','home'],['/3btechhub/detail/mobile-phone','home'],['/3btechhub/detail','not-found'],['/3btechhub/list/television/extra','not-found'],['/3btechhub/maintenance/extra','not-found']]){
+    for(const [pathname,expected] of [['/3btechhub/','home'],['/3btechhub/home','home'],['/3btechhub/account','account'],['/3btechhub/dashboard','dashboard'],['/3btechhub/list','home'],['/3btechhub/list/television','home'],['/3btechhub/detail/mobile-phone','home'],['/3btechhub/detail','error'],['/3btechhub/list/television/extra','error'],['/3btechhub/maintenance/extra','error'],['/3btechhub/this-page-does-not-exist','error']]){
       globalThis.location={pathname};
       assert.equal(currentRoute().page,expected,pathname);
       if(!pageNames.includes(expected)&&!['not-found','permission-denied'].includes(expected))assert.equal(canOpenPage('Visitor',expected),false);
     }
+    globalThis.location={pathname:'/3btechhub/detail'};
+    assert.deepEqual(currentRoute(),{page:'error',layout:'not-found',path:'detail'});
     globalThis.location={pathname:'/3btechhub/list/television'};
     assert.deepEqual(currentRoute(),{page:'home',layout:'list',categorySlug:'television',path:'list/television'});
     globalThis.location={pathname:'/3btechhub/detail/mobile-phone'};
