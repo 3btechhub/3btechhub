@@ -4,7 +4,7 @@ import { createPrivateUrl } from '../services/supabase/storage.js';
 import { insertRow, updateRow, deleteRow } from '../services/supabase/database.js';
 import { translate as tr } from '../locales/i18n.js';
 import { currentRoute, navigate, normalizeInternalRoute } from '../functions/routing/index.js';
-import { resolvePageAccess, canOpenPage } from '../functions/authorization/index.js';
+import { resolveTargetAccess, canOpenPage } from '../functions/authorization/index.js';
 import { hasPermission } from '../functions/permission/index.js';
 import { slugify, escapeText as escapeUtility, validateMedia } from '../functions/utilities/index.js';
 import { normalizeVisibility } from '../functions/visibility/index.js';
@@ -549,12 +549,10 @@ async function renderPage(){
 }
 async function render(){
   state.route=currentRoute();
-  const knownPages=new Set([...pageNames,'permission-denied']);
+  const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'error',layout:'not-found',path:state.route.path||''};
-  const pageAccess=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
-  const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName===`layout-${state.route.layout}`):null;
-  const layoutAllowed=!activeLayout||activeLayout.permissions.includes(state.role);
-  const access=layoutAllowed?pageAccess:{page:'permission-denied',redirect:'permission-denied'};
+  const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+state.route.layout):null;
+  const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
   if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
     sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
   }
@@ -924,8 +922,8 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['home','error','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page);
-  if(['home','error','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page)||initialRouteIsUnknown){
+  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page);
+  if(['home','sign-in','sign-up','not-found','permission-denied'].includes(state.route.page)||initialRouteIsUnknown){
     // Unknown direct URLs must render the Not Found fallback immediately,
     // without waiting for unrelated startup requests to finish.
     await render();
