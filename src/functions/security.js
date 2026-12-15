@@ -28,3 +28,15 @@ export function resolvePageAccess(authenticated,page,role,permissionSet=new Set(
   if(!canOpenPage(role,page,permissionSet))return {page:'permission-denied',redirect:'permission-denied'};
   return {page,redirect:null};
 }
+
+
+export function resolveTargetAccess(authenticated,page,layout,role,permissionSet=new Set()){
+  const pageAccess=resolvePageAccess(authenticated,page,role,permissionSet);
+  // Authentication is evaluated first. Protected targets go to Sign In;
+  // Layout authorization is checked after identity has been established.
+  if(pageAccess.redirect)return pageAccess;
+  if(layout&&!layout.permissions.includes(String(role||'Visitor'))){
+    return {page:'permission-denied',redirect:'permission-denied'};
+  }
+  return pageAccess;
+}
