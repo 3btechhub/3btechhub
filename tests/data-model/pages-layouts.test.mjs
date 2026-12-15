@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pagesAndLayouts,pageRecords,layoutRecords} from '../../src/configuration/pages-layouts.js';
 import {pageDefinitions,pageNames} from '../../src/pages/index.js';
-import {canOpenPage,resolvePageAccess} from '../../src/functions/security.js';
+import {canOpenPage,resolvePageAccess,resolveTargetAccess} from '../../src/functions/security.js';
 
-test('Notion Pages & Layouts registry preserves all 38 current source rows',()=>{
-  assert.equal(pagesAndLayouts.length,38);
-  assert.equal(pageRecords.length,11);
-  assert.equal(layoutRecords.length,27);
-  assert.equal(new Set(pagesAndLayouts.map(item=>item.pageId)).size,38);
+test('Notion Pages & Layouts registry preserves all 35 current source rows',()=>{
+  assert.equal(pagesAndLayouts.length,35);
+  assert.equal(pageRecords.length,10);
+  assert.equal(layoutRecords.length,25);
+  assert.equal(new Set(pagesAndLayouts.map(item=>item.pageId)).size,35);
 });
 
 test('source records are preserved by Notion page ID, not inferred from names or slugs',()=>{
@@ -50,4 +50,30 @@ test('Purpose and Parent are preserved for each Notion Page and Layout record',(
   assert.equal(layoutRecords.find(record=>record.name==='Detail').slug,'detail/(item-slug)');
   assert.ok(!pageNames.includes('list/(category-slug)'));
   assert.ok(!pageNames.includes('detail/(item-slug)'));
+});
+
+
+test('Notion Tag values are preserved and Default Layout is resolved only when unique',()=>{
+  assert.ok(pagesAndLayouts.every(record=>Array.isArray(record.tags)));
+  const home=pageDefinitions.find(page=>page.slug==='home');
+  assert.equal(home.tags.includes('Landing Page'),true);
+  assert.equal(home.defaultLayout.name,'Overview');
+  assert.equal(pageDefinitions.find(page=>page.slug==='maintenance').defaultLayout.name,'Dashboard');
+  assert.equal(pageDefinitions.find(page=>page.slug==='account').defaultLayout.name,'Profile');
+  assert.equal(pageDefinitions.find(page=>page.slug==='setting').defaultLayout.name,'Brand');
+  assert.equal(pageDefinitions.find(page=>page.slug==='customization').defaultLayout.name,'Theme');
+});
+
+test('Layouts with Parent relations must point to current Notion Page records',()=>{
+  const pageIds=new Set(pageRecords.map(page=>page.pageId));
+  assert.ok(layoutRecords.every(layout=>layout.parentPageIds.every(parentId=>pageIds.has(parentId))));
+});
+
+test('Authentication is resolved before Layout authorization, then Layout roles are enforced',()=>{
+  const profile=layoutRecords.find(layout=>layout.codeName==='layout-profile');
+  const dashboard=layoutRecords.find(layout=>layout.codeName==='layout-dashboard');
+  assert.deepEqual(resolveTargetAccess(false,'account',profile,'Visitor'),{page:'sign-in',redirect:'sign-in'});
+  assert.deepEqual(resolveTargetAccess(false,'maintenance',dashboard,'Visitor'),{page:'sign-in',redirect:'sign-in'});
+  assert.deepEqual(resolveTargetAccess(true,'account',profile,'Member'),{page:'account',redirect:null});
+  assert.deepEqual(resolveTargetAccess(true,'account',profile,'Visitor'),{page:'permission-denied',redirect:'permission-denied'});
 });
