@@ -27,7 +27,7 @@ import { renderJsonEditor } from '../components/editors/index.js';
 import { renderManagementRow } from '../components/management/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
-import { pageNames, pageDefinitions } from '../pages/index.js';
+import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -48,7 +48,7 @@ const pageLabel = page => pageDefinitions.find(record=>record.route===page)?.nam
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
 function rememberPendingRoute(route){
-  sessionStorage.setItem(pendingRouteKey,route.page);
+  sessionStorage.setItem(pendingRouteKey,route.path||route.page);
 }
 function consumePendingRoute(){
   const path=sessionStorage.getItem(pendingRouteKey)||'';
@@ -255,19 +255,46 @@ async function contentForModule(moduleId){
   if(error)throw error;
   const ids=(rels||[]).map(x=>x.target_content_id);
   if(!ids.length)return [];
-  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,location,map_url,phone_number,whatsapp_link,icon_id').in('id',ids).order('title');
+  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,location,map_url,phone_number,whatsapp_link,icon_id,allowed_roles,allowed_regions').in('id',ids).order('title');
   if(contentError)throw contentError;return data||[];
 }
 async function relatedContent(contentId){
   const {data:rels,error}=await supabase.from('relation').select('target_content_id').eq('source_content_id',contentId);
   if(error)throw error;
   const ids=(rels||[]).map(x=>x.target_content_id);if(!ids.length)return [];
-  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description').in('id',ids).order('title');
+  const {data,error:contentError}=await supabase.from('content').select('id,name,title,slug,description,icon_id,allowed_roles,allowed_regions').in('id',ids).order('title');
   if(contentError)throw contentError;return data||[];
+}
+function contentVisible(item){
+  const roles=item.allowed_roles||['Visitor'];
+  const regions=item.allowed_regions||['GLOBAL'];
+  return (state.role==='Owner'||roles.includes(state.role))&&(regions.includes('GLOBAL')||regions.includes(state.region));
+}
+async function listLayoutPage(categorySlug){
+  const modules=await getModules();
+  if(!categorySlug){
+    state.pageTitle='List';
+    return `<h1 class="page-heading">${esc(pageLabel('home'))}</h1><section class="surface"><div class="grid-cards">${modules.map(module=>itemCard(module,`list/${module.slug}`)).join('')||empty()}</div></section>`;
+  }
+  const module=modules.find(item=>item.slug===categorySlug);
+  if(!module)return pageContentFor('not-found');
+  state.pageTitle=module.title;
+  const items=(await contentForModule(module.id)).filter(contentVisible);
+  return `<h1 class="page-heading">${esc(module.title)}</h1><section class="surface"><div class="grid-cards">${items.map(item=>itemCard(item,`detail/${item.slug}`)).join('')||empty()}</div></section>`;
+}
+async function detailLayoutPage(itemSlug){
+  const {data:item,error}=await supabase.from('content').select('id,name,title,slug,description,location,map_url,phone_number,whatsapp_link,icon_id,allowed_roles,allowed_regions').eq('slug',itemSlug).maybeSingle();
+  if(error)throw error;
+  if(!item||!contentVisible(item))return pageContentFor('not-found');
+  state.pageTitle=item.title;
+  const related=(await relatedContent(item.id)).filter(contentVisible);
+  return `<h1 class="page-heading">${esc(item.title)}</h1><section class="surface">${item.description?`<p>${esc(item.description)}</p>`:''}${item.location?`<p>${esc(item.location)}</p>`:''}${item.phone_number?`<p>${esc(item.phone_number)}</p>`:''}</section>${related.length?`<section class="surface"><h2>${t('relatedContent')}</h2><div class="grid-cards">${related.map(content=>itemCard(content,`detail/${content.slug}`)).join('')}</div></section>`:''}`;
 }
 async function pageContent(){
   const {page,slug}=state.route;
   state.pageTitle=pageLabel(page);
+  if(page==='home'&&state.route.layout==='list')return await listLayoutPage(state.route.categorySlug);
+  if(page==='home'&&state.route.layout==='detail')return await detailLayoutPage(state.route.itemSlug);
   if(page==='home')return renderWebsiteTitleViewer({title:state.settings?.title,escapeText:esc});
   if(page==='error')return pageContentFor('not-found');
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
@@ -289,7 +316,7 @@ function pageContentFor(page){
   const title=page==='not-found'?t('notFound'):t('denied');
   const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
   const lastPath=page==='permission-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
-  const lastPage=lastPath.split('/')[0];
+  const lastPage=lastPath.startsWith('list')||lastPath.startsWith('detail')?'home':lastPath.split('/')[0];
   const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
@@ -524,18 +551,20 @@ async function render(){
   state.route=currentRoute();
   const knownPages=new Set([...pageNames,'not-found','permission-denied']);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found'};
-  const access=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
+  const pageAccess=resolvePageAccess(Boolean(state.user),state.route.page,state.role,state.permissions);
+  const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName===`layout-${state.route.layout}`):null;
+  const layoutAllowed=!activeLayout||activeLayout.permissions.includes(state.role);
+  const access=layoutAllowed?pageAccess:{page:'permission-denied',redirect:'permission-denied'};
   if(!access.redirect && !['not-found','permission-denied','sign-in','sign-up'].includes(state.route.page)){
-    const path=state.route.page;
-    sessionStorage.setItem(lastAuthorizedRouteKey,path);
+    sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
   }
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
-    state.route={page:'sign-in'};
+    state.route={page:'sign-in',path:'sign-in'};
     const url=currentBase()+'sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
   }else if(access.redirect==='permission-denied'){
-    state.route={page:'permission-denied'};
+    state.route={page:'permission-denied',path:'permission-denied'};
     const url=currentBase()+'permission-denied';
     if(location.pathname!==url)history.replaceState({},'',url);
   }
