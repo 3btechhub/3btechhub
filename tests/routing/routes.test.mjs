@@ -8,6 +8,8 @@ test('only Notion Page records and Account auth layout adapters are routable',()
   assert.deepEqual(pageNames,['error','administration','media','home','preference','account','customization','maintenance','content','activity-log','setting','sign-in','sign-up']);
   assert.equal(new Set(pageNames).size,pageNames.length);
   assert.equal(pageDefinitions.length,11);
+  assert.ok(!pageNames.includes('list'));
+  assert.ok(!pageNames.includes('detail'));
 });
 
 test('route normalization accepts database pages and rejects layouts or unknown routes',()=>{
