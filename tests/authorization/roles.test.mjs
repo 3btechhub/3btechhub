@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canOpenPage,can,pageAccess,resolvePageAccess} from '../../src/functions/security.js';
+import {canOpenPage,can,pageAccess,resolvePageAccess,resolveTargetAccess} from '../../src/functions/security.js';
+import {layoutDefinitions} from '../../src/pages/index.js';
 
 test('Visitor can access only database pages that include Visitor plus system fallback screens',()=>{
-  for(const page of ['home','not-found','permission-denied','sign-in','sign-up'])assert.equal(canOpenPage('Visitor',page),true);
+  for(const page of ['home','not-found','permission-denied'])assert.equal(canOpenPage('Visitor',page),true);
   assert.equal(canOpenPage('Visitor','error'),false);
+  assert.equal(canOpenPage('Visitor','sign-in'),false);
+  assert.equal(canOpenPage('Visitor','sign-up'),false);
   for(const page of ['account','administration','media','preference','customization','maintenance','content','activity-log','setting'])assert.equal(canOpenPage('Visitor',page),false);
 });
 
@@ -30,8 +33,18 @@ test('non-owner actions still require their own explicit action permission',()=>
   assert.equal(can('content.create','Admin',new Set(['content.create'])),true);
 });
 
-test('unauthenticated protected pages go to Sign In; disallowed roles go to Permission Denied',()=>{
+test('unauthenticated protected Page goes to Sign In; disallowed role is denied',()=>{
   assert.deepEqual(resolvePageAccess(false,'account','Visitor'),{page:'sign-in',redirect:'sign-in'});
   assert.deepEqual(resolvePageAccess(true,'maintenance','Member',new Set()),{page:'permission-denied',redirect:'permission-denied'});
   assert.deepEqual(resolvePageAccess(true,'maintenance','Admin',new Set()),{page:'maintenance',redirect:null});
+});
+
+test('authentication layouts are public entry points only beneath Account',()=>{
+  const signIn=layoutDefinitions.find(x=>x.slug==='sign-in');
+  const signUp=layoutDefinitions.find(x=>x.slug==='sign-up');
+  const profile=layoutDefinitions.find(x=>x.slug==='profile');
+  assert.deepEqual(resolveTargetAccess(false,'account',signIn,'Visitor'),{page:'account',redirect:null});
+  assert.deepEqual(resolveTargetAccess(false,'account',signUp,'Visitor'),{page:'account',redirect:null});
+  assert.deepEqual(resolveTargetAccess(false,'account',profile,'Visitor'),{page:'sign-in',redirect:'sign-in'});
+  assert.deepEqual(resolveTargetAccess(true,'account',profile,'Member'),{page:'account',redirect:null});
 });
