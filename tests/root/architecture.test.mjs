@@ -35,10 +35,14 @@ test('Root is composed of persistent Header, Body and Footer regions',()=>{
 
 test('Root Header preserves the registered title sequence and Notification icon',async()=>{
   const header=await readFile(new URL('../../src/layouts/header/index.js',import.meta.url),'utf8');
-  assert.match(header,/logo-mark/);
+  assert.equal((header.match(/class="header-website-title"/g)||[]).length,2);
+  assert.match(header,/data-placement="first"/);
+  assert.match(header,/data-placement="last"/);
   assert.match(header,/header-page-title/);
   assert.match(header,/data-action="notifications"/);
-  assert.ok(root.includes('renderHeader({pageTitle:state.pageTitle'));
+  assert.ok(header.indexOf('data-placement="first"')<header.indexOf('header-page-title'));
+  assert.ok(header.indexOf('header-page-title')<header.indexOf('data-placement="last"'));
+  assert.ok(root.includes('renderHeader({websiteTitle:state.settings?.title'));
 });
 
 test('Root Footer contains Copyright Text and Navigation Icon only',async()=>{
