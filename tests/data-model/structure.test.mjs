@@ -47,10 +47,11 @@ test('Media Page renders only its placed Photo and Video components; Icon is not
   const photoStart=app.indexOf('async function photoVideoManagementLayouts(kind=null){');
   const contentStart=app.indexOf('async function contentManagementPage(view=\'all\'){');
   const notificationStart=app.indexOf('async function notificationManagementPage(){');
+  const settingsStart=app.indexOf('async function settingsPage(){');
   const administrationStart=app.indexOf('async function administrationPage(){');
-  assert.ok(photoStart>=0&&contentStart>photoStart&&notificationStart>contentStart&&administrationStart>notificationStart);
-  const media=app.slice(photoStart,contentStart);
-  const content=app.slice(contentStart,notificationStart);
+  assert.ok(photoStart>=0&&notificationStart>photoStart&&contentStart>notificationStart&&settingsStart>contentStart&&administrationStart>settingsStart);
+  const media=app.slice(photoStart,notificationStart);
+  const content=app.slice(contentStart,settingsStart);
   assert.match(media,/kind==='photo'/);
   assert.match(media,/kind==='video'/);
   assert.match(media,/from\('photo'\)/);
