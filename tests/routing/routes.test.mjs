@@ -48,6 +48,8 @@ test('Root URL resolves to Home Page; explicit Page URLs resolve from Registry',
 
 test('public routes are limited to the explicitly public homepage and authentication pages',()=>{
   assert.equal(canOpenPage('Visitor','home-page'),true);
+  assert.equal(canOpenPage('Member','home-page'),true);
+  assert.equal(canOpenPage('Admin','home-page'),true);
   assert.equal(canOpenPage('Visitor','sign-in'),true);
   assert.equal(canOpenPage('Visitor','sign-up'),true);
   assert.equal(canOpenPage('Visitor','about-page'),false);
