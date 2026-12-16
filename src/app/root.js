@@ -27,7 +27,7 @@ import { renderJsonEditor } from '../components/editors/index.js';
 import { renderManagementRow } from '../components/management/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
-import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js';
+import { pageNames, pageDefinitions } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -541,8 +541,7 @@ async function render(){
   state.route=currentRoute();
   const knownPages=new Set(pageNames);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
-  const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+state.route.layout):null;
-  const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
+  const access=resolveTargetAccess(Boolean(state.user),state.route.page,null,state.role,state.permissions);
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
     state.route={page:'sign-in',path:'sign-in'};
