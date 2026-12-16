@@ -7,7 +7,7 @@ export async function restoreScrollAfterRoute(event,render){
 export function restoreAnchorTarget(hash){
   if(!hash||hash==='#')return false;
   let id;
-  try{id=decodeURIComponent(String(hash).replace(/^#/,'')}catch{return false;}
+  try{id=decodeURIComponent(String(hash).replace(/^#/,'').trim());}catch{return false;}
   if(!id)return false;
   requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
   return true;
