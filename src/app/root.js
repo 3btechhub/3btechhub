@@ -279,24 +279,11 @@ async function detailLayoutPage(itemSlug){
   return `<h1 class="page-heading">${esc(item.title)}</h1><section class="surface">${item.description?`<p>${esc(item.description)}</p>`:''}${item.location?`<p>${esc(item.location)}</p>`:''}${item.phone_number?`<p>${esc(item.phone_number)}</p>`:''}</section>${related.length?`<section class="surface"><h2>${t('relatedContent')}</h2><div class="grid-cards">${related.map(content=>itemCard(content,`detail/${content.slug}`)).join('')}</div></section>`:''}`;
 }
 async function pageContent(){
-  const {page,slug}=state.route;
-  const layout=state.route.layout;
+  const {page}=state.route;
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
-  if(page==='home')return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
-  if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-in')}" data-route="sign-in"><u>${t('signIn')}</u></a></p></section>`;
-  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
-  if(page==='account')return pageContentFor('not-found');
-  if(page==='dashboard')return await dashboardPage();
-  if(page==='activity-log')return await activitiesPage();
-  if(page==='content'&&['relation','photo','video'].includes(layout))return await contentManagementPage();
-  if(page==='media'&&(!layout||layout==='icon'))return await mediaManagementPage();
-  if(page==='administration'&&['user','role','permission'].includes(layout))return await administrationPage();
-  if(page==='customization'&&layout==='theme')return await customizationPage();
-  if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
-  if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='access-denied')return pageContentFor('permission-denied');
   if(pageDefinitions.some(record=>record.route===page))return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
