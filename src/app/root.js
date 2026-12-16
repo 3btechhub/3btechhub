@@ -27,7 +27,7 @@ import { renderJsonEditor } from '../components/editors/index.js';
 import { renderManagementRow } from '../components/management/index.js';
 import { startLifecycle } from './lifecycle.js';
 import { application } from '../configuration/application.js';
-import { pageNames, pageDefinitions } from '../pages/index.js';
+import { pageNames, pageDefinitions, placementRecords, registryById } from '../pages/index.js';
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
@@ -278,10 +278,30 @@ async function detailLayoutPage(itemSlug){
   const related=(await relatedContent(item.id)).filter(contentVisible);
   return `<h1 class="page-heading">${esc(item.title)}</h1><section class="surface">${item.description?`<p>${esc(item.description)}</p>`:''}${item.location?`<p>${esc(item.location)}</p>`:''}${item.phone_number?`<p>${esc(item.phone_number)}</p>`:''}</section>${related.length?`<section class="surface"><h2>${t('relatedContent')}</h2><div class="grid-cards">${related.map(content=>itemCard(content,`detail/${content.slug}`)).join('')}</div></section>`:''}`;
 }
+async function homePage(){
+  const page=pageDefinitions.find(record=>record.name==='Home Page');
+  const layoutPlacement=placementRecords.find(placement=>
+    placement.type==='Uses' &&
+    placement.location.includes(page?.pageId) &&
+    placement.item.some(id=>registryById.get(id)?.type==='Layout')
+  );
+  const layoutId=layoutPlacement?.item.find(id=>registryById.get(id)?.type==='Layout');
+  const sections=placementRecords
+    .filter(placement=>placement.type==='Contains' && placement.location.includes(layoutId))
+    .sort((a,b)=>a.order-b.order)
+    .map(placement=>placement.item.map(id=>registryById.get(id)).find(Boolean))
+    .filter(Boolean);
+  return '<div class="home-page">'+sections.map(section=>
+    section.name==='Intro'
+      ? renderIntroViewer({title:state.settings?.page_title||'3B TECH HUB',intro:state.settings?.website_intro||'',escapeText:esc})
+      : '<section class="surface" data-registry-id="'+esc(section.id)+'"><h2>'+esc(section.name)+'</h2></section>'
+  ).join('')+'</div>';
+}
 async function pageContent(){
   const {page}=state.route;
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
+  if(page==='home-page')return await homePage();
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-in')}" data-route="sign-in"><u>${t('signIn')}</u></a></p></section>`;
   if(page==='not-found')return pageContentFor('not-found');
