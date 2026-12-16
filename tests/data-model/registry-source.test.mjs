@@ -52,3 +52,17 @@ test('no Page permissions or Page-to-Layout mappings are invented',()=>{
   assert.equal(registryById.get(explicitPageLayout[0].location[0]).name,'Home Page');
   assert.equal(registryById.get(explicitPageLayout[0].item[0]).name,'Landing Page Layout');
 });
+
+test('Home Page section order is derived from the explicit Landing Page Layout placements',()=>{
+  const page=pageRecords.find(record=>record.name==='Home Page');
+  const use=placementRecords.find(placement=>
+    placement.type==='Uses' && placement.location.includes(page.id) &&
+    placement.item.some(id=>registryById.get(id)?.type==='Layout')
+  );
+  const layoutId=use.item.find(id=>registryById.get(id)?.type==='Layout');
+  const sections=placementRecords
+    .filter(placement=>placement.type==='Contains' && placement.location.includes(layoutId))
+    .sort((a,b)=>a.order-b.order)
+    .map(placement=>registryById.get(placement.item[0]).name);
+  assert.deepEqual(sections,['Intro','What We Do','Related Products','Our Services','Our Products','Workshops','Technicians','Contacts','Gallery']);
+});
