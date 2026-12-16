@@ -30,8 +30,9 @@ export function currentRoute() {
 
 export function navigate(path = '') {
   const clean = cleanPath(path);
-  history.pushState({}, '', basePath + clean);
-  window.dispatchEvent(new PopStateEvent('popstate'));
+  history.replaceState({ ...(history.state || {}), __3bScrollY: window.scrollY || 0 }, '', location.href);
+  history.pushState({ __3bScrollY: 0 }, '', basePath + clean);
+  window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
 }
 
 export function normalizeInternalRoute(path, knownPages = pageNames) {
