@@ -19,3 +19,10 @@ test('public, member, admin and owner access follows the current Notion policy m
 test('Registry records preserve Notion identity and Root parent relationships',()=>{
  assert.ok(pagesAndLayouts.every(x=>x.pageId&&x.name&&x.slug));assert.ok(pageRecords.every(x=>x.parentPageIds.includes(rootRecordId)));assert.ok(componentRecords.every(x=>x.pageId&&x.name&&x.type));
 });
+
+test('Page to Layout to Component hierarchy follows the Home Placement order',()=>{
+ const home=pageDefinitions.find(page=>page.route==='home');
+ const landing=home.layouts.find(layout=>layout.name==='Landing Page Layout');
+ assert.ok(landing);
+ assert.deepEqual(landing.components.map(component=>component.name),['Intro','What We Do','Related Products','Our Services','Our Products','Workshops','Technicians','Contacts','Gallery']);
+});
