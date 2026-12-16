@@ -155,7 +155,7 @@ function shell(){
       ${renderBody(t('loading'))}
     </div>
     ${renderFooter({menuOpen:state.menuOpen,websiteTitle:state.settings?.page_title||'3B TECH HUB',escapeText:esc})}
-    ${state.menuOpen ? renderNavigationMenu() : ''}
+    ${state.menuOpen ? renderNavigationMenu({showProfile:Boolean(state.user)}) : ''}
     ${state.profileOpen ? renderProfilePanel() : ''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
@@ -179,9 +179,9 @@ function bindEvents(){
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
     if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
-    if(action==='account'){state.menuOpen=false;state.profileOpen=true;renderShell();return;}
+    if(action==='account'){state.menuOpen=false;if(!state.user){navigate('sign-in');return;}state.profileOpen=true;renderShell();return;}
     if(action==='close-profile'){state.profileOpen=false;renderShell();return;}
-    if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
+    if(action==='sign-out'){state.profileOpen=false;await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
     if(action==='back-home'){state.menuOpen=false;navigate('');return;}
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-module')await deleteModule(e.target.closest('[data-id]')?.dataset.id);
