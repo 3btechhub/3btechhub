@@ -1,5 +1,5 @@
 // Generated from current Notion Registry and Placement records.
-// Route inventory: exactly the 34 approved Type=Page records.
+// Page -> Layout -> Component hierarchy follows Registry relations and Placement records.
 export const pagesAndLayouts = [
   {
     "pageId": "438ad32e357481a4ab48f72d4896e287",
@@ -15,6 +15,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "System Management",
     "division": "Application",
@@ -34,6 +36,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Presentation",
     "division": "Application",
@@ -53,6 +57,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Presentation",
     "division": "Application",
@@ -74,6 +80,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Application",
@@ -94,6 +102,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "System Management",
     "division": "Interface",
@@ -113,6 +123,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Data Management",
     "division": "Application",
@@ -134,6 +146,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Interface",
@@ -155,6 +169,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Presentation",
     "division": "Interface",
@@ -176,6 +192,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [
       "Landing Page"
     ],
@@ -197,6 +215,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Environment",
     "division": "Application",
@@ -216,6 +236,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Navigation",
     "division": "Application",
@@ -235,6 +257,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "System Management",
     "division": "Application",
@@ -253,6 +277,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Access Control",
     "division": "Application",
@@ -272,6 +298,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Application",
@@ -293,6 +321,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Interface",
@@ -314,6 +344,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -334,6 +366,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Identity Management",
     "division": "Interface",
@@ -353,6 +387,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Environment",
     "division": "Application",
@@ -372,6 +408,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Data Management",
     "division": "Application",
@@ -393,6 +431,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Identity Management",
     "division": "Identity",
@@ -411,6 +451,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Access Control",
     "division": "Application",
@@ -430,6 +472,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Application",
@@ -451,6 +495,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Interface",
@@ -472,6 +518,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -493,6 +541,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Identity Management",
     "division": "Identity",
@@ -514,6 +564,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Identity Management",
     "division": "Identity",
@@ -533,6 +585,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Application",
@@ -554,6 +608,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Interface",
@@ -575,6 +631,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -594,6 +652,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Presentation",
     "division": "Application",
@@ -613,6 +673,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Identity Management",
     "division": "Application",
@@ -632,6 +694,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Application",
@@ -653,6 +717,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Content",
     "division": "Interface",
@@ -674,6 +740,8 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e3574810d8c5cfadd5620ff22"
     ],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -691,6 +759,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -708,6 +778,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -725,6 +797,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -742,6 +816,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -759,6 +835,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -776,6 +854,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -793,6 +873,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -810,6 +892,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -827,6 +911,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -844,6 +930,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -861,6 +949,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -878,6 +968,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -895,6 +987,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -912,6 +1006,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -929,6 +1025,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -946,6 +1044,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -963,6 +1063,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -980,6 +1082,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -997,6 +1101,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1014,6 +1120,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1033,7 +1141,21 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e35748188b4a7f58abc979f4a"
     ],
-    "tags": ["Default"],
+    "childIds": [
+      "438ad32e357481c58d25c30c065eb441",
+      "438ad32e3574812d9f78d152be1ae578",
+      "438ad32e357481628b18ca90ffbf16bb",
+      "438ad32e357481539ab6ceab002df325",
+      "438ad32e3574810caeece16d1bb2eb2f",
+      "438ad32e35748191a944ca9b4bf93c10",
+      "438ad32e3574812c88f2f1908fb4bbb9",
+      "438ad32e35748133b703d06b00c6ec93",
+      "438ad32e357481e3b4f1faf0b501c858"
+    ],
+    "partIds": [],
+    "tags": [
+      "Default"
+    ],
     "category": "Structure",
     "division": "Interface",
     "identity": "একটি লক্ষ্য বা সেবার প্রচার ও ব্যবহারকারীকে নির্দিষ্ট কাজে পরিচালিত করার পেজ বিন্যাস।"
@@ -1050,6 +1172,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1067,6 +1191,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1084,6 +1210,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1101,6 +1229,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1118,6 +1248,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1135,6 +1267,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1152,6 +1286,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1169,6 +1305,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1186,6 +1324,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1203,6 +1343,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1220,6 +1362,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1237,6 +1381,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1254,6 +1400,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1271,6 +1419,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1288,6 +1438,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1305,6 +1457,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1322,6 +1476,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1339,6 +1495,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1356,6 +1514,8 @@ export const pagesAndLayouts = [
       "Admin"
     ],
     "parentPageIds": [],
+    "childIds": [],
+    "partIds": [],
     "tags": [],
     "category": "Structure",
     "division": "Interface",
@@ -1371,8 +1531,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-accordion",
     "slug": "accordion",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "একটি ইন্টারফেস উপাদান, যা শিরোনাম নির্বাচন করলে সংশ্লিষ্ট কনটেন্ট প্রসারিত বা সংকুচিত করে।"
@@ -1383,8 +1544,11 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-account",
     "slug": "account",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [
+      "438ad32e3574814f8cd0cf94ec9a03b6"
+    ],
+    "partIds": [],
     "category": "Structure",
     "division": "Application",
     "identity": "একজন ব্যবহারকারীর পরিচয়, প্রবেশাধিকার ও ব্যক্তিগত সেটিংস ধারণকারী অ্যাকাউন্ট অংশ।"
@@ -1395,8 +1559,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-active-link",
     "slug": "active-link",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "বর্তমান পৃষ্ঠা বা নির্বাচিত অবস্থার সঙ্গে সম্পর্কিত নেভিগেশন লিংক চিহ্নিত করে।"
@@ -1407,8 +1572,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-avatar",
     "slug": "avatar",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "ব্যবহারকারী বা কোনো সত্তাকে চিত্র বা আইকনের মাধ্যমে চেনানোর দৃশ্যমান উপাদান।"
@@ -1419,8 +1585,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-back",
     "slug": "back",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Application",
     "identity": "ব্রাউজার বা অ্যাপের পূর্ববর্তী নেভিগেশন অবস্থায় ফেরত নেয়।"
@@ -1431,8 +1598,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-badge",
     "slug": "badge",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "সংক্ষিপ্ত অবস্থা, সংখ্যা, লেবেল বা গুরুত্ব নির্দেশক ছোট ভিজ্যুয়াল চিহ্ন।"
@@ -1443,8 +1611,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-breadcrumb",
     "slug": "breadcrumb",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "বর্তমান পৃষ্ঠা পর্যন্ত অবস্থান ও তার ঊর্ধ্বতন পথ দেখানো নেভিগেশন ব্যবস্থা।"
@@ -1455,8 +1624,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-breadcrumb-item",
     "slug": "breadcrumb-item",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Breadcrumb পথের একটি স্বতন্ত্র ধাপ, সাধারণত কোনো পৃষ্ঠা বা অবস্থানের লিংক।"
@@ -1467,8 +1637,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-button",
     "slug": "button",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "ব্যবহারকারীর ক্লিক বা ট্যাপের মাধ্যমে নির্দিষ্ট কাজ চালু করার নিয়ন্ত্রণ উপাদান।"
@@ -1479,8 +1650,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-captcha",
     "slug": "captcha",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Access Control",
     "division": "Security",
     "identity": "স্বয়ংক্রিয় বট ও মানুষের অনুরোধ আলাদা করতে যাচাই করে।"
@@ -1491,8 +1663,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-card",
     "slug": "card",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "সাধারণ পুনর্ব্যবহারযোগ্য Card Component। Card-এর নির্দিষ্ট Size শুধু Large ও Medium; Content অনুযায়ী Height স্বাভাবিকভাবে নির্ধারিত হবে, জোর করে একই Height নয়। Section অনুযায়ী Card-এর উপস্থাপন আলাদা হতে পারে, তবে Spacing, Typography ও Theme-এর কেন্দ্রীয় Standard Style মানতে হবে।"
@@ -1503,8 +1676,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-category-filter",
     "slug": "category-filter",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "নির্বাচিত শ্রেণি অনুযায়ী তালিকার রেকর্ড সীমিত করে।"
@@ -1515,8 +1689,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-component",
     "slug": "component",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "পুনর্ব্যবহারযোগ্য স্বতন্ত্র UI বা Application অংশ, যার নিজস্ব দায়িত্ব, State/Behavior এবং প্রয়োজনে একাধিক Element বা অন্য Component থাকতে পারে। Component সাধারণত একটি কার্যকরী একক; এটি একক ক্ষুদ্র Visual Element-এর সমার্থক নয়।"
@@ -1527,8 +1702,9 @@ export const componentRecords = [
     "type": "Overlay",
     "codeName": "overlay-confirmation-dialog",
     "slug": "confirmation-dialog",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "গুরুত্বপূর্ণ কাজের আগে ব্যবহারকারীর নিশ্চিতকরণ নেয়।"
@@ -1539,8 +1715,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-contact-form",
     "slug": "contact-form",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "ব্যবহারকারীর বার্তা ও যোগাযোগের তথ্য সংগ্রহ করে।"
@@ -1551,8 +1728,9 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-content",
     "slug": "content",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Content",
     "division": "Content",
     "identity": "ব্যবহারকারীর জন্য প্রদর্শিত বা ব্যবস্থাপিত তথ্য, লেখা, ছবি ও অন্যান্য মিডিয়া।"
@@ -1563,8 +1741,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-cookie-consent",
     "slug": "cookie-consent",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Access Control",
     "division": "Security",
     "identity": "প্রযোজ্য ক্ষেত্রে কুকি ব্যবহারের বিষয়ে ব্যবহারকারীর সম্মতি সংগ্রহ করে।"
@@ -1575,10 +1754,11 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-copyright-text",
     "slug": "copyright-text",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e357481c8bfcdd9137a625350"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Content",
     "division": "Content",
     "identity": "Footer-এ প্রদর্শিত প্রতিষ্ঠানের Copyright ও অধিকার-সংক্রান্ত সংক্ষিপ্ত লেখা।"
@@ -1589,8 +1769,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-dashboard",
     "slug": "dashboard",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Structure",
     "division": "Application",
     "identity": "গুরুত্বপূর্ণ তথ্য, সারাংশ, অবস্থা ও দ্রুত কাজের প্রবেশপথ এক জায়গায় দেখানোর পর্দা।"
@@ -1601,8 +1782,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-dashboard-card",
     "slug": "dashboard-card",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "Dashboard-এর Card-এ Name, Visibility এবং Icon বা Image থাকবে। Visibility লেখা Border ছাড়া দেখাতে হবে এবং Icon ডান পাশে থাকবে। Dashboard Card হলো Item Card থেকে আলাদা।"
@@ -1613,8 +1795,9 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-description",
     "slug": "description",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Content",
     "division": "Content",
     "identity": "কোনো বিষয়, রেকর্ড বা উপাদানের অর্থ ও বৈশিষ্ট্য সংক্ষেপে ব্যাখ্যা করা কনটেন্ট।"
@@ -1625,8 +1808,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-detail",
     "slug": "detail",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "কোনো আইটেমের পূর্ণ বা অতিরিক্ত তথ্য দেখানোর উপস্থাপন অংশ।"
@@ -1637,8 +1821,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-divider",
     "slug": "divider",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ইন্টারফেসে দুটি অংশের মধ্যে দৃশ্যমান বিভাজন তৈরি করা রেখা বা উপাদান।"
@@ -1649,8 +1834,9 @@ export const componentRecords = [
     "type": "Overlay",
     "codeName": "overlay-drawer",
     "slug": "drawer",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "পর্দার এক পাশ থেকে খোলা স্লাইডিং প্যানেল, যেখানে মেনু বা অতিরিক্ত কনটেন্ট থাকে।"
@@ -1661,8 +1847,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-dropdown",
     "slug": "dropdown",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "নির্বাচন বা অ্যাকশনের তালিকা খুলে দেখানো নিয়ন্ত্রণ উপাদান।"
@@ -1673,8 +1860,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-element",
     "slug": "element",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ইন্টারফেসের ক্ষুদ্র স্বতন্ত্র Visual বা Semantic অংশ, যেমন Text, Icon, Image, Divider বা Label। Element সাধারণত বৃহত্তর Component, Container বা Layout-এর ভিতরে ব্যবহৃত হয়; নিজে পূর্ণ কার্যকরী Component হওয়া আবশ্যক নয়।"
@@ -1685,8 +1873,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-empty-state",
     "slug": "empty-state",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "তালিকা বা Section-এ কোনো তথ্য না থাকলে Empty State দেখায়। কোনো রেকর্ড না থাকলে অপ্রয়োজনীয় ফাঁকা Section লুকানো হবে; ফল না থাকলে প্রাসঙ্গিক Empty State দেখানো হবে।"
@@ -1697,8 +1886,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-external-link",
     "slug": "external-link",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "ওয়েবসাইটের বাইরে অন্য ডোমেইন বা সেবায় নিয়ে যায়।"
@@ -1709,8 +1899,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-favicon",
     "slug": "favicon",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ব্রাউজারের ট্যাব ও বুকমার্কে ওয়েবসাইটের পরিচয়চিহ্ন দেখায়।"
@@ -1721,8 +1912,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-field",
     "slug": "field",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ফর্ম বা ডেটা কাঠামোর একটি ইনপুট বা তথ্যধারণকারী ঘর।"
@@ -1733,8 +1925,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-form",
     "slug": "form",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ব্যবহারকারীর কাছ থেকে তথ্য সংগ্রহ ও জমা দেওয়ার জন্য সাজানো ইনপুট কাঠামো।"
@@ -1745,8 +1938,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-forward",
     "slug": "forward",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Application",
     "identity": "পূর্বে Back করার পরবর্তী নেভিগেশন অবস্থায় এগিয়ে নেয়।"
@@ -1757,8 +1951,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-help-text",
     "slug": "help-text",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Feedback",
     "division": "Interface",
     "identity": "ফিল্ড বা কাজ সম্পন্ন করতে ব্যবহারকারীকে অতিরিক্ত নির্দেশনা দেয়।"
@@ -1769,10 +1964,11 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-human-avatar-fallback",
     "slug": "human-avatar-fallback",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e3574814f8cd0cf94ec9a03b6"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ব্যবহারকারীর Avatar না থাকলে Human Avatar-ভিত্তিক বিকল্প চিত্র দেখায়; Emoji ব্যবহার করে না।"
@@ -1783,8 +1979,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-icon",
     "slug": "icon",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "কোনো কাজ, অবস্থা বা সত্তাকে ছোট প্রতীকী চিত্রে প্রকাশ করে।"
@@ -1795,8 +1992,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-image",
     "slug": "image",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "দৃশ্যমান ছবি বা গ্রাফিক্স প্রদর্শন ও ব্যবহারের কনটেন্ট উপাদান।"
@@ -1807,8 +2005,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-image-fallback",
     "slug": "image-fallback",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "মূল Image অনুপস্থিত বা লোড ব্যর্থ হলে নির্ধারিত বিকল্প Image বা Placeholder দেখায়; SVG Image Fallback সমর্থন করে।"
@@ -1819,8 +2018,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-item-card",
     "slug": "item-card",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "Homepage বা Listing-এ Item Card-এ শুধু Name এবং Icon বা Image থাকবে; Visibility দেখানো হবে না। Card-এর Height Content অনুযায়ী হবে, জোর করে নির্দিষ্ট Height নয়।"
@@ -1831,8 +2031,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-keyboard-navigation",
     "slug": "keyboard-navigation",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "কিবোর্ড দিয়ে ফোকাস ও ইন্টারফেসের বিভিন্ন অংশ ব্যবহার করতে দেয়।"
@@ -1843,8 +2044,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-label",
     "slug": "label",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ইনপুট বা নিয়ন্ত্রণের নাম ও উদ্দেশ্য স্পষ্ট করে।"
@@ -1855,8 +2057,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-large-card",
     "slug": "large-card",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "বড় আকারের Card Variant। Intro-এর জন্য নির্ধারিত Card Size; Height Content অনুযায়ী পরিবর্তনশীল।"
@@ -1867,8 +2070,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-link",
     "slug": "link",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "অন্য পৃষ্ঠা, অবস্থান বা সম্পদের দিকে নিয়ে যাওয়া সংযোগ।"
@@ -1879,8 +2083,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-list",
     "slug": "list",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "একাধিক আইটেমকে ধারাবাহিক বা গুচ্ছাকারে প্রদর্শনের উপাদান।"
@@ -1891,8 +2096,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-medium-card",
     "slug": "medium-card",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "মাঝারি আকারের পুনর্ব্যবহারযোগ্য Card Variant; Our Services Grid-এর মতো একাধিক Item প্রদর্শনে ব্যবহৃত হয়।"
@@ -1903,8 +2109,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-menu",
     "slug": "menu",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "নেভিগেশন বা অ্যাকশনের একাধিক বিকল্পের সংগঠিত তালিকা।"
@@ -1915,8 +2122,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-menu-item",
     "slug": "menu-item",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Menu-এর একটি পৃথক বিকল্প, যা কোনো পৃষ্ঠা, কাজ বা সাবমেনুতে নিয়ে যায়।"
@@ -1927,8 +2135,9 @@ export const componentRecords = [
     "type": "Overlay",
     "codeName": "overlay-modal",
     "slug": "modal",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "মূল পৃষ্ঠার ওপর অগ্রাধিকার দিয়ে খোলা ডায়ালগ, যেখানে ব্যবহারকারীর মনোযোগ বা সিদ্ধান্ত প্রয়োজন।"
@@ -1939,8 +2148,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-navigation",
     "slug": "navigation",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Root বা Page-এর নেভিগেশন ব্যবস্থা। Navigation Icon আলাদা Floating Navigation Menu খুলবে; Footer-এর স্থায়ী অংশে Navigation Menu নয়, কেবল Navigation Icon থাকবে।"
@@ -1951,10 +2161,11 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-navigation-icon",
     "slug": "navigation-icon",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e357481c8bfcdd9137a625350"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "নেভিগেশন মেনু বা সংশ্লিষ্ট নেভিগেশন কাজ খুলতে ব্যবহৃত আইকন।"
@@ -1965,8 +2176,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-navigation-menu",
     "slug": "navigation-menu",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Navigation Icon নির্বাচন করলে খোলা পৃথক Floating Navigation Menu। এটি Overlay-এর মতো পৃষ্ঠার উপর ভাসমান থাকবে এবং Role ও Authentication State অনুযায়ী Navigation Links দেখাবে; Footer-এর স্থায়ী অংশ নয়।"
@@ -1977,10 +2189,11 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-notification",
     "slug": "notification",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e3574816e9b36f21e653c75ee"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Structure",
     "division": "Application",
     "identity": "ব্যবহারকারীকে নতুন ঘটনা, বার্তা বা প্রয়োজনীয় আপডেট জানানোর ব্যবস্থা।"
@@ -1991,10 +2204,11 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-notification-icon",
     "slug": "notification-icon",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e3574816e9b36f21e653c75ee"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Notification Panel বা Notification Area খোলার আইকন। LTR-এ ডান পাশে এবং RTL-এ বাম পাশে অবস্থান করবে।"
@@ -2005,8 +2219,9 @@ export const componentRecords = [
     "type": "Overlay",
     "codeName": "overlay-overlay",
     "slug": "overlay",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "মূল কনটেন্টের ওপর স্তর হিসেবে প্রদর্শিত আবরণ বা ইন্টারফেস অংশ।"
@@ -2017,10 +2232,11 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-page-title",
     "slug": "page-title",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e3574816e9b36f21e653c75ee"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "বর্তমান পৃষ্ঠার নিজস্ব শিরোনাম; Header-এর নির্ধারিত Title Sequence-এ Website Title-এর সঙ্গে আলাদা পরিচয় হিসেবে ব্যবহৃত হয়।"
@@ -2031,8 +2247,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-placeholder",
     "slug": "placeholder",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ফাঁকা ইনপুটে নমুনা বা সংক্ষিপ্ত নির্দেশনা দেখায়।"
@@ -2043,8 +2260,9 @@ export const componentRecords = [
     "type": "Overlay",
     "codeName": "overlay-popup",
     "slug": "popup",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "বর্তমান কনটেন্টের ওপর ছোট ভাসমান উইন্ডোতে তথ্য বা বিকল্প দেখায়।"
@@ -2055,8 +2273,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-preview",
     "slug": "preview",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "চূড়ান্তভাবে সংরক্ষণ বা প্রকাশের আগে কনটেন্ট/মিডিয়ার নমুনা দেখায়।"
@@ -2067,10 +2286,13 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-profile",
     "slug": "profile",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e357481258ceff4ec8d66b759"
     ],
-    "parts": [],
+    "childIds": [
+      "438ad32e35748171ae3dcb9e87746f17"
+    ],
+    "partIds": [],
     "category": "Structure",
     "division": "Application",
     "identity": "ব্যবহারকারীর পরিচিতি ও ব্যক্তিগত তথ্য প্রদর্শন ও সম্পাদনার অংশ।"
@@ -2081,8 +2303,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-progress",
     "slug": "progress",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "কোনো কাজ কতটুকু সম্পন্ন হয়েছে তা দৃশ্যমানভাবে জানায়।"
@@ -2093,8 +2316,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-retry",
     "slug": "retry",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "ব্যর্থ অনুরোধ বা কাজ পুনরায় চালু করে।"
@@ -2105,8 +2329,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-separator",
     "slug": "separator",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "দুটি উপাদান বা অংশের মধ্যে ব্যবধান বা বিভাজন স্পষ্ট করার উপাদান।"
@@ -2117,8 +2342,9 @@ export const componentRecords = [
     "type": "Component",
     "codeName": "component-settings",
     "slug": "settings",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Structure",
     "division": "Application",
     "identity": "অ্যাপ্লিকেশন বা ব্যবহারকারীর আচরণ ও পছন্দ পরিবর্তনের নিয়ন্ত্রণসমূহ।"
@@ -2129,8 +2355,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-skeleton",
     "slug": "skeleton",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "ডেটা বা রিসোর্স লোড হওয়ার আগে প্রকৃত Page/Layout-এর সঙ্গে মিল রেখে অস্থায়ী Skeleton দেখায়। Skeleton-এর গঠন বাস্তব কনটেন্টের Layout অনুসরণ করবে, যাতে Layout Shift বা অসম্পূর্ণ Page Flash না ঘটে।"
@@ -2141,8 +2368,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-tab",
     "slug": "tab",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "একই অঞ্চলে একাধিক কনটেন্ট ভিউয়ের মধ্যে পরিবর্তনের নেভিগেশন নিয়ন্ত্রণ।"
@@ -2153,8 +2381,9 @@ export const componentRecords = [
     "type": "Element",
     "codeName": "element-text",
     "slug": "text",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "লিখিত শব্দ, বাক্য বা অনুচ্ছেদ প্রদর্শনের মৌলিক কনটেন্ট উপাদান।"
@@ -2165,8 +2394,9 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-title",
     "slug": "title",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Content",
     "division": "Content",
     "identity": "কোনো পৃষ্ঠা, রেকর্ড বা কনটেন্টের প্রধান নাম বা শিরোনাম।"
@@ -2177,8 +2407,9 @@ export const componentRecords = [
     "type": "Navigation Element",
     "codeName": "navigation-element-toolbar",
     "slug": "toolbar",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "সম্পর্কিত দ্রুত অ্যাকশন বা নিয়ন্ত্রণ একসঙ্গে সাজানো টুলের সারি।"
@@ -2189,8 +2420,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-tooltip",
     "slug": "tooltip",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Interaction",
     "division": "Interface",
     "identity": "কোনো উপাদানের ওপর ইঙ্গিত বা ফোকাস করলে দেখানো সংক্ষিপ্ত সহায়ক ব্যাখ্যা।"
@@ -2201,8 +2433,9 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-translation",
     "slug": "translation",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Content",
     "division": "Content",
     "identity": "একটি ভাষার লেখা অন্য ভাষায় উপস্থাপনের অনুবাদ-তথ্য বা প্রক্রিয়া।"
@@ -2213,8 +2446,9 @@ export const componentRecords = [
     "type": "Control",
     "codeName": "control-view-all",
     "slug": "view-all",
-    "parentPageIds": [],
-    "parts": [],
+    "parentIds": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Navigation",
     "division": "Interface",
     "identity": "Section-এর সীমিত Preview-এর বাইরে সংশ্লিষ্ট সব Record বা Content দেখার লিংক বা Action।"
@@ -2225,10 +2459,11 @@ export const componentRecords = [
     "type": "Content",
     "codeName": "content-website-title",
     "slug": "website-title",
-    "parentPageIds": [
+    "parentIds": [
       "438ad32e3574816e9b36f21e653c75ee"
     ],
-    "parts": [],
+    "childIds": [],
+    "partIds": [],
     "category": "Presentation",
     "division": "Interface",
     "identity": "Website-এর নির্ধারিত নাম বা শিরোনাম ব্যবহারকারীকে প্রদর্শন করে।"
