@@ -12,6 +12,7 @@ export const pageAccess = {
 
 export function canOpenPage(role, page, permissionSet = new Set()) {
   if (['not-found', 'access-denied'].includes(page)) return true;
+  if (publicPages.includes(page)) return true;
   const normalizedRole = String(role || 'Visitor');
   if (normalizedRole === 'Owner') return allPages.includes(page);
   if (normalizedRole === 'Visitor') return publicPages.includes(page);
