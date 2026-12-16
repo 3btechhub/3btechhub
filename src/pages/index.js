@@ -1,6 +1,6 @@
-import { pageRecords, layoutRecords, pagesAndLayouts } from '../configuration/pages-layouts.js';
+import { pageRecords, layoutRecords, componentRecords, pagesAndLayouts, rootRecordId } from '../configuration/pages-layouts.js';
 
-// Page records define navigable pages; Layout records define each Page's presentation.
+// Registry records are the route and interface inventory; Placement assigns the Home layout.
 export const layoutsForPage = pageId => layoutRecords.filter(layout => layout.parentPageIds.includes(pageId));
 export const defaultLayoutsForPage = pageId => layoutsForPage(pageId).filter(layout => layout.tags.includes('Default'));
 export const defaultLayoutForPage = pageId => {
@@ -23,5 +23,6 @@ export const pageDefinitions = pageRecords.map(record => {
 });
 
 export const layoutDefinitions = layoutRecords;
+export const componentDefinitions = componentRecords;
 export const pageNames = pageDefinitions.map(page => page.route);
-export { pagesAndLayouts };
+export { pagesAndLayouts, rootRecordId };
