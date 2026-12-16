@@ -16,7 +16,8 @@ import { renderItemCard } from '../components/cards/item-card.js';
 import { renderVisibilityChecklist } from '../components/forms/visibility-checklist.js';
 import { renderHeader } from '../layouts/header/index.js';
 import { renderBody } from '../layouts/body/index.js';
-import { renderFooter, renderNavigationMenu } from '../layouts/footer/index.js';
+import { renderFooter } from '../layouts/footer/index.js';
+import { renderNavigationMenu } from '../layouts/navigation/index.js';
 import { renderIntroViewer } from '../components/viewers/index.js';
 import { renderWebsiteTitleViewer } from '../components/viewers/website-title.js';
 import { renderNotificationList } from '../components/notifications/index.js';
@@ -151,7 +152,7 @@ function shell(){
     <div class="viewport-area">
       ${renderBody('')}
     </div>
-    ${renderFooter({menuOpen:state.menuOpen})}
+    ${renderFooter({menuOpen:state.menuOpen,websiteTitle:state.settings?.title||'3B TECH HUB'})}
     ${state.menuOpen ? renderNavigationMenu() : ''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
