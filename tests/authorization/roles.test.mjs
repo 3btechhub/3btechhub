@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {canOpenPage,can,pageAccess,resolvePageAccess,resolveTargetAccess} from '../../src/functions/security.js';
-import {pageDefinitions} from '../../src/pages/index.js';
+import {pageDefinitions,registryRecords} from '../../src/pages/index.js';
 
 test('Visitor access is limited to explicit public Page records',()=>{
   for(const page of ['home-page','sign-in','sign-up'])assert.equal(canOpenPage('Visitor',page),true);
@@ -34,6 +34,6 @@ test('protected Page redirects unauthenticated visitors to Sign In and denied us
 });
 
 test('role model remains exactly Owner, Admin, Member and Visitor',()=>{
-  assert.deepEqual(['Owner','Admin','Member','Visitor'],['Owner','Admin','Member','Visitor']);
+  assert.deepEqual(registryRecords.filter(record=>['Owner','Admin','Member','Visitor'].includes(record.name)).map(record=>record.name).sort(),['Admin','Member','Owner','Visitor']);
   assert.ok(pageDefinitions.every(page=>!('permissions' in page) || page.permissions.length===0));
 });
