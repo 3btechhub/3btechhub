@@ -306,7 +306,7 @@ function pageContentFor(page){
   const title=page==='not-found'?t('notFound'):t('denied');
   const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
   const lastPath=page==='access-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
-  const lastPage=lastPath.split('/')[0];
+  const lastPage=resolveRoutePath(lastPath).page;
   const canReturn=Boolean(lastPath&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
