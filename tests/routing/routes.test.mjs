@@ -19,3 +19,11 @@ test('public, member and restricted management access are distinct',()=>{
 test('unauthenticated protected routes redirect to Sign In; unauthorized roles are denied',()=>{
  assert.deepEqual(resolvePageAccess(false,'profile','Visitor'),{page:'sign-in',redirect:'sign-in'});assert.deepEqual(resolvePageAccess(false,'home','Visitor'),{page:'home',redirect:null});assert.deepEqual(resolvePageAccess(true,'permission','Admin'),{page:'permission-denied',redirect:'permission-denied'});assert.deepEqual(resolvePageAccess(true,'permission','Owner'),{page:'permission',redirect:null});assert.deepEqual(resolveTargetAccess(false,'dashboard',null,'Visitor'),{page:'sign-in',redirect:'sign-in'});
 });
+
+test('Detail Page routes accept one safe item slug while preserving the 34 Page inventory',()=>{
+ assert.deepEqual(resolveRoutePath('service-detail/led-tv'),{page:'service-detail',slug:'led-tv',path:'service-detail/led-tv'});
+ assert.deepEqual(resolveRoutePath('product-detail/phone-cover'),{page:'product-detail',slug:'phone-cover',path:'product-detail/phone-cover'});
+ assert.equal(normalizeInternalRoute('gallery-detail/photo-01',pageNames),'gallery-detail/photo-01');
+ assert.equal(normalizeInternalRoute('service-detail/../home',pageNames),'');
+ assert.equal(normalizeInternalRoute('service-list/led-tv',pageNames),'');
+});
