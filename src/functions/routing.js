@@ -8,9 +8,11 @@ const notFoundRoute = path => ({ page: 'not-found', path: path || '' });
 
 export function resolveRoutePath(inputPath = '') {
   const path = cleanPath(inputPath);
+  const homeEntryRoute = pageDefinitions.find(item => item.name === 'Home')?.route;
   if (!path) return rootDestination
     ? { page: rootDestination.route, path: '' }
     : notFoundRoute('');
+  if (path === homeEntryRoute && rootDestination) return { page: rootDestination.route, path };
   const page = pageDefinitions.find(item => item.route === path);
   return page ? { page: page.route, path } : notFoundRoute(path);
 }
