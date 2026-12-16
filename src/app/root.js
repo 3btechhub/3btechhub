@@ -281,31 +281,56 @@ async function homepagePage(){
   const [products,services,workshops,technicians,contacts,galleries]=await Promise.all([
     load('product'),load('service'),load('workshop'),load('technician'),load('contact'),load('gallery')
   ]);
-  const section=(title,items,path)=>'<section class="surface"><h2>'+esc(title)+'</h2>'+(items.length?'<div class="grid-cards">'+items.map(item=>itemCard(item,path)).join('')+'</div>':empty())+'</section>';
+  const section=(title,items,path)=>'<section class="surface"><h2>'+esc(title)+'</h2>'+(items.length?(path?'<div class="grid-cards">'+items.map(item=>itemCard(item,path+'/'+item.slug)).join('')+'</div>':items.map(item=>'<div class="list-row"><strong>'+esc(item.title)+'</strong><small class="muted">'+esc(item.description||'')+'</small></div>').join('')):empty())+'</section>';
   const intro=renderIntroViewer({title:state.settings?.title||'3B TECH HUB',intro:state.settings?.website_intro||'',escapeText:esc});
   return '<div class="homepage-intro">'+intro+'</div>'+
     '<section class="surface"><h2>What We Do</h2><p>Buy · Sell · Repair · Install</p></section>'+
-    section('Related Products',products,'product-list')+
-    section('Our Services',services,'service-list')+
-    section('Our Products',products,'product-list')+
-    section('Workshops',workshops,'workshop-list')+
-    section('Technicians',technicians,'technician-list')+
-    section('Contacts',contacts,'contact')+
-    section('Gallery',galleries,'gallery-grid');
+    section('Related Products',products,'product-detail')+
+    section('Our Services',services,'service-detail')+
+    section('Our Products',products,'product-detail')+
+    section('Workshops',workshops,'workshop-detail')+
+    section('Technicians',technicians,'technician-detail')+
+    section('Contacts',contacts,null)+
+    section('Gallery',galleries,'gallery-detail');
 }
 async function catalogPage(moduleSlug,title,destination){
   const modules=await getModules();
   const module=modules.find(item=>item.slug===moduleSlug);
   const items=module?(await contentForModule(module.id)).filter(contentVisible):[];
-  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+
-    (items.length?'<div class="grid-cards">'+items.map(item=>itemCard(item,destination)).join('')+'</div>':empty())+
-    '</section>';
+  const content=items.length?(destination?'<div class="grid-cards">'+items.map(item=>itemCard(item,destination+'/'+item.slug)).join('')+'</div>':items.map(item=>'<div class="list-row"><strong>'+esc(item.title)+'</strong><small class="muted">'+esc(item.description||'')+'</small></div>').join('')):empty();
+  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+content+'</section>';
 }
-async function detailCatalogPage(moduleSlug,title){
+async function detailCatalogPage(moduleSlug,title,itemSlug=''){
   const modules=await getModules();
   const module=modules.find(item=>item.slug===moduleSlug);
-  const items=module?(await contentForModule(module.id)).filter(contentVisible):[];
-  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+(items.length?items.map(item=>'<article class="list-row"><div><strong>'+esc(item.title)+'</strong><p class="muted">'+esc(item.description||'')+'</p></div></article>').join(''):empty())+'</section>';
+  if(!module)return '<h1 class="page-heading">'+esc(title)+'</h1>'+empty();
+  const items=(await contentForModule(module.id)).filter(contentVisible);
+  if(!itemSlug)return catalogPage(moduleSlug,title,moduleSlug+'-detail');
+  const item=items.find(record=>record.slug===itemSlug);
+  if(!item)return pageContentFor('not-found');
+  let media='';
+  if(moduleSlug==='gallery'){
+    const [{data:photos},{data:videos},{data:links}]=await Promise.all([
+      supabase.from('photo').select('id,title,file_path,external_url').order('title'),
+      supabase.from('video').select('id,title,file_path,external_url').order('title'),
+      supabase.from('gallery_media').select('id,photo_id,video_id').eq('gallery_content_id',item.id).order('created_at')
+    ]);
+    const mediaRows=await Promise.all((links||[]).map(async link=>{
+      if(link.photo_id){
+        const photo=(photos||[]).find(row=>row.id===link.photo_id);if(!photo)return '';
+        const url=photo.file_path?await createPrivateUrl(supabase,'photos',photo.file_path):photo.external_url;
+        return url?'<img class="media-thumb" src="'+attr(url)+'" alt="'+attr(photo.title)+'" loading="lazy">':'';
+      }
+      const video=(videos||[]).find(row=>row.id===link.video_id);if(!video)return '';
+      const url=video.file_path?await createPrivateUrl(supabase,'videos',video.file_path):video.external_url;
+      return url?'<video class="media-thumb" controls preload="metadata" src="'+attr(url)+'"></video>':'';
+    }));
+    media=mediaRows.join('');
+  }
+  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface"><h2>'+esc(item.title)+'</h2><p>'+esc(item.description||'')+'</p>'+
+    (item.location?'<p>'+esc(item.location)+'</p>':'')+(item.phone_number?'<p>'+esc(item.phone_number)+'</p>':'')+
+    (item.map_url?'<p><a href="'+attr(item.map_url)+'" target="_blank" rel="noopener">Map</a></p>':'')+
+    (media?'<div class="grid-cards">'+media+'</div>':'')+'</section>';
 }
 async function profilePage(){
   return '<h1 class="page-heading">'+esc(pageLabel('profile'))+'</h1><section class="surface">'+
@@ -315,7 +340,7 @@ async function profilePage(){
     '<div class="actions"><button class="secondary-button" data-action="sign-out">'+t('signOut')+'</button></div></section>';
 }
 async function pageContent(){
-  const {page}=state.route;
+  const {page,slug}=state.route;
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
   if(page==='home')return await homepagePage();
@@ -338,10 +363,10 @@ async function pageContent(){
   if(page==='workshop-list')return await catalogPage('workshop','Workshop List','workshop-detail');
   if(page==='technician-list')return await catalogPage('technician','Technician List','technician-detail');
   if(page==='gallery-grid')return await catalogPage('gallery','Gallery Grid','gallery-detail');
-  if(page==='contact')return await catalogPage('contact','Contact','contact');
+  if(page==='contact')return await catalogPage('contact','Contact',null);
   if(['service-detail','product-detail','workshop-detail','technician-detail','gallery-detail'].includes(page)){
     const moduleSlug=page.replace('-detail','');
-    return await detailCatalogPage(moduleSlug,pageLabel(page));
+    return await detailCatalogPage(moduleSlug,pageLabel(page),slug||'');
   }
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
