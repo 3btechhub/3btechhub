@@ -12,6 +12,7 @@ test('only Registry Page records are routable and Root destination is Placement-
   assert.equal(rootDestination?.name,'Home Page');
   assert.equal(resolveRoutePath('').page,'home-page');
   assert.equal(resolveRoutePath('').path,'');
+  assert.deepEqual(resolveRoutePath('home'),{page:'home-page',path:'home'});
 });
 
 test('only explicit Root-to-Page and Page-to-Layout placements determine route structure',()=>{
