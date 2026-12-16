@@ -175,7 +175,7 @@ function bindEvents(){
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
     if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
-    if(action==='account'){state.menuOpen=false;navigate(state.user?'account/profile':'account/sign-in');return;}
+    if(action==='account'){state.menuOpen=false;navigate(state.user?'profile':'sign-in');return;}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
     if(action==='back-home'){state.menuOpen=false;navigate('');return;}
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
@@ -280,8 +280,8 @@ async function pageContent(){
   if(state.accessDenied)return '';
   if(page==='home')return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
   if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
-  if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
-  if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
+  if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
+  if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-in')}" data-route="sign-in"><u>${t('signIn')}</u></a></p></section>`;
   if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='account')return pageContentFor('not-found');
   if(page==='dashboard')return await dashboardPage();
@@ -300,7 +300,7 @@ async function pageContent(){
 function pageContentFor(page){
   const title=page==='not-found'?t('notFound'):t('denied');
   const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
-  const lastPath=page==='permission-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
+  const lastPath=page==='access-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
   const lastPage=lastPath.startsWith('list')||lastPath.startsWith('detail')?'home':lastPath.split('/')[0];
   const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
@@ -534,17 +534,17 @@ async function renderPage(){
 async function render(){
   const wasAccessDenied=state.accessDenied;
   state.route=currentRoute();
-  const knownPages=new Set([...pageNames,'not-found','permission-denied']);
+  const knownPages=new Set(pageNames);
   if(!knownPages.has(state.route.page)) state.route={page:'not-found',path:state.route.path||''};
   const activeLayout=state.route.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+state.route.layout):null;
   const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
-    state.route={page:'account',layout:'sign-in',path:'account/sign-in'};
-    const url=currentBase()+'account/sign-in';
+    state.route={page:'sign-in',path:'sign-in'};
+    const url=currentBase()+'sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
     state.accessDenied=false;
-  }else if(access.redirect==='permission-denied'){
+  }else if(access.redirect==='access-denied'){
     const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'home',pageNames)||'home';
     const previousRoute=resolveRoutePath(previousPath);
     const previousLayout=previousRoute.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+previousRoute.layout):null;
@@ -916,7 +916,7 @@ export async function mountRoot(){
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
   const isAuthenticationLayout=['sign-in','sign-up'].includes(state.route.page);
-  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','permission-denied'].includes(state.route.page);
+  const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','access-denied'].includes(state.route.page);
   if(['home','home-page','not-found','access-denied'].includes(state.route.page)||isAuthenticationLayout||initialRouteIsUnknown){
     // Unknown direct URLs must render the Not Found fallback immediately,
     // without waiting for unrelated startup requests to finish.
