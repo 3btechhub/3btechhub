@@ -7,6 +7,7 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const cleanPath = value => String(value || '').replace(/^\/+|\/+$/g, '');
 const notFoundRoute = path => ({ page: 'not-found', path: path || '' });
 const landingPage = pageDefinitions.find(page => page.slug === 'home');
+const detailPages = new Set(['service-detail','product-detail','workshop-detail','technician-detail','gallery-detail']);
 
 export function resolveRoutePath(inputPath = '') {
   const path = cleanPath(inputPath);
@@ -15,6 +16,8 @@ export function resolveRoutePath(inputPath = '') {
   if (path === 'not-found') return { page: 'not-found', path };
   const parts = path.split('/');
   if (parts.some(part => !part || part === '.' || part === '..' || !slugPattern.test(part))) return notFoundRoute(path);
+  if (parts.length === 2 && detailPages.has(parts[0])) return { page: parts[0], slug: parts[1], path };
+  if (parts.length !== 1) return notFoundRoute(path);
   const page = pageDefinitions.find(item => item.slug === path);
   return page ? { page: page.slug, path } : notFoundRoute(path);
 }
