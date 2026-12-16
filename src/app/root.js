@@ -186,7 +186,6 @@ function bindEvents(){
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
     if(action==='delete-module')await deleteModule(e.target.closest('[data-id]')?.dataset.id);
     if(action==='grant-role')await assignRole(e.target.closest('[data-user]')?.dataset.user,e.target.closest('[data-user]')?.dataset.role);
-    if(action==='delete-role')await deleteRecord('role',e.target.closest('[data-id]')?.dataset.id,'role.delete');
     if(action==='delete-permission')await deleteRecord('permission',e.target.closest('[data-id]')?.dataset.id,'permission.delete');
     if(action==='unassign-permission')await unassignPermission(e.target.closest('[data-role]')?.dataset.role,e.target.closest('[data-role]')?.dataset.permission);
     if(action==='delete-relation')await deleteRecord('relation',e.target.closest('[data-id]')?.dataset.id,'relation.delete');
@@ -481,12 +480,10 @@ async function administrationPage(){
     const assigned=(userRoles.data||[]).filter(x=>x.user_id===u.id);
     const owner=assigned.some(x=>x.role?.name==='Owner');
     const current=assigned.find(x=>x.role?.name!=='Owner')?.role_id||roleRows.find(x=>x.name==='Member')?.id;
-    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>!r.is_permanent).map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
+    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>r.name==='Admin').map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
-  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>renderManagementRow({label:roleLabel(r.name),value:r.is_permanent?t('permanent'):t('editable'),escapeText:esc,actionHtml:!r.is_permanent?`${canDo('role.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-role"><input type="hidden" name="id" value="${r.id}">${field(t('name'),'name','text',true,r.name)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}`:'',permanent:false})).join('')||empty()}
-  ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
   <section class="surface"><h2>${t('permission')}</h2>
   <div class="table-wrap"><table><thead><tr><th>${t('resource')}</th><th>${t('action')}</th><th>${t('permissionKey')}</th><th></th></tr></thead><tbody>${permissionRows.map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td><td><span class="actions">${canDo('permission.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-permission"><input type="hidden" name="id" value="${p.id}">${field(t('resource'),'resource','text',true,p.resource)}<label class="field"><span>${t('action')}</span><select name="action">${['Create','Read','Update','Delete'].map(a=>`<option ${a===p.action?'selected':''}>${a}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('permission.delete')?`<button class="danger-button" data-action="delete-permission" data-id="${p.id}">${t('delete')}</button>`:''}</span></td></tr>`).join('')}</tbody></table></div>
   ${canDo('permission.create')?`<form class="form-grid" data-form="create-permission">${field(t('resource'),'resource','text',true)}<label class="field"><span>${t('action')}</span><select name="action"><option>Create</option><option>Read</option><option>Update</option><option>Delete</option></select></label><button class="primary-button">${t('createPermission')}</button></form>`:''}</section>
@@ -583,15 +580,15 @@ async function deleteModule(id){
 }
 async function assignRole(userId,roleId){
   if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
+  const {data:adminRole,error:adminError}=await supabase.from('role').select('id').eq('name','Admin').maybeSingle();
+  const {data:memberRole,error:memberError}=await supabase.from('role').select('id').eq('name','Member').maybeSingle();
+  if(adminError||memberError)return notify(safeErrorMessage(adminError||memberError));
+  if(!adminRole||!memberRole||roleId!==adminRole.id)return notify(t('notAllowed'));
   const {data:existing,error:lookupError}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
   if(lookupError)return notify(safeErrorMessage(lookupError));
-  if((existing||[]).some(item=>item.role?.name==='Owner'))return notify(t('notAllowed'));
-  const {data:ownerRole}=await supabase.from('role').select('id').eq('name','Owner').maybeSingle();
-  const {error:deleteError}=await supabase.from('user_role').delete().eq('user_id',userId).neq('role_id',ownerRole?.id||'00000000-0000-0000-0000-000000000000');
-  if(deleteError)return notify(safeErrorMessage(deleteError));
-  const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
+  if(!(existing||[]).some(item=>item.role?.name==='Member')||(existing||[]).some(item=>['Owner','Admin'].includes(item.role?.name)))return notify(t('notAllowed'));
+  const {error}=await supabase.from('user_role').update({role_id:adminRole.id,assigned_by:state.user.id}).eq('user_id',userId).eq('role_id',memberRole.id);
   if(error)return notify(safeErrorMessage(error));
-  if(userId===state.user?.id)await loadIdentity();
   notify(t('update'));await renderPage();
 }
 async function deleteRecord(table,id,permission){
@@ -758,11 +755,6 @@ async function handleForm(form){
       const {error}=await updateRow(supabase,'relation',val('id'),values);
       if(error)throw error;notify(t('update'));await renderPage();return;
     }
-    if(type==='update-role'){
-      if(!canDo('role.update'))throw new Error(t('notAllowed'));
-      const {error}=await updateRow(supabase,'role',val('id'),{name:val('name')});
-      if(error)throw error;notify(t('update'));await renderPage();return;
-    }
     if(type==='update-permission'){
       if(!canDo('permission.update'))throw new Error(t('notAllowed'));
       const resource=slugify(val('resource')).replace(/-/g,'_'),action=val('action');
@@ -813,11 +805,6 @@ async function handleForm(form){
       const {error}=await supabase.from(kind).update(values).eq('id',val('id'));
       if(error)throw error;notify(t('update'));await renderPage();return;
     }
-    if(type==='create-role'){
-      if(!canDo('role.create'))throw new Error(t('notAllowed'));
-      const {error}=await supabase.from('role').insert({name:val('name'),is_permanent:false});
-      if(error)throw error;notify(t('create'));await renderPage();return;
-    }
     if(type==='create-permission'){
       if(!canDo('permission.create'))throw new Error(t('notAllowed'));
       const resource=slugify(val('resource')).replace(/-/g,'_'),action=val('action');
@@ -825,14 +812,7 @@ async function handleForm(form){
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
     if(type==='assign-user-role'){
-      if(!canDo('user.update'))throw new Error(t('notAllowed'));
-      const userId=val('user_id'),roleId=val('role_id');
-      const {error:insertError}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
-      if(insertError&&insertError.code!=='23505')throw insertError;
-      const {data:oldRoles}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
-      const obsolete=(oldRoles||[]).filter(x=>!['Owner','Visitor'].includes(x.role?.name)&&x.role_id!==roleId).map(x=>x.role_id);
-      if(obsolete.length){const {error}=await supabase.from('user_role').delete().eq('user_id',userId).in('role_id',obsolete);if(error)throw error;}
-      notify(t('save'));await renderPage();return;
+      await assignRole(val('user_id'),val('role_id'));return;
     }
     if(type==='assign-permission'){
       if(!canDo('permission.update'))throw new Error(t('notAllowed'));
