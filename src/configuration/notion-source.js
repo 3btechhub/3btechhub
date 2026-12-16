@@ -1,30 +1,14 @@
-// Generated from the authoritative 3B TECH HUB Notion page. Do not hand-edit.
-// Source: https://app.notion.com/p/438ad32e35748009a825c1be6ac1deb2
+// Generated from the authoritative 3B TECH HUB v1 Notion page and its three databases.
+// Do not hand-edit; regenerate from Registry, Placement and Specification views.
 export const notionSource = {
   "source": "https://app.notion.com/p/438ad32e35748009a825c1be6ac1deb2",
   "generated_at": "2026-12-17",
   "counts": {
-    "registry": 359,
+    "registry": 370,
     "placement": 35,
-    "specification": 30
+    "specification": 31
   },
   "registry": [
-    {
-      "id": "438ad32e357481a38e5ec5afaa8ef3e4",
-      "url": "https://app.notion.com/p/438ad32e357481a38e5ec5afaa8ef3e4",
-      "name": "About Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "প্রতিষ্ঠান, ব্যক্তি বা ওয়েবসাইটের পরিচিতি ও উদ্দেশ্য তুলে ধরে।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
     {
       "id": "438ad32e3574811bb277cc9d477eb669",
       "url": "https://app.notion.com/p/438ad32e3574811bb277cc9d477eb669",
@@ -40,24 +24,6 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
-    },
-    {
-      "id": "438ad32e357481c39f1dda1052cbc8f2",
-      "url": "https://app.notion.com/p/438ad32e357481c39f1dda1052cbc8f2",
-      "name": "Access Denied",
-      "type": "Page",
-      "category": "Access Control",
-      "division": "Security",
-      "identity": "ব্যবহারকারীর অনুমতি না থাকলে প্রবেশ প্রত্যাখ্যানের বার্তা দেখায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481a7983ce70286429939"
-      ]
     },
     {
       "id": "438ad32e3574816baa96d9c0205ebc81",
@@ -160,6 +126,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481a4ab48f72d4896e287",
+      "url": "https://app.notion.com/p/438ad32e357481a4ab48f72d4896e287",
+      "name": "Activity Log",
+      "type": "Page",
+      "category": "System Management",
+      "division": "Application",
+      "identity": "গুরুত্বপূর্ণ User ও System Activity-এর Audit Log দেখা ও অনুসন্ধানের পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e35748156ab6ced3521e533ea",
       "url": "https://app.notion.com/p/438ad32e35748156ab6ced3521e533ea",
       "name": "Admin",
@@ -236,22 +224,6 @@ export const notionSource = {
       "category": "Environment",
       "division": "Application",
       "identity": "নির্দিষ্ট কাজ সম্পাদনের জন্য সংগঠিত সফটওয়্যার ব্যবস্থা ও তার উপাদানসমূহ।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
-      "id": "438ad32e357481e39ae6ebee03300ff7",
-      "url": "https://app.notion.com/p/438ad32e357481e39ae6ebee03300ff7",
-      "name": "Archive Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "সময়, শ্রেণি বা অন্য মানদণ্ডে সংরক্ষিত পুরোনো কনটেন্ট দেখায়।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -480,9 +452,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Root-এর প্রধান কনটেন্ট অঞ্চল; পৃষ্ঠার মূল লেআউট ও বিষয়বস্তু এখানে থাকে।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -607,6 +577,28 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e3574818f8ca1d865868eacd7",
+      "url": "https://app.notion.com/p/438ad32e3574818f8ca1d865868eacd7",
+      "name": "Brand",
+      "type": "Page",
+      "category": "Presentation",
+      "division": "Application",
+      "identity": "প্রতিষ্ঠানের Brand Identity, Logo ও সংশ্লিষ্ট Brand Assets পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574817bb0afc693c695e9b5",
@@ -897,22 +889,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e3574818695cedf11f66cc3f3",
-      "url": "https://app.notion.com/p/438ad32e3574818695cedf11f66cc3f3",
-      "name": "Category Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "নির্দিষ্ট শ্রেণির অন্তর্ভুক্ত কনটেন্ট বা পণ্য দেখায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
       "id": "438ad32e357481819a32d76c45205cf8",
       "url": "https://app.notion.com/p/438ad32e357481819a32d76c45205cf8",
       "name": "Centered",
@@ -943,6 +919,28 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e3574818b89b4ed284915e207",
+      "url": "https://app.notion.com/p/438ad32e3574818b89b4ed284915e207",
+      "name": "Color",
+      "type": "Page",
+      "category": "Presentation",
+      "division": "Application",
+      "identity": "Theme-এর Color Palette ও semantic color values পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e357481de9e91f23fe011ac72",
@@ -1092,6 +1090,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481a78db5c544ba720a72",
+      "url": "https://app.notion.com/p/438ad32e357481a78db5c544ba720a72",
+      "name": "Contact",
+      "type": "Page",
+      "category": "Content",
+      "division": "Application",
+      "identity": "যোগাযোগের তথ্য ও যোগাযোগের মাধ্যম পরিচালনা ও প্রদর্শনের পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e3574810799ebc028bc230318",
       "url": "https://app.notion.com/p/438ad32e3574810799ebc028bc230318",
       "name": "Contact Form",
@@ -1115,22 +1135,6 @@ export const notionSource = {
       "category": "Content",
       "division": "Content",
       "identity": "ফোন, ইমেইল, ঠিকানা ও যোগাযোগের অন্যান্য তথ্য ধারণ করে।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
-      "id": "438ad32e357481ecbde6da401e61015f",
-      "url": "https://app.notion.com/p/438ad32e357481ecbde6da401e61015f",
-      "name": "Contact Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "যোগাযোগের তথ্য ও যোগাযোগের মাধ্যম উপস্থাপন করে।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -1242,22 +1246,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481d1807df9d5b8e8cfcc",
-      "url": "https://app.notion.com/p/438ad32e357481d1807df9d5b8e8cfcc",
-      "name": "Cookie Policy",
-      "type": "Page",
-      "category": "Content",
-      "division": "Content",
-      "identity": "কুকি ও অনুরূপ প্রযুক্তির ব্যবহার সম্পর্কে জানায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
       "id": "438ad32e357481909573f9126447367f",
       "url": "https://app.notion.com/p/438ad32e357481909573f9126447367f",
       "name": "Copyright Text",
@@ -1310,6 +1298,28 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e3574819e920ffc03665e72a2",
+      "url": "https://app.notion.com/p/438ad32e3574819e920ffc03665e72a2",
+      "name": "Dashboard",
+      "type": "Page",
+      "category": "System Management",
+      "division": "Interface",
+      "identity": "অনুমোদিত ব্যবহারকারীর Role অনুযায়ী পরিচালনাগত Overview ও দ্রুত প্রবেশাধিকার দেয়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574811196bfcbf536b9a860",
@@ -1941,22 +1951,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e35748197a318cca76c8af881",
-      "url": "https://app.notion.com/p/438ad32e35748197a318cca76c8af881",
-      "name": "FAQ Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "সাধারণ প্রশ্ন ও উত্তর সংগঠিতভাবে দেখায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
       "id": "438ad32e35748177b68de65da92cb339",
       "url": "https://app.notion.com/p/438ad32e35748177b68de65da92cb339",
       "name": "Favicon",
@@ -2140,9 +2134,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Root-এর স্থায়ী Footer Region। এতে Copyright Text এবং Navigation Icon থাকবে। Navigation Icon আলাদা Floating Navigation Menu খুলবে। Footer-এ সরাসরি Home/Profile Link, Navigation Links List বা Navigation Menu থাকবে না।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
+      "parent": [],
       "children": [
         "438ad32e357481909573f9126447367f",
         "438ad32e357481968525f937031469a5"
@@ -2292,6 +2284,32 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e3574817e9c61e08d3c7badf4",
+      "url": "https://app.notion.com/p/438ad32e3574817e9c61e08d3c7badf4",
+      "name": "Gallery",
+      "type": "Page",
+      "category": "Data Management",
+      "division": "Application",
+      "identity": "Media Library-এর Photo ও Video নির্বাচন, সাজানো এবং Gallery Content পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [
+        "438ad32e35748180ac94f450369b28f8",
+        "438ad32e357481938144e19086b9d3d3"
+      ],
+      "specifications": [
+        "438ad32e3574813da999e8b83606c890",
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e357481e3b4f1faf0b501c858",
       "url": "https://app.notion.com/p/438ad32e357481e3b4f1faf0b501c858",
       "name": "Gallery",
@@ -2316,6 +2334,51 @@ export const notionSource = {
       "specifications": [
         "438ad32e357481bf85a2c833c72f5e00",
         "438ad32e3574813da999e8b83606c890"
+      ]
+    },
+    {
+      "id": "438ad32e35748114bc2bf44c2b637c7c",
+      "url": "https://app.notion.com/p/438ad32e35748114bc2bf44c2b637c7c",
+      "name": "Gallery Detail",
+      "type": "Page",
+      "category": "Content",
+      "division": "Interface",
+      "identity": "Gallery-র নির্বাচিত Photo বা Video-এর বিস্তারিত প্রদর্শন করে।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
+      "id": "438ad32e3574815f8a4cce7f4d5581af",
+      "url": "https://app.notion.com/p/438ad32e3574815f8a4cce7f4d5581af",
+      "name": "Gallery Grid",
+      "type": "Page",
+      "category": "Presentation",
+      "division": "Interface",
+      "identity": "Media Library-এর নির্বাচিত Photo ও Video Grid আকারে দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e3574813da999e8b83606c890",
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
       ]
     },
     {
@@ -2351,22 +2414,6 @@ export const notionSource = {
       "placements_as_item": [
         "438ad32e35748118ab8ac622fea2322f"
       ],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
-      "id": "438ad32e357481ca9215db3de19b33e8",
-      "url": "https://app.notion.com/p/438ad32e357481ca9215db3de19b33e8",
-      "name": "Gallery Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "ছবি ও ভিডিওর সংগ্রহ দেখায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
     },
@@ -2458,9 +2505,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Root-এর উপরের স্থায়ী অঞ্চল, যেখানে পরিচিতি ও প্রয়োজনীয় নিয়ন্ত্রণ থাকে।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
+      "parent": [],
       "children": [
         "438ad32e357481408e09c25c886cec3f",
         "438ad32e357481be8f0cc8e2628d31a6",
@@ -2587,7 +2632,7 @@ export const notionSource = {
       "type": "Page",
       "category": "Structure",
       "division": "Interface",
-      "identity": "Application-এর Home Entry Route বা প্রাথমিক প্রবেশ-গন্তব্য বোঝায়। এটি নিজে 3B TECH HUB Homepage-এর নির্দিষ্ট Section ও Content Specification নয়; সেই নির্দিষ্ট পৃষ্ঠা হলো Home Page।",
+      "identity": "3B TECH HUB-এর Public Homepage এবং Application-এর Home Entry Route।",
       "parent": [
         "438ad32e3574810d8c5cfadd5620ff22"
       ],
@@ -2595,30 +2640,7 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [
-        "438ad32e357481b08a6fe6640ecb6ada"
-      ],
-      "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574816698b0e9b5a7fce8fe"
-      ]
-    },
-    {
-      "id": "438ad32e3574816e8c61e1c52e5361cb",
-      "url": "https://app.notion.com/p/438ad32e3574816e8c61e1c52e5361cb",
-      "name": "Home Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "3B TECH HUB-এর নির্দিষ্ট Public Homepage। এতে Intro, What We Do, Related Products, Our Services, Our Products, Workshops, Technicians, Contacts ও Gallery Section থাকবে; প্রতিটি Section-এর নিজস্ব Content ও Preview Rules প্রযোজ্য। এটি Application-এর সাধারণ Home Entry Route ধারণা থেকে পৃথক।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
-      "children": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [
+        "438ad32e357481b08a6fe6640ecb6ada",
         "438ad32e35748140af29eab710dccac5",
         "438ad32e357481f38040d1245c75286c"
       ],
@@ -2627,7 +2649,10 @@ export const notionSource = {
       ],
       "specifications": [
         "438ad32e3574816698b0e9b5a7fce8fe",
-        "438ad32e357481bf85a2c833c72f5e00"
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481bf85a2c833c72f5e00",
+        "438ad32e357481e78ee6f59994cd4c1d"
       ]
     },
     {
@@ -2989,6 +3014,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481bea013ea8ae811c91a",
+      "url": "https://app.notion.com/p/438ad32e357481bea013ea8ae811c91a",
+      "name": "Language",
+      "type": "Page",
+      "category": "Environment",
+      "division": "Application",
+      "identity": "Application-এর উপলব্ধ ভাষা ও ভাষা-নির্বাচন পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e35748164b898c26b8e9b81f2",
       "url": "https://app.notion.com/p/438ad32e35748164b898c26b8e9b81f2",
       "name": "Language",
@@ -3281,32 +3328,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481c79892fce477176c28",
-      "url": "https://app.notion.com/p/438ad32e357481c79892fce477176c28",
-      "name": "Media",
-      "type": "Page",
-      "category": "Data Management",
-      "division": "Data",
-      "identity": "Photo ও Video আপলোড, সংরক্ষণ, বাছাই ও ব্যবস্থাপনার স্থান। Media Library-এর বাইরে Media item স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে না; Gallery প্রয়োজনমতো Media ব্যবহার করবে।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
-      "children": [
-        "438ad32e357481f9b6bee26dd7af2646",
-        "438ad32e3574814a976cec4588324f1f"
-      ],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e357481938144e19086b9d3d3",
-        "438ad32e35748180ac94f450369b28f8"
-      ],
-      "specifications": [
-        "438ad32e3574813da999e8b83606c890"
-      ]
-    },
-    {
       "id": "438ad32e3574815d905fccdd2bf94351",
       "url": "https://app.notion.com/p/438ad32e3574815d905fccdd2bf94351",
       "name": "Media Optimization",
@@ -3520,6 +3541,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481699ea6d77c635b8b14",
+      "url": "https://app.notion.com/p/438ad32e357481699ea6d77c635b8b14",
+      "name": "Navigation",
+      "type": "Page",
+      "category": "Navigation",
+      "division": "Application",
+      "identity": "Role ও Authentication State অনুযায়ী Navigation Item ও Menu পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e357481378b8bc1b3118a3d5e",
       "url": "https://app.notion.com/p/438ad32e357481378b8bc1b3118a3d5e",
       "name": "Navigation",
@@ -3568,9 +3611,7 @@ export const notionSource = {
       "category": "Navigation",
       "division": "Interface",
       "identity": "Navigation Icon নির্বাচন করলে খোলা পৃথক Floating Navigation Menu। এটি Overlay-এর মতো পৃষ্ঠার উপর ভাসমান থাকবে এবং Role ও Authentication State অনুযায়ী Navigation Links দেখাবে; Footer-এর স্থায়ী অংশ নয়।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -3619,20 +3660,29 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481b9852ef15c6a2b9160",
-      "url": "https://app.notion.com/p/438ad32e357481b9852ef15c6a2b9160",
-      "name": "Not Found",
+      "id": "438ad32e357481c3ab68e5a35c094446",
+      "url": "https://app.notion.com/p/438ad32e357481c3ab68e5a35c094446",
+      "name": "Notification",
       "type": "Page",
-      "category": "Feedback",
+      "category": "System Management",
       "division": "Application",
-      "identity": "অনুরোধ করা পৃষ্ঠা বা রুট পাওয়া না গেলে বিকল্প পৃষ্ঠা দেখায়।",
-      "parent": [],
+      "identity": "Notification তৈরি, Role ও Region অনুযায়ী পাঠানো এবং Notification History পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
+      "placements_at_location": [
+        "438ad32e3574810caf3ec0d4d8b691a0"
+      ],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481d79c8bf65fe9c537d8",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e35748137a3fef27b54f2870e",
@@ -3674,28 +3724,6 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [
         "438ad32e3574818fb5c6f398e12089c7"
-      ],
-      "specifications": [
-        "438ad32e357481d79c8bf65fe9c537d8"
-      ]
-    },
-    {
-      "id": "438ad32e35748197822ef732ced09bcb",
-      "url": "https://app.notion.com/p/438ad32e35748197822ef732ced09bcb",
-      "name": "Notification Page",
-      "type": "Page",
-      "category": "System Management",
-      "division": "Application",
-      "identity": "Notification তৈরি, Role ও Region অনুযায়ী প্রাপক নির্ধারণ, পাঠানো এবং পূর্বে তৈরি বা পাঠানো Notification-এর তালিকা সংরক্ষণের পৃষ্ঠা।",
-      "parent": [
-        "438ad32e3574810d8c5cfadd5620ff22"
-      ],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e3574810caf3ec0d4d8b691a0"
       ],
       "specifications": [
         "438ad32e357481d79c8bf65fe9c537d8"
@@ -3816,25 +3844,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e35748107aed7c210c6d11e21",
-      "url": "https://app.notion.com/p/438ad32e35748107aed7c210c6d11e21",
-      "name": "Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "ওয়েবসাইটের একটি স্বতন্ত্র নেভিগেবল কনটেন্ট পৃষ্ঠা।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a"
-      ]
-    },
-    {
       "id": "438ad32e357481be8f0cc8e2628d31a6",
       "url": "https://app.notion.com/p/438ad32e357481be8f0cc8e2628d31a6",
       "name": "Page Title",
@@ -3919,6 +3928,29 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e35748181b246d56d8f3b2e8f",
+      "url": "https://app.notion.com/p/438ad32e35748181b246d56d8f3b2e8f",
+      "name": "Permission",
+      "type": "Page",
+      "category": "Access Control",
+      "division": "Application",
+      "identity": "Role অনুযায়ী Page ও Feature-এ প্রবেশাধিকার নির্ধারণ ও পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481a7983ce70286429939",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e35748109b8cbc9d5eaca6915",
@@ -4071,36 +4103,48 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e35748127b55ee0b48de012c5",
-      "url": "https://app.notion.com/p/438ad32e35748127b55ee0b48de012c5",
-      "name": "Privacy Policy",
+      "id": "438ad32e3574816e9f8ef35771c1f45c",
+      "url": "https://app.notion.com/p/438ad32e3574816e9f8ef35771c1f45c",
+      "name": "Product",
       "type": "Page",
       "category": "Content",
-      "division": "Content",
-      "identity": "ব্যক্তিগত তথ্য কীভাবে সংগ্রহ, ব্যবহার ও সংরক্ষণ করা হয় তা জানায়।",
-      "parent": [],
+      "division": "Application",
+      "identity": "Product Record, মূল্য, ছবি ও পণ্য-সম্পর্কিত তথ্য পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": []
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
-      "id": "438ad32e357481818048eef487741699",
-      "url": "https://app.notion.com/p/438ad32e357481818048eef487741699",
-      "name": "Product Detail Page",
+      "id": "438ad32e35748192aae0de81aff8e43f",
+      "url": "https://app.notion.com/p/438ad32e35748192aae0de81aff8e43f",
+      "name": "Product Detail",
       "type": "Page",
-      "category": "Structure",
+      "category": "Content",
       "division": "Interface",
-      "identity": "একটি নির্দিষ্ট পণ্যের ছবি, বিবরণ, মূল্য ও প্রাসঙ্গিক তথ্য দেখায়।",
-      "parent": [],
+      "identity": "একটি নির্দিষ্ট Product-এর ছবি, বিবরণ, মূল্য ও প্রাসঙ্গিক তথ্য দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": []
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574815c9d4fe09524e9baaa",
@@ -4135,20 +4179,26 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e35748135946ec03a9c19e1e0",
-      "url": "https://app.notion.com/p/438ad32e35748135946ec03a9c19e1e0",
-      "name": "Product Page",
+      "id": "438ad32e3574816e85ddccb1f642ebb6",
+      "url": "https://app.notion.com/p/438ad32e3574816e85ddccb1f642ebb6",
+      "name": "Product List",
       "type": "Page",
       "category": "Structure",
       "division": "Interface",
-      "identity": "পণ্যসমূহের তালিকা, বিভাগ বা সংগ্রহ দেখায়।",
-      "parent": [],
+      "identity": "বিক্রয়যোগ্য পণ্যসমূহের তালিকা, বিভাগ ও সংক্ষিপ্ত তথ্য দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": []
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e357481328c53cdd165aa2238",
@@ -4165,6 +4215,28 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e35748110915dd8e51a4bc138",
+      "url": "https://app.notion.com/p/438ad32e35748110915dd8e51a4bc138",
+      "name": "Profile",
+      "type": "Page",
+      "category": "Identity Management",
+      "division": "Interface",
+      "identity": "Login করা ব্যবহারকারীর Profile ও Account-সম্পর্কিত তথ্য দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574814f8cd0cf94ec9a03b6",
@@ -4370,6 +4442,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e35748195a88af2a9f29ad721",
+      "url": "https://app.notion.com/p/438ad32e35748195a88af2a9f29ad721",
+      "name": "Region",
+      "type": "Page",
+      "category": "Environment",
+      "division": "Application",
+      "identity": "ব্যবহারকারীর Region ও অঞ্চলভিত্তিক কনটেন্ট/Notification লক্ষ্য নির্ধারণ পরিচালনা করে।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e3574818f922ddab6216ed0a6",
       "url": "https://app.notion.com/p/438ad32e3574818f922ddab6216ed0a6",
       "name": "Region",
@@ -4424,6 +4518,28 @@ export const notionSource = {
       ]
     },
     {
+      "id": "438ad32e3574815f9b20d1f402571a9b",
+      "url": "https://app.notion.com/p/438ad32e3574815f9b20d1f402571a9b",
+      "name": "Relation",
+      "type": "Page",
+      "category": "Data Management",
+      "division": "Application",
+      "identity": "Application-এর Registry Item ও তাদের পারস্পরিক Relation পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e357481b19bb3e53f631ef9cc",
       "url": "https://app.notion.com/p/438ad32e357481b19bb3e53f631ef9cc",
       "name": "Required",
@@ -4438,6 +4554,29 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e3574815caea7d742d0f3fb71",
+      "url": "https://app.notion.com/p/438ad32e3574815caea7d742d0f3fb71",
+      "name": "Reset Password",
+      "type": "Page",
+      "category": "Identity Management",
+      "division": "Identity",
+      "identity": "ব্যবহারকারীর পরিচয় যাচাই করে Password পুনর্নির্ধারণের প্রক্রিয়া পরিচালনা করে।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481a7983ce70286429939",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574819d906cd3df68b2159d",
@@ -4552,6 +4691,29 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e3574816995bbcdd71423b3a7",
+      "url": "https://app.notion.com/p/438ad32e3574816995bbcdd71423b3a7",
+      "name": "Role",
+      "type": "Page",
+      "category": "Access Control",
+      "division": "Application",
+      "identity": "Owner, Admin, Member ও Visitor Role এবং Role Assignment পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481a7983ce70286429939",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e3574811db0f2ff4371f461e1",
       "url": "https://app.notion.com/p/438ad32e3574811db0f2ff4371f461e1",
       "name": "Role Assignment",
@@ -4598,14 +4760,40 @@ export const notionSource = {
       "identity": "ওয়েবসাইটের কেন্দ্রীয় মূল কাঠামো, যার অধীনে পৃষ্ঠা ও অন্যান্য শাখা সংগঠিত হয়।",
       "parent": [],
       "children": [
-        "438ad32e3574816e9b36f21e653c75ee",
-        "438ad32e3574815b9402fe5b2d3c3d9d",
-        "438ad32e357481c8bfcdd9137a625350",
-        "438ad32e3574816e8c61e1c52e5361cb",
         "438ad32e35748188b4a7f58abc979f4a",
-        "438ad32e3574819da2aec64d1f339661",
-        "438ad32e35748197822ef732ced09bcb",
-        "438ad32e357481c79892fce477176c28"
+        "438ad32e357481ee8d18d5d2dcb4840c",
+        "438ad32e3574818987f4dca7dc7ed12c",
+        "438ad32e35748189aca9cfc19425c198",
+        "438ad32e3574816e85ddccb1f642ebb6",
+        "438ad32e357481358068d6a9d89ca9c5",
+        "438ad32e3574812ca78ed6d3842b3d03",
+        "438ad32e3574815f8a4cce7f4d5581af",
+        "438ad32e3574819dbd3ec9eb87b415d6",
+        "438ad32e35748192aae0de81aff8e43f",
+        "438ad32e35748150aa5cf5cb7278f497",
+        "438ad32e35748113ae58dd06a5fe3d85",
+        "438ad32e35748114bc2bf44c2b637c7c",
+        "438ad32e3574815caea7d742d0f3fb71",
+        "438ad32e35748110915dd8e51a4bc138",
+        "438ad32e3574819e920ffc03665e72a2",
+        "438ad32e3574815f9b20d1f402571a9b",
+        "438ad32e35748102bcfed4afc30801c8",
+        "438ad32e3574816e9f8ef35771c1f45c",
+        "438ad32e3574814da5afc0a74d6d7d82",
+        "438ad32e357481f9ac5fcc2c3c2fce8d",
+        "438ad32e3574817e9c61e08d3c7badf4",
+        "438ad32e357481a78db5c544ba720a72",
+        "438ad32e357481699ea6d77c635b8b14",
+        "438ad32e357481c3ab68e5a35c094446",
+        "438ad32e35748195a88af2a9f29ad721",
+        "438ad32e357481bea013ea8ae811c91a",
+        "438ad32e3574815da392cf0d38c0c8e0",
+        "438ad32e3574818b89b4ed284915e207",
+        "438ad32e357481f0a5f5d75859144e11",
+        "438ad32e3574816995bbcdd71423b3a7",
+        "438ad32e35748181b246d56d8f3b2e8f",
+        "438ad32e3574818f8ca1d865868eacd7",
+        "438ad32e357481a4ab48f72d4896e287"
       ],
       "parts": [],
       "used_in": [],
@@ -4727,22 +4915,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481a39106dbbc75292560",
-      "url": "https://app.notion.com/p/438ad32e357481a39106dbbc75292560",
-      "name": "Search Results Page",
-      "type": "Page",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "অনুসন্ধানের ফলাফল তালিকা বা কার্ড আকারে দেখায়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
       "id": "438ad32e357481068d36e615d61c7168",
       "url": "https://app.notion.com/p/438ad32e357481068d36e615d61c7168",
       "name": "Section",
@@ -4823,6 +4995,28 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e35748102bcfed4afc30801c8",
+      "url": "https://app.notion.com/p/438ad32e35748102bcfed4afc30801c8",
+      "name": "Service",
+      "type": "Page",
+      "category": "Content",
+      "division": "Application",
+      "identity": "Service Record তৈরি, দেখা, সম্পাদনা ও পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e35748114b9dbf689c79940ba",
       "url": "https://app.notion.com/p/438ad32e35748114b9dbf689c79940ba",
       "name": "Service",
@@ -4839,20 +5033,26 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481b69afed7c0063022cf",
-      "url": "https://app.notion.com/p/438ad32e357481b69afed7c0063022cf",
-      "name": "Service Detail Page",
+      "id": "438ad32e3574819dbd3ec9eb87b415d6",
+      "url": "https://app.notion.com/p/438ad32e3574819dbd3ec9eb87b415d6",
+      "name": "Service Detail",
       "type": "Page",
-      "category": "Structure",
+      "category": "Content",
       "division": "Interface",
-      "identity": "একটি নির্দিষ্ট সেবার বিস্তারিত বিবরণ ও সংশ্লিষ্ট তথ্য দেখায়।",
-      "parent": [],
+      "identity": "একটি নির্দিষ্ট Service-এর বিস্তারিত বিবরণ ও সংশ্লিষ্ট তথ্য দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": []
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e35748153839affb2803c209e",
@@ -4871,20 +5071,26 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481979326df49c7db2499",
-      "url": "https://app.notion.com/p/438ad32e357481979326df49c7db2499",
-      "name": "Services Page",
+      "id": "438ad32e35748189aca9cfc19425c198",
+      "url": "https://app.notion.com/p/438ad32e35748189aca9cfc19425c198",
+      "name": "Service List",
       "type": "Page",
       "category": "Structure",
       "division": "Interface",
-      "identity": "প্রতিষ্ঠানের সেবা বা কার্যক্রমের তালিকা ও পরিচিতি দেখায়।",
-      "parent": [],
+      "identity": "সেবাসমূহের তালিকা ও সংক্ষিপ্ত পরিচিতি দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": []
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e3574813593c2c90d9ae8a7a1",
@@ -5005,15 +5211,20 @@ export const notionSource = {
       "type": "Page",
       "category": "Identity Management",
       "division": "Identity",
-      "identity": "বিদ্যমান ব্যবহারকারীকে পরিচয় যাচাই করে অ্যাকাউন্টে প্রবেশ করায়।",
-      "parent": [],
+      "identity": "বিদ্যমান ব্যবহারকারীর পরিচয় যাচাই করে Account-এ প্রবেশ করায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": [
-        "438ad32e357481a7983ce70286429939"
+        "438ad32e357481a7983ce70286429939",
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
       ]
     },
     {
@@ -5023,8 +5234,10 @@ export const notionSource = {
       "type": "Page",
       "category": "Identity Management",
       "division": "Identity",
-      "identity": "নতুন ব্যবহারকারীর অ্যাকাউন্ট তৈরি ও প্রাথমিক ভূমিকা নির্ধারণ করে।",
-      "parent": [],
+      "identity": "নতুন ব্যবহারকারীর Account তৈরি করে এবং সফল Sign Up-এর পর Member Role বরাদ্দ করে।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -5033,7 +5246,10 @@ export const notionSource = {
         "438ad32e357481038b63c9a390adf9b9"
       ],
       "specifications": [
-        "438ad32e357481abb4b9e0e18fc485c0"
+        "438ad32e357481abb4b9e0e18fc485c0",
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
       ]
     },
     {
@@ -5392,6 +5608,72 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481f9ac5fcc2c3c2fce8d",
+      "url": "https://app.notion.com/p/438ad32e357481f9ac5fcc2c3c2fce8d",
+      "name": "Technician",
+      "type": "Page",
+      "category": "Content",
+      "division": "Application",
+      "identity": "Technician Record, দক্ষতা ও পরিচিতি পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
+      "id": "438ad32e35748113ae58dd06a5fe3d85",
+      "url": "https://app.notion.com/p/438ad32e35748113ae58dd06a5fe3d85",
+      "name": "Technician Detail",
+      "type": "Page",
+      "category": "Content",
+      "division": "Interface",
+      "identity": "একজন নির্দিষ্ট Technician-এর পরিচিতি, দক্ষতা ও কাজের তথ্য দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
+      "id": "438ad32e3574812ca78ed6d3842b3d03",
+      "url": "https://app.notion.com/p/438ad32e3574812ca78ed6d3842b3d03",
+      "name": "Technician List",
+      "type": "Page",
+      "category": "Structure",
+      "division": "Interface",
+      "identity": "Technician-দের তালিকা, দক্ষতা ও পরিচিতি দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e3574812c88f2f1908fb4bbb9",
       "url": "https://app.notion.com/p/438ad32e3574812c88f2f1908fb4bbb9",
       "name": "Technicians",
@@ -5421,22 +5703,6 @@ export const notionSource = {
       "category": "System Management",
       "division": "Operations",
       "identity": "পুনর্ব্যবহারের জন্য আগে থেকে নির্ধারিত কাঠামো বা বিন্যাস।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
-      "id": "438ad32e357481c6a125eb07990579ab",
-      "url": "https://app.notion.com/p/438ad32e357481c6a125eb07990579ab",
-      "name": "Terms of Service",
-      "type": "Page",
-      "category": "Content",
-      "division": "Content",
-      "identity": "ওয়েবসাইট ও সেবা ব্যবহারের শর্তাবলি নির্ধারণ করে।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5476,6 +5742,28 @@ export const notionSource = {
       "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
+    },
+    {
+      "id": "438ad32e3574815da392cf0d38c0c8e0",
+      "url": "https://app.notion.com/p/438ad32e3574815da392cf0d38c0c8e0",
+      "name": "Theme",
+      "type": "Page",
+      "category": "Presentation",
+      "division": "Application",
+      "identity": "Application-এর Theme ও semantic design tokens পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
     },
     {
       "id": "438ad32e357481f69bc8da080061b078",
@@ -5768,6 +6056,29 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "438ad32e357481f0a5f5d75859144e11",
+      "url": "https://app.notion.com/p/438ad32e357481f0a5f5d75859144e11",
+      "name": "User",
+      "type": "Page",
+      "category": "Identity Management",
+      "division": "Application",
+      "identity": "ব্যবহারকারীর Account, Profile ও Role-সম্পর্কিত তথ্য পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481a7983ce70286429939",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e357481cd8e18c8962b85d64a",
       "url": "https://app.notion.com/p/438ad32e357481cd8e18c8962b85d64a",
       "name": "User Group",
@@ -6044,6 +6355,72 @@ export const notionSource = {
       ]
     },
     {
+      "id": "438ad32e3574814da5afc0a74d6d7d82",
+      "url": "https://app.notion.com/p/438ad32e3574814da5afc0a74d6d7d82",
+      "name": "Workshop",
+      "type": "Page",
+      "category": "Content",
+      "division": "Application",
+      "identity": "Workshop বা প্রতিষ্ঠানের Record ও তথ্য পরিচালনার পৃষ্ঠা।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
+      "id": "438ad32e35748150aa5cf5cb7278f497",
+      "url": "https://app.notion.com/p/438ad32e35748150aa5cf5cb7278f497",
+      "name": "Workshop Detail",
+      "type": "Page",
+      "category": "Content",
+      "division": "Interface",
+      "identity": "একটি নির্দিষ্ট Workshop-এর ঠিকানা, যোগাযোগ ও সেবার বিস্তারিত দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
+      "id": "438ad32e357481358068d6a9d89ca9c5",
+      "url": "https://app.notion.com/p/438ad32e357481358068d6a9d89ca9c5",
+      "name": "Workshop List",
+      "type": "Page",
+      "category": "Structure",
+      "division": "Interface",
+      "identity": "প্রতিষ্ঠান বা Workshop-গুলোর তালিকা ও পরিচিতি দেখায়।",
+      "parent": [
+        "438ad32e3574810d8c5cfadd5620ff22"
+      ],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": [
+        "438ad32e35748192a414fcb2afda6e16",
+        "438ad32e35748195a956e53d3e135b0a",
+        "438ad32e357481e78ee6f59994cd4c1d"
+      ]
+    },
+    {
       "id": "438ad32e35748191a944ca9b4bf93c10",
       "url": "https://app.notion.com/p/438ad32e35748191a944ca9b4bf93c10",
       "name": "Workshops",
@@ -6098,21 +6475,21 @@ export const notionSource = {
       "specifications": []
     }
   ],
-  "placements": [
+  "placement": [
     {
       "id": "438ad32e357481f38040d1245c75286c",
       "url": "https://app.notion.com/p/438ad32e357481f38040d1245c75286c",
-      "name": "Body displays Home Page",
+      "name": "Body displays Home",
       "item": [
-        "438ad32e3574816e8c61e1c52e5361cb"
+        "438ad32e35748188b4a7f58abc979f4a"
       ],
       "location": [
         "438ad32e3574815b9402fe5b2d3c3d9d"
       ],
+      "notes": "",
+      "behavior": "Home Root-এর Body অঞ্চলে প্রদর্শিত হবে।",
       "type": "Displays In",
-      "order": 1,
-      "behavior": "Home Page Root-এর Body অঞ্চলে প্রদর্শিত হয়।",
-      "notes": ""
+      "order": 1
     },
     {
       "id": "438ad32e35748179aa11f0693b71a454",
@@ -6124,10 +6501,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481c8bfcdd9137a625350"
       ],
-      "type": "Contains",
-      "order": 1,
+      "notes": "",
       "behavior": "Footer-এ Copyright Text থাকবে।",
-      "notes": ""
+      "type": "Contains",
+      "order": 1
     },
     {
       "id": "438ad32e35748146b4feee8273da9db7",
@@ -6139,10 +6516,40 @@ export const notionSource = {
       "location": [
         "438ad32e357481c8bfcdd9137a625350"
       ],
-      "type": "Contains",
-      "order": 2,
+      "notes": "",
       "behavior": "Footer-এ Navigation Menu নয়; নির্ধারিত Navigation Icon থাকবে।",
-      "notes": ""
+      "type": "Contains",
+      "order": 2
+    },
+    {
+      "id": "438ad32e357481938144e19086b9d3d3",
+      "url": "https://app.notion.com/p/438ad32e357481938144e19086b9d3d3",
+      "name": "Gallery contains Photo",
+      "item": [
+        "438ad32e357481f9b6bee26dd7af2646"
+      ],
+      "location": [
+        "438ad32e3574817e9c61e08d3c7badf4"
+      ],
+      "notes": "",
+      "behavior": "Gallery Media Library-এর নির্বাচিত Photo প্রদর্শন করবে; Gallery নিজে Photo ফাইল আপলোড বা সংরক্ষণ করবে না।",
+      "type": "Contains",
+      "order": 1
+    },
+    {
+      "id": "438ad32e35748180ac94f450369b28f8",
+      "url": "https://app.notion.com/p/438ad32e35748180ac94f450369b28f8",
+      "name": "Gallery contains Video",
+      "item": [
+        "438ad32e3574814a976cec4588324f1f"
+      ],
+      "location": [
+        "438ad32e3574817e9c61e08d3c7badf4"
+      ],
+      "notes": "",
+      "behavior": "Gallery Media Library-এর নির্বাচিত Video প্রদর্শন করবে; Gallery নিজে Video ফাইল আপলোড বা সংরক্ষণ করবে না।",
+      "type": "Contains",
+      "order": 2
     },
     {
       "id": "438ad32e35748118ab8ac622fea2322f",
@@ -6154,10 +6561,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481e3b4f1faf0b501c858"
       ],
-      "type": "Uses",
-      "order": 1,
+      "notes": "",
       "behavior": "Gallery Media Library-এর নির্বাচিত Photo/Video ব্যবহার করবে; Gallery নিজে ফাইল ম্যানেজ করবে না।",
-      "notes": ""
+      "type": "Uses",
+      "order": 1
     },
     {
       "id": "438ad32e3574810eb6cbf2cce85167b0",
@@ -6169,10 +6576,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574816e9b36f21e653c75ee"
       ],
-      "type": "Displays In",
-      "order": 2,
+      "notes": "",
       "behavior": "Header-এর Title Sequence-এর দ্বিতীয় অংশ Page Title।",
-      "notes": ""
+      "type": "Displays In",
+      "order": 2
     },
     {
       "id": "438ad32e3574819ca8a4e150b89bd007",
@@ -6184,10 +6591,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574816e9b36f21e653c75ee"
       ],
-      "type": "Displays In",
-      "order": 3,
+      "notes": "",
       "behavior": "User-এর নির্ধারিত sequence অনুযায়ী Page Title-এর পর Website Title পুনরায় দেখানো হবে।",
-      "notes": ""
+      "type": "Displays In",
+      "order": 3
     },
     {
       "id": "438ad32e357481268d7adb855b09e626",
@@ -6199,25 +6606,25 @@ export const notionSource = {
       "location": [
         "438ad32e3574816e9b36f21e653c75ee"
       ],
-      "type": "Displays In",
-      "order": 1,
+      "notes": "",
       "behavior": "Header-এর Title Sequence-এর প্রথম Website Title instance।",
-      "notes": ""
+      "type": "Displays In",
+      "order": 1
     },
     {
       "id": "438ad32e357481a687c0cebd595a1979",
       "url": "https://app.notion.com/p/438ad32e357481a687c0cebd595a1979",
-      "name": "Home Page uses Landing Page Layout",
+      "name": "Home uses Landing Page Layout",
       "item": [
         "438ad32e357481aba77ef15448b7424e"
       ],
       "location": [
-        "438ad32e3574816e8c61e1c52e5361cb"
+        "438ad32e35748188b4a7f58abc979f4a"
       ],
+      "notes": "",
+      "behavior": "Home-এর content Landing Page Layout-এ বিন্যস্ত হবে।",
       "type": "Uses",
-      "order": 1,
-      "behavior": "Home Page-এর content Landing Page Layout-এ বিন্যস্ত হবে।",
-      "notes": ""
+      "order": 1
     },
     {
       "id": "438ad32e357481509807dc54f64e2161",
@@ -6229,10 +6636,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 8,
+      "notes": "",
       "behavior": "Technicians-এর পর Contacts Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 8
     },
     {
       "id": "438ad32e3574811e92e5f649bd32bdeb",
@@ -6244,10 +6651,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 9,
+      "notes": "",
       "behavior": "Homepage-এর শেষ নির্ধারিত Section Gallery।",
-      "notes": ""
+      "type": "Contains",
+      "order": 9
     },
     {
       "id": "438ad32e3574814d974cd0ef57d52702",
@@ -6259,10 +6666,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 1,
+      "notes": "",
       "behavior": "Homepage-এর প্রথম Section; Premium Brand Intro Layout-এর নিয়ম অনুসরণ করবে।",
-      "notes": ""
+      "type": "Contains",
+      "order": 1
     },
     {
       "id": "438ad32e357481809b0ddab1953f75a4",
@@ -6274,10 +6681,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 5,
+      "notes": "",
       "behavior": "Our Services-এর পর Our Products Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 5
     },
     {
       "id": "438ad32e35748173a457d89d2fb06867",
@@ -6289,10 +6696,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 4,
+      "notes": "",
       "behavior": "Related Products-এর পর Our Services Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 4
     },
     {
       "id": "438ad32e35748135a047f514744b9b6e",
@@ -6304,10 +6711,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 3,
+      "notes": "",
       "behavior": "What We Do-এর পর Related Products Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 3
     },
     {
       "id": "438ad32e357481cbb8eacb90b07ef845",
@@ -6319,10 +6726,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 7,
+      "notes": "",
       "behavior": "Workshops-এর পর Technicians Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 7
     },
     {
       "id": "438ad32e3574811d8c3fde364b5f8b7f",
@@ -6334,10 +6741,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 2,
+      "notes": "",
       "behavior": "Intro-এর পর What We Do Section।",
-      "notes": ""
+      "type": "Contains",
+      "order": 2
     },
     {
       "id": "438ad32e3574813791adc16076a1938d",
@@ -6349,40 +6756,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481aba77ef15448b7424e"
       ],
-      "type": "Contains",
-      "order": 6,
+      "notes": "",
       "behavior": "Our Products-এর পর Workshops Section।",
-      "notes": ""
-    },
-    {
-      "id": "438ad32e357481938144e19086b9d3d3",
-      "url": "https://app.notion.com/p/438ad32e357481938144e19086b9d3d3",
-      "name": "Media contains Photo",
-      "item": [
-        "438ad32e357481f9b6bee26dd7af2646"
-      ],
-      "location": [
-        "438ad32e357481c79892fce477176c28"
-      ],
       "type": "Contains",
-      "order": 1,
-      "behavior": "Media management-এ Photo upload ও manage করা যাবে।",
-      "notes": ""
-    },
-    {
-      "id": "438ad32e35748180ac94f450369b28f8",
-      "url": "https://app.notion.com/p/438ad32e35748180ac94f450369b28f8",
-      "name": "Media contains Video",
-      "item": [
-        "438ad32e3574814a976cec4588324f1f"
-      ],
-      "location": [
-        "438ad32e357481c79892fce477176c28"
-      ],
-      "type": "Contains",
-      "order": 2,
-      "behavior": "Media management-এ Video upload ও manage করা যাবে।",
-      "notes": ""
+      "order": 6
     },
     {
       "id": "438ad32e35748189ae25d77a32727835",
@@ -6394,10 +6771,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481968525f937031469a5"
       ],
-      "type": "Opens",
-      "order": 1,
+      "notes": "",
       "behavior": "Navigation Icon আলাদা Floating Navigation Menu খুলবে।",
-      "notes": ""
+      "type": "Opens",
+      "order": 1
     },
     {
       "id": "438ad32e357481b08a6fe6640ecb6ada",
@@ -6409,10 +6786,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574819da2aec64d1f339661"
       ],
-      "type": "Navigates To",
-      "order": 1,
+      "notes": "",
       "behavior": "Floating Navigation Menu-তে Home link থাকবে।",
-      "notes": ""
+      "type": "Navigates To",
+      "order": 1
     },
     {
       "id": "438ad32e3574818ca860c3fe9da4837f",
@@ -6424,10 +6801,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574819da2aec64d1f339661"
       ],
-      "type": "Navigates To",
-      "order": 2,
+      "notes": "",
       "behavior": "Floating Navigation Menu-তে সরাসরি Profile link থাকবে; option label নয়।",
-      "notes": ""
+      "type": "Navigates To",
+      "order": 2
     },
     {
       "id": "438ad32e3574818fb5c6f398e12089c7",
@@ -6439,25 +6816,25 @@ export const notionSource = {
       "location": [
         "438ad32e357481fba3a7c8efe687fe76"
       ],
-      "type": "Opens",
-      "order": 1,
+      "notes": "",
       "behavior": "Notification Icon Notification Area/Panel খুলবে।",
-      "notes": ""
+      "type": "Opens",
+      "order": 1
     },
     {
       "id": "438ad32e3574810caf3ec0d4d8b691a0",
       "url": "https://app.notion.com/p/438ad32e3574810caf3ec0d4d8b691a0",
-      "name": "Notification Page uses Notification",
+      "name": "Notification uses Notification Record",
       "item": [
         "438ad32e35748137a3fef27b54f2870e"
       ],
       "location": [
-        "438ad32e35748197822ef732ced09bcb"
+        "438ad32e357481c3ab68e5a35c094446"
       ],
+      "notes": "",
+      "behavior": "Notification পৃষ্ঠায় Notification তৈরি, পাঠানো ও তালিকা পরিচালনা হবে।",
       "type": "Uses",
-      "order": 1,
-      "behavior": "Notification Page-এ Notification তৈরি, পাঠানো ও তালিকা পরিচালনা হবে।",
-      "notes": ""
+      "order": 1
     },
     {
       "id": "438ad32e3574812bb924dffef80df452",
@@ -6469,10 +6846,10 @@ export const notionSource = {
       "location": [
         "438ad32e357481e1b4a2dbfa58494300"
       ],
-      "type": "Triggered By",
-      "order": 1,
+      "notes": "",
       "behavior": "Owner Member-কে Admin-এ উন্নীত করতে পারবে; নতুন Owner তৈরি করতে পারবে না।",
-      "notes": ""
+      "type": "Triggered By",
+      "order": 1
     },
     {
       "id": "438ad32e357481b1adabe3a4ed4f4006",
@@ -6484,10 +6861,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574814f8cd0cf94ec9a03b6"
       ],
-      "type": "Uses",
-      "order": 1,
+      "notes": "",
       "behavior": "Profile icon-এর fallback হিসেবে Human Avatar ব্যবহার হবে।",
-      "notes": ""
+      "type": "Uses",
+      "order": 1
     },
     {
       "id": "438ad32e357481438421f25a32a2587d",
@@ -6499,10 +6876,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574810d8c5cfadd5620ff22"
       ],
-      "type": "Contains",
-      "order": 2,
+      "notes": "",
       "behavior": "Body হলো Root-এর দ্বিতীয় স্থায়ী অঞ্চল এবং মূল Page Content-এর স্থান।",
-      "notes": ""
+      "type": "Contains",
+      "order": 2
     },
     {
       "id": "438ad32e35748156ab48fb056fbba56f",
@@ -6514,10 +6891,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574810d8c5cfadd5620ff22"
       ],
-      "type": "Contains",
-      "order": 3,
+      "notes": "",
       "behavior": "Footer হলো Root-এর তৃতীয় স্থায়ী অঞ্চল।",
-      "notes": ""
+      "type": "Contains",
+      "order": 3
     },
     {
       "id": "438ad32e35748184960af63a19f85fd2",
@@ -6529,25 +6906,25 @@ export const notionSource = {
       "location": [
         "438ad32e3574810d8c5cfadd5620ff22"
       ],
-      "type": "Contains",
-      "order": 1,
+      "notes": "",
       "behavior": "Header হলো Root-এর প্রথম স্থায়ী অঞ্চল।",
-      "notes": ""
+      "type": "Contains",
+      "order": 1
     },
     {
       "id": "438ad32e35748140af29eab710dccac5",
       "url": "https://app.notion.com/p/438ad32e35748140af29eab710dccac5",
-      "name": "Root routes to Home Page",
+      "name": "Root routes to Home",
       "item": [
-        "438ad32e3574816e8c61e1c52e5361cb"
+        "438ad32e35748188b4a7f58abc979f4a"
       ],
       "location": [
         "438ad32e3574810d8c5cfadd5620ff22"
       ],
+      "notes": "",
+      "behavior": "Root-এর Public default route Home-এ যাবে; Home-ই Homepage ও Home Entry Route।",
       "type": "Navigates To",
-      "order": 1,
-      "behavior": "Root route-এর Public default content হলো Home Page; Home Entry Route আলাদা ধারণা।",
-      "notes": ""
+      "order": 1
     },
     {
       "id": "438ad32e357481038b63c9a390adf9b9",
@@ -6559,10 +6936,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574818987f4dca7dc7ed12c"
       ],
-      "type": "Triggered By",
-      "order": 1,
+      "notes": "",
       "behavior": "Sign Up সফল হলে Member Role বরাদ্দ হবে।",
-      "notes": ""
+      "type": "Triggered By",
+      "order": 1
     },
     {
       "id": "438ad32e35748122ab15c495478d15e6",
@@ -6574,10 +6951,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574811d8bd4f94ce8a86a23"
       ],
-      "type": "Contains",
-      "order": 2,
+      "notes": "",
       "behavior": "Owner কর্তৃক Member থেকে উন্নীত করা প্রশাসনিক Role।",
-      "notes": ""
+      "type": "Contains",
+      "order": 2
     },
     {
       "id": "438ad32e357481ffa9d5dcf8b24fe4a3",
@@ -6589,10 +6966,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574811d8bd4f94ce8a86a23"
       ],
-      "type": "Contains",
-      "order": 3,
+      "notes": "",
       "behavior": "Sign Up সফল হলে স্বয়ংক্রিয়ভাবে বরাদ্দ হওয়া Role।",
-      "notes": ""
+      "type": "Contains",
+      "order": 3
     },
     {
       "id": "438ad32e3574817480eaf27786fd5cb5",
@@ -6604,10 +6981,10 @@ export const notionSource = {
       "location": [
         "438ad32e3574811d8bd4f94ce8a86a23"
       ],
-      "type": "Contains",
-      "order": 1,
+      "notes": "",
       "behavior": "User Role-এর একমাত্র স্থায়ী সর্বোচ্চ Role।",
-      "notes": ""
+      "type": "Contains",
+      "order": 1
     },
     {
       "id": "438ad32e357481a78f40fdef1615a2c7",
@@ -6619,13 +6996,61 @@ export const notionSource = {
       "location": [
         "438ad32e3574811d8bd4f94ce8a86a23"
       ],
-      "type": "Contains",
-      "order": 4,
+      "notes": "",
       "behavior": "Public দর্শকের Role; Account access নেই।",
-      "notes": ""
+      "type": "Contains",
+      "order": 4
     }
   ],
-  "specifications": [
+  "specification": [
+    {
+      "id": "438ad32e357481e78ee6f59994cd4c1d",
+      "url": "https://app.notion.com/p/438ad32e357481e78ee6f59994cd4c1d",
+      "name": "Approved Page Registry and Route Set",
+      "registry_items": [
+        "438ad32e35748188b4a7f58abc979f4a",
+        "438ad32e357481ee8d18d5d2dcb4840c",
+        "438ad32e3574818987f4dca7dc7ed12c",
+        "438ad32e35748189aca9cfc19425c198",
+        "438ad32e3574816e85ddccb1f642ebb6",
+        "438ad32e357481358068d6a9d89ca9c5",
+        "438ad32e3574812ca78ed6d3842b3d03",
+        "438ad32e3574815f8a4cce7f4d5581af",
+        "438ad32e3574819dbd3ec9eb87b415d6",
+        "438ad32e35748192aae0de81aff8e43f",
+        "438ad32e35748150aa5cf5cb7278f497",
+        "438ad32e35748113ae58dd06a5fe3d85",
+        "438ad32e35748114bc2bf44c2b637c7c",
+        "438ad32e3574815caea7d742d0f3fb71",
+        "438ad32e35748110915dd8e51a4bc138",
+        "438ad32e3574819e920ffc03665e72a2",
+        "438ad32e3574815f9b20d1f402571a9b",
+        "438ad32e35748102bcfed4afc30801c8",
+        "438ad32e3574816e9f8ef35771c1f45c",
+        "438ad32e3574814da5afc0a74d6d7d82",
+        "438ad32e357481f9ac5fcc2c3c2fce8d",
+        "438ad32e3574817e9c61e08d3c7badf4",
+        "438ad32e357481a78db5c544ba720a72",
+        "438ad32e357481699ea6d77c635b8b14",
+        "438ad32e357481c3ab68e5a35c094446",
+        "438ad32e35748195a88af2a9f29ad721",
+        "438ad32e357481bea013ea8ae811c91a",
+        "438ad32e3574815da392cf0d38c0c8e0",
+        "438ad32e3574818b89b4ed284915e207",
+        "438ad32e357481f0a5f5d75859144e11",
+        "438ad32e3574816995bbcdd71423b3a7",
+        "438ad32e35748181b246d56d8f3b2e8f",
+        "438ad32e3574818f8ca1d865868eacd7",
+        "438ad32e357481a4ab48f72d4896e287"
+      ],
+      "type": "Structure",
+      "rule": "Registry-তে Type = Page হিসেবে কেবল নির্ধারিত 34টি Name থাকবে। Name-এর বানান ও spelling ঠিক user-approved তালিকা অনুযায়ী হবে; Permission হবে সঠিক বানান, Permision নয়। এই তালিকার বাইরে থাকা পুরোনো Page Record সরানো হবে।",
+      "expected_behavior": "Root-এর Children হিসেবে ঠিক 34টি Page Record থাকবে। প্রতিটি Page-এর Type = Page হবে এবং Page-গুলোর Parent হবে Root। Home, Sign In ও Sign Up বিদ্যমান Record হিসেবেই থাকবে; বাকি 31টি নতুন Record হবে।",
+      "permission": [],
+      "status": "Confirmed",
+      "source": "",
+      "notes": "Approved names: Home; Service List; Product List; Workshop List; Technician List; Gallery Grid; Service Detail; Product Detail; Workshop Detail; Technician Detail; Gallery Detail; Sign In; Sign Up; Reset Password; Profile; Dashboard; Relation; Service; Product; Workshop; Technician; Gallery; Contact; Navigation; Notification; Region; Language; Theme; Color; User; Role; Permission; Brand; Activity Log."
+    },
     {
       "id": "438ad32e357481a7983ce70286429939",
       "url": "https://app.notion.com/p/438ad32e357481a7983ce70286429939",
@@ -6635,18 +7060,18 @@ export const notionSource = {
         "438ad32e3574816bb176dc4f1d17ff95",
         "438ad32e3574815a8ff0d32f1b7b52c2",
         "438ad32e357481ee8d18d5d2dcb4840c",
-        "438ad32e357481c39f1dda1052cbc8f2"
+        "438ad32e3574815caea7d742d0f3fb71",
+        "438ad32e357481f0a5f5d75859144e11",
+        "438ad32e3574816995bbcdd71423b3a7",
+        "438ad32e35748181b246d56d8f3b2e8f"
       ],
       "type": "Routing",
       "rule": "Protected Route-এ Login না করা ব্যবহারকারীকে Sign In-এ পাঠাতে হবে। Login করা থাকলেও Permission না থাকলে Access Denied দেখাতে হবে。",
       "expected_behavior": "Authentication পরিচয় যাচাই করে; Authorization Role/Permission যাচাই করে। দুইটি ধাপ পৃথকভাবে কাজ করবে এবং Route Guard-এ উভয় ফল যাচাই হবে。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
-      "notes": ""
+      "notes": "Sign In, Reset Password, User, Role ও Permission পেজ Authentication/Authorization প্রবাহের অংশ। Access Denied আলাদা Page হিসেবে তালিকাভুক্ত নয়; অনুমতি না থাকলে নির্ধারিত access-denied state দেখাতে হবে।"
     },
     {
       "id": "438ad32e3574815ca9f6ed6d7e483450",
@@ -6658,12 +7083,7 @@ export const notionSource = {
       "type": "Behavior",
       "rule": "Browser Back/Forward করলে সংশ্লিষ্ট History Entry-তে সংরক্ষিত Scroll Position পুনরুদ্ধার করতে হবে। নতুন Route Navigation হলে নতুন পৃষ্ঠার Body-এর শুরুতে (Top) যেতে হবে। Refresh হলে সম্ভব হলে বর্তমান Scroll Position বজায় রাখতে হবে। একই পৃষ্ঠার Anchor Navigation হলে নির্দিষ্ট Anchor-এ যেতে হবে; সেটিকে নতুন Route-এর Top Reset হিসেবে গণ্য করা যাবে না।",
       "expected_behavior": "প্রতিটি History Entry-এর Scroll Position আলাদাভাবে সংরক্ষিত থাকবে। Back/Forward-এ আগের অবস্থান ফিরে আসবে; নতুন Navigation-এ Top থেকে শুরু হবে; Refresh-এ অবস্থান যথাসম্ভব বজায় থাকবে। Content/Layout স্থিতিশীল হওয়ার পর Restore হবে, যাতে ভুল অবস্থানে লাফ না দেয়। Browser-এর স্বাভাবিক History ও BFCache আচরণের সঙ্গে সংঘর্ষ করা যাবে না।",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": "Implementation rule finalized. Acceptance checks: (1) লম্বা পৃষ্ঠায় নিচে Scroll করে অন্য Route-এ গিয়ে Back করলে আগের অবস্থান ফেরে; (2) Forward করলে পরের Route-এর আগের অবস্থান ফেরে; (3) নতুন Link/Route-এ গেলে Top; (4) Refresh-এ অবস্থান অক্ষুণ্ণ থাকে, যদি Browser তা সমর্থন করে; (5) Anchor Link তার Target-এ যায়। বাস্তব Browser/Device test না হওয়া পর্যন্ত Implementation সম্পন্ন দাবি করা যাবে না।"
@@ -6679,10 +7099,7 @@ export const notionSource = {
       "type": "Structure",
       "rule": "Component হলো পুনর্ব্যবহারযোগ্য কার্যকরী UI একক, যার নিজস্ব দায়িত্ব ও Behavior থাকতে পারে। Element হলো ক্ষুদ্র Visual/Semantic অংশ, যা Component বা Layout-এর ভিতরে ব্যবহৃত হয়。",
       "expected_behavior": "Component ও Element-কে একই Type বা সমার্থক Record হিসেবে গণ্য করা যাবে না。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6697,12 +7114,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Dashboard Card-এ Name, Visibility ও Icon/Image থাকবে। Homepage Card-এ Name ও Icon/Image থাকবে। Visibility লেখা Border ছাড়া থাকবে এবং Icon ডান পাশে থাকবে。",
       "expected_behavior": "Dashboard Card ও Homepage Card আলাদা Component/Pattern; একটি অন্যটির Style ধরে নেবে না。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6717,12 +7129,7 @@ export const notionSource = {
       "type": "Responsive",
       "rule": "Direction-এর মান LTR, RTL বা Default হবে। Default হলে Page/Language-এর নির্ধারিত Direction অনুসরণ করবে। UI Mobile-first এবং Responsive হবে。",
       "expected_behavior": "LTR/RTL-এ icon alignment, text flow ও floating area placement সঠিকভাবে বদলাবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6740,12 +7147,7 @@ export const notionSource = {
       "type": "Structure",
       "rule": "Footer হলো Root-এর স্থায়ী Region। Footer-এ শুধু Copyright Text এবং Navigation Icon থাকবে। Home, Profile বা অন্য কোনো সরাসরি Navigation Link/List Footer-এ থাকবে না। Navigation Icon চাপলে আলাদা Floating Navigation Menu খুলবে; Home, Profile ও অন্যান্য Navigation Link সেই Menu-তে থাকবে।",
       "expected_behavior": "Footer সব Public ও অনুমোদিত পৃষ্ঠায় একই নিয়মে প্রদর্শিত হবে। Copyright Text Footer-এর Content হিসেবে থাকবে। Navigation Icon Footer-এর নির্ধারিত স্থানে থাকবে এবং সেটি Floating Navigation Menu খুলবে। Menu খোলা/বন্ধ, Keyboard Focus, Escape ও বাইরে Click-এর আচরণ Navigation Menu-এর নিজস্ব Specification অনুসরণ করবে।",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": "Conflict resolved by keeping the latest Root/Region architecture and the separate Floating Navigation Menu. Older direct Home/Profile footer-link instruction is superseded: Home/Profile belong inside the Floating Navigation Menu. Footer-এ Navigation Links placeholder বা empty-state text দেখানো যাবে না।"
@@ -6762,12 +7164,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Header-এর Title Sequence: Website Title → Page Title → Website Title。",
       "expected_behavior": "তিনটি অবস্থানের ক্রম বজায় থাকবে; Website Title-এর প্রথম ও শেষ instance আলাদা Placement Record হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6783,31 +7180,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Hero Layout একটি সাধারণ-purpose Hero Section Layout Pattern। এটি 3B TECH HUB Homepage-এর Intro-এর বিকল্প নাম নয়。",
       "expected_behavior": "Homepage Intro-এর জন্য Premium Brand Intro Layout-ই নির্ধারিত。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
-      "status": "Confirmed",
-      "source": "",
-      "notes": ""
-    },
-    {
-      "id": "438ad32e3574816698b0e9b5a7fce8fe",
-      "url": "https://app.notion.com/p/438ad32e3574816698b0e9b5a7fce8fe",
-      "name": "Home and Home Page Distinction",
-      "registry_items": [
-        "438ad32e35748188b4a7f58abc979f4a",
-        "438ad32e3574816e8c61e1c52e5361cb"
-      ],
-      "type": "Routing",
-      "rule": "Home হলো Application-এর Home Entry Route বা প্রাথমিক প্রবেশ-গন্তব্য। Home Page হলো 3B TECH HUB-এর নির্দিষ্ট Public Homepage。",
-      "expected_behavior": "Home ও Home Page একই Record নয় এবং তাদের পরিচয় বা Content একত্র করা যাবে না。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6817,7 +7190,7 @@ export const notionSource = {
       "url": "https://app.notion.com/p/438ad32e357481bf85a2c833c72f5e00",
       "name": "Home Page Section Sequence",
       "registry_items": [
-        "438ad32e3574816e8c61e1c52e5361cb",
+        "438ad32e35748188b4a7f58abc979f4a",
         "438ad32e357481c58d25c30c065eb441",
         "438ad32e3574812d9f78d152be1ae578",
         "438ad32e357481628b18ca90ffbf16bb",
@@ -6831,15 +7204,25 @@ export const notionSource = {
       "type": "Content",
       "rule": "Home Page-এর Section ক্রম: Intro, What We Do, Related Products, Our Services, Our Products, Workshops, Technicians, Contacts, Gallery。",
       "expected_behavior": "প্রতিটি Section নিজস্ব Content ও Preview Rules অনুসরণ করবে। Section-এর ক্রম Placement Order দ্বারা নিয়ন্ত্রিত হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
+    },
+    {
+      "id": "438ad32e3574816698b0e9b5a7fce8fe",
+      "url": "https://app.notion.com/p/438ad32e3574816698b0e9b5a7fce8fe",
+      "name": "Home Route and Homepage",
+      "registry_items": [
+        "438ad32e35748188b4a7f58abc979f4a"
+      ],
+      "type": "Routing",
+      "rule": "Home একটিই Page Record এবং এটিই Application-এর Home Entry Route ও 3B TECH HUB-এর Public Homepage। আলাদা Home Page Record তৈরি করা যাবে না।",
+      "expected_behavior": "Root-এর Public default route Home-এ যাবে; Home-এর Homepage Sections নির্ধারিত Placement অনুযায়ী দেখাবে।",
+      "permission": [],
+      "status": "Confirmed",
+      "source": "",
+      "notes": "আগের Home বনাম Home Page পৃথক পরিচয়ের নিয়ম বাতিল; উভয় ধারণা এখন Home Page-এ একত্র।"
     },
     {
       "id": "438ad32e35748114b3dceaf22ff03a70",
@@ -6851,12 +7234,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Homepage Intro-এর জন্য Premium Brand Intro Layout ব্যবহার হবে; Dark Premium Gradient, বড় 3B, আলাদা TECH HUB লাইন, ছোট কেন্দ্রীয় Divider এবং নির্ধারিত Tagline থাকবে。",
       "expected_behavior": "Intro হলো Intro; Hero নামে পরিবর্তন বা Hero Layout-কে এর বিকল্প হিসেবে প্রয়োগ করা যাবে না। Tagline-এর সঠিক পাঠ বিদ্যমান Intro Design-এর অনুমোদিত কপি থেকে নিতে হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6871,12 +7249,7 @@ export const notionSource = {
       "type": "Behavior",
       "rule": "প্রাথমিক Loading/Flash অবস্থায় কেবল #3B বা #3B TECH HUB-এর অসম্পূর্ণ Header দেখানো যাবে না। Content প্রস্তুত হওয়ার আগে অসম্পূর্ণ UI Flash প্রতিরোধ করতে হবে。",
       "expected_behavior": "Layout স্থিতিশীল থাকবে; Content ও প্রয়োজনীয় State প্রস্তুত না হওয়া পর্যন্ত সঠিক Loading State দেখাতে হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6886,18 +7259,16 @@ export const notionSource = {
       "url": "https://app.notion.com/p/438ad32e3574813da999e8b83606c890",
       "name": "Media Management and Gallery",
       "registry_items": [
-        "438ad32e357481c79892fce477176c28",
+        "438ad32e3574817e9c61e08d3c7badf4",
         "438ad32e357481f9b6bee26dd7af2646",
         "438ad32e3574814a976cec4588324f1f",
-        "438ad32e357481e3b4f1faf0b501c858"
+        "438ad32e357481e3b4f1faf0b501c858",
+        "438ad32e3574815f8a4cce7f4d5581af"
       ],
       "type": "Content",
       "rule": "Media হলো Photo ও Video Upload/Management-এর একমাত্র স্থান। Gallery Media Library থেকে নির্বাচিত Media ব্যবহার করবে。",
       "expected_behavior": "Media item Media Management-এর বাইরে স্বয়ংক্রিয়ভাবে প্রকাশ হবে না; কেবল Gallery-তে নির্বাচিত ও অনুমোদিত Preview দেখানো যাবে。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6913,12 +7284,7 @@ export const notionSource = {
       "type": "Behavior",
       "rule": "Navigation Icon নির্বাচন করলে আলাদা Floating Navigation Menu খুলবে। এটি Footer-এর ভিতরে স্থায়ী Navigation Links হিসেবে Render হবে না。",
       "expected_behavior": "Menu খোলা/বন্ধ, বাইরে ক্লিক ও Escape behavior আলাদা Interaction Specification-এ নির্ধারিত হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6934,12 +7300,7 @@ export const notionSource = {
       "type": "Behavior",
       "rule": "কোনো Navigation Link না থাকলে Links বা No navigation links ধরনের Placeholder দেখানো যাবে না। Login করা ব্যবহারকারীর জন্য Role-appropriate Navigation Links স্বয়ংক্রিয়ভাবে দেখাতে হবে。",
       "expected_behavior": "Navigation Content Role ও Authentication State অনুযায়ী তৈরি হবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6950,18 +7311,13 @@ export const notionSource = {
       "name": "Notification System",
       "registry_items": [
         "438ad32e35748137a3fef27b54f2870e",
-        "438ad32e35748197822ef732ced09bcb",
+        "438ad32e357481c3ab68e5a35c094446",
         "438ad32e357481fba3a7c8efe687fe76"
       ],
       "type": "Behavior",
       "rule": "Notification Area logged-out অবস্থাতেও দৃশ্যমান থাকবে। Notification Page থেকে Notification তৈরি, Role ও Region অনুযায়ী পাঠানো এবং তৈরি/পাঠানো Notification-এর তালিকা সংরক্ষণ করতে হবে。",
       "expected_behavior": "Notification Icon Notification Area খুলবে। Audience Role ও Region দিয়ে নির্ধারণ হবে; History সংরক্ষিত থাকবে。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6976,9 +7332,7 @@ export const notionSource = {
       "type": "Access",
       "rule": "Owner একক ও স্থায়ী Role; সব Permission ডিফল্টভাবে থাকবে এবং Owner-এর ক্ষমতা অপসারণ বা অন্য Owner তৈরি করা যাবে না。",
       "expected_behavior": "Application-এ ঠিক একজন Owner থাকবে। Owner Member-কে Admin করতে পারবে。",
-      "permission": [
-        "Owner"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -6988,20 +7342,50 @@ export const notionSource = {
       "url": "https://app.notion.com/p/438ad32e35748195a956e53d3e135b0a",
       "name": "Page Layout Component Hierarchy",
       "registry_items": [
-        "438ad32e35748107aed7c210c6d11e21",
+        "438ad32e35748188b4a7f58abc979f4a",
+        "438ad32e357481ee8d18d5d2dcb4840c",
+        "438ad32e3574818987f4dca7dc7ed12c",
+        "438ad32e35748189aca9cfc19425c198",
+        "438ad32e3574816e85ddccb1f642ebb6",
+        "438ad32e357481358068d6a9d89ca9c5",
+        "438ad32e3574812ca78ed6d3842b3d03",
+        "438ad32e3574815f8a4cce7f4d5581af",
+        "438ad32e3574819dbd3ec9eb87b415d6",
+        "438ad32e35748192aae0de81aff8e43f",
+        "438ad32e35748150aa5cf5cb7278f497",
+        "438ad32e35748113ae58dd06a5fe3d85",
+        "438ad32e35748114bc2bf44c2b637c7c",
+        "438ad32e3574815caea7d742d0f3fb71",
+        "438ad32e35748110915dd8e51a4bc138",
+        "438ad32e3574819e920ffc03665e72a2",
+        "438ad32e3574815f9b20d1f402571a9b",
+        "438ad32e35748102bcfed4afc30801c8",
+        "438ad32e3574816e9f8ef35771c1f45c",
+        "438ad32e3574814da5afc0a74d6d7d82",
+        "438ad32e357481f9ac5fcc2c3c2fce8d",
+        "438ad32e3574817e9c61e08d3c7badf4",
+        "438ad32e357481a78db5c544ba720a72",
+        "438ad32e357481699ea6d77c635b8b14",
+        "438ad32e357481c3ab68e5a35c094446",
+        "438ad32e35748195a88af2a9f29ad721",
+        "438ad32e357481bea013ea8ae811c91a",
+        "438ad32e3574815da392cf0d38c0c8e0",
+        "438ad32e3574818b89b4ed284915e207",
+        "438ad32e357481f0a5f5d75859144e11",
+        "438ad32e3574816995bbcdd71423b3a7",
+        "438ad32e35748181b246d56d8f3b2e8f",
+        "438ad32e3574818f8ca1d865868eacd7",
+        "438ad32e357481a4ab48f72d4896e287",
         "438ad32e3574818d99fdff1a4afd0b2d",
         "438ad32e35748109ab6dccaa8709a1ec"
       ],
       "type": "Structure",
       "rule": "প্রধান Hierarchy: Page → Page Name → Layout → Layout Name → Component → Component Name। কোনো Layout Title যদি Component-স্তরের Item হয়, তাহলে তার আগে Component স্তর থাকবে。",
       "expected_behavior": "নামকরণে Page Title, Layout Title, Component Title-এর মতো Colon ব্যবহার হবে না। প্রকৃত Item-এর ক্রম Page, তারপর Layout, তারপর Component。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
-      "notes": ""
+      "notes": "প্রতিটি নির্দিষ্ট Page Record-এর অধীনে Layout, তারপর Component-এর স্তর থাকবে। Generic Page নামে আলাদা Registry Page রাখা হবে না।"
     },
     {
       "id": "438ad32e3574813bbc90ff4f8cf6a75b",
@@ -7029,11 +7413,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Profile-এর Icon হিসেবে Human Avatar ব্যবহার হবে; User-এর নিজস্ব Avatar না থাকলে Human Avatar Fallback দেখানো হবে。",
       "expected_behavior": "Profile Link সরাসরি Profile-এ যাবে; অপ্রয়োজনীয় Option Label থাকবে না。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -7095,10 +7475,7 @@ export const notionSource = {
       "type": "Access",
       "rule": "Sign Up সফল হলে নতুন ব্যবহারকারীর Role হবে Member। Owner Member-কে Admin-এ উন্নীত করতে পারবে。",
       "expected_behavior": "শুধু Owner, Admin, Member ও Visitor—এই চারটি Role থাকবে। নতুন Owner তৈরি করা যাবে না; একজন স্থায়ী Owner থাকবে。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -7115,12 +7492,7 @@ export const notionSource = {
       "type": "Access",
       "rule": "শুধু Owner, Admin, Member ও Visitor—এই চারটি Role থাকবে। Owner একমাত্র স্থায়ী Owner এবং সব Permission-এর অধিকারী; Owner ছাড়া কেউ Owner তৈরি, পরিবর্তন, অপসারণ বা প্রতিস্থাপন করতে পারবে না। শুধু Owner Member-কে Admin করতে পারবেন। Admin সাধারণ Content ও Operations পরিচালনা করবেন, কিন্তু Role escalation বা Owner-সংক্রান্ত কাজ করতে পারবেন না। Member নিজের Account/Profile এবং নিজের অনুমোদিত Record/Submission পরিচালনা করবেন; অন্য User, Role, Permission বা System Configuration পরিচালনা করবেন না। Visitor শুধু Public Content/Page দেখতে পারবেন; Account, Dashboard, Private Data বা Management-এ প্রবেশ করতে পারবেন না। Sign Up হলে Role হবে Member।",
       "expected_behavior": "Owner: সব Page, Data, User, Role, Permission, Configuration ও Action-এ পূর্ণ নিয়ন্ত্রণ; একটিমাত্র স্থায়ী Owner। Admin: অনুমোদিত Content, Media, Gallery, Service/Product, Workshop/Technician ও Notification পরিচালনা; Member-সংক্রান্ত অনুমোদিত অপারেশন; Owner/Role Definition/Permission Policy পরিবর্তন বা কাউকে Admin/Owner করা নিষিদ্ধ। Member: নিজের Account/Profile/Password এবং নিজের মালিকানাধীন বা স্পষ্টভাবে অনুমোদিত Record পরিচালনা; অনুমোদিত Dashboard/Member Features ব্যবহার; অন্যের Private Data ও Management নিষিদ্ধ। Visitor: কেবল Public Page ও Public Content Read; Account/Dashboard/Private Data/Write/Management নিষিদ্ধ। সব অনুমতি Server/API-তে প্রতিটি Request ও Resource অনুযায়ী যাচাই হবে; UI Hide করাই Security নয়।",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": "Permission Matrix decision finalized with least-privilege defaults. Unspecified action/resource combination = Deny. Admin নিজের ক্ষমতার বাইরে Permission দিতে পারবেন না; Owner-কে demote/delete/replace করা যাবে না; Admin তৈরি/পদোন্নতি কেবল Owner করতে পারবেন; Sign Up always creates Member. Member-এর write access কেবল নিজের মালিকানাধীন বা স্পষ্টভাবে assigned resource-এ। Sensitive actions (role changes, permission changes, account status, destructive operations) audit log-এ actor, target, action ও timestamp-সহ সংরক্ষণ করতে হবে। Role checks server-side হবে; record ownership/region restrictions-ও server-side enforce হবে।"
@@ -7138,10 +7510,7 @@ export const notionSource = {
       "type": "Structure",
       "rule": "Root হলো ওয়েবসাইটের কেন্দ্রীয় ও একমাত্র প্রকৃত Root। Root-এর স্থায়ী অঞ্চল Header, Body ও Footer。",
       "expected_behavior": "Root-এর নিজস্ব Slug থাকবে না; Main Domain Root-এ নির্দেশ করবে। Navigation আলাদা চতুর্থ Fixed Region নয়。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -7152,18 +7521,48 @@ export const notionSource = {
       "name": "Root and Page Distinction",
       "registry_items": [
         "438ad32e3574810d8c5cfadd5620ff22",
-        "438ad32e35748107aed7c210c6d11e21"
+        "438ad32e35748188b4a7f58abc979f4a",
+        "438ad32e357481ee8d18d5d2dcb4840c",
+        "438ad32e3574818987f4dca7dc7ed12c",
+        "438ad32e35748189aca9cfc19425c198",
+        "438ad32e3574816e85ddccb1f642ebb6",
+        "438ad32e357481358068d6a9d89ca9c5",
+        "438ad32e3574812ca78ed6d3842b3d03",
+        "438ad32e3574815f8a4cce7f4d5581af",
+        "438ad32e3574819dbd3ec9eb87b415d6",
+        "438ad32e35748192aae0de81aff8e43f",
+        "438ad32e35748150aa5cf5cb7278f497",
+        "438ad32e35748113ae58dd06a5fe3d85",
+        "438ad32e35748114bc2bf44c2b637c7c",
+        "438ad32e3574815caea7d742d0f3fb71",
+        "438ad32e35748110915dd8e51a4bc138",
+        "438ad32e3574819e920ffc03665e72a2",
+        "438ad32e3574815f9b20d1f402571a9b",
+        "438ad32e35748102bcfed4afc30801c8",
+        "438ad32e3574816e9f8ef35771c1f45c",
+        "438ad32e3574814da5afc0a74d6d7d82",
+        "438ad32e357481f9ac5fcc2c3c2fce8d",
+        "438ad32e3574817e9c61e08d3c7badf4",
+        "438ad32e357481a78db5c544ba720a72",
+        "438ad32e357481699ea6d77c635b8b14",
+        "438ad32e357481c3ab68e5a35c094446",
+        "438ad32e35748195a88af2a9f29ad721",
+        "438ad32e357481bea013ea8ae811c91a",
+        "438ad32e3574815da392cf0d38c0c8e0",
+        "438ad32e3574818b89b4ed284915e207",
+        "438ad32e357481f0a5f5d75859144e11",
+        "438ad32e3574816995bbcdd71423b3a7",
+        "438ad32e35748181b246d56d8f3b2e8f",
+        "438ad32e3574818f8ca1d865868eacd7",
+        "438ad32e357481a4ab48f72d4896e287"
       ],
       "type": "Routing",
-      "rule": "Root এবং Page উভয়ই HTML Page হিসেবে Render হতে পারে, কিন্তু তাদের Routing ও Identity আলাদা। Root হলো Domain Entry; Page হলো Root-এর অধীন স্বতন্ত্র Route。",
-      "expected_behavior": "Root-এর Slug থাকবে না। Page-এর Slug Title থেকে তৈরি হবে এবং প্রয়োজনে Editable হবে。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "rule": "Root হলো একমাত্র Domain Entry। তালিকাভুক্ত 34টি Type = Page Record Root-এর অধীন স্বতন্ত্র Route; Root-এর নিজস্ব Slug থাকবে না।",
+      "expected_behavior": "Root Main Domain-এ Render হবে এবং Page Route-গুলো নিজস্ব Slug ব্যবহার করবে।",
+      "permission": [],
       "status": "Confirmed",
       "source": "",
-      "notes": ""
+      "notes": "Registry-তে অনুমোদিত Page Set-ই বর্তমান Route Inventory; Generic Page Record রাখা হবে না."
     },
     {
       "id": "438ad32e35748125951cdf51336290fd",
@@ -7191,10 +7590,7 @@ export const notionSource = {
       "type": "Design",
       "rule": "Theme semantic design values সরবরাহ করবে; Standard Style হবে Theme ও Page/Component-এর মধ্যবর্তী কেন্দ্রীয় Style Layer。",
       "expected_behavior": "একই Style Value Page-এ পুনরায় সংজ্ঞায়িত করা যাবে না। Per-page duplicate style নয়। Size Labels শুধু Small, Medium, Large。",
-      "permission": [
-        "Owner",
-        "Admin"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
@@ -7210,11 +7606,7 @@ export const notionSource = {
       "type": "Access",
       "rule": "Visitor হলো Public দর্শক Role। Visitor-এর Account access থাকবে না; Public Content-এর জন্য নির্ধারিত Permission থাকবে。",
       "expected_behavior": "Visitor-এর Permission সম্পাদনযোগ্য হতে পারে, তবে Account/Dashboard-এর মতো Protected অংশে প্রবেশাধিকার থাকবে না。",
-      "permission": [
-        "Owner",
-        "Admin",
-        "Visitor"
-      ],
+      "permission": [],
       "status": "Confirmed",
       "source": "",
       "notes": ""
