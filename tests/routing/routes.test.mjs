@@ -56,6 +56,12 @@ test('public routes are limited to the explicitly public homepage and authentica
   assert.equal(canOpenPage('Visitor','about-page'),false);
   assert.equal(canOpenPage('Member','about-page'),false);
   assert.equal(canOpenPage('Admin','about-page'),false);
+  assert.equal(canOpenPage('Admin','media'),true);
+  assert.equal(canOpenPage('Admin','notification-page'),true);
+  assert.equal(canOpenPage('Member','media'),false);
+  assert.equal(canOpenPage('Member','notification-page'),false);
+  assert.equal(canOpenPage('Visitor','media'),false);
+  assert.equal(canOpenPage('Visitor','notification-page'),false);
   assert.equal(canOpenPage('Owner','about-page'),true);
 });
 
@@ -64,4 +70,6 @@ test('unauthenticated protected Page redirects to Sign In; denied authenticated 
   assert.deepEqual(resolvePageAccess(true,'about-page','Member'),{page:'access-denied',redirect:'access-denied'});
   assert.deepEqual(resolvePageAccess(true,'about-page','Owner'),{page:'about-page',redirect:null});
   assert.deepEqual(resolveTargetAccess(false,'home-page',null,'Visitor'),{page:'home-page',redirect:null});
+  assert.deepEqual(resolvePageAccess(true,'media','Admin'),{page:'media',redirect:null});
+  assert.deepEqual(resolvePageAccess(true,'notification-page','Member'),{page:'access-denied',redirect:'access-denied'});
 });
