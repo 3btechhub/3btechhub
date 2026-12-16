@@ -1,14 +1,16 @@
+export async function restoreScrollAfterRoute(event,render){
+  const savedY=Number(event?.state?.__3bScrollY??0);
+  await render();
+  requestAnimationFrame(()=>window.scrollTo(0,Number.isFinite(savedY)?savedY:0));
+}
+
 export function startLifecycle(client,{render,loadIdentity,rotateHeader,notify,getUserId,onNotification}){
   const scrollKey='__3bScrollY';
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   if(typeof history.state?.[scrollKey]!=='number'){
     history.replaceState({...(history.state||{}),[scrollKey]:window.scrollY||0},'',location.href);
   }
-  const onRoute=async event=>{
-    const savedY=Number(event?.state?.[scrollKey]??0);
-    await render();
-    requestAnimationFrame(()=>window.scrollTo(0,Number.isFinite(savedY)?savedY:0));
-  };
+  const onRoute=event=>restoreScrollAfterRoute(event,render);
   const refreshAccess=async()=>{
     try{await loadIdentity();await render();}
     catch(error){console.error('Account access refresh failed',error);}
