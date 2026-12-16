@@ -3,7 +3,6 @@
 - The live Supabase project is the source of the deployed PostgreSQL schema, RLS policies, Auth triggers, storage rules, seed data and retention schedule.
 - This repository intentionally contains no Supabase migration directory or backup branch.
 - The `operations/owner-bootstrap.sql` script is a one-time operation for the single permanent, verified Owner Auth identity; it rejects any other account.
-- The `invite-user` Edge Function verifies the caller through Supabase Auth and permits invitations only when the caller has the permanent Owner role.
 - The application uses the Supabase publishable key only. A service-role or secret key is never included in browser code.
 - All application tables in the exposed `public` schema have Row Level Security enabled.
 - Storage buckets are private. Public display uses policy-checked signed URLs for Branding, Icons, Photos and Videos.
