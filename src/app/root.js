@@ -153,7 +153,7 @@ function shell(){
       ${renderBody('')}
     </div>
     ${renderFooter({menuOpen:state.menuOpen,websiteTitle:state.settings?.title||'3B TECH HUB'})}
-    ${state.menuOpen ? renderNavigationMenu() : ''}
+    ${state.menuOpen ? renderNavigationMenu({items:pageDefinitions.filter(record=>canOpenPage(state.role,record.route,state.permissions)&&!(state.user&&['sign-in','sign-up','reset-password'].includes(record.route))).sort((a,b)=>{const order={home:0,profile:1};return (order[a.route]??2)-(order[b.route]??2)||a.name.localeCompare(b.name);}).map(record=>({label:record.name,path:record.route}))}) : ''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
@@ -302,7 +302,10 @@ async function catalogPage(moduleSlug,title,destination){
     '</section>';
 }
 async function detailCatalogPage(moduleSlug,title){
-  return catalogPage(moduleSlug,title,'');
+  const modules=await getModules();
+  const module=modules.find(item=>item.slug===moduleSlug);
+  const items=module?(await contentForModule(module.id)).filter(contentVisible):[];
+  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+(items.length?items.map(item=>'<article class="list-row"><div><strong>'+esc(item.title)+'</strong><p class="muted">'+esc(item.description||'')+'</p></div></article>').join(''):empty())+'</section>';
 }
 async function profilePage(){
   return '<h1 class="page-heading">'+esc(pageLabel('profile'))+'</h1><section class="surface">'+
@@ -318,7 +321,7 @@ async function pageContent(){
   if(page==='home')return await homepagePage();
   if(page==='sign-in')return '<h1 class="page-heading">'+t('signIn')+'</h1><section class="surface"><p class="muted">'+t('emailPassword')+'</p><form class="form-grid" data-form="sign-in">'+field(t('email'),'email','email',true)+field(t('password'),'password','password',true)+'<button class="primary-button" type="submit">'+t('signInAction')+'</button></form><p class="muted">'+t('signupInfo')+' <a href="'+attr(currentBase()+'sign-up')+'" data-route="sign-up"><u>'+t('signUp')+'</u></a> · <a href="'+attr(currentBase()+'reset-password')+'" data-route="reset-password"><u>Reset Password</u></a></p></section>';
   if(page==='sign-up')return '<h1 class="page-heading">'+t('signUp')+'</h1><section class="surface"><form class="form-grid" data-form="sign-up">'+field(t('name'),'name','text',true)+field(t('email'),'email','email',true)+field(t('password'),'password','password',true)+'<button class="primary-button" type="submit">'+t('signUpAction')+'</button></form><p class="muted"><a href="'+attr(currentBase()+'sign-in')+'" data-route="sign-in"><u>'+t('signIn')+'</u></a></p></section>';
-  if(page==='reset-password')return '<h1 class="page-heading">'+esc(pageLabel(page))+'</h1><section class="surface"><form class="form-grid" data-form="reset-password">'+field(t('email'),'email','email',true)+'<button class="primary-button" type="submit">Send reset link</button></form></section>';
+  if(page==='reset-password')return '<h1 class="page-heading">'+esc(pageLabel(page))+'</h1><section class="surface">'+(state.session?.user?'<form class="form-grid" data-form="reset-password-update">'+field(t('password'),'password','password',true)+'<button class="primary-button" type="submit">Update Password</button></form>':'<form class="form-grid" data-form="reset-password">'+field(t('email'),'email','email',true)+'<button class="primary-button" type="submit">Send reset link</button></form>')+'</section>';
   if(page==='profile')return await profilePage();
   if(page==='dashboard')return await dashboardPage();
   if(page==='activity-log')return await activitiesPage();
@@ -701,6 +704,10 @@ async function handleForm(form){
     if(type==='reset-password'){
       const {error}=await supabase.auth.resetPasswordForEmail(val('email'),{redirectTo:new URL(currentBase()+'reset-password',location.origin).href});
       if(error)throw error;notify('If the email is registered, a password reset link has been sent.');return;
+    }
+    if(type==='reset-password-update'){
+      const {error}=await supabase.auth.updateUser({password:val('password')});
+      if(error)throw error;notify('Password updated.');await supabase.auth.signOut();await loadIdentity();navigate('sign-in');return;
     }
     if(type==='sign-up'){
       const {data,error}=await signUp(supabase,{email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
