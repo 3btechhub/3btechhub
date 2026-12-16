@@ -364,9 +364,10 @@ async function pageContent(){
   if(['user','role','permission'].includes(page))return await administrationPage();
   if(['theme','color'].includes(page))return await customizationPage();
   if(['region','language'].includes(page))return await preferencePage();
-  if(['brand','navigation'].includes(page))return await settingsPage();
+  if(page==='brand')return await settingsPage()+await mediaManagementPage();
+  if(page==='navigation')return await settingsPage();
   if(page==='relation')return await contentManagementPage('relation');
-  if(page==='gallery')return await contentManagementPage('all');
+  if(page==='gallery')return await photoVideoManagementLayouts()+await contentManagementPage('all');
   if(['service','product','workshop','technician'].includes(page))return await catalogManagementPage(page,pageLabel(page));
   if(page==='service-list')return await catalogPage('service','Service List','service-detail');
   if(page==='product-list')return await catalogPage('product','Product List','product-detail');
