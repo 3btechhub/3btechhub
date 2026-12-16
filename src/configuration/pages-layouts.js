@@ -2469,4 +2469,143 @@ export const componentRecords = [
     "identity": "Website-এর নির্ধারিত নাম বা শিরোনাম ব্যবহারকারীকে প্রদর্শন করে।"
   }
 ];
+export const layoutChildRecords = [
+  {
+    "pageId": "438ad32e357481c58d25c30c065eb441",
+    "name": "Intro",
+    "type": "Region",
+    "codeName": "layout-region-intro",
+    "slug": "intro",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "Homepage-এর প্রথম পরিচিতিমূলক Section। Intro নাম অপরিবর্তিত থাকবে, Hero নামে প্রতিস্থাপন নয়। Premium & Modern Style: Dark Premium Gradient, বড় 3B, আলাদা TECH HUB লাইন, ছোট কেন্দ্রীয় Divider এবং Tagline “Technology Services & Marketplace”; অতিরিক্ত Description বা CTA নয়।"
+  },
+  {
+    "pageId": "438ad32e3574812d9f78d152be1ae578",
+    "name": "What We Do",
+    "type": "Region",
+    "codeName": "layout-region-what-we-do",
+    "slug": "what-we-do",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "Buy, Sell, Repair ও Install-এর মতো প্রধান কাজ বা সেবার ধরনগুলো উপস্থাপন করে।"
+  },
+  {
+    "pageId": "438ad32e357481628b18ca90ffbf16bb",
+    "name": "Related Products",
+    "type": "Region",
+    "codeName": "layout-region-related-products",
+    "slug": "related-products",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "কোনো Service বা Category-এর সঙ্গে সম্পর্কিত Product Family Tiles দেখায়।"
+  },
+  {
+    "pageId": "438ad32e357481539ab6ceab002df325",
+    "name": "Our Services",
+    "type": "Region",
+    "codeName": "layout-region-our-services",
+    "slug": "our-services",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "প্রতিষ্ঠানের সেবাগুলো Grid আকারে দেখায়; প্রতিটি Service Card-এ Description দেখানো হয় না।"
+  },
+  {
+    "pageId": "438ad32e3574810caeece16d1bb2eb2f",
+    "name": "Our Products",
+    "type": "Region",
+    "codeName": "layout-region-our-products",
+    "slug": "our-products",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "বিক্রয়যোগ্য পণ্যগুলো E-commerce Product Card আকারে দেখায়।"
+  },
+  {
+    "pageId": "438ad32e35748191a944ca9b4bf93c10",
+    "name": "Workshops",
+    "type": "Region",
+    "codeName": "layout-region-workshops",
+    "slug": "workshops",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "প্রতিষ্ঠান বা Workshop-গুলোর Business Profile Card উপস্থাপন করে।"
+  },
+  {
+    "pageId": "438ad32e3574812c88f2f1908fb4bbb9",
+    "name": "Technicians",
+    "type": "Region",
+    "codeName": "layout-region-technicians",
+    "slug": "technicians",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "Technician-দের পরিচিতি Professional Profile Card আকারে উপস্থাপন করে।"
+  },
+  {
+    "pageId": "438ad32e35748133b703d06b00c6ec93",
+    "name": "Contacts",
+    "type": "Region",
+    "codeName": "layout-region-contacts",
+    "slug": "contacts",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "যোগাযোগের মাধ্যম ও তথ্য Interactive Contact Panel আকারে দেখায়।"
+  },
+  {
+    "pageId": "438ad32e357481e3b4f1faf0b501c858",
+    "name": "Gallery",
+    "type": "Region",
+    "codeName": "layout-region-gallery",
+    "slug": "gallery",
+    "parentIds": [
+      "438ad32e357481aba77ef15448b7424e"
+    ],
+    "childIds": [
+      "438ad32e3574814dbf2fd94d24fd8754"
+    ],
+    "partIds": [],
+    "category": "Structure",
+    "division": "Interface",
+    "identity": "Home Page-এ Media Library থেকে নির্বাচিত Photo ও Video প্রদর্শনের অঞ্চল। Gallery নিজে Media ফাইল সংরক্ষণ বা আপলোড করে না।"
+  }
+];
 export const rootRecordId = "438ad32e3574810d8c5cfadd5620ff22";
