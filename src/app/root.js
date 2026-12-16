@@ -145,7 +145,7 @@ async function loadIconUrls(){
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
 function renderProfilePanel(){
-  return '<div class="floating-menu profile-panel" role="dialog" aria-label="Profile"><button type="button" class="secondary-button" data-action="close-profile">×</button><h2>'+t('profile')+'</h2><div class="profile-avatar" aria-hidden="true">◉</div><p>'+esc(state.profile?.name||state.user?.user_metadata?.name||state.user?.email||'')+'</p><p>'+esc(state.user?.email||'')+'</p><p>'+esc(state.role)+'</p><form class="form-grid" data-form="update-profile">'+field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')+'<button class="primary-button">'+t('save')+'</button></form><button type="button" class="secondary-button" data-action="sign-out">'+t('signOut')+'</button></div>';
+  return '<div class="floating-menu profile-panel" role="dialog" aria-label="Profile"><button type="button" class="secondary-button" data-action="close-profile">×</button><h2>'+t('profile')+'</h2><div class="profile-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><p>'+esc(state.profile?.name||state.user?.user_metadata?.name||state.user?.email||'')+'</p><p>'+esc(state.user?.email||'')+'</p><p>'+esc(state.role)+'</p><form class="form-grid" data-form="update-profile">'+field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')+'<button class="primary-button">'+t('save')+'</button></form><button type="button" class="secondary-button" data-action="sign-out">'+t('signOut')+'</button></div>';
 }
 function shell(){
   return `
@@ -178,7 +178,7 @@ function bindEvents(){
     if(routeLink){e.preventDefault();state.menuOpen=false;state.notificationsOpen=false;navigate(routeLink.dataset.route);return;}
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
-    if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
+    if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();if(state.menuOpen)root.querySelector('.floating-menu [data-route]')?.focus();return;}
     if(action==='account'){state.menuOpen=false;if(!state.user){navigate('sign-in');return;}state.profileOpen=true;renderShell();return;}
     if(action==='close-profile'){state.profileOpen=false;renderShell();return;}
     if(action==='sign-out'){state.profileOpen=false;await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
@@ -203,6 +203,12 @@ function bindEvents(){
     if(action==='delete-style')await deleteRecord('style',e.target.closest('[data-id]')?.dataset.id,'style.delete');
     if(action==='delete-region')await deleteRegion(e.target.closest('[data-code]')?.dataset.code);
     if(action==='remove-logo')await removeLogo();
+  };
+  root.onkeydown=e=>{
+    if(e.key!=='Escape')return;
+    if(state.profileOpen){state.profileOpen=false;renderShell();root.querySelector('[data-action="navigation"]')?.focus();return;}
+    if(state.menuOpen){state.menuOpen=false;renderShell();root.querySelector('[data-action="navigation"]')?.focus();return;}
+    if(state.notificationsOpen){state.notificationsOpen=false;renderShell();root.querySelector('[data-action="notifications"]')?.focus();}
   };
   root.onchange=async e=>{
     if(e.target.matches('select[name="media_kind"]')){
