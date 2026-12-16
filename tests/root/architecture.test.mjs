@@ -20,5 +20,5 @@ test('Gallery is the management surface for Photo and Video; public Gallery Grid
 test('Operational content Pages have module-scoped management and item-specific detail routes',()=>{
  assert.match(root,/catalogManagementPage\(page,pageLabel\(page\)\)/);
  assert.match(root,/data-form="create-module-content"/);
- assert.match(root,/itemCard\(item,destination\+'\/'+item\.slug\)/);
+ assert.ok(root.includes("itemCard(item,destination+'/'+item.slug)"));
 });
