@@ -147,9 +147,9 @@ async function loadIconUrls(){
 function shell(){
   return `
   <div class="root-shell">
-    ${renderHeader({pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
+    ${renderHeader({websiteTitle:state.settings?.title||'3B TECH HUB',pageTitle:state.pageTitle||'Home',logoUrl:state.logoUrl,logoStep:state.logoStep,notificationsOpen:state.notificationsOpen,escapeText:esc})}
     <div class="viewport-area">
-      ${renderBody(t('loading'))}
+      ${renderBody('')}
     </div>
     ${renderFooter({menuOpen:state.menuOpen})}
     ${state.menuOpen ? renderNavigationMenu() : ''}
@@ -175,7 +175,7 @@ function bindEvents(){
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
     if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
-    if(action==='account'){state.menuOpen=false;navigate(state.user?'account/profile':'account/sign-in');return;}
+    if(action==='account'){state.menuOpen=false;navigate(state.user?'profile':'sign-in');return;}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
     if(action==='back-home'){state.menuOpen=false;navigate('');return;}
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
@@ -273,28 +273,75 @@ async function detailLayoutPage(itemSlug){
   const related=(await relatedContent(item.id)).filter(contentVisible);
   return `<h1 class="page-heading">${esc(item.title)}</h1><section class="surface">${item.description?`<p>${esc(item.description)}</p>`:''}${item.location?`<p>${esc(item.location)}</p>`:''}${item.phone_number?`<p>${esc(item.phone_number)}</p>`:''}</section>${related.length?`<section class="surface"><h2>${t('relatedContent')}</h2><div class="grid-cards">${related.map(content=>itemCard(content,`detail/${content.slug}`)).join('')}</div></section>`:''}`;
 }
+async function homepagePage(){
+  const modules=await getModules();
+  const bySlug=new Map(modules.map(m=>[m.slug,m]));
+  const load=async slug=>{const module=bySlug.get(slug);if(!module)return [];return (await contentForModule(module.id)).filter(contentVisible);};
+  const [products,services,workshops,technicians,contacts,galleries]=await Promise.all([
+    load('product'),load('service'),load('workshop'),load('technician'),load('contact'),load('gallery')
+  ]);
+  const section=(title,items,path)=>'<section class="surface"><h2>'+esc(title)+'</h2>'+(items.length?'<div class="grid-cards">'+items.map(item=>itemCard(item,path)).join('')+'</div>':empty())+'</section>';
+  const intro=renderIntroViewer({title:state.settings?.title||'3B TECH HUB',intro:state.settings?.website_intro||'',escapeText:esc});
+  return '<div class="homepage-intro">'+intro+'</div>'+
+    '<section class="surface"><h2>What We Do</h2><p>Buy · Sell · Repair · Install</p></section>'+
+    section('Related Products',products,'product-list')+
+    section('Our Services',services,'service-list')+
+    section('Our Products',products,'product-list')+
+    section('Workshops',workshops,'workshop-list')+
+    section('Technicians',technicians,'technician-list')+
+    section('Contacts',contacts,'contact')+
+    section('Gallery',galleries,'gallery-grid');
+}
+async function catalogPage(moduleSlug,title,destination){
+  const modules=await getModules();
+  const module=modules.find(item=>item.slug===moduleSlug);
+  const items=module?(await contentForModule(module.id)).filter(contentVisible):[];
+  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+
+    (items.length?'<div class="grid-cards">'+items.map(item=>itemCard(item,destination)).join('')+'</div>':empty())+
+    '</section>';
+}
+async function detailCatalogPage(moduleSlug,title){
+  return catalogPage(moduleSlug,title,'');
+}
+async function profilePage(){
+  return '<h1 class="page-heading">'+esc(pageLabel('profile'))+'</h1><section class="surface">'+
+    '<div class="list-row"><span>'+t('email')+'</span><strong>'+esc(state.user?.email||'')+'</strong></div>'+
+    '<div class="list-row"><span>'+t('role')+'</span><span class="badge-text">'+esc(state.role)+'</span></div>'+
+    '<form class="form-grid" data-form="update-profile">'+field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')+'<button class="primary-button">'+t('save')+'</button></form>'+
+    '<div class="actions"><button class="secondary-button" data-action="sign-out">'+t('signOut')+'</button></div></section>';
+}
 async function pageContent(){
-  const {page,slug}=state.route;
-  const layout=state.route.layout;
+  const {page}=state.route;
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
-  if(page==='home')return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
-  if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
-  if(page==='account'&&layout==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
-  if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
-  if(page==='account'&&layout==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
-  if(page==='account')return pageContentFor('not-found');
+  if(page==='home')return await homepagePage();
+  if(page==='sign-in')return '<h1 class="page-heading">'+t('signIn')+'</h1><section class="surface"><p class="muted">'+t('emailPassword')+'</p><form class="form-grid" data-form="sign-in">'+field(t('email'),'email','email',true)+field(t('password'),'password','password',true)+'<button class="primary-button" type="submit">'+t('signInAction')+'</button></form><p class="muted">'+t('signupInfo')+' <a href="'+attr(currentBase()+'sign-up')+'" data-route="sign-up"><u>'+t('signUp')+'</u></a> · <a href="'+attr(currentBase()+'reset-password')+'" data-route="reset-password"><u>Reset Password</u></a></p></section>';
+  if(page==='sign-up')return '<h1 class="page-heading">'+t('signUp')+'</h1><section class="surface"><form class="form-grid" data-form="sign-up">'+field(t('name'),'name','text',true)+field(t('email'),'email','email',true)+field(t('password'),'password','password',true)+'<button class="primary-button" type="submit">'+t('signUpAction')+'</button></form><p class="muted"><a href="'+attr(currentBase()+'sign-in')+'" data-route="sign-in"><u>'+t('signIn')+'</u></a></p></section>';
+  if(page==='reset-password')return '<h1 class="page-heading">'+esc(pageLabel(page))+'</h1><section class="surface"><form class="form-grid" data-form="reset-password">'+field(t('email'),'email','email',true)+'<button class="primary-button" type="submit">Send reset link</button></form></section>';
+  if(page==='profile')return await profilePage();
   if(page==='dashboard')return await dashboardPage();
   if(page==='activity-log')return await activitiesPage();
-  if(page==='content'&&['relation','photo','video'].includes(layout))return await contentManagementPage();
-  if(page==='media'&&(!layout||layout==='icon'))return await mediaManagementPage();
-  if(page==='administration'&&['user','role','permission'].includes(layout))return await administrationPage();
-  if(page==='customization'&&layout==='theme')return await customizationPage();
-  if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
-  if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
+  if(page==='notification')return await notificationManagementPage();
+  if(['user','role','permission'].includes(page))return await administrationPage();
+  if(['theme','color'].includes(page))return await customizationPage();
+  if(['region','language'].includes(page))return await preferencePage();
+  if(['brand','navigation'].includes(page))return await settingsPage();
+  if(page==='relation')return await contentManagementPage('relation');
+  if(page==='gallery')return await contentManagementPage('all');
+  if(['service','product','workshop','technician'].includes(page))return await contentManagementPage('item');
+  if(page==='service-list')return await catalogPage('service','Service List','service-detail');
+  if(page==='product-list')return await catalogPage('product','Product List','product-detail');
+  if(page==='workshop-list')return await catalogPage('workshop','Workshop List','workshop-detail');
+  if(page==='technician-list')return await catalogPage('technician','Technician List','technician-detail');
+  if(page==='gallery-grid')return await catalogPage('gallery','Gallery Grid','gallery-detail');
+  if(page==='contact')return await catalogPage('contact','Contact','contact');
+  if(['service-detail','product-detail','workshop-detail','technician-detail','gallery-detail'].includes(page)){
+    const moduleSlug=page.replace('-detail','');
+    return await detailCatalogPage(moduleSlug,pageLabel(page));
+  }
   if(page==='not-found')return pageContentFor('not-found');
   if(page==='permission-denied')return pageContentFor('permission-denied');
-  if(pageDefinitions.some(record=>record.route===page))return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
+  if(pageDefinitions.some(record=>record.route===page))return '<section class="surface"><h1 class="page-heading">'+esc(pageLabel(page))+'</h1></section>';
   return pageContentFor('not-found');
 }
 function pageContentFor(page){
@@ -516,7 +563,7 @@ async function settingsPage(){
   <label class="field"><span>${t('logo')}</span><input type="file" name="logo_file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label>${s.logo_path?`<button type="button" class="secondary-button" data-action="remove-logo">${t('removeLogo')}</button>`:''}
   <input type="hidden" name="default_language" value="${attr(s.default_language||'en')}"><input type="hidden" name="default_region" value="${attr(s.default_region||'GLOBAL')}"><input type="hidden" name="default_theme" value="${attr(s.default_theme||'classic')}">
   <label class="field"><span>${t('navigationOrder')}</span><select name="navigation_order" multiple size="7">${options.map(x=>`<option value="${attr(x)}" ${selected.includes(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><small class="muted">${t('navigationOrderHint')}</small></label>
-  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>${await notificationManagementPage()}`;
+  <button class="primary-button">${t('save')}</button></form></section><section class="surface"><h2>${t('introPreview')}</h2>${renderIntroViewer({title:s.title,intro:s.website_intro,escapeText:esc})}</section>`;
 }
 async function activitiesPage(){
   const {data,error}=await recentActivities(supabase,500);
@@ -540,19 +587,14 @@ async function render(){
   const access=resolveTargetAccess(Boolean(state.user),state.route.page,activeLayout,state.role,state.permissions);
   if(access.redirect==='sign-in'){
     rememberPendingRoute(state.route);
-    state.route={page:'account',layout:'sign-in',path:'account/sign-in'};
-    const url=currentBase()+'account/sign-in';
+    state.route={page:'sign-in',path:'sign-in'};
+    const url=currentBase()+'sign-in';
     if(location.pathname!==url)history.replaceState({},'',url);
     state.accessDenied=false;
   }else if(access.redirect==='permission-denied'){
-    const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'home',pageNames)||'home';
-    const previousRoute=resolveRoutePath(previousPath);
-    const previousLayout=previousRoute.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+previousRoute.layout):null;
-    const previousAccess=resolveTargetAccess(Boolean(state.user),previousRoute.page,previousLayout,state.role,state.permissions);
-    const safePath=previousAccess.redirect?'home':previousPath;
-    const safeUrl=currentBase()+safePath;
-    if(location.pathname!==safeUrl)history.replaceState({},'',safeUrl);
-    state.route=resolveRoutePath(safePath);
+    const deniedUrl=currentBase()+'permission-denied';
+    if(location.pathname!==deniedUrl)history.replaceState({},'',deniedUrl);
+    state.route={page:'permission-denied',path:'permission-denied'};
     state.accessDenied=false;
     if(!wasAccessDenied)notify(t('denied'));
   }else{
@@ -653,7 +695,11 @@ async function handleForm(form){
   try{
     if(type==='sign-in'){
       const {error}=await signIn(supabase,{email:val('email'),password:val('password')});
-      if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute()||'account';notify(t('signIn'));navigate(intendedRoute);return;
+      if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute()||'profile';notify(t('signIn'));navigate(intendedRoute);return;
+    }
+    if(type==='reset-password'){
+      const {error}=await supabase.auth.resetPasswordForEmail(val('email'),{redirectTo:new URL(currentBase()+'reset-password',location.origin).href});
+      if(error)throw error;notify('If the email is registered, a password reset link has been sent.');return;
     }
     if(type==='sign-up'){
       const {data,error}=await signUp(supabase,{email:val('email'),password:val('password'),options:{data:{name:val('name')}}});
