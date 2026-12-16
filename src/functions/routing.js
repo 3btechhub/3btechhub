@@ -3,7 +3,7 @@ import { pageDefinitions, pageNames, rootDestination } from '../pages/index.js';
 const basePath = typeof document !== 'undefined'
   ? (document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/')
   : '/3btechhub/';
-const cleanPath = value => String(value || '').replace(/^\\/+|\\/+$/g, '');
+const cleanPath = value => String(value || '').replace(/^\/+|\/+$/g, '');
 const notFoundRoute = path => ({ page: 'not-found', path: path || '' });
 
 export function resolveRoutePath(inputPath = '') {
