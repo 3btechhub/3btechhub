@@ -479,8 +479,9 @@ async function administrationPage(){
   const userList=(users.data||[]).map(u=>{
     const assigned=(userRoles.data||[]).filter(x=>x.user_id===u.id);
     const owner=assigned.some(x=>x.role?.name==='Owner');
+    const member=assigned.some(x=>x.role?.name==='Member');
     const current=assigned.find(x=>x.role?.name!=='Owner')?.role_id||roleRows.find(x=>x.name==='Member')?.id;
-    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>r.name==='Admin').map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
+    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner&&member?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>r.name==='Admin').map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
