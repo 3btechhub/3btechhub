@@ -293,6 +293,16 @@ async function homepagePage(){
     section('Contacts',contacts,null)+
     section('Gallery',galleries,'gallery-detail');
 }
+async function catalogManagementPage(moduleSlug,title){
+  const modules=await getModules();
+  const module=modules.find(item=>item.slug===moduleSlug);
+  if(!module)return '<h1 class="page-heading">'+esc(title)+'</h1>'+empty();
+  const items=(await contentForModule(module.id)).filter(contentVisible);
+  const extra=moduleSlug==='workshop'?field(t('location'),'location')+field(t('mapUrl'),'map_url','url'):moduleSlug==='technician'?field(t('phoneNumber'),'phone_number','tel')+field(t('whatsappUrl'),'whatsapp_link','url'):'';
+  const rows=items.map(item=>'<div class="list-row"><span><strong>'+esc(item.title)+'</strong><small class="muted"> / '+esc(item.slug)+'</small><p class="muted">'+esc(item.description||'')+'</p></span>'+(canDo('content.delete')?'<button class="danger-button" data-action="delete-content" data-id="'+attr(item.id)+'">'+t('delete')+'</button>':'')+'</div>').join('');
+  const creator=canDo('content.create')?'<form class="form-grid" data-form="create-module-content"><input type="hidden" name="module_id" value="'+attr(module.id)+'">'+field(t('name'),'name','text',true)+field(t('title'),'title','text',true)+field(t('slug'),'slug','text',true)+field(t('description'),'description')+extra+'<button class="primary-button">'+t('create')+'</button></form>':'';
+  return '<h1 class="page-heading">'+esc(title)+'</h1><section class="surface">'+(rows||empty())+creator+'</section>';
+}
 async function catalogPage(moduleSlug,title,destination){
   const modules=await getModules();
   const module=modules.find(item=>item.slug===moduleSlug);
@@ -357,7 +367,7 @@ async function pageContent(){
   if(['brand','navigation'].includes(page))return await settingsPage();
   if(page==='relation')return await contentManagementPage('relation');
   if(page==='gallery')return await contentManagementPage('all');
-  if(['service','product','workshop','technician'].includes(page))return await contentManagementPage('item');
+  if(['service','product','workshop','technician'].includes(page))return await catalogManagementPage(page,pageLabel(page));
   if(page==='service-list')return await catalogPage('service','Service List','service-detail');
   if(page==='product-list')return await catalogPage('product','Product List','product-detail');
   if(page==='workshop-list')return await catalogPage('workshop','Workshop List','workshop-detail');
@@ -745,6 +755,18 @@ async function handleForm(form){
       if(!canDo('module.create'))throw new Error(t('notAllowed'));
       const {error}=await insertRow(supabase,'module',{name:val('name'),title:val('title'),slug:slugify(val('slug')),description:val('description')},'id');
       if(error)throw error;notify(t('create'));await renderPage();return;
+    }
+    if(type==='create-module-content'){
+      if(!canDo('content.create'))throw new Error(t('notAllowed'));
+      const moduleId=val('module_id');
+      const visibility=normalizeVisibility(['GLOBAL'],['Visitor']);
+      const payload={name:val('name'),title:val('title'),slug:slugifyValue(val('slug')),description:val('description')||null,location:val('location')||null,map_url:val('map_url')||null,phone_number:val('phone_number')||null,whatsapp_link:val('whatsapp_link')||null,...visibility,created_by:state.user.id};
+      const {data:created,error}=await supabase.from('content').insert(payload).select('id').single();
+      if(error)throw error;
+      const relation=moduleContentRelation(moduleId,created.id,state.user.id);
+      const {error:relationError}=await supabase.from('relation').insert(relation);
+      if(relationError){await supabase.from('content').delete().eq('id',created.id);throw relationError;}
+      notify(t('create'));await renderPage();return;
     }
     if(type==='create-content'){
       if(!canDo('content.create'))throw new Error(t('notAllowed'));
