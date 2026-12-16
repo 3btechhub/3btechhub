@@ -62,6 +62,9 @@ test('Root Footer contains Copyright Text and Navigation Icon only',async()=>{
   assert.match(menuOnly,/Navigation Menu/);
   assert.match(menuOnly,/data-route="home"/);
   assert.match(menuOnly,/data-action="account"/);
+  assert.match(root,/profile-avatar/);
+  assert.match(root,/root\.onkeydown=e=>/);
+  assert.match(root,/e\.key!=='Escape'/);
   assert.match(root,/if\(action==='account'\)/);
   assert.match(root,/if\(action==='navigation'\)/);
 });
