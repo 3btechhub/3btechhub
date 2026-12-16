@@ -550,14 +550,9 @@ async function render(){
     if(location.pathname!==url)history.replaceState({},'',url);
     state.accessDenied=false;
   }else if(access.redirect==='access-denied'){
-    const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames)||'';
-    const previousRoute=resolveRoutePath(previousPath);
-    const previousLayout=previousRoute.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+previousRoute.layout):null;
-    const previousAccess=resolveTargetAccess(Boolean(state.user),previousRoute.page,previousLayout,state.role,state.permissions);
-    const safePath=previousAccess.redirect?'':previousPath;
-    const safeUrl=currentBase()+safePath;
-    if(location.pathname!==safeUrl)history.replaceState({},'',safeUrl);
-    state.route=resolveRoutePath(safePath);
+    state.route={page:'access-denied',path:'access-denied'};
+    const deniedUrl=currentBase()+'access-denied';
+    if(location.pathname!==deniedUrl)history.replaceState({},'',deniedUrl);
     state.accessDenied=false;
     if(!wasAccessDenied)notify(t('denied'));
   }else{
