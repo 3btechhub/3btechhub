@@ -1,43 +1,35 @@
-import {pageDefinitions} from '../pages/index.js';
+import { pageDefinitions, publicPageIds } from '../pages/index.js';
 
-const publicPages=pageDefinitions.filter(page=>page.roles.includes('Visitor')).map(page=>page.route);
-const allPages=pageDefinitions.map(page=>page.route);
-const authenticationLayouts=new Set(['sign-in']);
+const publicPages = pageDefinitions.filter(page => publicPageIds.has(page.pageId)).map(page => page.route);
+const allPages = pageDefinitions.map(page => page.route);
 
-export const pageAccess={
-  visitor:[...publicPages],
-  member:pageDefinitions.filter(page=>page.roles.includes('Member')).map(page=>page.route),
-  admin:pageDefinitions.filter(page=>page.roles.includes('Admin')).map(page=>page.route),
-  owner:[...allPages]
+export const pageAccess = {
+  visitor: [...publicPages],
+  member: [],
+  admin: [],
+  owner: [...allPages]
 };
 
-export function canOpenPage(role,page,permissionSet=new Set()){
-  if(['not-found','permission-denied'].includes(page))return true;
-  const normalizedRole=String(role||'Visitor');
-  if(normalizedRole==='Owner')return allPages.includes(page);
-  const definition=pageDefinitions.find(item=>item.route===page);
-  return Boolean(definition?.roles.includes(normalizedRole));
+export function canOpenPage(role, page, permissionSet = new Set()) {
+  if (['not-found', 'access-denied'].includes(page)) return true;
+  const normalizedRole = String(role || 'Visitor');
+  if (normalizedRole === 'Owner') return allPages.includes(page);
+  if (normalizedRole === 'Visitor') return publicPages.includes(page);
+  // No per-page grants exist in Registry/Placement/Specification. Deny by default.
+  return false;
 }
 
-export function can(permission,role,permissions){
-  return String(role).toLowerCase()==='owner'||permissions.has(permission);
+export function can(permission, role, permissions = new Set()) {
+  return String(role || '').toLowerCase() === 'owner' || permissions.has(permission);
 }
 
-export function resolvePageAccess(authenticated,page,role,permissionSet=new Set()){
-  const publicRoutes=[...publicPages,'not-found','permission-denied'];
-  if(!authenticated&&!publicRoutes.includes(page))return {page:'sign-in',redirect:'sign-in'};
-  if(!canOpenPage(role,page,permissionSet))return {page:'permission-denied',redirect:'permission-denied'};
-  return {page,redirect:null};
+export function resolvePageAccess(authenticated, page, role, permissionSet = new Set()) {
+  if (['not-found', 'access-denied'].includes(page)) return { page, redirect: null };
+  if (!authenticated && !publicPages.includes(page)) return { page: 'sign-in', redirect: 'sign-in' };
+  if (!canOpenPage(role, page, permissionSet)) return { page: 'access-denied', redirect: 'access-denied' };
+  return { page, redirect: null };
 }
 
-export function resolveTargetAccess(authenticated,page,layout,role,permissionSet=new Set()){
-  const layoutSlug=layout?.slug || '';
-  // Sign In is the explicit Account-layout exception for the public Visitor role.
-  if(authenticationLayouts.has(layoutSlug)&&layout?.permissions.includes(String(role||'Visitor')))return {page,redirect:null};
-  const pageAccess=resolvePageAccess(authenticated,page,role,permissionSet);
-  if(pageAccess.redirect)return pageAccess;
-  if(layout&&!layout.permissions.includes(String(role||'Visitor'))){
-    return {page:'permission-denied',redirect:'permission-denied'};
-  }
-  return pageAccess;
+export function resolveTargetAccess(authenticated, page, layout, role, permissionSet = new Set()) {
+  return resolvePageAccess(authenticated, page, role, permissionSet);
 }
