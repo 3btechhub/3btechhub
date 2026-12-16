@@ -43,7 +43,7 @@ const t = key => tr(state.language,key);
 const esc = escapeUtility;
 const attr = esc;
 const slugifyValue = slugify;
-const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','not-found':'notFound','permission-denied':'denied'}[page] || page);
+const pageKey = page => ({'sign-in':'signIn','sign-up':'signUp','not-found':'notFound','access-denied':'denied'}[page] || page);
 const pageLabel = page => pageDefinitions.find(record=>record.route===page)?.name || t(pageKey(page)) || page;
 const pendingRouteKey = '3b-pending-protected-route';
 const lastAuthorizedRouteKey = '3b-last-authorized-route';
@@ -280,9 +280,9 @@ async function pageContent(){
   if(state.accessDenied)return '';
   if(page==='home')return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
   if(page==='error')return pageContentFor(state.route.layout==='access-denied'?'permission-denied':'not-found');
-  if(page==='account'&&layout==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
-  if(page==='account'&&layout==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
-  if(page==='account'&&layout==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
+  if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-up')}" data-route="account/sign-up"><u>${t('signUp')}</u></a></p></section>`;
+  if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'account/sign-in')}" data-route="account/sign-in"><u>${t('signIn')}</u></a></p></section>`;
+  if(page==='profile')return `<h1 class="page-heading">${t('profile')}</h1><section class="surface"><div class="list-row"><span>${t('email')}</span><strong>${esc(state.user?.email||'')}</strong></div><div class="list-row"><span>${t('role')}</span><span class="badge-text">${esc(state.role)}</span></div><form class="form-grid" data-form="update-profile">${field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')}<button class="primary-button">${t('save')}</button></form><div class="actions"><button class="secondary-button" data-action="sign-out">${t('signOut')}</button></div></section>`;
   if(page==='account')return pageContentFor('not-found');
   if(page==='dashboard')return await dashboardPage();
   if(page==='activity-log')return await activitiesPage();
@@ -293,7 +293,7 @@ async function pageContent(){
   if(page==='preference'&&['region','language'].includes(layout))return preferencePage();
   if(page==='setting'&&['brand','navigation','notification'].includes(layout))return await settingsPage();
   if(page==='not-found')return pageContentFor('not-found');
-  if(page==='permission-denied')return pageContentFor('permission-denied');
+  if(page==='access-denied')return pageContentFor('permission-denied');
   if(pageDefinitions.some(record=>record.route===page))return `<section class="surface"><h1 class="page-heading">${esc(pageLabel(page))}</h1></section>`;
   return pageContentFor('not-found');
 }
@@ -558,7 +558,7 @@ async function render(){
   }else{
     state.accessDenied=false;
   }
-  if(!state.accessDenied && !['not-found','permission-denied'].includes(state.route.page)){
+  if(!state.accessDenied && !['not-found','access-denied'].includes(state.route.page)){
     sessionStorage.setItem(lastAuthorizedRouteKey,state.route.path||state.route.page);
   }
   state.pageTitle=pageLabel(state.route.page);
@@ -915,9 +915,9 @@ export async function mountRoot(){
 
   // Public routes can render immediately; protected routes wait for identity
   // resolution so no protected content is briefly exposed to a Visitor.
-  const isAuthenticationLayout=state.route.page==='account'&&['sign-in','sign-up'].includes(state.route.layout);
+  const isAuthenticationLayout=['sign-in','sign-up'].includes(state.route.page);
   const initialRouteIsUnknown=!pageNames.includes(state.route.page)&&!['not-found','permission-denied'].includes(state.route.page);
-  if(['home','not-found','permission-denied'].includes(state.route.page)||isAuthenticationLayout||initialRouteIsUnknown){
+  if(['home','home-page','not-found','access-denied'].includes(state.route.page)||isAuthenticationLayout||initialRouteIsUnknown){
     // Unknown direct URLs must render the Not Found fallback immediately,
     // without waiting for unrelated startup requests to finish.
     await render();
