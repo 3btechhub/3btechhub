@@ -31,7 +31,7 @@ import { pageNames, pageDefinitions, layoutDefinitions } from '../pages/index.js
 import { regions, languages, themes, colorModes, defaultLanguageByRegion } from '../configuration/preferences.js';
 
 const state = {
-  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',accessDenied:false,
+  session:null,user:null,profile:null,role:'Visitor',permissions:new Set(),region:'GLOBAL',accessDenied:false,profileOpen:false,
   language:localStorage.getItem('3b-language') || 'en',
   theme:localStorage.getItem('3b-theme') || 'classic',
   colorMode:localStorage.getItem('3b-color-mode') || 'system',
@@ -144,6 +144,9 @@ async function loadIconUrls(){
   }));
   state.iconUrls=new Map(pairs.filter(x=>x[1]));
 }
+function renderProfilePanel(){
+  return '<div class="floating-menu profile-panel" role="dialog" aria-label="Profile"><button type="button" class="secondary-button" data-action="close-profile">×</button><h2>'+t('profile')+'</h2><div class="profile-avatar" aria-hidden="true">◉</div><p>'+esc(state.profile?.name||state.user?.user_metadata?.name||state.user?.email||'')+'</p><p>'+esc(state.user?.email||'')+'</p><p>'+esc(state.role)+'</p><form class="form-grid" data-form="update-profile">'+field(t('name'),'name','text',true,state.profile?.name||state.user?.user_metadata?.name||'')+'<button class="primary-button">'+t('save')+'</button></form><button type="button" class="secondary-button" data-action="sign-out">'+t('signOut')+'</button></div>';
+}
 function shell(){
   return `
   <div class="root-shell">
@@ -151,8 +154,9 @@ function shell(){
     <div class="viewport-area">
       ${renderBody(t('loading'))}
     </div>
-    ${renderFooter({menuOpen:state.menuOpen})}
+    ${renderFooter({menuOpen:state.menuOpen,websiteTitle:state.settings?.page_title||'3B TECH HUB',escapeText:esc})}
     ${state.menuOpen ? renderNavigationMenu() : ''}
+    ${state.profileOpen ? renderProfilePanel() : ''}
     ${state.notificationsOpen ? renderNotificationList({notifications:state.notificationActivities,title:t('notifications'),escapeText:esc,language:state.language}) :''}
     ${renderNotificationToast({message:state.toast,escapeText:esc})}
   </div>`;
@@ -175,7 +179,8 @@ function bindEvents(){
     const action=e.target.closest('[data-action]')?.dataset.action;
     if(action==='notifications'){state.notificationsOpen=!state.notificationsOpen;state.menuOpen=false;if(state.notificationsOpen)await loadNotificationActivities();renderShell();return;}
     if(action==='navigation'){state.menuOpen=!state.menuOpen;state.notificationsOpen=false;renderShell();return;}
-    if(action==='account'){state.menuOpen=false;navigate(state.user?'profile':'sign-in');return;}
+    if(action==='account'){state.menuOpen=false;state.profileOpen=true;renderShell();return;}
+    if(action==='close-profile'){state.profileOpen=false;renderShell();return;}
     if(action==='sign-out'){await supabase.auth.signOut();await loadIdentity();notify(t('signOut'));navigate('');return;}
     if(action==='back-home'){state.menuOpen=false;navigate('');return;}
     if(action==='delete-content')await deleteContent(e.target.closest('[data-id]')?.dataset.id);
@@ -301,8 +306,8 @@ function pageContentFor(page){
   const title=page==='not-found'?t('notFound'):t('denied');
   const message=page==='not-found'?'The requested page or route does not exist.':t('notAllowed');
   const lastPath=page==='access-denied'?normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames):'';
-  const lastPage=lastPath.startsWith('list')||lastPath.startsWith('detail')?'home':lastPath.split('/')[0];
-  const canReturn=Boolean(lastPath&&lastPath!=='home'&&canOpenPage(state.role,lastPage,state.permissions));
+  const lastPage=lastPath.split('/')[0];
+  const canReturn=Boolean(lastPath&&canOpenPage(state.role,lastPage,state.permissions));
   const returnAction=canReturn?`<button class="secondary-button" data-route="${attr(lastPath)}">${esc(pageLabel(lastPage))}</button>`:'';
   return `<section class="surface empty-state"><h1 class="page-heading">${esc(title)}</h1><p>${esc(message)}</p><div class="actions"><button class="primary-button" data-action="back-home">${t('backHome')}</button>${returnAction}</div></section>`;
 }
@@ -545,11 +550,11 @@ async function render(){
     if(location.pathname!==url)history.replaceState({},'',url);
     state.accessDenied=false;
   }else if(access.redirect==='access-denied'){
-    const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'home',pageNames)||'home';
+    const previousPath=normalizeInternalRoute(sessionStorage.getItem(lastAuthorizedRouteKey)||'',pageNames)||'';
     const previousRoute=resolveRoutePath(previousPath);
     const previousLayout=previousRoute.layout?layoutDefinitions.find(layout=>layout.codeName==='layout-'+previousRoute.layout):null;
     const previousAccess=resolveTargetAccess(Boolean(state.user),previousRoute.page,previousLayout,state.role,state.permissions);
-    const safePath=previousAccess.redirect?'home':previousPath;
+    const safePath=previousAccess.redirect?'':previousPath;
     const safeUrl=currentBase()+safePath;
     if(location.pathname!==safeUrl)history.replaceState({},'',safeUrl);
     state.route=resolveRoutePath(safePath);
