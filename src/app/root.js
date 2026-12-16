@@ -931,14 +931,7 @@ async function handleForm(form){
       if(error)throw error;notify(t('create'));await renderPage();return;
     }
     if(type==='assign-user-role'){
-      if(!canDo('user.update'))throw new Error(t('notAllowed'));
-      const userId=val('user_id'),roleId=val('role_id');
-      const {error:insertError}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
-      if(insertError&&insertError.code!=='23505')throw insertError;
-      const {data:oldRoles}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
-      const obsolete=(oldRoles||[]).filter(x=>!['Owner','Visitor'].includes(x.role?.name)&&x.role_id!==roleId).map(x=>x.role_id);
-      if(obsolete.length){const {error}=await supabase.from('user_role').delete().eq('user_id',userId).in('role_id',obsolete);if(error)throw error;}
-      notify(t('save'));await renderPage();return;
+      await assignRole(val('user_id'),val('role_id'));return;
     }
     if(type==='assign-permission'){
       if(!canDo('permission.update'))throw new Error(t('notAllowed'));
