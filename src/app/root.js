@@ -301,6 +301,8 @@ async function pageContent(){
   state.pageTitle=pageLabel(page);
   if(state.accessDenied)return '';
   if(page==='home-page')return await homePage();
+  if(page==='media')return `<h1 class="page-heading">${esc(pageLabel(page))}</h1>${await photoVideoManagementLayouts()}`;
+  if(page==='notification-page')return await notificationManagementPage();
   if(page==='sign-in')return `<h1 class="page-heading">${t('signIn')}</h1><section class="surface"><p class="muted">${t('emailPassword')}</p><form class="form-grid" data-form="sign-in">${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signInAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-up')}" data-route="sign-up"><u>${t('signUp')}</u></a></p></section>`;
   if(page==='sign-up')return `<h1 class="page-heading">${t('signUp')}</h1><section class="surface"><form class="form-grid" data-form="sign-up">${field(t('name'),'name','text',true)}${field(t('email'),'email','email',true)}${field(t('password'),'password','password',true)}<button class="primary-button" type="submit">${t('signUpAction')}</button></form><p class="muted">${t('signupInfo')} <a href="${attr(currentBase()+'sign-in')}" data-route="sign-in"><u>${t('signIn')}</u></a></p></section>`;
   if(page==='not-found')return pageContentFor('not-found');
@@ -370,20 +372,7 @@ async function renderGalleryMedia(contentId){
   }
   return parts.length?`<div class="gallery-media-grid">${parts.join('')}</div>`:'';
 }
-async function mediaManagementPage(){
-  const [{data:icons},{data:modules},{data:contents}]=await Promise.all([
-    supabase.from('icon').select('id,name,title,slug,file_path').order('title'),
-    supabase.from('module').select('id,title,slug,icon_id').order('title'),
-    supabase.from('content').select('id,title,slug,icon_id').order('title').limit(200)
-  ]);
-  const iconRows=icons||[];
-  const iconOptions=`<option value="">${t('noIcon')}</option>`+iconRows.map(i=>`<option value="${i.id}">${esc(i.title)}</option>`).join('');
-  const assignmentRows=[...(modules||[]).map(x=>({...x,entity_type:'module'})),...(contents||[]).map(x=>({...x,entity_type:'content'}))];
-  return `<h1 class="page-heading">${esc(pageLabel('media'))}</h1>
-  <section class="surface"><h2>SVG Icons</h2>${iconRows.map(i=>`<div class="list-row"><span>${esc(i.title)} <small class="muted">/${esc(i.slug)}</small></span><span class="actions"><span class="badge-text">SVG</span>${canDo('icon.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-icon"><input type="hidden" name="id" value="${i.id}">${field(t('name'),'name','text',true,i.name)}${field(t('title'),'title','text',true,i.title)}${field(t('slug'),'slug','text',true,i.slug)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('icon.delete')?`<button class="danger-button" data-action="delete-icon" data-id="${i.id}">${t('delete')}</button>`:''}</span></div>`).join('')||empty()}
-  ${canDo('icon.create')?`<form class="form-grid" data-form="upload-icon"><label class="field"><span>${t('name')}</span><input name="name" required></label><label class="field"><span>${t('title')}</span><input name="title" required></label><label class="field"><span>${t('slug')}</span><input name="slug" required></label><label class="field"><span>SVG</span><input type="file" name="file" accept="image/svg+xml,.svg" required></label><button class="primary-button">${t('upload')}</button></form>`:''}</section>
-  <section class="surface"><h2>${t('assignIcon')}</h2>${assignmentRows.map(x=>`<form class="list-row" data-form="assign-icon"><input type="hidden" name="entity_type" value="${x.entity_type}"><input type="hidden" name="entity_id" value="${x.id}"><span>${esc(x.title)}</span><select name="icon_id">${iconOptions.replace(`value="${x.icon_id||''}"`,`value="${x.icon_id||''}" selected`)}</select><button class="secondary-button">${t('save')}</button></form>`).join('')||empty()}</section>`;
-}
+
 async function photoVideoManagementLayouts(kind=null){
   const [{data:photos},{data:videos}]=await Promise.all([
     supabase.from('photo').select('id,name,title,slug,description,file_path,external_url,size_bytes,mime_type,created_at').order('created_at',{ascending:false}),
