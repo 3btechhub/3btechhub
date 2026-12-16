@@ -66,3 +66,17 @@ test('Home Page section order is derived from the explicit Landing Page Layout p
     .map(placement=>registryById.get(placement.item[0]).name);
   assert.deepEqual(sections,['Intro','What We Do','Related Products','Our Services','Our Products','Workshops','Technicians','Contacts','Gallery']);
 });
+
+test('Media and Notification Page component relationships come directly from Placement',()=>{
+  const media=pageRecords.find(record=>record.name==='Media');
+  const mediaComponents=placementRecords
+    .filter(placement=>placement.type==='Contains' && placement.location.includes(media.id))
+    .sort((a,b)=>a.order-b.order)
+    .map(placement=>registryById.get(placement.item[0]).name);
+  assert.deepEqual(mediaComponents,['Photo','Video']);
+  const notifications=pageRecords.find(record=>record.name==='Notification Page');
+  const notificationUse=placementRecords.find(placement=>
+    placement.type==='Uses' && placement.location.includes(notifications.id)
+  );
+  assert.deepEqual(notificationUse.item.map(id=>registryById.get(id).name),['Notification']);
+});
