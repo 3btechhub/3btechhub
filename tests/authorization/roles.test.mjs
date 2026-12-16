@@ -16,3 +16,8 @@ test('Only the four Notion roles are assignable and only Owner can promote to Ad
  assert.match(root,/type==='create-role'\|\|type==='update-role'/);
  assert.match(root,/if\(table==='role'\|\|!id\|\|!canDo\(permission\)\)/);
 });
+
+test('User role form cannot bypass the Owner-only role assignment guard',async()=>{
+ const root=await (await import('node:fs/promises')).readFile(new URL('../../src/app/root.js',import.meta.url),'utf8');
+ assert.match(root,/if\(type==='assign-user-role'\)\{\s*await assignRole\(val\('user_id'\),val\('role_id'\)\);return;/);
+});
