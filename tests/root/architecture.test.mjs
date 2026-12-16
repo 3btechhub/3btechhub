@@ -43,12 +43,14 @@ test('Root Header preserves the registered title sequence and Notification icon'
 
 test('Root Footer contains Copyright Text and Navigation Icon only',async()=>{
   const footer=await readFile(new URL('../../src/layouts/footer/index.js',import.meta.url),'utf8');
-  assert.match(footer,/copyright-text/);
-  assert.match(footer,/data-action="navigation"/);
-  assert.doesNotMatch(footer,/data-action="back-home"|data-action="account"/);
-  assert.match(footer,/Navigation Menu/);
-  assert.match(footer,/data-route="home"/);
-  assert.match(footer,/data-action="account"/);
+  const footerOnly=footer.slice(footer.indexOf('export function renderFooter'),footer.indexOf('export function renderNavigationMenu'));
+  const menuOnly=footer.slice(footer.indexOf('export function renderNavigationMenu'));
+  assert.match(footerOnly,/copyright-text/);
+  assert.match(footerOnly,/data-action="navigation"/);
+  assert.doesNotMatch(footerOnly,/data-action="back-home"|data-action="account"/);
+  assert.match(menuOnly,/Navigation Menu/);
+  assert.match(menuOnly,/data-route="home"/);
+  assert.match(menuOnly,/data-action="account"/);
   assert.match(root,/if\(action==='account'\)/);
   assert.match(root,/if\(action==='navigation'\)/);
 });
