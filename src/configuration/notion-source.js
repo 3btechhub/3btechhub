@@ -73,9 +73,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574812daa64c6191608759c"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481dbbdc2f0972c87f9f9",
@@ -141,11 +139,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748156ab6ced3521e533ea",
@@ -161,10 +155,7 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748122ab15c495478d15e6",
-        "438ad32e3574812bb924dffef80df452"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
     },
@@ -326,9 +317,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481a7983ce70286429939"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481b28de0c247e189643f",
@@ -360,9 +349,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481a7983ce70286429939"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574815ca7c2ea7b5d64bc2d",
@@ -456,15 +443,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481438421f25a32a2587d"
-      ],
-      "placements_at_location": [
-        "438ad32e357481f38040d1245c75286c"
-      ],
-      "specifications": [
-        "438ad32e357481d9ac21e38f5979ae8a"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e3574810a9bd5fe7473b15012",
@@ -594,11 +575,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574817bb0afc693c695e9b5",
@@ -936,11 +913,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481de9e91f23fe011ac72",
@@ -1004,10 +977,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e3574811997d4fa177fc5d467"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748133afb9ce23e0fd5f7e",
@@ -1105,11 +1075,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574810799ebc028bc230318",
@@ -1157,13 +1123,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481509807dc54f64e2161"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481a0bf99f78d63110087",
@@ -1259,13 +1221,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748179aa11f0693b71a454"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748162ae0bebdd51377f35"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481bf86d6d790c86bbc29",
@@ -1315,11 +1273,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574811196bfcbf536b9a860",
@@ -1335,10 +1289,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574812daa64c6191608759c",
-        "438ad32e35748136b945f3e34df2dcaa"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481ed97fbdd49aae52710",
@@ -1722,9 +1673,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574811997d4fa177fc5d467"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481389ea9e3c6a4187f91",
@@ -2141,17 +2090,9 @@ export const notionSource = {
       ],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748156ab48fb056fbba56f"
-      ],
-      "placements_at_location": [
-        "438ad32e35748179aa11f0693b71a454",
-        "438ad32e35748146b4feee8273da9db7"
-      ],
-      "specifications": [
-        "438ad32e357481d9ac21e38f5979ae8a",
-        "438ad32e35748162ae0bebdd51377f35"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e3574810e9385e5e8aa8615d3",
@@ -2199,9 +2140,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748162ae0bebdd51377f35"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481eb8beceb018f21dd22",
@@ -2298,16 +2237,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e35748180ac94f450369b28f8",
-        "438ad32e357481938144e19086b9d3d3"
-      ],
-      "specifications": [
-        "438ad32e3574813da999e8b83606c890",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481e3b4f1faf0b501c858",
@@ -2325,16 +2256,9 @@ export const notionSource = {
       ],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574811e92e5f649bd32bdeb"
-      ],
-      "placements_at_location": [
-        "438ad32e35748118ab8ac622fea2322f"
-      ],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00",
-        "438ad32e3574813da999e8b83606c890"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e35748114bc2bf44c2b637c7c",
@@ -2352,11 +2276,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574815f8a4cce7f4d5581af",
@@ -2374,12 +2294,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574813da999e8b83606c890",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574814cbbb6f6db48b5c461",
@@ -2411,9 +2326,7 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748118ab8ac622fea2322f"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
     },
@@ -2514,18 +2427,9 @@ export const notionSource = {
       ],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748184960af63a19f85fd2"
-      ],
-      "placements_at_location": [
-        "438ad32e357481268d7adb855b09e626",
-        "438ad32e3574810eb6cbf2cce85167b0",
-        "438ad32e3574819ca8a4e150b89bd007"
-      ],
-      "specifications": [
-        "438ad32e357481d9ac21e38f5979ae8a",
-        "438ad32e3574819eb880eb687f8009ce"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481f4aeaffa321471fb9d",
@@ -2621,9 +2525,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748109be6bc0b3a816ff7c"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748188b4a7f58abc979f4a",
@@ -2639,21 +2541,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481b08a6fe6640ecb6ada",
-        "438ad32e35748140af29eab710dccac5",
-        "438ad32e357481f38040d1245c75286c"
-      ],
-      "placements_at_location": [
-        "438ad32e357481a687c0cebd595a1979"
-      ],
-      "specifications": [
-        "438ad32e3574816698b0e9b5a7fce8fe",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481bf85a2c833c72f5e00",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481fbbd7ac3a0c9539a9f",
@@ -2685,13 +2575,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481b1adabe3a4ed4f4006"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748131afbfe11c7ed93923"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748198bd80f54b1881723a",
@@ -2899,15 +2785,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574814d974cd0ef57d52702"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00",
-        "438ad32e35748114b3dceaf22ff03a70",
-        "438ad32e35748109be6bc0b3a816ff7c"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481c29a98f55683c9377a",
@@ -2981,9 +2861,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "একটি লক্ষ্য বা সেবার প্রচার ও ব্যবহারকারীকে নির্দিষ্ট কাজে পরিচালিত করার পেজ বিন্যাস।",
-      "parent": [
-        "438ad32e3574816e8c61e1c52e5361cb"
-      ],
+      "parent": [],
       "children": [
         "438ad32e357481c58d25c30c065eb441",
         "438ad32e3574812d9f78d152be1ae578",
@@ -2997,20 +2875,8 @@ export const notionSource = {
       ],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481a687c0cebd595a1979"
-      ],
-      "placements_at_location": [
-        "438ad32e3574814d974cd0ef57d52702",
-        "438ad32e3574811d8c3fde364b5f8b7f",
-        "438ad32e35748135a047f514744b9b6e",
-        "438ad32e35748173a457d89d2fb06867",
-        "438ad32e357481809b0ddab1953f75a4",
-        "438ad32e3574813791adc16076a1938d",
-        "438ad32e357481cbb8eacb90b07ef845",
-        "438ad32e357481509807dc54f64e2161",
-        "438ad32e3574811e92e5f649bd32bdeb"
-      ],
+      "placements_as_item": [],
+      "placements_at_location": [],
       "specifications": []
     },
     {
@@ -3029,11 +2895,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748164b898c26b8e9b81f2",
@@ -3081,9 +2943,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748195a956e53d3e135b0a"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481908cdfcbbc70ee9f6e",
@@ -3211,9 +3071,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481559542ebb673fd616f"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748182aaa8cf9220c39ef7",
@@ -3389,10 +3247,7 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481ffa9d5dcf8b24fe4a3",
-        "438ad32e357481038b63c9a390adf9b9"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
     },
@@ -3556,11 +3411,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481378b8bc1b3118a3d5e",
@@ -3592,16 +3443,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748146b4feee8273da9db7"
-      ],
-      "placements_at_location": [
-        "438ad32e35748189ae25d77a32727835"
-      ],
-      "specifications": [
-        "438ad32e35748162ae0bebdd51377f35",
-        "438ad32e357481bcbc45f703e653cdfe"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e3574819da2aec64d1f339661",
@@ -3615,17 +3459,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748189ae25d77a32727835"
-      ],
-      "placements_at_location": [
-        "438ad32e357481b08a6fe6640ecb6ada",
-        "438ad32e3574818ca860c3fe9da4837f"
-      ],
-      "specifications": [
-        "438ad32e357481bcbc45f703e653cdfe",
-        "438ad32e357481f6b578ca0d93570c5e"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481548b11e81c4953d200",
@@ -3674,15 +3510,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e3574810caf3ec0d4d8b691a0"
-      ],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481d79c8bf65fe9c537d8",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e35748137a3fef27b54f2870e",
@@ -3698,14 +3527,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574818fb5c6f398e12089c7",
-        "438ad32e3574810caf3ec0d4d8b691a0"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481d79c8bf65fe9c537d8"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481fba3a7c8efe687fe76",
@@ -3722,12 +3546,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e3574818fb5c6f398e12089c7"
-      ],
-      "specifications": [
-        "438ad32e357481d79c8bf65fe9c537d8"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481edae9bf82d17f74878",
@@ -3759,13 +3579,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481809b0ddab1953f75a4"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481539ab6ceab002df325",
@@ -3781,13 +3597,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748173a457d89d2fb06867"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481fea18deb7cc150a1c0",
@@ -3835,12 +3647,8 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574817480eaf27786fd5cb5"
-      ],
-      "placements_at_location": [
-        "438ad32e3574812bb924dffef80df452"
-      ],
+      "placements_as_item": [],
+      "placements_at_location": [],
       "specifications": []
     },
     {
@@ -3857,13 +3665,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574810eb6cbf2cce85167b0"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574819eb880eb687f8009ce"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481229670d29502c5d674",
@@ -3945,12 +3749,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748109b8cbc9d5eaca6915",
@@ -3976,19 +3775,13 @@ export const notionSource = {
       "category": "Content",
       "division": "Content",
       "identity": "ছবির তথ্য, ফাইল, বিবরণ ও সংরক্ষণের রেকর্ড।",
-      "parent": [
-        "438ad32e357481c79892fce477176c28"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481938144e19086b9d3d3"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574813da999e8b83606c890"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748133b469ec68f757aac6",
@@ -4118,11 +3911,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748192aae0de81aff8e43f",
@@ -4140,11 +3929,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574815c9d4fe09524e9baaa",
@@ -4194,11 +3979,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481328c53cdd165aa2238",
@@ -4232,11 +4013,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574814f8cd0cf94ec9a03b6",
@@ -4254,16 +4031,9 @@ export const notionSource = {
       ],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574818ca860c3fe9da4837f"
-      ],
-      "placements_at_location": [
-        "438ad32e357481b1adabe3a4ed4f4006"
-      ],
-      "specifications": [
-        "438ad32e357481f6b578ca0d93570c5e",
-        "438ad32e35748131afbfe11c7ed93923"
-      ]
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481ef850ec601d2cb038b",
@@ -4457,11 +4227,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574818f922ddab6216ed0a6",
@@ -4509,13 +4275,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748135a047f514744b9b6e"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574815f9b20d1f402571a9b",
@@ -4533,11 +4295,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481b19bb3e53f631ef9cc",
@@ -4571,12 +4329,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574819d906cd3df68b2159d",
@@ -4706,12 +4459,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574811db0f2ff4371f461e1",
@@ -4727,9 +4475,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481abb4b9e0e18fc485c0"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481608357e4f266510876",
@@ -4745,10 +4491,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748170a79fd1884dc674c9",
-        "438ad32e3574812daa64c6191608759c"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574810d8c5cfadd5620ff22",
@@ -4798,22 +4541,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e35748184960af63a19f85fd2",
-        "438ad32e357481438421f25a32a2587d",
-        "438ad32e35748156ab48fb056fbba56f",
-        "438ad32e35748140af29eab710dccac5"
-      ],
-      "specifications": [
-        "438ad32e35748116a72bd1fb1c80118a",
-        "438ad32e357481a88546d544712058a2",
-        "438ad32e357481f48cadf0453869fa6a",
-        "438ad32e3574813bbc90ff4f8cf6a75b",
-        "438ad32e35748125951cdf51336290fd",
-        "438ad32e357481d9ac21e38f5979ae8a",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e357481198b02c3fd009712cd"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e35748104b3edfff3187df0d7",
@@ -4829,10 +4558,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e3574815ca9f6ed6d7e483450"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574812193e3e11c3e4d68d5",
@@ -5010,11 +4736,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748114b9dbf689c79940ba",
@@ -5048,11 +4770,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748153839affb2803c209e",
@@ -5086,11 +4804,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574813593c2c90d9ae8a7a1",
@@ -5220,12 +4934,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574818987f4dca7dc7ed12c",
@@ -5242,15 +4951,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e357481038b63c9a390adf9b9"
-      ],
-      "specifications": [
-        "438ad32e357481abb4b9e0e18fc485c0",
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e35748164aceec61cba9a1147",
@@ -5490,10 +5192,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574815fa886f15b3061218d",
-        "438ad32e3574811fb529ff4c01c45055"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574812aa9c8fbd896ca2d43",
@@ -5623,11 +5322,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748113ae58dd06a5fe3d85",
@@ -5645,11 +5340,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574812ca78ed6d3842b3d03",
@@ -5667,11 +5358,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574812c88f2f1908fb4bbb9",
@@ -5687,13 +5374,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481cbb8eacb90b07ef845"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574816e894cdeba15484fc1",
@@ -5759,11 +5442,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481f69bc8da080061b078",
@@ -5779,9 +5458,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574815fa886f15b3061218d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481eca52edfec5988c695",
@@ -6071,12 +5748,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481a7983ce70286429939",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481cd8e18c8962b85d64a",
@@ -6112,16 +5784,8 @@ export const notionSource = {
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
-      "placements_at_location": [
-        "438ad32e3574817480eaf27786fd5cb5",
-        "438ad32e35748122ab15c495478d15e6",
-        "438ad32e357481ffa9d5dcf8b24fe4a3",
-        "438ad32e357481a78f40fdef1615a2c7"
-      ],
-      "specifications": [
-        "438ad32e357481abb4b9e0e18fc485c0",
-        "438ad32e35748170a79fd1884dc674c9"
-      ]
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e357481069670e69599552068",
@@ -6211,19 +5875,13 @@ export const notionSource = {
       "category": "Content",
       "division": "Content",
       "identity": "ভিডিওর তথ্য, ফাইল, বিবরণ ও সংরক্ষণের রেকর্ড।",
-      "parent": [
-        "438ad32e357481c79892fce477176c28"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748180ac94f450369b28f8"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574813da999e8b83606c890"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574813fa0d8c3229a2374c9",
@@ -6255,9 +5913,7 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481a78f40fdef1615a2c7"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
       "specifications": []
     },
@@ -6323,14 +5979,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e357481268d7adb855b09e626",
-        "438ad32e3574819ca8a4e150b89bd007"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e3574819eb880eb687f8009ce"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574812d9f78d152be1ae578",
@@ -6346,13 +5997,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574811d8c3fde364b5f8b7f"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e3574814da5afc0a74d6d7d82",
@@ -6370,11 +6017,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748150aa5cf5cb7278f497",
@@ -6392,11 +6035,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481358068d6a9d89ca9c5",
@@ -6414,11 +6053,7 @@ export const notionSource = {
       "used_in": [],
       "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748192a414fcb2afda6e16",
-        "438ad32e35748195a956e53d3e135b0a",
-        "438ad32e357481e78ee6f59994cd4c1d"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e35748191a944ca9b4bf93c10",
@@ -6434,13 +6069,9 @@ export const notionSource = {
       "children": [],
       "parts": [],
       "used_in": [],
-      "placements_as_item": [
-        "438ad32e3574813791adc16076a1938d"
-      ],
+      "placements_as_item": [],
       "placements_at_location": [],
-      "specifications": [
-        "438ad32e357481bf85a2c833c72f5e00"
-      ]
+      "specifications": []
     },
     {
       "id": "438ad32e357481b281b8df210961ace3",
@@ -6475,7 +6106,7 @@ export const notionSource = {
       "specifications": []
     }
   ],
-  "placement": [
+  "placements": [
     {
       "id": "438ad32e357481f38040d1245c75286c",
       "url": "https://app.notion.com/p/438ad32e357481f38040d1245c75286c",
@@ -7002,7 +6633,7 @@ export const notionSource = {
       "order": 4
     }
   ],
-  "specification": [
+  "specifications": [
     {
       "id": "438ad32e357481e78ee6f59994cd4c1d",
       "url": "https://app.notion.com/p/438ad32e357481e78ee6f59994cd4c1d",
