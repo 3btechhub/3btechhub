@@ -15,9 +15,9 @@ export function renderFooter({menuOpen=false,websiteTitle='3B TECH HUB',escapeTe
   '</footer>';
 }
 
-export function renderNavigationMenu(){
+export function renderNavigationMenu({showProfile=false}={}){
   return '<nav class="floating-menu" aria-label="Navigation Menu">'+
     '<a href="./home" data-route="home">Home</a>'+
-    '<button type="button" data-action="account">Profile</button>'+
+    (showProfile ? '<button type="button" data-action="account">Profile</button>' : '')+
   '</nav>';
 }
