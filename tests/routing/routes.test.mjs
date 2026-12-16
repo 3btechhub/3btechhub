@@ -27,3 +27,36 @@ test('Detail Page routes accept one safe item slug while preserving the 34 Page 
  assert.equal(normalizeInternalRoute('service-detail/../home',pageNames),'');
  assert.equal(normalizeInternalRoute('service-list/led-tv',pageNames),'');
 });
+
+test('internal navigation saves the current scroll position and initializes the next history entry at the top',async()=>{
+ const {navigate}=await import('../../src/functions/routing.js');
+ const previous={history:globalThis.history,location:globalThis.location,window:globalThis.window,PopStateEvent:globalThis.PopStateEvent};
+ let replaced=null,pushed=null,dispatched=null;
+ globalThis.history={state:{entry:'current'},replaceState(state,_title,url){replaced={state,url};this.state=state;},pushState(state,_title,url){pushed={state,url};this.state=state;}};
+ globalThis.location={href:'https://example.test/3btechhub/home'};
+ globalThis.window={scrollY:640,dispatchEvent(event){dispatched=event;}};
+ globalThis.PopStateEvent=class{constructor(type,init){this.type=type;this.state=init?.state;}};
+ try{
+  navigate('service-list');
+  assert.equal(replaced.state.__3bScrollY,640);
+  assert.equal(pushed.state.__3bScrollY,0);
+  assert.equal(pushed.url,'/3btechhub/service-list');
+  assert.equal(dispatched.state,pushed.state);
+ }finally{
+  for(const [key,value] of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
+ }
+});
+test('Back/Forward restoration waits for route rendering before restoring saved scroll',async()=>{
+ const {restoreScrollAfterRoute}=await import('../../src/app/lifecycle.js');
+ const previous={window:globalThis.window,requestAnimationFrame:globalThis.requestAnimationFrame};
+ let rendered=false,restored=null;
+ globalThis.window={scrollTo(x,y){restored={x,y};}};
+ globalThis.requestAnimationFrame=callback=>callback();
+ try{
+  await restoreScrollAfterRoute({state:{__3bScrollY:725}},async()=>{rendered=true;});
+  assert.equal(rendered,true);
+  assert.deepEqual(restored,{x:0,y:725});
+ }finally{
+  for(const [key,value] of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
+ }
+});
