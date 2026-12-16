@@ -1033,7 +1033,7 @@ export const pagesAndLayouts = [
     "parentPageIds": [
       "438ad32e35748188b4a7f58abc979f4a"
     ],
-    "tags": [],
+    "tags": ["Default"],
     "category": "Structure",
     "division": "Interface",
     "identity": "একটি লক্ষ্য বা সেবার প্রচার ও ব্যবহারকারীকে নির্দিষ্ট কাজে পরিচালিত করার পেজ বিন্যাস।"
