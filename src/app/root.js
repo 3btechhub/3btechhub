@@ -150,7 +150,7 @@ function renderProfilePanel(){
 function shell(){
   return `
   <div class="root-shell">
-    ${renderHeader({websiteTitle:state.settings?.page_title||'3B TECH HUB',pageTitle:state.pageTitle||'Home',notificationsOpen:state.notificationsOpen,escapeText:esc})}
+    ${renderHeader({websiteTitle:state.settings?.title||state.settings?.name||'3B TECH HUB',pageTitle:state.pageTitle||'Home',notificationsOpen:state.notificationsOpen,escapeText:esc})}
     <div class="viewport-area">
       ${renderBody(t('loading'))}
     </div>
