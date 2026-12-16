@@ -520,13 +520,12 @@ async function administrationPage(){
     const assigned=(userRoles.data||[]).filter(x=>x.user_id===u.id);
     const owner=assigned.some(x=>x.role?.name==='Owner');
     const current=assigned.find(x=>x.role?.name!=='Owner')?.role_id||roleRows.find(x=>x.name==='Member')?.id;
-    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>!r.is_permanent).map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
+    return `<div class="surface-muted"><div class="list-row"><span><strong>${esc(u.name||u.email)}</strong><br><small class="muted">${esc(u.email)}</small></span><span class="badge-text">${owner?roleLabel('Owner'):esc(assigned.map(x=>roleLabel(x.role?.name)).filter(Boolean).join(', ')||roleLabel('Member'))}</span></div>${canDo('user.update')&&!owner?`<form class="actions" data-form="assign-user-role"><input type="hidden" name="user_id" value="${u.id}"><select name="role_id" aria-label="${t('selectRole')}">${roleRows.filter(r=>!r.is_permanent&&(r.name!=='Admin'||state.role==='Owner')).map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(roleLabel(r.name))}</option>`).join('')}</select><button class="secondary-button">${t('save')}</button></form>`:''}</div>`;
   }).join('');
   return `<h1 class="page-heading">${t('administration')}</h1>
   ${canDo('user.create')?`<section class="surface"><h2>${t('inviteUser')}</h2><form class="form-grid" data-form="invite-user">${field(t('name'),'name','text',false)}${field(t('email'),'email','email',true)}<button class="primary-button">${t('inviteUser')}</button></form></section>`:''}
   <section class="surface"><h2>${t('user')}</h2>${userList||empty()}</section>
-  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>renderManagementRow({label:roleLabel(r.name),value:r.is_permanent?t('permanent'):t('editable'),escapeText:esc,actionHtml:!r.is_permanent?`${canDo('role.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-role"><input type="hidden" name="id" value="${r.id}">${field(t('name'),'name','text',true,r.name)}<button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('role.delete')?`<button class="danger-button" data-action="delete-role" data-id="${r.id}">${t('delete')}</button>`:''}`:'',permanent:false})).join('')||empty()}
-  ${canDo('role.create')?`<form class="form-grid" data-form="create-role">${field(t('name'),'name','text',true)}<button class="primary-button">${t('createRole')}</button></form>`:''}</section>
+  <section class="surface"><h2>${t('role')}</h2>${roleRows.map(r=>renderManagementRow({label:roleLabel(r.name),value:r.is_permanent?t('permanent'):t('editable'),escapeText:esc,actionHtml:'',permanent:r.is_permanent})).join('')||empty()}</section>
   <section class="surface"><h2>${t('permission')}</h2>
   <div class="table-wrap"><table><thead><tr><th>${t('resource')}</th><th>${t('action')}</th><th>${t('permissionKey')}</th><th></th></tr></thead><tbody>${permissionRows.map(p=>`<tr><td>${esc(p.resource)}</td><td>${esc(p.action)}</td><td>${esc(p.permission_key)}</td><td><span class="actions">${canDo('permission.update')?`<details class="edit-panel"><summary>${t('update')}</summary><form class="form-grid" data-form="update-permission"><input type="hidden" name="id" value="${p.id}">${field(t('resource'),'resource','text',true,p.resource)}<label class="field"><span>${t('action')}</span><select name="action">${['Create','Read','Update','Delete'].map(a=>`<option ${a===p.action?'selected':''}>${a}</option>`).join('')}</select></label><button class="secondary-button">${t('save')}</button></form></details>`:''}${canDo('permission.delete')?`<button class="danger-button" data-action="delete-permission" data-id="${p.id}">${t('delete')}</button>`:''}</span></td></tr>`).join('')}</tbody></table></div>
   ${canDo('permission.create')?`<form class="form-grid" data-form="create-permission">${field(t('resource'),'resource','text',true)}<label class="field"><span>${t('action')}</span><select name="action"><option>Create</option><option>Read</option><option>Update</option><option>Delete</option></select></label><button class="primary-button">${t('createPermission')}</button></form>`:''}</section>
@@ -624,6 +623,9 @@ async function deleteModule(id){
 }
 async function assignRole(userId,roleId){
   if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
+  const {data:targetRole,error:targetRoleError}=await supabase.from('role').select('name,is_permanent').eq('id',roleId).maybeSingle();
+  if(targetRoleError)return notify(safeErrorMessage(targetRoleError));
+  if(!targetRole||!['Admin','Member','Visitor'].includes(targetRole.name)||(targetRole.name==='Admin'&&state.role!=='Owner'))return notify(t('notAllowed'));
   const {data:existing,error:lookupError}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
   if(lookupError)return notify(safeErrorMessage(lookupError));
   if((existing||[]).some(item=>item.role?.name==='Owner'))return notify(t('notAllowed'));
@@ -636,7 +638,7 @@ async function assignRole(userId,roleId){
   notify(t('update'));await renderPage();
 }
 async function deleteRecord(table,id,permission){
-  if(!id||!canDo(permission))return notify(t('notAllowed'));
+  if(table==='role'||!id||!canDo(permission))return notify(t('notAllowed'));
   const {error}=await deleteRow(supabase,table,id);
   if(error)return notify(safeErrorMessage(error));notify(t('delete'));await renderPage();
 }
@@ -697,6 +699,7 @@ async function handleForm(form){
   state.busy=true;const fd=new FormData(form);const type=form.dataset.form;
   const val=k=>String(fd.get(k)||'').trim();
   try{
+    if(type==='create-role'||type==='update-role')throw new Error(t('notAllowed'));
     if(type==='sign-in'){
       const {error}=await signIn(supabase,{email:val('email'),password:val('password')});
       if(error)throw error;await loadIdentity();await loadSettings();const intendedRoute=consumePendingRoute()||'profile';notify(t('signIn'));navigate(intendedRoute);return;
