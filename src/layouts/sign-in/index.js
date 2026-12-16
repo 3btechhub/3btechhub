@@ -1,1 +1,0 @@
-export const layout={slug:'sign-in',codeName:'layout-sign-in',components:['Sign In Form']};
