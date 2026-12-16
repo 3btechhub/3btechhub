@@ -10,6 +10,13 @@ test('the permanent Root mounts without a static splash screen',()=>{
   assert.doesNotMatch(entry,/boot-screen|brand-mark|3B TECH HUB<\/p>/);
 });
 
+test('Home, Media and Notification Page rendering follows explicit Placement records',()=>{
+  assert.match(root,/async function homePage\(\)/);
+  assert.match(root,/placement\.type==='Contains'/);
+  assert.match(root,/if\(page==='media'\).*photoVideoManagementLayouts/s);
+  assert.match(root,/if\(page==='notification-page'\).*notificationManagementPage/s);
+});
+
 test('Access Denied offers the last authorized Page only when the route is valid',()=>{
   const start=root.indexOf('function pageContentFor(page){');
   const end=root.indexOf('async function dashboardPage(){',start);
