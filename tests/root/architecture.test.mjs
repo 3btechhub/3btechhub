@@ -55,9 +55,9 @@ test('Root Footer contains Copyright Text and Navigation Icon only',async()=>{
   assert.match(root,/if\(action==='navigation'\)/);
 });
 
-test('Access Denied fallback returns to Root, not to an unapproved Page',()=>{
-  assert.match(root,/const previousPath=normalizeInternalRoute\(sessionStorage\.getItem\(lastAuthorizedRouteKey\)\|\|'',pageNames\)\|\|''/);
-  assert.match(root,/const safePath=previousAccess\.redirect\?'':previousPath/);
-  assert.match(root,/history\.replaceState\(\{\},'',safeUrl\)/);
+test('authenticated authorization failures navigate to the registered Access Denied Page',()=>{
+  assert.match(root,/state\.route=\{page:'access-denied',path:'access-denied'\}/);
+  assert.match(root,/const deniedUrl=currentBase\(\)\+'access-denied'/);
   assert.match(root,/if\(!wasAccessDenied\)notify\(t\('denied'\)\)/);
+  assert.match(root,/const lastPath=page==='access-denied'\?normalizeInternalRoute/);
 });
