@@ -658,17 +658,8 @@ async function deleteModule(id){
   if(error)return notify(safeErrorMessage(error));notify(t('delete'));await renderPage();
 }
 async function assignRole(userId,roleId){
-  if(!userId||!roleId||!canDo('user.update'))return notify(t('notAllowed'));
-  const {data:targetRole,error:targetRoleError}=await supabase.from('role').select('name,is_permanent').eq('id',roleId).maybeSingle();
-  if(targetRoleError)return notify(safeErrorMessage(targetRoleError));
-  if(!targetRole||!['Admin','Member','Visitor'].includes(targetRole.name)||(targetRole.name==='Admin'&&state.role!=='Owner'))return notify(t('notAllowed'));
-  const {data:existing,error:lookupError}=await supabase.from('user_role').select('role_id,role:role_id(name)').eq('user_id',userId);
-  if(lookupError)return notify(safeErrorMessage(lookupError));
-  if((existing||[]).some(item=>item.role?.name==='Owner'))return notify(t('notAllowed'));
-  const {data:ownerRole}=await supabase.from('role').select('id').eq('name','Owner').maybeSingle();
-  const {error:deleteError}=await supabase.from('user_role').delete().eq('user_id',userId).neq('role_id',ownerRole?.id||'00000000-0000-0000-0000-000000000000');
-  if(deleteError)return notify(safeErrorMessage(deleteError));
-  const {error}=await supabase.from('user_role').insert({user_id:userId,role_id:roleId,assigned_by:state.user.id});
+  if(!userId||!roleId||state.role!=='Owner'||!canDo('user.update'))return notify(t('notAllowed'));
+  const {error}=await supabase.rpc('assign_user_role',{p_user_id:userId,p_role_id:roleId});
   if(error)return notify(safeErrorMessage(error));
   if(userId===state.user?.id)await loadIdentity();
   notify(t('update'));await renderPage();
