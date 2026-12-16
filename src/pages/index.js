@@ -1,7 +1,12 @@
 import { pageRecords, layoutRecords, componentRecords, pagesAndLayouts, rootRecordId } from '../configuration/pages-layouts.js';
 
-// Registry records are the route and interface inventory; Placement assigns the Home layout.
-export const layoutsForPage = pageId => layoutRecords.filter(layout => layout.parentPageIds.includes(pageId));
+// Placement links the Home Page to its Landing Page Layout; Registry Children links each Layout to Components.
+export const componentDefinitions = componentRecords;
+export const layoutDefinitions = layoutRecords.map(layout => ({
+  ...layout,
+  components: (layout.childIds||[]).map(id => componentRecords.find(component => component.pageId === id)).filter(Boolean)
+}));
+export const layoutsForPage = pageId => layoutDefinitions.filter(layout => layout.parentPageIds.includes(pageId));
 export const defaultLayoutsForPage = pageId => layoutsForPage(pageId).filter(layout => layout.tags.includes('Default'));
 export const defaultLayoutForPage = pageId => {
   const defaults = defaultLayoutsForPage(pageId);
@@ -22,7 +27,5 @@ export const pageDefinitions = pageRecords.map(record => {
   };
 });
 
-export const layoutDefinitions = layoutRecords;
-export const componentDefinitions = componentRecords;
 export const pageNames = pageDefinitions.map(page => page.route);
 export { pagesAndLayouts, rootRecordId };
