@@ -4,7 +4,7 @@ const basePath = typeof document !== 'undefined'
   ? (document.querySelector('meta[name="base-path"]')?.content || '/3btechhub/')
   : '/3btechhub/';
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const cleanPath = value => String(value || '').replace(/^\\/+|\\/+$/g, '');
+const cleanPath = value => String(value || '').replace(/^\/+|\/+$/g, '');
 const notFoundRoute = path => ({ page: 'not-found', path: path || '' });
 const landingPage = pageDefinitions.find(page => page.slug === 'home');
 
