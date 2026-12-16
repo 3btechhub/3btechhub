@@ -10,8 +10,9 @@ export function renderLayoutNavigation({tabs,mainTab,subTab,escapeText=value=>St
 
 export function renderFooter({menuOpen=false,websiteTitle='3B TECH HUB'}={}) {
   const year=new Date().getFullYear();
+  const safeTitle=String(websiteTitle).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   return '<footer class="footer-area" aria-label="Website Footer">'+
-    '<small class="footer-copyright">© '+year+' '+String(websiteTitle)+'</small>'+
+    '<small class="footer-copyright">© '+year+' '+safeTitle+'</small>'+
     '<button class="footer-icon-button" type="button" data-action="navigation" aria-label="Navigation" title="Navigation" aria-expanded="'+menuOpen+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'+
   '</footer>';
 }
