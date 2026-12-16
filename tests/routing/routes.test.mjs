@@ -60,3 +60,39 @@ test('Back/Forward restoration waits for route rendering before restoring saved 
   for(const [key,value] of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
  }
 });
+
+test('refresh restoration reuses the current history entry and continuously saves scroll position',async()=>{
+ const {initializeScrollRestoration}=await import('../../src/app/lifecycle.js');
+ const previous={history:globalThis.history,location:globalThis.location,window:globalThis.window,requestAnimationFrame:globalThis.requestAnimationFrame};
+ let frame=null,listener=null,removed=false,restored=null;
+ globalThis.history={state:{__3bScrollY:580},scrollRestoration:'auto',replaceState(state){this.state=state;}};
+ globalThis.location={href:'https://example.test/3btechhub/service-list',pathname:'/3btechhub/service-list',hash:''};
+ globalThis.window={scrollY:580,scrollTo(x,y){restored={x,y};},addEventListener(name,fn){if(name==='scroll')listener=fn;},removeEventListener(name){if(name==='scroll')removed=true;}};
+ globalThis.requestAnimationFrame=callback=>{frame=callback;};
+ try{
+  const cleanup=initializeScrollRestoration();
+  assert.equal(history.scrollRestoration,'manual');
+  assert.equal(frame instanceof Function,true);
+  frame();
+  assert.deepEqual(restored,{x:0,y:580});
+  window.scrollY=810;listener();assert.equal(frame instanceof Function,true);frame();
+  assert.equal(history.state.__3bScrollY,810);
+  cleanup();assert.equal(removed,true);
+ }finally{
+  for(const [key,value] of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
+ }
+});
+test('same-page anchor restoration targets the anchor instead of resetting to the top',async()=>{
+ const {restoreAnchorTarget}=await import('../../src/app/lifecycle.js');
+ const previous={document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame};
+ let scrolled=false;
+ globalThis.document={getElementById(id){return id==='contact-section'?{scrollIntoView(){scrolled=true;}}:null;}};
+ globalThis.requestAnimationFrame=callback=>callback();
+ try{
+  assert.equal(restoreAnchorTarget('#contact-section'),true);
+  assert.equal(scrolled,true);
+  assert.equal(restoreAnchorTarget(''),false);
+ }finally{
+  for(const [key,value] of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
+ }
+});
