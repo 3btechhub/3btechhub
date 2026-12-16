@@ -8,10 +8,7 @@ test('new accounts are created through the Supabase Auth sign-up API',async()=>{
   assert.match(auth,/client\.auth\.signUp/);
 });
 
-test('Account authentication screens are internal layouts, not public Page records',async()=>{
-  const signup=await readFile(new URL('../../src/layouts/sign-up/index.js',import.meta.url),'utf8');
-  assert.match(signup,/slug:'sign-up'/);
-  assert.match(signup,/codeName:'layout-sign-up'/);
-  assert.ok(!pageDefinitions.some(page=>page.route==='sign-up'));
-  assert.ok(!pageDefinitions.some(page=>page.route==='sign-in'));
+test('Sign In and Sign Up are Registry Page records, not invented Layout routes',()=>{
+  assert.ok(pageDefinitions.some(page=>page.name==='Sign In' && page.route==='sign-in'));
+  assert.ok(pageDefinitions.some(page=>page.name==='Sign Up' && page.route==='sign-up'));
 });
