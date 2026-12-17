@@ -1,0 +1,4 @@
+project_id = "sburxeuxkrilbfppxylm"
+
+[functions.root-control]
+verify_jwt = true
