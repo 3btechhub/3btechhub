@@ -78,18 +78,77 @@ const sectionFeatures={
 'github-manager':['Repository and Files','Branches and Commits','Pull Requests','Actions and Deployment'],
 'supabase-manager':['Project and Database','Authentication and Users','RLS Policies','Storage and Edge Functions']
 };
-function managerSection(key,title){
- const features=sectionFeatures[key]||[];
- let chosen='Overview';
- try{chosen=localStorage.getItem('3bth-layout-'+key)||'Overview'}catch{}
- const layouts=['Overview','List','Detail'];
- const render=()=>{const mode=chosen;const content=mode==='List'?'<div class="list">'+features.map(x=>'<div class="row"><span>'+safe(x)+'</span><span class="status">Layout item</span></div>').join('')+'</div>':mode==='Detail'?'<div class="panel">'+features.map((x,i)=>'<div class="section"><strong>'+safe(x)+'</strong><p class="muted">This area is reserved for the '+safe(x)+' interface.</p></div>').join('')+'</div>':'<div class="grid2">'+features.map(x=>'<div class="section"><strong>'+safe(x)+'</strong></div>').join('')+'</div>';
-  view.innerHTML='<h1>'+safe(title)+'</h1><section class="panel"><div class="toolbar"><span class="status">Active Layout: '+safe(mode)+'</span><button class="action secondary" id="section-build">Build</button></div><div id="section-layout">'+content+'</div><div class="section panel hidden" id="section-builder"><h2>Build / Switch Layout</h2><p class="muted">Choose the layout used by this Management Section.</p><label class="fieldlabel">Layout<select class="field" id="section-layout-choice">'+layouts.map(x=>'<option '+(x===chosen?'selected':'')+'>'+x+'</option>').join('')+'</select></label><div class="toolbar"><button class="action" id="section-apply">Apply Layout</button><button class="action secondary" id="section-close">Close</button></div><p class="status">The selected layout is saved in this browser. Layout content and backend actions still need to be configured for each section.</p></div></section>';
-  document.querySelector('#section-build').onclick=()=>document.querySelector('#section-builder').classList.remove('hidden');
-  document.querySelector('#section-close').onclick=()=>document.querySelector('#section-builder').classList.add('hidden');
-  document.querySelector('#section-apply').onclick=()=>{chosen=document.querySelector('#section-layout-choice').value;try{localStorage.setItem('3bth-layout-'+key,chosen)}catch{}render()};
+async function managerSection(key,title){
+ const $=id=>document.getElementById(id);
+ const call=async(kind,method='GET',id=null,body=null,extra={})=>{
+   const params=new URLSearchParams({resource:'manager_data',kind,section_key:key,...extra});
+   if(id)params.set('id',id);
+   const {data,error}=await sb.functions.invoke('root-control?'+params.toString(),{method,body});
+   if(error){let msg=error.message;try{const d=await error.context.json();if(d?.error)msg=d.error}catch{}throw Error(msg)}
+   if(data?.error)throw Error(data.error);
+   return data?.data;
  };
- render();
+ const featureRows=sectionFeatures[key]||[];
+ let records=[],layouts=[],activeLayout=null,editingId=null,editingLayoutId=null,filterText='';
+ const builtIn=['Overview','List','Detail'];
+ const esc=safe;
+ const setStatus=(msg)=>{const n=$('mgr-status');if(n)n.textContent=msg||''};
+ const layoutMode=()=>String(activeLayout?.definition?.mode||'overview');
+ function shell(){
+  view.innerHTML='<h1>'+esc(title)+'</h1><section class="panel"><div class="toolbar"><span class="status" id="mgr-active-layout">Loading layout…</span><button class="action secondary" id="mgr-build">Build</button><button class="action secondary" id="mgr-refresh">Refresh</button></div><div id="mgr-status" class="status">Loading section data…</div><div id="mgr-modules"></div><div class="section panel"><div class="toolbar"><h2 style="margin:0">Records & Configuration</h2><button class="action" id="mgr-add">Add Record</button></div><div class="grid2"><input class="field" id="mgr-search" placeholder="Search records"><select class="field" id="mgr-type-filter"><option value="">All types</option><option>page</option><option>layout</option><option>component</option><option>item</option><option>content</option><option>theme</option><option>navigation</option><option>notification</option><option>setting</option></select></div><div id="mgr-records" class="list"></div></div><div class="section panel hidden" id="mgr-editor"><h2 id="mgr-editor-title">Add Record</h2><label class="fieldlabel">Name<input class="field" id="mgr-name" maxlength="160"></label><div class="grid2"><label class="fieldlabel">Type<select class="field" id="mgr-record-type"><option>item</option><option>page</option><option>layout</option><option>component</option><option>content</option><option>theme</option><option>navigation</option><option>notification</option><option>setting</option><option>module</option></select></label><label class="fieldlabel">Status<select class="field" id="mgr-record-status"><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label></div><label class="fieldlabel">Slug<input class="field" id="mgr-slug" placeholder="auto-generated-from-name"></label><label class="fieldlabel">Description<textarea class="field" id="mgr-description" rows="3"></textarea></label><label class="fieldlabel">Data (JSON)<textarea class="field" id="mgr-data" rows="5">{}</textarea></label><div class="toolbar"><button class="action" id="mgr-save">Save Record</button><button class="action secondary" id="mgr-cancel">Cancel</button></div></div><div class="section panel hidden" id="mgr-builder"><h2>Build & Switch Layout</h2><div id="mgr-layout-list" class="list"></div><div class="divider"></div><h2>Create Layout</h2><label class="fieldlabel">Layout Name<input class="field" id="mgr-layout-name" placeholder="Custom Layout"></label><div class="grid2"><label class="fieldlabel">Display Mode<select class="field" id="mgr-layout-mode"><option value="overview">Overview</option><option value="list">List</option><option value="detail">Detail</option></select></label><label class="fieldlabel">Columns<select class="field" id="mgr-layout-columns"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label></div><button class="action" id="mgr-layout-create">Create Layout</button><p class="status">Build creates a saved layout in Supabase. Switch changes the active layout for this section. Set Default determines the layout used on the next visit.</p><button class="action secondary" id="mgr-builder-close">Close Builder</button></div></section>';
+ }
+ function renderModules(){
+  const mods=records.filter(r=>r.record_type==='module');
+  $('mgr-modules').innerHTML='<div class="section panel"><div class="toolbar"><h2 style="margin:0">Included Modules</h2><span class="status">'+mods.length+'</span></div><div class="grid2">'+mods.map(r=>'<div class="section"><strong>'+esc(r.name)+'</strong><p class="muted">'+esc(r.description||'')+'</p><div class="actions"><button class="action secondary" data-mod-edit="'+esc(r.id)+'">Edit</button></div></div>').join('')+'</div></div>';
+  $('mgr-modules').querySelectorAll('[data-mod-edit]').forEach(b=>b.onclick=()=>editRecord(b.dataset.modEdit));
+ }
+ function renderRecords(){
+  const term=filterText.toLowerCase(),type=$('mgr-type-filter').value;
+  const rows=records.filter(r=>r.record_type!=='module'&&(!type||r.record_type===type)&&(!term||[r.name,r.slug,r.description,r.record_type].join(' ').toLowerCase().includes(term)));
+  const mode=layoutMode();
+  const cls=mode==='overview'?'grid2':'list';
+  $('mgr-records').className=cls;
+  $('mgr-records').innerHTML=rows.map(r=>'<div class="row"><div style="min-width:0"><strong>'+esc(r.name)+'</strong><div class="status">'+esc(r.record_type)+' · '+esc(r.status)+' · '+esc(r.slug||'no slug')+'</div><div class="muted">'+esc(r.description||'')+'</div></div><div class="actions"><button class="action secondary" data-edit="'+esc(r.id)+'">Edit</button><button class="action secondary" data-delete="'+esc(r.id)+'">Delete</button></div></div>').join('')||'<p class="muted">No matching records. Use Add Record to create one.</p>';
+  $('mgr-records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(b.dataset.edit));
+  $('mgr-records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{const r=records.find(x=>x.id===b.dataset.delete);if(!confirm('Delete "'+r.name+'"? This cannot be undone.'))return;try{await call('records','DELETE',r.id);setStatus('Record deleted.');await loadRecords()}catch(e){setStatus(e.message)}});
+ }
+ function editRecord(id=null){
+  editingId=id;const r=id?records.find(x=>x.id===id):null;
+  $('mgr-editor-title').textContent=r?'Edit Record':'Add Record';
+  $('mgr-name').value=r?.name||'';$('mgr-record-type').value=r?.record_type||'item';$('mgr-record-status').value=r?.status||'active';$('mgr-slug').value=r?.slug||'';
+  $('mgr-description').value=r?.description||'';$('mgr-data').value=JSON.stringify(r?.data||{},null,2);
+  $('mgr-editor').classList.remove('hidden');$('mgr-name').focus();
+ }
+ async function saveRecord(){
+  const name=$('mgr-name').value.trim(),type=$('mgr-record-type').value,status=$('mgr-record-status').value,description=$('mgr-description').value.trim();
+  let data;try{data=JSON.parse($('mgr-data').value||'{}');if(!data||typeof data!=='object'||Array.isArray(data))throw Error()}catch{return setStatus('Data must be a valid JSON object.')}
+  const slug=($('mgr-slug').value.trim()||name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).toLowerCase();
+  if(!name)return setStatus('Name is required.');
+  const body={name,record_type:type,status,description,slug,data,position:records.length+1};
+  try{setStatus('Saving record…');await call('records',editingId?'PATCH':'POST',editingId,body);$('mgr-editor').classList.add('hidden');setStatus('Record saved to Supabase.');await loadRecords()}catch(e){setStatus(e.message)}
+ }
+ async function loadRecords(){records=await call('records');renderModules();renderRecords()}
+ async function loadLayouts(){
+  layouts=await call('layouts');
+  activeLayout=layouts.find(x=>x.is_default)||layouts[0]||null;
+  $('mgr-active-layout').textContent='Active Layout: '+(activeLayout?.name||'None');
+  $('mgr-layout-list').innerHTML=layouts.map(l=>'<div class="row"><div><strong>'+esc(l.name)+'</strong><div class="status">'+esc(l.definition?.mode||'overview')+' · '+esc(String(l.definition?.columns||2))+' columns '+(l.is_default?' · Default':'')+'</div></div><div class="actions"><button class="action secondary" data-switch="'+esc(l.id)+'">Switch</button><button class="action secondary" data-default="'+esc(l.id)+'">Set Default</button>'+(builtIn.includes(l.name)?'':'<button class="action secondary" data-layout-delete="'+esc(l.id)+'">Delete</button>')+'</div></div>').join('');
+  $('mgr-layout-list').querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{activeLayout=layouts.find(x=>x.id===b.dataset.switch);$('mgr-active-layout').textContent='Active Layout: '+activeLayout.name;renderRecords();setStatus('Layout switched for this session.')});
+  $('mgr-layout-list').querySelectorAll('[data-default]').forEach(b=>b.onclick=async()=>{try{const l=layouts.find(x=>x.id===b.dataset.default);await call('layouts','PATCH',l.id,{is_default:true});await loadLayouts();renderRecords();setStatus('Default layout saved in Supabase.')}catch(e){setStatus(e.message)}});
+  $('mgr-layout-list').querySelectorAll('[data-layout-delete]').forEach(b=>b.onclick=async()=>{const l=layouts.find(x=>x.id===b.dataset.layoutDelete);if(!confirm('Delete layout '+l.name+'?'))return;try{await call('layouts','DELETE',l.id);await loadLayouts();renderRecords();setStatus('Layout deleted.')}catch(e){setStatus(e.message)}});
+ }
+ async function createLayout(){const name=$('mgr-layout-name').value.trim();if(!name)return setStatus('Enter a layout name.');const definition={mode:$('mgr-layout-mode').value,columns:Number($('mgr-layout-columns').value)};try{await call('layouts','POST',null,{name,definition,is_default:false});$('mgr-layout-name').value='';await loadLayouts();setStatus('Layout created. Use Switch to activate it.')}catch(e){setStatus(e.message)}}
+ shell();
+ $('mgr-build').onclick=()=>$('mgr-builder').classList.remove('hidden');
+ $('mgr-builder-close').onclick=()=>$('mgr-builder').classList.add('hidden');
+ $('mgr-add').onclick=()=>editRecord();
+ $('mgr-save').onclick=saveRecord;
+ $('mgr-cancel').onclick=()=>$('mgr-editor').classList.add('hidden');
+ $('mgr-layout-create').onclick=createLayout;
+ $('mgr-search').oninput=e=>{filterText=e.target.value;renderRecords()};
+ $('mgr-type-filter').onchange=renderRecords;
+ $('mgr-refresh').onclick=async()=>{try{setStatus('Refreshing…');await Promise.all([loadRecords(),loadLayouts()]);setStatus('Section data refreshed.')}catch(e){setStatus(e.message)}};
+ try{await Promise.all([loadRecords(),loadLayouts()]);setStatus('Section connected to Supabase. Changes are saved remotely.')}catch(e){setStatus(e.message)}
 }
 async function websiteManager(){
  page('Website Manager','<p class="muted">আগে থেকে থাকা Website-এর তথ্য সম্পাদনা বা মুছে ফেলার ব্যবস্থা। নতুন Website তৈরি করা যাবে না।</p><div class="section panel"><h2>Websites</h2><button class="action secondary" id="wm-refresh">Refresh</button><div class="status" id="wm-message"></div><div id="wm-list" class="list"></div></div><div class="section panel" id="wm-editor" hidden><h2>Edit Website</h2><input class="field" id="wm-id" type="hidden"><label class="fieldlabel">Website Name<input class="field" id="wm-name"></label><div class="grid2"><label class="fieldlabel">Slug<input class="field" id="wm-slug"></label><label class="fieldlabel">Status<select class="field" id="wm-status"><option value="draft">Draft</option><option value="active">Active</option><option value="archived">Archived</option></select></label></div><label class="fieldlabel">Description<textarea class="field" id="wm-description" rows="2"></textarea></label><div class="toolbar"><button class="action" id="wm-save">Save Changes</button><button class="action secondary" id="wm-cancel">Cancel</button></div></div>');
