@@ -1,1 +1,0 @@
-export const layout={slug:'dashboard',codeName:'layout-dashboard',components:["Dashboard Card","Visibility Viewer"]};
