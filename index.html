@@ -40,9 +40,13 @@ const svg={
 'analytics-reports':'<path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/>',
 'website-settings':'<circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/>',
 'maintenance-system':'<path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/>',
+'business-management':'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/>',
+'product-management':'<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+'service-management':'<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-4-4z"/><path d="m15 4 5 5"/>',
+'customer-management':'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M17 8a3 3 0 0 1 0 6m1 1c2 .5 3 2 3 5"/>';
 };
 const cards=[
-['dashboard','Dashboard'],['website-structure','Website Structure'],['design-appearance','Design & Appearance'],['content-management','Content Management'],['user-management','User Management'],['access-control','Access Control'],['data-management','Data Management'],['communication','Communication'],['seo-discoverability','SEO & Discoverability'],['analytics-reports','Analytics & Reports'],['website-settings','Website Settings'],['maintenance-system','Maintenance & System'],['github-manager','GitHub Manager'],['supabase-manager','Supabase Manager']
+['dashboard','Dashboard'],['website-structure','Website Structure'],['design-appearance','Design & Appearance'],['content-management','Content Management'],['user-management','User Management'],['access-control','Access Control'],['data-management','Data Management'],['communication','Communication'],['seo-discoverability','SEO & Discoverability'],['analytics-reports','Analytics & Reports'],['website-settings','Website Settings'],['maintenance-system','Maintenance & System'],['github-manager','GitHub Manager'],['supabase-manager','Supabase Manager'],['business-management','Business Management'],['product-management','Product Management'],['service-management','Service Management'],['customer-management','Customer Management']
 ];
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg[k]+'</svg>';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -73,7 +77,11 @@ const sectionFeatures={
 'communication':['Notifications','Messages','Announcements','Contact Requests'],
 'seo-discoverability':['Page Title and Meta Description','URL and Slug','Sitemap and Robots','Social Sharing'],
 'analytics-reports':['Visitors and Page Views','User Activity','Performance','Errors'],
-'website-settings':['Website Information','Domain and Language','Time Zone','General Settings'],
+'website-settings':['Website Information','Region and Language','Domain Settings','Time Zone and Regional Formats','General Settings'],
+'business-management':['Business Profile','Business Operations','Business Policies'],
+'product-management':['Products and Categories','Inventory and Stock','Purchases and Suppliers'],
+'service-management':['Service Catalogue','Service Orders','Bookings and Schedule'],
+'customer-management':['Customer Profiles','Customer History','Customer Feedback'],
 'maintenance-system':['Backup and Restore','Activity Logs','Error Logs','Cache and Maintenance Mode'],
 'github-manager':['Repository and Files','Branches and Commits','Pull Requests','Actions and Deployment'],
 'supabase-manager':['Project and Database','Authentication and Users','RLS Policies','Storage and Edge Functions']
