@@ -4,8 +4,8 @@ export const notionSource = {
   "source": "https://app.notion.com/p/438ad32e35748009a825c1be6ac1deb2",
   "generated_at": "2026-12-17",
   "counts": {
-    "registry": 341,
-    "placement": 106,
+    "registry": 342,
+    "placement": 105,
     "specification": 45,
     "pages": 34,
     "layouts": 13,
@@ -15,10 +15,227 @@ export const notionSource = {
   "unresolvedReferences": [
     {
       "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748184960af63a19f85fd2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481438421f25a32a2587d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748156ab48fb056fbba56f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748140af29eab710dccac5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e35748116a72bd1fb1c80118a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a88546d544712058a2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e357481f48cadf0453869fa6a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813bbc90ff4f8cf6a75b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e35748125951cdf51336290fd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d9ac21e38f5979ae8a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810d8c5cfadd5620ff22",
+      "recordName": "Root",
+      "relation": "specifications",
+      "targetId": "438ad32e357481198b02c3fd009712cd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815b9402fe5b2d3c3d9d",
+      "recordName": "Body",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481438421f25a32a2587d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815b9402fe5b2d3c3d9d",
+      "recordName": "Body",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481f38040d1245c75286c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815b9402fe5b2d3c3d9d",
+      "recordName": "Body",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d9ac21e38f5979ae8a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "children",
+      "targetId": "438ad32e357481909573f9126447367f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748156ab48fb056fbba56f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748146b4feee8273da9db7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748179aa11f0693b71a454"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d9ac21e38f5979ae8a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c8bfcdd9137a625350",
+      "recordName": "Footer",
+      "relation": "specifications",
+      "targetId": "438ad32e35748162ae0bebdd51377f35"
+    },
+    {
+      "source": "Registry",
       "recordId": "438ad32e357481e3b4f1faf0b501c858",
       "recordName": "Gallery",
       "relation": "parent",
       "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e3b4f1faf0b501c858",
+      "recordName": "Gallery",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574811e92e5f649bd32bdeb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e3b4f1faf0b501c858",
+      "recordName": "Gallery",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748118ab8ac622fea2322f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e3b4f1faf0b501c858",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e3b4f1faf0b501c858",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813da999e8b83606c890"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748184960af63a19f85fd2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481268d7adb855b09e626"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574810eb6cbf2cce85167b0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574819ca8a4e150b89bd007"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d9ac21e38f5979ae8a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9b36f21e653c75ee",
+      "recordName": "Header",
+      "relation": "specifications",
+      "targetId": "438ad32e3574819eb880eb687f8009ce"
     },
     {
       "source": "Registry",
@@ -29,10 +246,52 @@ export const notionSource = {
     },
     {
       "source": "Registry",
+      "recordId": "438ad32e357481c58d25c30c065eb441",
+      "recordName": "Intro",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574814d974cd0ef57d52702"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c58d25c30c065eb441",
+      "recordName": "Intro",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c58d25c30c065eb441",
+      "recordName": "Intro",
+      "relation": "specifications",
+      "targetId": "438ad32e35748114b3dceaf22ff03a70"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c58d25c30c065eb441",
+      "recordName": "Intro",
+      "relation": "specifications",
+      "targetId": "438ad32e35748109be6bc0b3a816ff7c"
+    },
+    {
+      "source": "Registry",
       "recordId": "438ad32e3574810caeece16d1bb2eb2f",
       "recordName": "Our Products",
       "relation": "parent",
       "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810caeece16d1bb2eb2f",
+      "recordName": "Our Products",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481809b0ddab1953f75a4"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810caeece16d1bb2eb2f",
+      "recordName": "Our Products",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
     },
     {
       "source": "Registry",
@@ -43,10 +302,38 @@ export const notionSource = {
     },
     {
       "source": "Registry",
+      "recordId": "438ad32e357481539ab6ceab002df325",
+      "recordName": "Our Services",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748173a457d89d2fb06867"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481539ab6ceab002df325",
+      "recordName": "Our Services",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
       "recordId": "438ad32e357481628b18ca90ffbf16bb",
       "recordName": "Related Products",
       "relation": "parent",
       "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481628b18ca90ffbf16bb",
+      "recordName": "Related Products",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748135a047f514744b9b6e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481628b18ca90ffbf16bb",
+      "recordName": "Related Products",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
     },
     {
       "source": "Registry",
@@ -57,10 +344,38 @@ export const notionSource = {
     },
     {
       "source": "Registry",
+      "recordId": "438ad32e3574812c88f2f1908fb4bbb9",
+      "recordName": "Technicians",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481cbb8eacb90b07ef845"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812c88f2f1908fb4bbb9",
+      "recordName": "Technicians",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
       "recordId": "438ad32e3574812d9f78d152be1ae578",
       "recordName": "What We Do",
       "relation": "parent",
       "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812d9f78d152be1ae578",
+      "recordName": "What We Do",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574811d8c3fde364b5f8b7f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812d9f78d152be1ae578",
+      "recordName": "What We Do",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
     },
     {
       "source": "Registry",
@@ -71,10 +386,2292 @@ export const notionSource = {
     },
     {
       "source": "Registry",
+      "recordId": "438ad32e35748191a944ca9b4bf93c10",
+      "recordName": "Workshops",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574813791adc16076a1938d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748191a944ca9b4bf93c10",
+      "recordName": "Workshops",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c6b2b1e6e903a92830",
+      "recordName": "Account Management",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481f6ad32c2d678251853"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c6b2b1e6e903a92830",
+      "recordName": "Account Management",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481c883e6c94b1725d948"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c6b2b1e6e903a92830",
+      "recordName": "Account Management",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481928a46f525a3269d3b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c6b2b1e6e903a92830",
+      "recordName": "Account Management",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574816c9e63fa9034ba8a16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c6b2b1e6e903a92830",
+      "recordName": "Account Management",
+      "relation": "specifications",
+      "targetId": "439ad32e3574810cb9dbe3366733c418"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574817ab54be257089c9070",
+      "recordName": "Authentication Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748185afe6e263fac2c037"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574817ab54be257089c9070",
+      "recordName": "Authentication Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481f38c33f4e027060d46"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574817ab54be257089c9070",
+      "recordName": "Authentication Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481598812eff9637d7d5b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574817ab54be257089c9070",
+      "recordName": "Authentication Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481009c1ec90ae45eafcd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574817ab54be257089c9070",
+      "recordName": "Authentication Page",
+      "relation": "specifications",
+      "targetId": "439ad32e35748109bdd9ddcea09bcfb7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ff9b04d2e5934e1223",
+      "recordName": "Dashboard Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574814583a8e29162c62d9c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ff9b04d2e5934e1223",
+      "recordName": "Dashboard Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481b5b97ad0a6c260318b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ff9b04d2e5934e1223",
+      "recordName": "Dashboard Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481de8ecbd03a032419e2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ff9b04d2e5934e1223",
+      "recordName": "Dashboard Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748182a934d9c0a75e0404"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ff9b04d2e5934e1223",
+      "recordName": "Dashboard Page",
+      "relation": "specifications",
+      "targetId": "439ad32e357481919f24fd3c4864c44d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481519036fbd958bdd304",
+      "recordName": "Data Table",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e38337f5f9c08b2833"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481519036fbd958bdd304",
+      "recordName": "Data Table",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574812b910ffcf480ebabb2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481519036fbd958bdd304",
+      "recordName": "Data Table",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e3942dd52c600cb6d1"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481519036fbd958bdd304",
+      "recordName": "Data Table",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574818da7f0c006113209b1"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481519036fbd958bdd304",
+      "recordName": "Data Table",
+      "relation": "specifications",
+      "targetId": "439ad32e357481d680e8d32a5fe61f8f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481898382dee8f0db33a8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481559cfcf6dab19e0940"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574815897d0cfb526c35688"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481919fd9d376d6032d66"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e7a6aac17c25a1700e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748121915eda2e1f85f442"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481eb8c91f4b4524cf2f8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481f6a983fb1250ce4435",
+      "recordName": "Detail Page",
+      "relation": "specifications",
+      "targetId": "439ad32e35748193a091e2c2854458fe"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481a687c0cebd595a1979"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e68182f97e053fca51"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574811d8c3fde364b5f8b7f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574811e92e5f649bd32bdeb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748135a047f514744b9b6e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574813791adc16076a1938d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574814d974cd0ef57d52702"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481509807dc54f64e2161"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748173a457d89d2fb06867"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481809b0ddab1953f75a4"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481cbb8eacb90b07ef845"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481d9ba9fefe03c7701c4"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748135b3c9d21696dbb92b",
+      "recordName": "Landing Page",
+      "relation": "specifications",
+      "targetId": "439ad32e357481a8bb47c2cd98bfc898"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481758206d00e540506d2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574817c9167fcd90d451f8d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481fc9199ebbd808fa12e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574811eb6f8c0d1f1289eea"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481d8a0e5d98b32c1e6b7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481dab06adce8d5dc690d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748168acf8fa84767d6557"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574815bacb3ee54220a324c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481c1ac54e0b5c4295a24",
+      "recordName": "Listing Page",
+      "relation": "specifications",
+      "targetId": "439ad32e357481d1bb71de013198c811"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e2b5d6c39ace7cc067"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481c6b3fef58b12d2e955"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481fcb858d9e20aa3207b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748198a8dae7fd71914425"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e58c89d8b1b50b8c5d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574816bb282f9f4264091d3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481df8c49f604640ce25e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481d7a4c4f6629b51776b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481df871dec1fa9776efd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748185b645fab458d83941"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574812fa36fd2587f672ff0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481508e61d186708baaea"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481e4b0b1d51d189bc4d3",
+      "recordName": "Management Page",
+      "relation": "specifications",
+      "targetId": "439ad32e35748183b403c79234ab8001"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481adbdc0cbf612ddb161"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748164af72f5be64269e9a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574818c9f2afec0cb4e9f8f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574810b8b56e5efe8e8c1f5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574810e9a2bc118071490db"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481608ef0cdcb0b8a0edf"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481a1aba5f7fa0ec024fb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481998e04da39fbc7f2e0",
+      "recordName": "Media Gallery",
+      "relation": "specifications",
+      "targetId": "439ad32e357481698381de18534b8526"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748164ba65f7f87cd2c7a6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481b9ad17f1eb5b688ae6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574819692a7df5745363edc"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481bf98e5f98f202f37e9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481e29f18e5c52235fac0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e35748111b668ef2703cc36e3",
+      "recordName": "Notification Center",
+      "relation": "specifications",
+      "targetId": "439ad32e3574816a97fbd975c71212ff"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481088fb4c0c2c0f30b87",
+      "recordName": "Password Recovery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481819467c1f4ca422224"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481088fb4c0c2c0f30b87",
+      "recordName": "Password Recovery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481a0b675d001adccbfef"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481088fb4c0c2c0f30b87",
+      "recordName": "Password Recovery",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481d6914ff030ac22c096"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481088fb4c0c2c0f30b87",
+      "recordName": "Password Recovery",
+      "relation": "specifications",
+      "targetId": "439ad32e357481ca9ab6c8c5ce39c959"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481fa9995f9916e82f5c3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574816697ffc0f4190a1b39"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481b6a54eea1753b1c61f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e35748110a4efdfb2ee9d0701"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574812c895bfc97b6c04007"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481418a5beecf2010f547"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574817c9c71f1faf62226a6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e357481ae8e74f03ddf869abf",
+      "recordName": "Settings Page",
+      "relation": "specifications",
+      "targetId": "439ad32e357481ba8c23fcc63398d8e3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574815185f6fa91a170b260",
+      "recordName": "User Profile",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481ee92a1f65d1bbc2f24"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574815185f6fa91a170b260",
+      "recordName": "User Profile",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481f3bc3cde1ba302f7ac"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574815185f6fa91a170b260",
+      "recordName": "User Profile",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e357481cf9f3cd575ccf87b1e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574815185f6fa91a170b260",
+      "recordName": "User Profile",
+      "relation": "placements_at_location",
+      "targetId": "439ad32e3574816f96a2df5273b7c6eb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "439ad32e3574815185f6fa91a170b260",
+      "recordName": "User Profile",
+      "relation": "specifications",
+      "targetId": "439ad32e357481af906dd8781eadea97"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a4ab48f72d4896e287",
+      "recordName": "Activity Log",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574812b910ffcf480ebabb2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a4ab48f72d4896e287",
+      "recordName": "Activity Log",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a4ab48f72d4896e287",
+      "recordName": "Activity Log",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a4ab48f72d4896e287",
+      "recordName": "Activity Log",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818f8ca1d865868eacd7",
+      "recordName": "Brand",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481508e61d186708baaea"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818f8ca1d865868eacd7",
+      "recordName": "Brand",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818f8ca1d865868eacd7",
+      "recordName": "Brand",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818f8ca1d865868eacd7",
+      "recordName": "Brand",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818f8ca1d865868eacd7",
+      "recordName": "Brand",
+      "relation": "specifications",
+      "targetId": "439ad32e35748136bad7ff1a62e70d7b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818b89b4ed284915e207",
+      "recordName": "Color",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574816697ffc0f4190a1b39"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818b89b4ed284915e207",
+      "recordName": "Color",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818b89b4ed284915e207",
+      "recordName": "Color",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818b89b4ed284915e207",
+      "recordName": "Color",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a78db5c544ba720a72",
+      "recordName": "Contact",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481d9ba9fefe03c7701c4"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a78db5c544ba720a72",
+      "recordName": "Contact",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a78db5c544ba720a72",
+      "recordName": "Contact",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a78db5c544ba720a72",
+      "recordName": "Contact",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481a78db5c544ba720a72",
+      "recordName": "Contact",
+      "relation": "specifications",
+      "targetId": "439ad32e35748136bad7ff1a62e70d7b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819e920ffc03665e72a2",
+      "recordName": "Dashboard",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574814583a8e29162c62d9c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819e920ffc03665e72a2",
+      "recordName": "Dashboard",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819e920ffc03665e72a2",
+      "recordName": "Dashboard",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819e920ffc03665e72a2",
+      "recordName": "Dashboard",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481a1aba5f7fa0ec024fb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748180ac94f450369b28f8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481938144e19086b9d3d3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813da999e8b83606c890"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574817e9c61e08d3c7badf4",
+      "recordName": "Gallery",
+      "relation": "specifications",
+      "targetId": "439ad32e35748136bad7ff1a62e70d7b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748114bc2bf44c2b637c7c",
+      "recordName": "Gallery Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748164af72f5be64269e9a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748114bc2bf44c2b637c7c",
+      "recordName": "Gallery Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748114bc2bf44c2b637c7c",
+      "recordName": "Gallery Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748114bc2bf44c2b637c7c",
+      "recordName": "Gallery Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f8a4cce7f4d5581af",
+      "recordName": "Gallery Grid",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481adbdc0cbf612ddb161"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f8a4cce7f4d5581af",
+      "recordName": "Gallery Grid",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813da999e8b83606c890"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f8a4cce7f4d5581af",
+      "recordName": "Gallery Grid",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f8a4cce7f4d5581af",
+      "recordName": "Gallery Grid",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f8a4cce7f4d5581af",
+      "recordName": "Gallery Grid",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481b08a6fe6640ecb6ada"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748140af29eab710dccac5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481f38040d1245c75286c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e68182f97e053fca51"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481a687c0cebd595a1979"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "specifications",
+      "targetId": "438ad32e3574816698b0e9b5a7fce8fe"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bf85a2c833c72f5e00"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748188b4a7f58abc979f4a",
+      "recordName": "Home",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481bea013ea8ae811c91a",
+      "recordName": "Language",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481b6a54eea1753b1c61f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481bea013ea8ae811c91a",
+      "recordName": "Language",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481bea013ea8ae811c91a",
+      "recordName": "Language",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481bea013ea8ae811c91a",
+      "recordName": "Language",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481699ea6d77c635b8b14",
+      "recordName": "Navigation",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574812fa36fd2587f672ff0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481699ea6d77c635b8b14",
+      "recordName": "Navigation",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481699ea6d77c635b8b14",
+      "recordName": "Navigation",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481699ea6d77c635b8b14",
+      "recordName": "Navigation",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481699ea6d77c635b8b14",
+      "recordName": "Navigation",
+      "relation": "specifications",
+      "targetId": "439ad32e35748136bad7ff1a62e70d7b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748164ba65f7f87cd2c7a6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574810caf3ec0d4d8b691a0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d79c8bf65fe9c537d8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c3ab68e5a35c094446",
+      "recordName": "Notification",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748181b246d56d8f3b2e8f",
+      "recordName": "Permission",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574816bb282f9f4264091d3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748181b246d56d8f3b2e8f",
+      "recordName": "Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748181b246d56d8f3b2e8f",
+      "recordName": "Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748181b246d56d8f3b2e8f",
+      "recordName": "Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748181b246d56d8f3b2e8f",
+      "recordName": "Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9f8ef35771c1f45c",
+      "recordName": "Product",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481c6b3fef58b12d2e955"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9f8ef35771c1f45c",
+      "recordName": "Product",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9f8ef35771c1f45c",
+      "recordName": "Product",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e9f8ef35771c1f45c",
+      "recordName": "Product",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748192aae0de81aff8e43f",
+      "recordName": "Product Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481559cfcf6dab19e0940"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748192aae0de81aff8e43f",
+      "recordName": "Product Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748192aae0de81aff8e43f",
+      "recordName": "Product Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748192aae0de81aff8e43f",
+      "recordName": "Product Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e85ddccb1f642ebb6",
+      "recordName": "Product List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574817c9167fcd90d451f8d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e85ddccb1f642ebb6",
+      "recordName": "Product List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e85ddccb1f642ebb6",
+      "recordName": "Product List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816e85ddccb1f642ebb6",
+      "recordName": "Product List",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748110915dd8e51a4bc138",
+      "recordName": "Profile",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481ee92a1f65d1bbc2f24"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748110915dd8e51a4bc138",
+      "recordName": "Profile",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748110915dd8e51a4bc138",
+      "recordName": "Profile",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748110915dd8e51a4bc138",
+      "recordName": "Profile",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748195a88af2a9f29ad721",
+      "recordName": "Region",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748110a4efdfb2ee9d0701"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748195a88af2a9f29ad721",
+      "recordName": "Region",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748195a88af2a9f29ad721",
+      "recordName": "Region",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748195a88af2a9f29ad721",
+      "recordName": "Region",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f9b20d1f402571a9b",
+      "recordName": "Relation",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e38337f5f9c08b2833"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f9b20d1f402571a9b",
+      "recordName": "Relation",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f9b20d1f402571a9b",
+      "recordName": "Relation",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815f9b20d1f402571a9b",
+      "recordName": "Relation",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815caea7d742d0f3fb71",
+      "recordName": "Reset Password",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481819467c1f4ca422224"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815caea7d742d0f3fb71",
+      "recordName": "Reset Password",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815caea7d742d0f3fb71",
+      "recordName": "Reset Password",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815caea7d742d0f3fb71",
+      "recordName": "Reset Password",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815caea7d742d0f3fb71",
+      "recordName": "Reset Password",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816995bbcdd71423b3a7",
+      "recordName": "Role",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e58c89d8b1b50b8c5d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816995bbcdd71423b3a7",
+      "recordName": "Role",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816995bbcdd71423b3a7",
+      "recordName": "Role",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816995bbcdd71423b3a7",
+      "recordName": "Role",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816995bbcdd71423b3a7",
+      "recordName": "Role",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748102bcfed4afc30801c8",
+      "recordName": "Service",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e2b5d6c39ace7cc067"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748102bcfed4afc30801c8",
+      "recordName": "Service",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748102bcfed4afc30801c8",
+      "recordName": "Service",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748102bcfed4afc30801c8",
+      "recordName": "Service",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819dbd3ec9eb87b415d6",
+      "recordName": "Service Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481898382dee8f0db33a8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819dbd3ec9eb87b415d6",
+      "recordName": "Service Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819dbd3ec9eb87b415d6",
+      "recordName": "Service Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819dbd3ec9eb87b415d6",
+      "recordName": "Service Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748189aca9cfc19425c198",
+      "recordName": "Service List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481758206d00e540506d2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748189aca9cfc19425c198",
+      "recordName": "Service List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748189aca9cfc19425c198",
+      "recordName": "Service List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748189aca9cfc19425c198",
+      "recordName": "Service List",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ee8d18d5d2dcb4840c",
+      "recordName": "Sign In",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748185afe6e263fac2c037"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ee8d18d5d2dcb4840c",
+      "recordName": "Sign In",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ee8d18d5d2dcb4840c",
+      "recordName": "Sign In",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ee8d18d5d2dcb4840c",
+      "recordName": "Sign In",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ee8d18d5d2dcb4840c",
+      "recordName": "Sign In",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481f38c33f4e027060d46"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481038b63c9a390adf9b9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "specifications",
+      "targetId": "438ad32e357481abb4b9e0e18fc485c0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818987f4dca7dc7ed12c",
+      "recordName": "Sign Up",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9ac5fcc2c3c2fce8d",
+      "recordName": "Technician",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748198a8dae7fd71914425"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9ac5fcc2c3c2fce8d",
+      "recordName": "Technician",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9ac5fcc2c3c2fce8d",
+      "recordName": "Technician",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9ac5fcc2c3c2fce8d",
+      "recordName": "Technician",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748113ae58dd06a5fe3d85",
+      "recordName": "Technician Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481919fd9d376d6032d66"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748113ae58dd06a5fe3d85",
+      "recordName": "Technician Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748113ae58dd06a5fe3d85",
+      "recordName": "Technician Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748113ae58dd06a5fe3d85",
+      "recordName": "Technician Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812ca78ed6d3842b3d03",
+      "recordName": "Technician List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574811eb6f8c0d1f1289eea"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812ca78ed6d3842b3d03",
+      "recordName": "Technician List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812ca78ed6d3842b3d03",
+      "recordName": "Technician List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812ca78ed6d3842b3d03",
+      "recordName": "Technician List",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815da392cf0d38c0c8e0",
+      "recordName": "Theme",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481fa9995f9916e82f5c3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815da392cf0d38c0c8e0",
+      "recordName": "Theme",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815da392cf0d38c0c8e0",
+      "recordName": "Theme",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815da392cf0d38c0c8e0",
+      "recordName": "Theme",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f0a5f5d75859144e11",
+      "recordName": "User",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481f6ad32c2d678251853"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f0a5f5d75859144e11",
+      "recordName": "User",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f0a5f5d75859144e11",
+      "recordName": "User",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f0a5f5d75859144e11",
+      "recordName": "User",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f0a5f5d75859144e11",
+      "recordName": "User",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814da5afc0a74d6d7d82",
+      "recordName": "Workshop",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481fcb858d9e20aa3207b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814da5afc0a74d6d7d82",
+      "recordName": "Workshop",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814da5afc0a74d6d7d82",
+      "recordName": "Workshop",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814da5afc0a74d6d7d82",
+      "recordName": "Workshop",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748150aa5cf5cb7278f497",
+      "recordName": "Workshop Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574815897d0cfb526c35688"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748150aa5cf5cb7278f497",
+      "recordName": "Workshop Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748150aa5cf5cb7278f497",
+      "recordName": "Workshop Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748150aa5cf5cb7278f497",
+      "recordName": "Workshop Detail",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481358068d6a9d89ca9c5",
+      "recordName": "Workshop List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481fc9199ebbd808fa12e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481358068d6a9d89ca9c5",
+      "recordName": "Workshop List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748192a414fcb2afda6e16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481358068d6a9d89ca9c5",
+      "recordName": "Workshop List",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481358068d6a9d89ca9c5",
+      "recordName": "Workshop List",
+      "relation": "specifications",
+      "targetId": "438ad32e357481e78ee6f59994cd4c1d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481258ceff4ec8d66b759",
+      "recordName": "Account",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481c883e6c94b1725d948"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481258ceff4ec8d66b759",
+      "recordName": "Account",
+      "relation": "specifications",
+      "targetId": "438ad32e3574812daa64c6191608759c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748109ab6dccaa8709a1ec",
+      "recordName": "Component",
+      "relation": "specifications",
+      "targetId": "438ad32e35748195a956e53d3e135b0a"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748109ab6dccaa8709a1ec",
+      "recordName": "Component",
+      "relation": "specifications",
+      "targetId": "438ad32e3574811997d4fa177fc5d467"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811196bfcbf536b9a860",
+      "recordName": "Dashboard",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481b5b97ad0a6c260318b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811196bfcbf536b9a860",
+      "recordName": "Dashboard",
+      "relation": "specifications",
+      "targetId": "438ad32e3574812daa64c6191608759c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811196bfcbf536b9a860",
+      "recordName": "Dashboard",
+      "relation": "specifications",
+      "targetId": "438ad32e35748136b945f3e34df2dcaa"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ed97fbdd49aae52710",
+      "recordName": "Dashboard Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481de8ecbd03a032419e2"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481b6b304cc79fb07dad0",
+      "recordName": "Detail",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e7a6aac17c25a1700e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574815bacb3ee54220a324c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481009c1ec90ae45eafcd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481d6914ff030ac22c096"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574816f96a2df5273b7c6eb"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574816c9e63fa9034ba8a16"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481df871dec1fa9776efd"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574818da7f0c006113209b1"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574817c9c71f1faf62226a6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fb8b2dcc4424054fa1",
+      "recordName": "Field",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e29f18e5c52235fac0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748168acf8fa84767d6557"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481598812eff9637d7d5b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481a0b675d001adccbfef"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481cf9f3cd575ccf87b1e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481928a46f525a3269d3b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481d7a4c4f6629b51776b"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481418a5beecf2010f547"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481eb8beceb018f21dd22",
+      "recordName": "Form",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481bf98e5f98f202f37e9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814e8e20c7d1ca6fa300",
+      "recordName": "Item Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481dab06adce8d5dc690d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814e8e20c7d1ca6fa300",
+      "recordName": "Item Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481eb8c91f4b4524cf2f8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814e8e20c7d1ca6fa300",
+      "recordName": "Item Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574810e9a2bc118071490db"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814e8e20c7d1ca6fa300",
+      "recordName": "Item Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748185b645fab458d83941"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748176ae4cdcf1dd1dd65f",
+      "recordName": "Large Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748121915eda2e1f85f442"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748176ae4cdcf1dd1dd65f",
+      "recordName": "Large Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481608ef0cdcb0b8a0edf"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748176ae4cdcf1dd1dd65f",
+      "recordName": "Large Card",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e35748182a934d9c0a75e0404"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481998934f3b939e1d142",
+      "recordName": "List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481d8a0e5d98b32c1e6b7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481998934f3b939e1d142",
+      "recordName": "List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574818c9f2afec0cb4e9f8f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481998934f3b939e1d142",
+      "recordName": "List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481df8c49f604640ce25e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481998934f3b939e1d142",
+      "recordName": "List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481e3942dd52c600cb6d1"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481998934f3b939e1d142",
+      "recordName": "List",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574819692a7df5745363edc"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748137a3fef27b54f2870e",
+      "recordName": "Notification",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574818fb5c6f398e12089c7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748137a3fef27b54f2870e",
+      "recordName": "Notification",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574810caf3ec0d4d8b691a0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748137a3fef27b54f2870e",
+      "recordName": "Notification",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481b9ad17f1eb5b688ae6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748137a3fef27b54f2870e",
+      "recordName": "Notification",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d79c8bf65fe9c537d8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748135aeb7ec50048f505b",
+      "recordName": "Preview",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574810b8b56e5efe8e8c1f5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814f8cd0cf94ec9a03b6",
+      "recordName": "Profile",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574818ca860c3fe9da4837f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814f8cd0cf94ec9a03b6",
+      "recordName": "Profile",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e357481f3bc3cde1ba302f7ac"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814f8cd0cf94ec9a03b6",
+      "recordName": "Profile",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481b1adabe3a4ed4f4006"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814f8cd0cf94ec9a03b6",
+      "recordName": "Profile",
+      "relation": "specifications",
+      "targetId": "438ad32e357481f6b578ca0d93570c5e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814f8cd0cf94ec9a03b6",
+      "recordName": "Profile",
+      "relation": "specifications",
+      "targetId": "438ad32e35748131afbfe11c7ed93923"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574818bbfceda36b035cb2f",
+      "recordName": "Settings",
+      "relation": "placements_as_item",
+      "targetId": "439ad32e3574812c895bfc97b6c04007"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f29278e685320eb7b3",
+      "recordName": "Element",
+      "relation": "specifications",
+      "targetId": "438ad32e3574811997d4fa177fc5d467"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748171ae3dcb9e87746f17",
+      "recordName": "Human Avatar Fallback",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481b1adabe3a4ed4f4006"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748171ae3dcb9e87746f17",
+      "recordName": "Human Avatar Fallback",
+      "relation": "specifications",
+      "targetId": "438ad32e35748131afbfe11c7ed93923"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481be8f0cc8e2628d31a6",
+      "recordName": "Page Title",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574810eb6cbf2cce85167b0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481be8f0cc8e2628d31a6",
+      "recordName": "Page Title",
+      "relation": "specifications",
+      "targetId": "438ad32e3574819eb880eb687f8009ce"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481408e09c25c886cec3f",
+      "recordName": "Website Title",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481268d7adb855b09e626"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481408e09c25c886cec3f",
+      "recordName": "Website Title",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574819ca8a4e150b89bd007"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481408e09c25c886cec3f",
+      "recordName": "Website Title",
+      "relation": "specifications",
+      "targetId": "438ad32e3574819eb880eb687f8009ce"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481968525f937031469a5",
+      "recordName": "Navigation Icon",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748146b4feee8273da9db7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481968525f937031469a5",
+      "recordName": "Navigation Icon",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748189ae25d77a32727835"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481968525f937031469a5",
+      "recordName": "Navigation Icon",
+      "relation": "specifications",
+      "targetId": "438ad32e35748162ae0bebdd51377f35"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481968525f937031469a5",
+      "recordName": "Navigation Icon",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bcbc45f703e653cdfe"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819da2aec64d1f339661",
+      "recordName": "Navigation Menu",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748189ae25d77a32727835"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819da2aec64d1f339661",
+      "recordName": "Navigation Menu",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481b08a6fe6640ecb6ada"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819da2aec64d1f339661",
+      "recordName": "Navigation Menu",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574818ca860c3fe9da4837f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819da2aec64d1f339661",
+      "recordName": "Navigation Menu",
+      "relation": "specifications",
+      "targetId": "438ad32e357481bcbc45f703e653cdfe"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574819da2aec64d1f339661",
+      "recordName": "Navigation Menu",
+      "relation": "specifications",
+      "targetId": "438ad32e357481f6b578ca0d93570c5e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fba3a7c8efe687fe76",
+      "recordName": "Notification Icon",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574818fb5c6f398e12089c7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481fba3a7c8efe687fe76",
+      "recordName": "Notification Icon",
+      "relation": "specifications",
+      "targetId": "438ad32e357481d79c8bf65fe9c537d8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814dbf2fd94d24fd8754",
+      "recordName": "Gallery Media",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748118ab8ac622fea2322f"
+    },
+    {
+      "source": "Registry",
       "recordId": "438ad32e357481f9b6bee26dd7af2646",
       "recordName": "Photo",
       "relation": "parent",
       "targetId": "438ad32e357481c79892fce477176c28"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9b6bee26dd7af2646",
+      "recordName": "Photo",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481938144e19086b9d3d3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9b6bee26dd7af2646",
+      "recordName": "Photo",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813da999e8b83606c890"
     },
     {
       "source": "Registry",
@@ -84,11 +2681,214 @@ export const notionSource = {
       "targetId": "438ad32e357481c79892fce477176c28"
     },
     {
+      "source": "Registry",
+      "recordId": "438ad32e3574814a976cec4588324f1f",
+      "recordName": "Video",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748180ac94f450369b28f8"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814a976cec4588324f1f",
+      "recordName": "Video",
+      "relation": "specifications",
+      "targetId": "438ad32e3574813da999e8b83606c890"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574816bb176dc4f1d17ff95",
+      "recordName": "Authentication",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812ba5e2dd53518f848f",
+      "recordName": "Loading",
+      "relation": "specifications",
+      "targetId": "438ad32e357481559542ebb673fd616f"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748104b3edfff3187df0d7",
+      "recordName": "Route",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748104b3edfff3187df0d7",
+      "recordName": "Route",
+      "relation": "specifications",
+      "targetId": "438ad32e3574815ca9f6ed6d7e483450"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574815a8ff0d32f1b7b52c2",
+      "recordName": "Authorization",
+      "relation": "specifications",
+      "targetId": "438ad32e357481a7983ce70286429939"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481608357e4f266510876",
+      "recordName": "Role Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e35748170a79fd1884dc674c9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481608357e4f266510876",
+      "recordName": "Role Permission",
+      "relation": "specifications",
+      "targetId": "438ad32e3574812daa64c6191608759c"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748156ab6ced3521e533ea",
+      "recordName": "Admin",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e35748122ab15c495478d15e6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748156ab6ced3521e533ea",
+      "recordName": "Admin",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574812bb924dffef80df452"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f29f4cfa9a0628a94d",
+      "recordName": "Member",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481ffa9d5dcf8b24fe4a3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f29f4cfa9a0628a94d",
+      "recordName": "Member",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481038b63c9a390adf9b9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e1b4a2dbfa58494300",
+      "recordName": "Owner",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e3574817480eaf27786fd5cb5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e1b4a2dbfa58494300",
+      "recordName": "Owner",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574812bb924dffef80df452"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811db0f2ff4371f461e1",
+      "recordName": "Role Assignment",
+      "relation": "specifications",
+      "targetId": "438ad32e357481abb4b9e0e18fc485c0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e3574817480eaf27786fd5cb5"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e35748122ab15c495478d15e6"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481ffa9d5dcf8b24fe4a3"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "placements_at_location",
+      "targetId": "438ad32e357481a78f40fdef1615a2c7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "specifications",
+      "targetId": "438ad32e357481abb4b9e0e18fc485c0"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d8bd4f94ce8a86a23",
+      "recordName": "User Role",
+      "relation": "specifications",
+      "targetId": "438ad32e35748170a79fd1884dc674c9"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481cda3accd70a01058ff",
+      "recordName": "Visitor",
+      "relation": "placements_as_item",
+      "targetId": "438ad32e357481a78f40fdef1615a2c7"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574811d9936cdb042ec4820",
+      "recordName": "Footer Navigation",
+      "relation": "specifications",
+      "targetId": "438ad32e35748162ae0bebdd51377f35"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ffb242e4722771bfd2",
+      "recordName": "Standard Style",
+      "relation": "specifications",
+      "targetId": "438ad32e3574815fa886f15b3061218d"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481ffb242e4722771bfd2",
+      "recordName": "Standard Style",
+      "relation": "specifications",
+      "targetId": "438ad32e3574811fb529ff4c01c45055"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f69bc8da080061b078",
+      "recordName": "Theme",
+      "relation": "specifications",
+      "targetId": "438ad32e3574815fa886f15b3061218d"
+    },
+    {
+      "source": "Placement",
+      "recordId": "438ad32e35748179aa11f0693b71a454",
+      "recordName": "Footer Copyright Text",
+      "relation": "item",
+      "targetId": "438ad32e357481909573f9126447367f"
+    },
+    {
       "source": "Placement",
       "recordId": "438ad32e357481509807dc54f64e2161",
       "recordName": "Landing Page contains Contacts",
       "relation": "item",
       "targetId": "438ad32e35748133b703d06b00c6ec93"
+    },
+    {
+      "source": "Specification",
+      "recordId": "438ad32e35748162ae0bebdd51377f35",
+      "recordName": "Footer Structure and Content",
+      "relation": "registry_items",
+      "targetId": "438ad32e357481909573f9126447367f"
     },
     {
       "source": "Specification",
@@ -120,7 +2920,7 @@ export const notionSource = {
       "type": "Root",
       "category": "Structure",
       "division": "Application",
-      "identity": "ওয়েবসাইটের কেন্দ্রীয় মূল কাঠামো, যার অধীনে পৃষ্ঠা ও অন্যান্য শাখা সংগঠিত হয়।",
+      "identity": "ওয়েবসাইটের কেন্দ্রীয় Root, যার অধীনে সব Page ও অন্যান্য কাঠামো সংগঠিত হয়।",
       "parent": [],
       "children": [
         "438ad32e35748188b4a7f58abc979f4a",
@@ -195,22 +2995,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481af82fcc6b7a398b575",
-      "url": "https://app.notion.com/p/438ad32e357481af82fcc6b7a398b575",
-      "name": "Block",
-      "type": "Container",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "কনটেন্ট বা ইন্টারফেস সাজানোর মৌলিক স্বতন্ত্র কাঠামোগত একক।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
       "id": "438ad32e3574812384c2d470e320f295",
       "url": "https://app.notion.com/p/438ad32e3574812384c2d470e320f295",
       "name": "Column",
@@ -218,22 +3002,6 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "গ্রিড বা কনটেইনারের উল্লম্ব ভাগ, যেখানে উপাদানগুলো পাশাপাশি সাজানো হয়।",
-      "parent": [],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [],
-      "placements_at_location": [],
-      "specifications": []
-    },
-    {
-      "id": "438ad32e357481a0bf99f78d63110087",
-      "url": "https://app.notion.com/p/438ad32e357481a0bf99f78d63110087",
-      "name": "Container",
-      "type": "Container",
-      "category": "Structure",
-      "division": "Interface",
-      "identity": "এক বা একাধিক উপাদান ধারণ, গোষ্ঠীবদ্ধ ও বিন্যস্ত করার কাঠামো।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -361,7 +3129,7 @@ export const notionSource = {
       "type": "Region",
       "category": "Structure",
       "division": "Interface",
-      "identity": "Root-এর প্রধান কনটেন্ট অঞ্চল; পৃষ্ঠার মূল লেআউট ও বিষয়বস্তু এখানে থাকে।",
+      "identity": "Root-এর প্রধান কনটেন্ট অঞ্চল।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -417,7 +3185,9 @@ export const notionSource = {
       "division": "Interface",
       "identity": "মূল Document Flow-এর বাইরে ভাসমান অঞ্চল। Navigation Menu ও Notification-এর মতো Floating Interface এখানে দেখানো যায়; এগুলো মূল Page Layout-এর জায়গা দখল করবে না।",
       "parent": [],
-      "children": [],
+      "children": [
+        "438ad32e3574819da2aec64d1f339661"
+      ],
       "parts": [],
       "used_in": [],
       "placements_as_item": [],
@@ -431,10 +3201,9 @@ export const notionSource = {
       "type": "Region",
       "category": "Structure",
       "division": "Interface",
-      "identity": "Root-এর স্থায়ী Footer Region। এতে Copyright Text এবং Navigation Icon থাকবে। Navigation Icon আলাদা Floating Navigation Menu খুলবে। Footer-এ সরাসরি Home/Profile Link, Navigation Links List বা Navigation Menu থাকবে না।",
+      "identity": "Root-এর নিচের স্থায়ী অঞ্চল।",
       "parent": [],
       "children": [
-        "438ad32e357481909573f9126447367f",
         "438ad32e357481968525f937031469a5"
       ],
       "parts": [],
@@ -443,8 +3212,8 @@ export const notionSource = {
         "438ad32e35748156ab48fb056fbba56f"
       ],
       "placements_at_location": [
-        "438ad32e35748179aa11f0693b71a454",
-        "438ad32e35748146b4feee8273da9db7"
+        "438ad32e35748146b4feee8273da9db7",
+        "438ad32e35748179aa11f0693b71a454"
       ],
       "specifications": [
         "438ad32e357481d9ac21e38f5979ae8a",
@@ -515,7 +3284,7 @@ export const notionSource = {
       "type": "Region",
       "category": "Structure",
       "division": "Interface",
-      "identity": "Root-এর উপরের স্থায়ী অঞ্চল, যেখানে পরিচিতি ও প্রয়োজনীয় নিয়ন্ত্রণ থাকে।",
+      "identity": "Root-এর উপরের স্থায়ী অঞ্চল।",
       "parent": [],
       "children": [
         "438ad32e357481408e09c25c886cec3f",
@@ -577,7 +3346,7 @@ export const notionSource = {
       "type": "Region",
       "category": "Structure",
       "division": "Interface",
-      "identity": "Homepage-এর প্রথম পরিচিতিমূলক Section। Intro নাম অপরিবর্তিত থাকবে, Hero নামে প্রতিস্থাপন নয়। Premium & Modern Style: Dark Premium Gradient, বড় 3B, আলাদা TECH HUB লাইন, ছোট কেন্দ্রীয় Divider এবং Tagline “Technology Services & Marketplace”; অতিরিক্ত Description বা CTA নয়।",
+      "identity": "Homepage-এর প্রথম পরিচিতিমূলক Section।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -1961,7 +4730,7 @@ export const notionSource = {
       "type": "Component",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "সাধারণ পুনর্ব্যবহারযোগ্য Card Component। Card-এর নির্দিষ্ট Size শুধু Large ও Medium; Content অনুযায়ী Height স্বাভাবিকভাবে নির্ধারিত হবে, জোর করে একই Height নয়। Section অনুযায়ী Card-এর উপস্থাপন আলাদা হতে পারে, তবে Spacing, Typography ও Theme-এর কেন্দ্রীয় Standard Style মানতে হবে।",
+      "identity": "পুনর্ব্যবহারযোগ্য UI Card Component।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -2033,7 +4802,7 @@ export const notionSource = {
       "type": "Component",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "Dashboard-এর Card-এ Name, Visibility এবং Icon বা Image থাকবে। Visibility লেখা Border ছাড়া দেখাতে হবে এবং Icon ডান পাশে থাকবে। Dashboard Card হলো Item Card থেকে আলাদা।",
+      "identity": "Dashboard-এ তথ্য ও নিয়ন্ত্রণ উপস্থাপনের Card Component।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -2120,7 +4889,7 @@ export const notionSource = {
       "type": "Component",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "Homepage বা Listing-এ Item Card-এ শুধু Name এবং Icon বা Image থাকবে; Visibility দেখানো হবে না। Card-এর Height Content অনুযায়ী হবে, জোর করে নির্দিষ্ট Height নয়।",
+      "identity": "Homepage বা Listing-এ কোনো Item উপস্থাপনের Card Component।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -2545,28 +5314,6 @@ export const notionSource = {
       "specifications": []
     },
     {
-      "id": "438ad32e357481909573f9126447367f",
-      "url": "https://app.notion.com/p/438ad32e357481909573f9126447367f",
-      "name": "Copyright Text",
-      "type": "Content",
-      "category": "Content",
-      "division": "Content",
-      "identity": "Footer-এ প্রদর্শিত প্রতিষ্ঠানের Copyright ও অধিকার-সংক্রান্ত সংক্ষিপ্ত লেখা।",
-      "parent": [
-        "438ad32e357481c8bfcdd9137a625350"
-      ],
-      "children": [],
-      "parts": [],
-      "used_in": [],
-      "placements_as_item": [
-        "438ad32e35748179aa11f0693b71a454"
-      ],
-      "placements_at_location": [],
-      "specifications": [
-        "438ad32e35748162ae0bebdd51377f35"
-      ]
-    },
-    {
       "id": "438ad32e357481a2bd3cdbdd4656b53e",
       "url": "https://app.notion.com/p/438ad32e357481a2bd3cdbdd4656b53e",
       "name": "Description",
@@ -2724,6 +5471,22 @@ export const notionSource = {
       "specifications": []
     },
     {
+      "id": "439ad32e357480748804dd6f69161cdd",
+      "url": "https://app.notion.com/p/439ad32e357480748804dd6f69161cdd",
+      "name": "Home Icon",
+      "type": "Navigation Element",
+      "category": "Navigation",
+      "division": "Interface",
+      "identity": "Home Icon হলো Home Page বা Home Navigation-এর জন্য ব্যবহৃত আইকন; এটি Home Route-এ যাওয়ার ভিজ্যুয়াল নির্দেশক।",
+      "parent": [],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
+    },
+    {
       "id": "438ad32e35748134bdcbdcaa0022df5e",
       "url": "https://app.notion.com/p/438ad32e35748134bdcbdcaa0022df5e",
       "name": "Menu",
@@ -2762,7 +5525,7 @@ export const notionSource = {
       "type": "Navigation Element",
       "category": "Navigation",
       "division": "Interface",
-      "identity": "Root বা Page-এর নেভিগেশন ব্যবস্থা। Navigation Icon আলাদা Floating Navigation Menu খুলবে; Footer-এর স্থায়ী অংশে Navigation Menu নয়, কেবল Navigation Icon থাকবে।",
+      "identity": "Root বা Page-এর Navigation ব্যবস্থা।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -2778,7 +5541,7 @@ export const notionSource = {
       "type": "Navigation Element",
       "category": "Navigation",
       "division": "Interface",
-      "identity": "নেভিগেশন মেনু বা সংশ্লিষ্ট নেভিগেশন কাজ খুলতে ব্যবহৃত আইকন।",
+      "identity": "Navigation Menu খোলার নিয়ন্ত্রণ আইকন।",
       "parent": [
         "438ad32e357481c8bfcdd9137a625350"
       ],
@@ -2803,8 +5566,10 @@ export const notionSource = {
       "type": "Navigation Element",
       "category": "Navigation",
       "division": "Interface",
-      "identity": "Navigation Icon নির্বাচন করলে খোলা পৃথক Floating Navigation Menu। এটি Overlay-এর মতো পৃষ্ঠার উপর ভাসমান থাকবে এবং Role ও Authentication State অনুযায়ী Navigation Links দেখাবে; Footer-এর স্থায়ী অংশ নয়।",
-      "parent": [],
+      "identity": "Navigation Links ও বিকল্প দেখানোর Floating Menu।",
+      "parent": [
+        "438ad32e357481c5853dd271f814501a"
+      ],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -2827,7 +5592,7 @@ export const notionSource = {
       "type": "Navigation Element",
       "category": "Navigation",
       "division": "Interface",
-      "identity": "Notification Panel বা Notification Area খোলার আইকন। LTR-এ ডান পাশে এবং RTL-এ বাম পাশে অবস্থান করবে।",
+      "identity": "Notification Panel বা Area খোলার নিয়ন্ত্রণ আইকন।",
       "parent": [
         "438ad32e3574816e9b36f21e653c75ee"
       ],
@@ -2841,6 +5606,54 @@ export const notionSource = {
       "specifications": [
         "438ad32e357481d79c8bf65fe9c537d8"
       ]
+    },
+    {
+      "id": "439ad32e357480a18046f62da9544fa9",
+      "url": "https://app.notion.com/p/439ad32e357480a18046f62da9544fa9",
+      "name": "Product Icon",
+      "type": "Navigation Element",
+      "category": "Navigation",
+      "division": "Interface",
+      "identity": "Product-সম্পর্কিত Navigation বা Interface-এ ব্যবহৃত আইকন; এটি Product অংশকে দৃশ্যত চিহ্নিত করে।",
+      "parent": [],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
+    },
+    {
+      "id": "439ad32e357480739b9fdeac4d6209c0",
+      "url": "https://app.notion.com/p/439ad32e357480739b9fdeac4d6209c0",
+      "name": "Profile Icon",
+      "type": "Navigation Element",
+      "category": "Navigation",
+      "division": "Interface",
+      "identity": "Profile Navigation-এর আইকন; এটি ব্যবহারকারীর Profile-এ প্রবেশের নির্দেশক। User Avatar না থাকলে নির্ধারিত Human Avatar Fallback ব্যবহার হবে।",
+      "parent": [],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
+    },
+    {
+      "id": "439ad32e3574807f92e5fa81f4fc0303",
+      "url": "https://app.notion.com/p/439ad32e3574807f92e5fa81f4fc0303",
+      "name": "Service Icon",
+      "type": "Navigation Element",
+      "category": "Navigation",
+      "division": "Interface",
+      "identity": "Service-সম্পর্কিত Navigation বা Interface-এ ব্যবহৃত আইকন; এটি Service অংশকে দৃশ্যত চিহ্নিত করে।",
+      "parent": [],
+      "children": [],
+      "parts": [],
+      "used_in": [],
+      "placements_as_item": [],
+      "placements_at_location": [],
+      "specifications": []
     },
     {
       "id": "438ad32e3574815ab8d3c9c1c337c90c",
@@ -5196,7 +8009,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "কনটেন্টের প্রবাহের দিক নির্ধারণ করে। Option: LTR, RTL, Default। Default হলে পেজ বা ভাষার নির্ধারিত দিক অনুসরণ করে।",
+      "identity": "কনটেন্ট প্রবাহের দিক নির্ধারণের Configuration।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5630,7 +8443,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "Mobile-first Responsive Rules: Mobile-এ সাধারণত ১–২ Column, বড় Screen-এ ৩–৪ Column; Card Width/Height Content ও Screen অনুযায়ী মানাবে, জোর করে Height নির্ধারণ নয়। Touch-friendly controls, shared gaps, typography ও active theme বজায় থাকবে; Horizontal Overflow ও Layout Shift এড়াতে হবে।",
+      "identity": "বিভিন্ন Screen Width-এ Interface-এর বিন্যাস ও উপস্থাপন সামঞ্জস্য করার Configuration।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5742,7 +8555,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "উপাদানের Width, Height ও Size নির্ধারণ করে। সাধারণ UI Size-এর Default Medium; অনুমোদিত সাধারণ Size Small, Medium, Large। Shared Card System-এ কেবল Large ও Medium Card ব্যবহার হবে; Card Height Content অনুযায়ী হবে।",
+      "identity": "UI উপাদানের Width, Height ও Size নির্ধারণের Configuration।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5790,7 +8603,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "উপাদানের Padding, Margin ও Gap-এর মান নির্ধারণ করে। সব Page ও Section-এ কেন্দ্রীয় Standard Spacing Scale ব্যবহার হবে; একই ধরনের ব্যবধান পুনরায় আলাদা করে নির্ধারণ করা যাবে না।",
+      "identity": "UI উপাদানের অভ্যন্তরীণ ও বাহ্যিক ব্যবধান নির্ধারণের Configuration।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5838,7 +8651,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Interface",
-      "identity": "Interface-এর কেন্দ্রীয় ও পুনর্ব্যবহারযোগ্য Style Rules। Theme থেকে semantic design token নিয়ে Page, Layout, Section ও Component-এ একরূপ Style প্রয়োগ করবে। Black, White ও Neutral Gray Palette; Light/Dark/System Color Mode; Medium Default UI Size; shared Spacing, Typography ও Responsive Rules ব্যবহার হবে। Page-ভিত্তিক duplicate style values রাখা যাবে না।",
+      "identity": "Theme-এর semantic design values ব্যবহার করে Interface-এ সামঞ্জস্যপূর্ণ Style প্রয়োগের কেন্দ্রীয় নিয়মসমষ্টি।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -5873,7 +8686,7 @@ export const notionSource = {
       "type": "Configuration",
       "category": "Presentation",
       "division": "Configuration",
-      "identity": "Theme-এর ধরন নির্ধারণ করে। নির্ধারিত Theme Option: Classic, Modern, Future। Theme semantic color, typography ও অন্যান্য design token সরবরাহ করে; Standard Style এই মানগুলো ব্যবহার করে।",
+      "identity": "Application-এর সামগ্রিক visual theme ও semantic design values নির্ধারণ করে।",
       "parent": [],
       "children": [],
       "parts": [],
@@ -6591,9 +9404,7 @@ export const notionSource = {
       "id": "438ad32e35748179aa11f0693b71a454",
       "url": "https://app.notion.com/p/438ad32e35748179aa11f0693b71a454",
       "name": "Footer Copyright Text",
-      "item": [
-        "438ad32e357481909573f9126447367f"
-      ],
+      "item": [],
       "location": [
         "438ad32e357481c8bfcdd9137a625350"
       ],
@@ -6765,21 +9576,6 @@ export const notionSource = {
       "type": "Uses",
       "order": null,
       "behavior": "Home Page-এর একমাত্র Public Homepage.",
-      "notes": ""
-    },
-    {
-      "id": "438ad32e357481a687c0cebd595a1979",
-      "url": "https://app.notion.com/p/438ad32e357481a687c0cebd595a1979",
-      "name": "Home uses Landing Page",
-      "item": [
-        "439ad32e35748135b3c9d21696dbb92b"
-      ],
-      "location": [
-        "438ad32e35748188b4a7f58abc979f4a"
-      ],
-      "type": "Uses",
-      "order": 1,
-      "behavior": "Home-এর content Landing Page Layout-এ বিন্যস্ত হবে।",
       "notes": ""
     },
     {
@@ -8128,7 +10924,6 @@ export const notionSource = {
       "name": "Footer Structure and Content",
       "registry_items": [
         "438ad32e357481c8bfcdd9137a625350",
-        "438ad32e357481909573f9126447367f",
         "438ad32e357481968525f937031469a5",
         "438ad32e3574811d9936cdb042ec4820"
       ],
