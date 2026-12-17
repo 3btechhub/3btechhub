@@ -1,102 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Root</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>Root · 3B TECH HUB</title>
 <style>
-:root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:Canvas;color:CanvasText}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}
-main{width:min(100% - 32px,760px);margin:0 auto;padding:22px 0 48px}
-.back{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
-h1{margin:26px 0 20px;font-size:1.5rem;line-height:1.25;font-weight:650;letter-spacing:-.035em}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light dark;background:Canvas;color:CanvasText}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}
+main{width:min(100% - 32px,900px);margin:auto;padding:20px 0 48px}
+button{cursor:pointer}.back{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0;border:0;background:transparent;color:inherit}
+.back svg,.item svg{width:22px;height:22px;flex:none}
+h1{font-size:1.45rem;line-height:1.25;letter-spacing:-.03em;margin:25px 0 20px}h2{font-size:1.04rem;margin:0 0 12px}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{display:flex;min-height:108px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:15px;border:0;border-radius:12px;background:color-mix(in srgb,CanvasText 5%,Canvas);color:inherit;text-align:left;text-decoration:none;font:inherit;cursor:pointer;transition:background-color .15s ease}
-.item:hover{background:color-mix(in srgb,CanvasText 9%,Canvas)}.item:focus-visible,.back:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid Highlight;outline-offset:3px}
-.item svg,.back svg{width:22px;height:22px;flex:none}.item span{font-size:.95rem;font-weight:550;line-height:1.3}
-.panel{display:grid;gap:16px}.muted{color:GrayText;font-size:.9rem;line-height:1.5}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{display:flex;min-height:108px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:15px;border:0;border-radius:12px;background:color-mix(in srgb,CanvasText 5%,Canvas);color:inherit;text-align:left;font:inherit;transition:background .15s}
+.item:hover{background:color-mix(in srgb,CanvasText 9%,Canvas)}.item span{font-size:.95rem;font-weight:560}
+.panel{display:grid;gap:14px}.muted,.help{color:GrayText;font-size:.9rem;line-height:1.5}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .field{width:100%;min-height:42px;border:1px solid color-mix(in srgb,CanvasText 18%,transparent);border-radius:9px;padding:9px 11px;background:Canvas;color:CanvasText}
-.action{border:0;border-radius:9px;padding:10px 14px;background:CanvasText;color:Canvas;font-weight:600;cursor:pointer}.action.secondary{background:color-mix(in srgb,CanvasText 8%,Canvas);color:CanvasText}
-.list{display:grid;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,CanvasText 12%,transparent);min-width:0}.row a{color:inherit;overflow-wrap:anywhere}.status{font-size:.82rem;color:GrayText}.hidden{display:none!important}
-@media(max-width:420px){main{width:min(100% - 24px,760px);padding-top:16px}.items{gap:10px}.item{min-height:100px;padding:13px}.item span{font-size:.88rem}}
+textarea.field{min-height:100px;resize:vertical}.action{border:0;border-radius:9px;padding:10px 14px;background:CanvasText;color:Canvas;font-weight:600}.action.secondary{background:color-mix(in srgb,CanvasText 9%,Canvas);color:CanvasText}.action:disabled{opacity:.45;cursor:not-allowed}
+.list{display:grid;gap:0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,CanvasText 12%,transparent);min-width:0}.row a{color:inherit;overflow-wrap:anywhere}.status{font-size:.84rem;color:GrayText;line-height:1.45}.hidden{display:none!important}.section{padding:14px;border:1px solid color-mix(in srgb,CanvasText 12%,transparent);border-radius:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tag{font-size:.78rem;color:GrayText}.danger{color:#b42318}.fieldlabel{display:grid;gap:6px;font-size:.88rem}.actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:440px){main{width:min(100% - 24px,900px);padding-top:14px}.items{gap:10px}.item{min-height:98px;padding:13px}.grid2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<main id="app">
-<button class="back" id="back" type="button" aria-label="Go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Back</span></button>
-<div id="view"></div>
-</main>
-<script>
-(function(){
-const REPO='3btechhub/3btechhub';
-const SUPABASE_URL='https://sburxeuxkrilbfppxylm.supabase.co';
-const SUPABASE_KEY='sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT';
-const icons={
-'website-manager':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
-'website-builder':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
-'github-manager':'<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7.1 0C5.9 1.1 4.7 1.5 4.7 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"/>',
-'supabase-manager':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-'universal-manager':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-'system-manager':'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/>'
-};
-const cards=[
-['website-manager','Website Manager'],['website-builder','Website Builder'],['github-manager','GitHub Manager'],
-['supabase-manager','Supabase Manager'],['universal-manager','Universal Manager'],['system-manager','System Manager']
-];
-const view=document.getElementById('view');
-function icon(key){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg>'}
-function root(){view.innerHTML='<h1>Root</h1><section class="items" aria-label="Root items">'+cards.map(c=>'<button class="item" data-route="'+c[0]+'">'+icon(c[0])+'<span>'+c[1]+'</span></button>').join('')+'</section>';view.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>location.hash='/'+b.dataset.route))}
-function heading(title,body){view.innerHTML='<h1>'+title+'</h1><section class="panel">'+body+'</section>'}
-function status(t){const n=view.querySelector('[data-status]');if(n)n.textContent=t}
-async function github(){heading('GitHub Manager','<p class="muted">Repository: '+REPO+'</p><div class="toolbar"><button class="action" id="refresh">Refresh files</button><a class="muted" href="https://github.com/'+REPO+'" target="_blank" rel="noopener">Open GitHub ↗</a></div><div class="status" data-status>Loading repository contents…</div><div class="list" id="files"></div><p class="muted">This connection currently supports public repository browsing. Creating, editing, deleting files, branch administration and deployment require a secure GitHub OAuth/App backend; no access token is stored in this page.</p>');
-async function load(){status('Loading…');try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents',{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub API returned '+r.status);const data=await r.json();const list=view.querySelector('#files');if(!list)return;list.innerHTML=data.map(x=>'<div class="row"><span>'+ (x.type==='dir'?'▸ ':'')+x.name+'</span><a href="'+x.html_url+'" target="_blank" rel="noopener">Open ↗</a></div>').join('')||'<p class="muted">Repository is empty.</p>';status('Public repository contents loaded.')}catch(e){status('Could not load GitHub: '+e.message)}}view.querySelector('#refresh').addEventListener('click',load);await load()}
-async function supabase(){
-heading('Supabase Manager','<p class="muted">Sign in with an Owner/Admin account to manage Root records and Website Projects.</p><form id="root-login" class="panel"><input class="field" id="root-email" type="email" autocomplete="username" placeholder="Email" required><input class="field" id="root-password" type="password" autocomplete="current-password" placeholder="Password" required><button class="action" type="submit">Sign in</button><p class="status" id="root-auth-status">Your session is used only for authenticated requests.</p></form><section id="root-crud" class="panel hidden"><div class="toolbar"><select class="field" id="root-resource" style="max-width:220px"><option value="root_items">Root Items</option><option value="website_projects">Website Projects</option></select><button class="action secondary" id="root-signout" type="button">Sign out</button></div><div class="panel" id="root-editor"><input class="field" id="root-name" placeholder="Name"><input class="field" id="root-key" placeholder="Unique key / slug"><input class="field" id="root-icon" placeholder="Icon (Root Items only)"><button class="action" id="root-create" type="button">Create</button></div><div class="status" id="root-crud-status"></div><div class="list" id="root-records"></div></section>');
-window.dispatchEvent(new Event('root:supabase-open'));
-}
-
-function generic(title,desc){heading(title,'<p class="muted">'+desc+'</p><p class="muted">This module opens correctly. Its live management actions will be connected to the secure backend after the relevant provider permissions and resource definitions are configured.</p>')}
-function route(){const key=location.hash.replace(/^#\/?/,'');if(!key){root();return}const card=cards.find(c=>c[0]===key);if(!card){root();return}if(key==='github-manager'){github();return}if(key==='supabase-manager'){supabase();return}
-const desc={
-'website-manager':'Create and manage separate website projects, their domains and project settings.',
-'website-builder':'Create and customize pages, layouts, components, themes and styles.',
-'universal-manager':'Choose a resource and manage its records and actions through one common interface.',
-'system-manager':'Manage system settings, access, audit history, backup, restore, import and export.'
-};generic(card[1],desc[key]||'Management interface')}
-document.getElementById('back').addEventListener('click',()=>{if(location.hash){history.back();setTimeout(()=>{if(location.hash)route();else root()},80)}else root()});
-window.addEventListener('hashchange',route);
-route();
-})();
-</script>
-
+</style></head>
+<body><main><button class="back" id="back" type="button" aria-label="Go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Back</span></button><div id="view"></div></main>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
-const URL='https://sburxeuxkrilbfppxylm.supabase.co';
-const KEY='sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT';
-const client=createClient(URL,KEY);
-let active=false;
-const $=id=>document.getElementById(id);
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const REPO='3btechhub/3btechhub',URL='https://sburxeuxkrilbfppxylm.supabase.co',KEY='sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT';
+const sb=createClient(URL,KEY),view=document.querySelector('#view');
+const svg={
+'website-manager':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"/>',
+'website-builder':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+'github-manager':'<path d="M9 19c-4 1-4-2-6-3m12 6v-4a4 4 0 0 0-1-3c3-.4 6-1.6 6-7a5 5 0 0 0-1-3.5 5 5 0 0 0-.2-3.5s-1.3-.4-4 1.4a13 13 0 0 0-7 0C5 1 4 1 4 1a5 5 0 0 0-.2 3.5A5 5 0 0 0 2.5 8c0 5.4 3 6.6 6 7a4 4 0 0 0-1 3v4"/>',
+'supabase-manager':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+'universal-manager':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+'system-manager':'<circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h6v2l2 1 2-1 2 4-2 1z"/>'
+};
+const cards=[['website-manager','Website Manager'],['website-builder','Website Builder'],['github-manager','GitHub Manager'],['supabase-manager','Supabase Manager'],['universal-manager','Universal Manager'],['system-manager','System Manager']];
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg[k]+'</svg>';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function load(){
- const resource=$('root-resource').value;
- $('root-crud-status').textContent='Loading…';
- const {data,error}=await client.functions.invoke('root-control?resource='+encodeURIComponent(resource),{method:'GET'});
- if(error){$('root-crud-status').textContent=error.message;return}
- const rows=data?.data||[];
- $('root-records').innerHTML=rows.map(r=>'<div class="row"><div><strong>'+safe(r.name)+'</strong><div class="status">'+safe(r.item_key||r.slug||r.id)+'</div></div><div class="toolbar"><button class="action secondary" data-edit="'+safe(r.id)+'">Edit</button><button class="action secondary" data-delete="'+safe(r.id)+'">Delete</button></div></div>').join('')||'<p class="muted">No records.</p>';
- $('root-crud-status').textContent=rows.length+' record(s)';
- $('root-records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this record?'))return;const {error}=await client.functions.invoke('root-control?resource='+encodeURIComponent(resource)+'&id='+encodeURIComponent(b.dataset.delete),{method:'DELETE'});$('root-crud-status').textContent=error?.message||'Deleted';await load()});
- $('root-records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{const row=rows.find(x=>x.id===b.dataset.edit);const name=prompt('Name',row.name);if(name===null)return;const payload={name};if(resource==='root_items'){const icon=prompt('Icon',row.icon||'');if(icon===null)return;payload.icon=icon}else{const slug=prompt('Slug',row.slug||'');if(slug===null)return;payload.slug=slug}const {error}=await client.functions.invoke('root-control?resource='+encodeURIComponent(resource)+'&id='+encodeURIComponent(row.id),{method:'PATCH',body:payload});$('root-crud-status').textContent=error?.message||'Updated';await load()});
+function root(){view.innerHTML='<h1>Root</h1><section class="items">'+cards.map(([k,n])=>'<button class="item" data-go="'+k+'">'+icon(k)+'<span>'+n+'</span></button>').join('')+'</section>';view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='/'+b.dataset.go)}
+function page(title,body){view.innerHTML='<h1>'+title+'</h1><section class="panel">'+body+'</section>'}
+function back(){if(location.hash){history.back();setTimeout(()=>{if(location.hash)route();else root()},100)}else root()}
+document.querySelector('#back').onclick=back;
+function route(){const k=location.hash.replace(/^#\/?/,'');if(!k){root();return}const c=cards.find(x=>x[0]===k);if(!c){root();return}if(k==='github-manager')return github();if(k==='supabase-manager')return supabase();if(k==='universal-manager')return universal();if(k==='website-manager')return generic('Website Manager','Manage separate website projects, project settings and exports.');if(k==='website-builder')return generic('Website Builder','Build pages, layouts, components, navigation and styles using visual controls.');if(k==='system-manager')return generic('System Manager','Manage access, security, audit history, backup and restore.')}
+function generic(t,d){page(t,'<p class="muted">'+d+'</p><div class="section"><strong>Visual workspace</strong><p class="muted">This workspace is prepared for visual configuration. Its provider actions will be enabled as the secure backend connections are completed.</p></div>')}
+async function github(){page('GitHub Manager','<p class="muted">Repository: <strong>'+REPO+'</strong></p><div class="toolbar"><button class="action" id="gh-refresh">Refresh repository</button><a href="https://github.com/'+REPO+'" target="_blank" rel="noopener">Open GitHub ↗</a></div><div class="status" id="gh-status">Loading repository…</div><div class="list" id="gh-files"></div><div class="section"><strong>Repository actions</strong><p class="muted">Visual forms for file create/update/delete, branches, commits, releases and deployments are part of this manager. Write actions are locked until a dedicated GitHub App connection is configured on the secure backend. No GitHub token is requested or stored in this browser.</p><span class="tag">Connection: public read only</span></div>');
+async function load(){const s=document.querySelector('#gh-status'),list=document.querySelector('#gh-files');s.textContent='Loading…';try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('GitHub returned '+r.status);const data=await r.json();list.innerHTML=data.map(x=>'<div class="row"><span>'+safe(x.type==='dir'?'▸ ':'')+safe(x.name)+'</span><a href="'+x.html_url+'" target="_blank" rel="noopener">Open ↗</a></div>').join('')||'<p class="muted">No files found.</p>';s.textContent='Repository contents loaded.'}catch(e){s.textContent=e.message}}document.querySelector('#gh-refresh').onclick=load;await load()}
+let wired=false;
+async function supabase(){page('Supabase Manager','<p class="muted">Sign in with an Owner or Admin account to manage available website records.</p><form id="login" class="panel"><label class="fieldlabel">Email<input class="field" id="email" type="email" autocomplete="username" required></label><label class="fieldlabel">Password<input class="field" id="password" type="password" autocomplete="current-password" required></label><button class="action">Sign in</button><div class="status" id="auth-status">Your session is used for authenticated requests.</div></form><section id="workspace" class="panel hidden"><div class="toolbar"><select class="field" id="resource" style="max-width:240px"><option value="root_items">Root Items</option><option value="website_projects">Website Projects</option></select><button class="action secondary" id="signout">Sign out</button></div><div class="section"><h2>Visual record editor</h2><div class="grid2"><label class="fieldlabel">Name<input class="field" id="name" placeholder="Name"></label><label class="fieldlabel" id="key-label">Unique key<input class="field" id="key" placeholder="item-key"></label></div><label class="fieldlabel" id="icon-label">Icon<input class="field" id="icon-value" placeholder="circle"></label><div class="toolbar"><button class="action" id="create">Create record</button><button class="action secondary" id="clear">Clear</button></div></div><div class="toolbar"><strong>Records</strong><button class="action secondary" id="reload">Refresh</button></div><div class="status" id="crud-status"></div><div class="list" id="records"></div></section>');
+const $=id=>document.getElementById(id);
+if(wired)return;wired=true;
+$('login').onsubmit=async e=>{e.preventDefault();$('auth-status').textContent='Signing in…';const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('auth-status').textContent=error.message;return}const role=String(data.user?.app_metadata?.role||'').toLowerCase();if(!['owner','admin'].includes(role)){$('auth-status').textContent='Owner/Admin permission required.';await sb.auth.signOut();return}$('login').classList.add('hidden');$('workspace').classList.remove('hidden');await loadRecords()};
+$('resource').onchange=()=>{const items=$('resource').value==='root_items';$('icon-label').classList.toggle('hidden',!items);$('key-label').textContent=items?'Unique item key':'Project slug';$('key').placeholder=items?'root-item-key':'project-slug';$('create').textContent='Create record';loadRecords()};
+$('reload').onclick=loadRecords;$('clear').onclick=()=>{$('name').value='';$('key').value='';$('icon-value').value=''};
+$('create').onclick=async()=>{const res=$('resource').value,name=$('name').value.trim(),key=$('key').value.trim();if(!name||!key){$('crud-status').textContent='Name and key are required.';return}const body=res==='root_items'?{name,item_key:key,icon:$('icon-value').value.trim()||'circle'}:{name,slug:key};$('crud-status').textContent='Saving…';const {error}=await sb.functions.invoke('root-control?resource='+res,{method:'POST',body});$('crud-status').textContent=error?.message||'Record created.';if(!error){$('clear').click();loadRecords()}};
+$('signout').onclick=async()=>{await sb.auth.signOut();$('workspace').classList.add('hidden');$('login').classList.remove('hidden');$('auth-status').textContent='Signed out.'};
+async function loadRecords(){const res=$('resource').value;$('crud-status').textContent='Loading records…';const {data,error}=await sb.functions.invoke('root-control?resource='+res,{method:'GET'});if(error){$('crud-status').textContent=error.message;return}const rows=data?.data||[];$('crud-status').textContent=rows.length+' record(s)';$('records').innerHTML=rows.map(r=>'<div class="row"><div><strong>'+safe(r.name)+'</strong><div class="status">'+safe(r.item_key||r.slug||r.id)+'</div></div><div class="actions"><button class="action secondary" data-edit="'+safe(r.id)+'">Edit</button><button class="action secondary" data-del="'+safe(r.id)+'">Delete</button></div></div>').join('')||'<p class="muted">No records.</p>';
+$('records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.edit);$('name').value=r.name||'';$('key').value=r.item_key||r.slug||'';$('icon-value').value=r.icon||'';$('create').textContent='Save changes';$('create').onclick=async()=>{const payload=res==='root_items'?{name:$('name').value.trim(),item_key:$('key').value.trim(),icon:$('icon-value').value.trim()}:{name:$('name').value.trim(),slug:$('key').value.trim()};const {error}=await sb.functions.invoke('root-control?resource='+res+'&id='+encodeURIComponent(r.id),{method:'PATCH',body:payload});$('crud-status').textContent=error?.message||'Changes saved.';$('create').onclick=null;if(!error){$('clear').click();$('create').textContent='Create record';$('create').onclick=()=>createRecord();loadRecords()}}});
+$('records').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Permanently delete this record?'))return;const {error}=await sb.functions.invoke('root-control?resource='+res+'&id='+encodeURIComponent(b.dataset.del),{method:'DELETE'});$('crud-status').textContent=error?.message||'Record deleted.';loadRecords()})}
+function createRecord(){$('create').onclick=async()=>{const res=$('resource').value,name=$('name').value.trim(),key=$('key').value.trim();if(!name||!key)return $('crud-status').textContent='Name and key are required.';const body=res==='root_items'?{name,item_key:key,icon:$('icon-value').value.trim()||'circle'}:{name,slug:key};const {error}=await sb.functions.invoke('root-control?resource='+res,{method:'POST',body});$('crud-status').textContent=error?.message||'Record created.';if(!error){$('clear').click();loadRecords()}}}createRecord();
 }
-window.addEventListener('root:supabase-open',async()=>{
- if(active)return;active=true;
- $('root-login').addEventListener('submit',async e=>{e.preventDefault();$('root-auth-status').textContent='Signing in…';const {data,error}=await client.auth.signInWithPassword({email:$('root-email').value,password:$('root-password').value});if(error){$('root-auth-status').textContent=error.message;return}const role=data.user?.app_metadata?.role;if(!['owner','admin'].includes(String(role||'').toLowerCase())){$('root-auth-status').textContent='This account does not have Owner/Admin app_metadata role.';await client.auth.signOut();return}$('root-login').classList.add('hidden');$('root-crud').classList.remove('hidden');await load()});
- $('root-resource').addEventListener('change',()=>{const isItems=$('root-resource').value==='root_items';$('root-icon').classList.toggle('hidden',!isItems);$('root-key').placeholder=isItems?'Unique item key':'Unique project slug'});
- $('root-create').addEventListener('click',async()=>{const resource=$('root-resource').value;const name=$('root-name').value.trim();const key=$('root-key').value.trim();if(!name||!key){$('root-crud-status').textContent='Name and key/slug are required.';return}const body=resource==='root_items'?{name,item_key:key,icon:$('root-icon').value.trim()||'circle',position:0}:{name,slug:key};const {error}=await client.functions.invoke('root-control?resource='+encodeURIComponent(resource),{method:'POST',body});$('root-crud-status').textContent=error?.message||'Created';if(!error){$('root-name').value='';$('root-key').value='';$('root-icon').value='';await load()}});
- $('root-signout').addEventListener('click',async()=>{await client.auth.signOut();$('root-crud').classList.add('hidden');$('root-login').classList.remove('hidden');$('root-auth-status').textContent='Signed out.'});
-});
-</script>
-</body>
-</html>
+function universal(){page('Universal Manager','<p class="muted">একটি Interface থেকে provider, resource ও action নির্বাচন করো। বর্তমানে শুধু Supabase-এর Root Items ও Website Projects-এর CRUD কার্যকরভাবে সংযুক্ত। অন্য provider action নিরাপদ সংযোগ না হওয়া পর্যন্ত বন্ধ থাকবে।</p><div class="section panel"><label class="fieldlabel">Provider<select class="field" id="provider"><option>Supabase</option><option>GitHub</option></select></label><label class="fieldlabel">Resource<select class="field" id="u-resource"><option value="root_items">Root Items</option><option value="website_projects">Website Projects</option><option value="tables" disabled>Database Tables · connection required</option><option value="files" disabled>Repository Files · GitHub App required</option><option value="functions" disabled>Edge Functions · Management access required</option></select></label><label class="fieldlabel">Action<select class="field" id="u-action"><option>Read</option><option>Create</option><option>Update</option><option>Delete</option></select></label><p class="status" id="u-info">This action will use the existing secure Root API after Owner/Admin sign-in.</p><button class="action" id="u-open">Open visual manager</button></div><div class="section"><strong>How execution works</strong><p class="muted">Interface → permission check → validation → preview/confirmation → secure backend → provider API → result and audit history.</p></div>');const p=document.querySelector('#provider'),r=document.querySelector('#u-resource'),a=document.querySelector('#u-action'),info=document.querySelector('#u-info');function update(){const github=p.value==='GitHub';r.innerHTML=github?'<option value="files">Repository Files</option><option value="branches">Branches</option><option value="workflows">Workflows</option>':'<option value="root_items">Root Items</option><option value="website_projects">Website Projects</option><option value="tables">Database Tables</option><option value="functions">Edge Functions</option>';info.textContent=github?'GitHub write actions require a dedicated GitHub App connection. Current access is public read only.':(['root_items','website_projects'].includes(r.value)?'Connected: visual CRUD is available after Owner/Admin sign-in.':'This resource requires additional secure backend permissions; no action will run until connected.')}p.onchange=update;r.onchange=update;document.querySelector('#u-open').onclick=()=>{if(p.value==='GitHub'){location.hash='/github-manager';return}if(['root_items','website_projects'].includes(r.value)){location.hash='/supabase-manager';return}info.textContent='Not connected yet. This action is safely disabled until backend access is configured.'};update()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
