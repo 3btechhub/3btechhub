@@ -1,3 +1,0 @@
-.icon-button:hover,.primary-button:hover,.secondary-button:hover,.item-card:hover{transform:var(--hover-transform);box-shadow:var(--hover-shadow)}
-.item-card:hover{border-color:var(--focus-ring)}
-.primary-button:active,.secondary-button:active{transform:var(--active-transform)}
