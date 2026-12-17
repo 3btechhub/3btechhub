@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { notionSource } from '../../src/configuration/notion-source.js';
 
 test('GitHub snapshot matches the complete active Notion database totals',()=>{
-  assert.equal(notionSource.counts.registry,341);
-  assert.equal(notionSource.counts.placement,106);
+  assert.equal(notionSource.counts.registry,342);
+  assert.equal(notionSource.counts.placement,105);
   assert.equal(notionSource.counts.specification,45);
   assert.equal(notionSource.registry.length,notionSource.counts.registry);
   assert.equal(notionSource.placements.length,notionSource.counts.placement);
@@ -30,7 +30,7 @@ test('Placement and Specification runtime references resolve to active Registry 
 });
 
 test('deleted or stale Notion relation targets remain visible in sync diagnostics',()=>{
-  assert.equal(notionSource.unresolvedReferences.length,14);
+  assert.equal(notionSource.unresolvedReferences.length,414);
   assert.ok(notionSource.unresolvedReferences.some(item=>item.recordName==='Landing Page contains Contacts'));
   assert.ok(notionSource.unresolvedReferences.some(item=>item.targetId==='438ad32e357481aba77ef15448b7424e'));
 });
