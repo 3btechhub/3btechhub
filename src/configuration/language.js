@@ -1,1 +1,0 @@
-export const languageOptions=[{code:'en',direction:'ltr'},{code:'bn',direction:'ltr'},{code:'ar',direction:'rtl'}];
