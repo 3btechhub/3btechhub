@@ -1,5 +1,5 @@
 // Generated from the authoritative Notion Registry and Placement records.
-// Page -> Layout -> Component hierarchy follows Registry relations and Placement records.
+// Page -> Layout -> Component hierarchy follows Registry relations and ordered Placement records.
 export const pagesAndLayouts = [
   {
     "pageId": "438ad32e357481a4ab48f72d4896e287",
@@ -763,8 +763,8 @@ export const pagesAndLayouts = [
     ],
     "childIds": [
       "438ad32e357481258ceff4ec8d66b759",
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481eb8beceb018f21dd22"
+      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -790,8 +790,8 @@ export const pagesAndLayouts = [
       "438ad32e3574818987f4dca7dc7ed12c"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481eb8beceb018f21dd22"
+      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -844,8 +844,8 @@ export const pagesAndLayouts = [
       "438ad32e3574815f9b20d1f402571a9b"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481998934f3b939e1d142"
+      "438ad32e357481998934f3b939e1d142",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -874,8 +874,8 @@ export const pagesAndLayouts = [
     ],
     "childIds": [
       "438ad32e357481b6b304cc79fb07dad0",
-      "438ad32e3574814e8e20c7d1ca6fa300",
-      "438ad32e35748176ae4cdcf1dd1dd65f"
+      "438ad32e35748176ae4cdcf1dd1dd65f",
+      "438ad32e3574814e8e20c7d1ca6fa300"
     ],
     "partIds": [],
     "tags": [
@@ -901,15 +901,14 @@ export const pagesAndLayouts = [
       "438ad32e35748188b4a7f58abc979f4a"
     ],
     "childIds": [
-      "438ad32e35748133b703d06b00c6ec93",
-      "438ad32e357481e3b4f1faf0b501c858",
       "438ad32e357481c58d25c30c065eb441",
-      "438ad32e3574810caeece16d1bb2eb2f",
-      "438ad32e357481539ab6ceab002df325",
-      "438ad32e357481628b18ca90ffbf16bb",
-      "438ad32e3574812c88f2f1908fb4bbb9",
       "438ad32e3574812d9f78d152be1ae578",
-      "438ad32e35748191a944ca9b4bf93c10"
+      "438ad32e357481628b18ca90ffbf16bb",
+      "438ad32e357481539ab6ceab002df325",
+      "438ad32e3574810caeece16d1bb2eb2f",
+      "438ad32e35748191a944ca9b4bf93c10",
+      "438ad32e3574812c88f2f1908fb4bbb9",
+      "438ad32e357481e3b4f1faf0b501c858"
     ],
     "partIds": [],
     "tags": [
@@ -937,10 +936,10 @@ export const pagesAndLayouts = [
       "438ad32e357481358068d6a9d89ca9c5"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481998934f3b939e1d142",
       "438ad32e3574814e8e20c7d1ca6fa300",
-      "438ad32e357481998934f3b939e1d142"
+      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -972,10 +971,10 @@ export const pagesAndLayouts = [
       "438ad32e3574814da5afc0a74d6d7d82"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
+      "438ad32e357481998934f3b939e1d142",
       "438ad32e357481eb8beceb018f21dd22",
-      "438ad32e3574814e8e20c7d1ca6fa300",
-      "438ad32e357481998934f3b939e1d142"
+      "438ad32e357481fb8b2dcc4424054fa1",
+      "438ad32e3574814e8e20c7d1ca6fa300"
     ],
     "partIds": [],
     "tags": [
@@ -1002,10 +1001,10 @@ export const pagesAndLayouts = [
       "438ad32e3574817e9c61e08d3c7badf4"
     ],
     "childIds": [
-      "438ad32e3574814e8e20c7d1ca6fa300",
-      "438ad32e35748176ae4cdcf1dd1dd65f",
       "438ad32e357481998934f3b939e1d142",
-      "438ad32e35748135aeb7ec50048f505b"
+      "438ad32e35748135aeb7ec50048f505b",
+      "438ad32e3574814e8e20c7d1ca6fa300",
+      "438ad32e35748176ae4cdcf1dd1dd65f"
     ],
     "partIds": [],
     "tags": [
@@ -1030,10 +1029,10 @@ export const pagesAndLayouts = [
       "438ad32e357481c3ab68e5a35c094446"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e35748137a3fef27b54f2870e",
       "438ad32e357481998934f3b939e1d142",
-      "438ad32e35748137a3fef27b54f2870e"
+      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -1058,8 +1057,8 @@ export const pagesAndLayouts = [
       "438ad32e3574815caea7d742d0f3fb71"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
-      "438ad32e357481eb8beceb018f21dd22"
+      "438ad32e357481eb8beceb018f21dd22",
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -1087,9 +1086,9 @@ export const pagesAndLayouts = [
       "438ad32e3574815da392cf0d38c0c8e0"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
+      "438ad32e3574818bbfceda36b035cb2f",
       "438ad32e357481eb8beceb018f21dd22",
-      "438ad32e3574818bbfceda36b035cb2f"
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -1114,9 +1113,9 @@ export const pagesAndLayouts = [
       "438ad32e35748110915dd8e51a4bc138"
     ],
     "childIds": [
-      "438ad32e357481fb8b2dcc4424054fa1",
+      "438ad32e3574814f8cd0cf94ec9a03b6",
       "438ad32e357481eb8beceb018f21dd22",
-      "438ad32e3574814f8cd0cf94ec9a03b6"
+      "438ad32e357481fb8b2dcc4424054fa1"
     ],
     "partIds": [],
     "tags": [
@@ -2175,9 +2174,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-gallery",
     "slug": "gallery",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [
       "438ad32e3574814dbf2fd94d24fd8754"
     ],
@@ -2236,9 +2233,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-intro",
     "slug": "intro",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2264,9 +2259,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-our-products",
     "slug": "our-products",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2279,9 +2272,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-our-services",
     "slug": "our-services",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2307,9 +2298,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-related-products",
     "slug": "related-products",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2335,9 +2324,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-technicians",
     "slug": "technicians",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2350,9 +2337,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-what-we-do",
     "slug": "what-we-do",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
@@ -2365,9 +2350,7 @@ export const layoutChildRecords = [
     "type": "Region",
     "codeName": "region-workshops",
     "slug": "workshops",
-    "parentIds": [
-      "438ad32e357481aba77ef15448b7424e"
-    ],
+    "parentIds": [],
     "childIds": [],
     "partIds": [],
     "category": "Structure",
