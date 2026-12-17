@@ -30,7 +30,7 @@ test('Placement and Specification runtime references resolve to active Registry 
 });
 
 test('deleted or stale Notion relation targets remain visible in sync diagnostics',()=>{
-  assert.equal(notionSource.unresolvedReferences.length,414);
+  assert.equal(notionSource.unresolvedReferences.length,17);
   assert.ok(notionSource.unresolvedReferences.some(item=>item.recordName==='Landing Page contains Contacts'));
   assert.ok(notionSource.unresolvedReferences.some(item=>item.targetId==='438ad32e357481aba77ef15448b7424e'));
 });
