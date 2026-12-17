@@ -1,1 +1,0 @@
-export {slugify} from '../functions/validation/index.js';
