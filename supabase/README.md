@@ -7,7 +7,7 @@ The only product and architecture source of truth is the [3B TECH HUB Notion pag
 - **Registry** defines the complete set of application entities and their identities.
 - **Placement** defines where registered items are used, their relationship type, order, and placement behavior.
 - **Specification** defines their structure, behavior, access rules, state, content, design, data, routing, security, and technical requirements.
-- The generated snapshot at `src/configuration/notion-source.js` is the version-controlled representation of those three Notion data sources. Current snapshot totals: 359 Registry records, 35 Placement records, and 30 Specification records.
+- The generated snapshot at `src/configuration/notion-source.js` is the version-controlled representation of those three Notion data sources. Current snapshot totals: 342 Registry records, 105 Placement records, and 45 Specification records.
 - GitHub code, Supabase schema, policies, functions, storage, and seed data are implementation targets—not independent sources of requirements. Every application feature and persistent entity must be traceable to the Notion Registry and governed by its Placement and Specification records. Do not introduce additional product features or database entities outside that source.
 - Before removing a deployed object, verify its dependencies and preserve unrelated user-owned data. A missing Registry item is not, by itself, permission to delete live customer or account data.
 
