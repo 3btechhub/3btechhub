@@ -1,1 +1,0 @@
-export const page={route:'maintenance',codeName:'page-maintenance',components:['Dashboard Layout']};
