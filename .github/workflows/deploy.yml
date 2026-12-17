@@ -28,19 +28,23 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          html = Path("index.html").read_text(encoding="utf-8")
+          html = Path("src/root.html").read_text(encoding="utf-8")
           scripts = re.findall(r'<script type="module">(.*?)</script>', html, re.S)
           if len(scripts) != 1:
-              raise SystemExit(f"Expected one module script, found {len(scripts)}")
+              raise SystemExit(f"Expected one module script in src/root.html, found {len(scripts)}")
           Path("/tmp/root.mjs").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/root.mjs
+      - name: Build static site
+        run: |
+          mkdir -p site
+          cp src/root.html site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
