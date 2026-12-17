@@ -105,10 +105,14 @@ async function managerSection(key,title){
  function renderRecords(){
   const term=filterText.toLowerCase(),type=$('mgr-type-filter').value;
   const rows=records.filter(r=>r.record_type!=='module'&&(!type||r.record_type===type)&&(!term||[r.name,r.slug,r.description,r.record_type].join(' ').toLowerCase().includes(term)));
-  const mode=layoutMode();
-  const cls=mode==='overview'?'grid2':'list';
-  $('mgr-records').className=cls;
-  $('mgr-records').innerHTML=rows.map(r=>'<div class="row"><div style="min-width:0"><strong>'+esc(r.name)+'</strong><div class="status">'+esc(r.record_type)+' · '+esc(r.status)+' · '+esc(r.slug||'no slug')+'</div><div class="muted">'+esc(r.description||'')+'</div></div><div class="actions"><button class="action secondary" data-edit="'+esc(r.id)+'">Edit</button><button class="action secondary" data-delete="'+esc(r.id)+'">Delete</button></div></div>').join('')||'<p class="muted">No matching records. Use Add Record to create one.</p>';
+  const mode=layoutMode(),columns=Math.max(1,Math.min(3,Number(activeLayout?.definition?.columns)||2));
+  $('mgr-records').className=mode==='overview'?'grid2':mode==='detail'?'panel':'list';
+  $('mgr-records').style.gridTemplateColumns=mode==='overview'?'repeat('+columns+',minmax(0,1fr))':'';
+  $('mgr-records').innerHTML=rows.map(r=>{
+   const summary='<strong>'+esc(r.name)+'</strong><div class="status">'+esc(r.record_type)+' · '+esc(r.status)+' · '+esc(r.slug||'no slug')+'</div><div class="muted">'+esc(r.description||'')+'</div>';
+   const actions='<div class="actions"><button class="action secondary" data-edit="'+esc(r.id)+'">Edit</button><button class="action secondary" data-delete="'+esc(r.id)+'">Delete</button></div>';
+   return mode==='list'?'<div class="row"><div style="min-width:0">'+summary+'</div>'+actions+'</div>':mode==='detail'?'<div class="section panel">'+summary+'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(r.data||{},null,2))+'</pre>'+actions+'</div>':'<div class="section panel">'+summary+actions+'</div>';
+  }).join('')||'<p class="muted">No matching records. Use Add Record to create one.</p>';
   $('mgr-records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(b.dataset.edit));
   $('mgr-records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{const r=records.find(x=>x.id===b.dataset.delete);if(!confirm('Delete "'+r.name+'"? This cannot be undone.'))return;try{await call('records','DELETE',r.id);setStatus('Record deleted.');await loadRecords()}catch(e){setStatus(e.message)}});
  }
@@ -130,14 +134,16 @@ async function managerSection(key,title){
  async function loadRecords(){records=await call('records');renderModules();renderRecords()}
  async function loadLayouts(){
   layouts=await call('layouts');
-  activeLayout=layouts.find(x=>x.is_default)||layouts[0]||null;
+  const saved=await call('settings','GET',null,null,{setting_key:'active-layout-'+key});
+  activeLayout=layouts.find(x=>x.id===saved?.value?.layout_id)||layouts.find(x=>x.is_default)||layouts[0]||null;
   $('mgr-active-layout').textContent='Active Layout: '+(activeLayout?.name||'None');
-  $('mgr-layout-list').innerHTML=layouts.map(l=>'<div class="row"><div><strong>'+esc(l.name)+'</strong><div class="status">'+esc(l.definition?.mode||'overview')+' · '+esc(String(l.definition?.columns||2))+' columns '+(l.is_default?' · Default':'')+'</div></div><div class="actions"><button class="action secondary" data-switch="'+esc(l.id)+'">Switch</button><button class="action secondary" data-default="'+esc(l.id)+'">Set Default</button>'+(builtIn.includes(l.name)?'':'<button class="action secondary" data-layout-delete="'+esc(l.id)+'">Delete</button>')+'</div></div>').join('');
-  $('mgr-layout-list').querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{activeLayout=layouts.find(x=>x.id===b.dataset.switch);$('mgr-active-layout').textContent='Active Layout: '+activeLayout.name;renderRecords();setStatus('Layout switched for this session.')});
-  $('mgr-layout-list').querySelectorAll('[data-default]').forEach(b=>b.onclick=async()=>{try{const l=layouts.find(x=>x.id===b.dataset.default);await call('layouts','PATCH',l.id,{is_default:true});await loadLayouts();renderRecords();setStatus('Default layout saved in Supabase.')}catch(e){setStatus(e.message)}});
+  $('mgr-layout-list').innerHTML=layouts.map(l=>'<div class="row"><div><strong>'+esc(l.name)+'</strong><div class="status">'+esc(l.definition?.mode||'overview')+' · '+esc(String(l.definition?.columns||2))+' columns '+(l.is_default?' · Default':'')+'</div></div><div class="actions"><button class="action secondary" data-switch="'+esc(l.id)+'">Switch</button><button class="action secondary" data-layout-edit="'+esc(l.id)+'">Edit</button><button class="action secondary" data-default="'+esc(l.id)+'">Set Default</button>'+(builtIn.includes(l.name)?'':'<button class="action secondary" data-layout-delete="'+esc(l.id)+'">Delete</button>')+'</div></div>').join('');
+  $('mgr-layout-list').querySelectorAll('[data-switch]').forEach(b=>b.onclick=async()=>{try{activeLayout=layouts.find(x=>x.id===b.dataset.switch);await call('settings','PUT',null,{value:{layout_id:activeLayout.id}},{setting_key:'active-layout-'+key});$('mgr-active-layout').textContent='Active Layout: '+activeLayout.name;renderRecords();setStatus('Active layout saved to Supabase.')}catch(e){setStatus(e.message)}});
+  $('mgr-layout-list').querySelectorAll('[data-layout-edit]').forEach(b=>b.onclick=()=>{const l=layouts.find(x=>x.id===b.dataset.layoutEdit);editingLayoutId=l.id;$('mgr-layout-name').value=l.name;$('mgr-layout-mode').value=l.definition?.mode||'overview';$('mgr-layout-columns').value=String(l.definition?.columns||2);$('mgr-layout-create').textContent='Save Layout Changes';$('mgr-layout-name').focus()});
+  $('mgr-layout-list').querySelectorAll('[data-default]').forEach(b=>b.onclick=async()=>{try{const l=layouts.find(x=>x.id===b.dataset.default);await call('layouts','PATCH',l.id,{is_default:true});await call('settings','PUT',null,{value:{layout_id:l.id}},{setting_key:'active-layout-'+key});await loadLayouts();renderRecords();setStatus('Default layout saved in Supabase.')}catch(e){setStatus(e.message)}});
   $('mgr-layout-list').querySelectorAll('[data-layout-delete]').forEach(b=>b.onclick=async()=>{const l=layouts.find(x=>x.id===b.dataset.layoutDelete);if(!confirm('Delete layout '+l.name+'?'))return;try{await call('layouts','DELETE',l.id);await loadLayouts();renderRecords();setStatus('Layout deleted.')}catch(e){setStatus(e.message)}});
  }
- async function createLayout(){const name=$('mgr-layout-name').value.trim();if(!name)return setStatus('Enter a layout name.');const definition={mode:$('mgr-layout-mode').value,columns:Number($('mgr-layout-columns').value)};try{await call('layouts','POST',null,{name,definition,is_default:false});$('mgr-layout-name').value='';await loadLayouts();setStatus('Layout created. Use Switch to activate it.')}catch(e){setStatus(e.message)}}
+ async function createLayout(){const name=$('mgr-layout-name').value.trim();if(!name)return setStatus('Enter a layout name.');const definition={mode:$('mgr-layout-mode').value,columns:Number($('mgr-layout-columns').value)};try{if(editingLayoutId){await call('layouts','PATCH',editingLayoutId,{name,definition});editingLayoutId=null;$('mgr-layout-create').textContent='Create Layout';setStatus('Layout updated.')}else{await call('layouts','POST',null,{name,definition,is_default:false});setStatus('Layout created.')} $('mgr-layout-name').value='';await loadLayouts()}catch(e){setStatus(e.message)}}
  shell();
  $('mgr-build').onclick=()=>$('mgr-builder').classList.remove('hidden');
  $('mgr-builder-close').onclick=()=>$('mgr-builder').classList.add('hidden');
