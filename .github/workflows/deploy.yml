@@ -49,16 +49,26 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Check Supabase deployment secret
+        id: supabase_secret
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Set up Supabase CLI
-        if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+        if: steps.supabase_secret.outputs.available == 'true'
         uses: supabase/setup-cli@v1
         with:
           version: latest
       - name: Deploy Root Control Edge Function
-        if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+        if: steps.supabase_secret.outputs.available == 'true'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy root-control --project-ref sburxeuxkrilbfppxylm
       - name: Report skipped Edge Function deployment
-        if: ${{ secrets.SUPABASE_ACCESS_TOKEN == '' }}
+        if: steps.supabase_secret.outputs.available != 'true'
         run: echo "Edge Function deployment skipped; configure SUPABASE_ACCESS_TOKEN in GitHub Actions secrets."
