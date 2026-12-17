@@ -52,8 +52,11 @@ function heading(title,body){view.innerHTML='<h1>'+title+'</h1><section class="p
 function status(t){const n=view.querySelector('[data-status]');if(n)n.textContent=t}
 async function github(){heading('GitHub Manager','<p class="muted">Repository: '+REPO+'</p><div class="toolbar"><button class="action" id="refresh">Refresh files</button><a class="muted" href="https://github.com/'+REPO+'" target="_blank" rel="noopener">Open GitHub ↗</a></div><div class="status" data-status>Loading repository contents…</div><div class="list" id="files"></div><p class="muted">This connection currently supports public repository browsing. Creating, editing, deleting files, branch administration and deployment require a secure GitHub OAuth/App backend; no access token is stored in this page.</p>');
 async function load(){status('Loading…');try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents',{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub API returned '+r.status);const data=await r.json();const list=view.querySelector('#files');if(!list)return;list.innerHTML=data.map(x=>'<div class="row"><span>'+ (x.type==='dir'?'▸ ':'')+x.name+'</span><a href="'+x.html_url+'" target="_blank" rel="noopener">Open ↗</a></div>').join('')||'<p class="muted">Repository is empty.</p>';status('Public repository contents loaded.')}catch(e){status('Could not load GitHub: '+e.message)}}view.querySelector('#refresh').addEventListener('click',load);await load()}
-async function supabase(){heading('Supabase Manager','<p class="muted">Project: 3B TECH HUB</p><div class="toolbar"><button class="action" id="refresh">Refresh API schema</button><a class="muted" href="https://supabase.com/dashboard/project/sburxeuxkrilbfppxylm" target="_blank" rel="noopener">Open Supabase ↗</a></div><div class="status" data-status>Checking exposed database resources…</div><div class="list" id="tables"></div><p class="muted">The project currently has no tables in the public schema. Database CRUD becomes available after a schema, authentication and Row Level Security policies are intentionally configured. Secret keys never belong in this page.</p>');
-async function load(){status('Checking…');try{const r=await fetch(SUPABASE_URL+'/rest/v1/',{headers:{apikey:SUPABASE_KEY,Accept:'application/openapi+json'}});if(!r.ok)throw new Error('Supabase API returned '+r.status);const spec=await r.json();const paths=Object.keys(spec.paths||{}).filter(p=>p!=='/').sort();const list=view.querySelector('#tables');if(!list)return;list.innerHTML=paths.length?paths.map(p=>'<div class="row">'+p+'</div>').join(''):'<p class="muted">No exposed tables or RPC endpoints found.</p>';status('API schema checked. '+paths.length+' exposed endpoints.')}catch(e){status('Could not inspect Supabase: '+e.message)}}view.querySelector('#refresh').addEventListener('click',load);await load()}
+async function supabase(){
+heading('Supabase Manager','<p class="muted">Sign in with an Owner/Admin account to manage Root records and Website Projects.</p><form id="root-login" class="panel"><input class="field" id="root-email" type="email" autocomplete="username" placeholder="Email" required><input class="field" id="root-password" type="password" autocomplete="current-password" placeholder="Password" required><button class="action" type="submit">Sign in</button><p class="status" id="root-auth-status">Your session is used only for authenticated requests.</p></form><section id="root-crud" class="panel hidden"><div class="toolbar"><select class="field" id="root-resource" style="max-width:220px"><option value="root_items">Root Items</option><option value="website_projects">Website Projects</option></select><button class="action secondary" id="root-signout" type="button">Sign out</button></div><div class="panel" id="root-editor"><input class="field" id="root-name" placeholder="Name"><input class="field" id="root-key" placeholder="Unique key / slug"><input class="field" id="root-icon" placeholder="Icon (Root Items only)"><button class="action" id="root-create" type="button">Create</button></div><div class="status" id="root-crud-status"></div><div class="list" id="root-records"></div></section>');
+window.dispatchEvent(new Event('root:supabase-open'));
+}
+
 function generic(title,desc){heading(title,'<p class="muted">'+desc+'</p><p class="muted">This module opens correctly. Its live management actions will be connected to the secure backend after the relevant provider permissions and resource definitions are configured.</p>')}
 function route(){const key=location.hash.replace(/^#\/?/,'');if(!key){root();return}const card=cards.find(c=>c[0]===key);if(!card){root();return}if(key==='github-manager'){github();return}if(key==='supabase-manager'){supabase();return}
 const desc={
@@ -66,6 +69,34 @@ document.getElementById('back').addEventListener('click',()=>{if(location.hash){
 window.addEventListener('hashchange',route);
 route();
 })();
+</script>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const URL='https://sburxeuxkrilbfppxylm.supabase.co';
+const KEY='sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT';
+const client=createClient(URL,KEY);
+let active=false;
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+ const resource=$('root-resource').value;
+ $('root-crud-status').textContent='Loading…';
+ const {data,error}=await client.functions.invoke('root-control',{method:'GET',queryParams:{resource}});
+ if(error){$('root-crud-status').textContent=error.message;return}
+ const rows=data?.data||[];
+ $('root-records').innerHTML=rows.map(r=>'<div class="row"><div><strong>'+safe(r.name)+'</strong><div class="status">'+safe(r.item_key||r.slug||r.id)+'</div></div><div class="toolbar"><button class="action secondary" data-edit="'+safe(r.id)+'">Edit</button><button class="action secondary" data-delete="'+safe(r.id)+'">Delete</button></div></div>').join('')||'<p class="muted">No records.</p>';
+ $('root-crud-status').textContent=rows.length+' record(s)';
+ $('root-records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this record?'))return;const {error}=await client.functions.invoke('root-control',{method:'DELETE',queryParams:{resource,id:b.dataset.delete}});$('root-crud-status').textContent=error?.message||'Deleted';await load()});
+ $('root-records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{const row=rows.find(x=>x.id===b.dataset.edit);const name=prompt('Name',row.name);if(name===null)return;const payload={name};if(resource==='root_items'){const icon=prompt('Icon',row.icon||'');if(icon===null)return;payload.icon=icon}else{const slug=prompt('Slug',row.slug||'');if(slug===null)return;payload.slug=slug}const {error}=await client.functions.invoke('root-control',{method:'PATCH',queryParams:{resource,id:row.id},body:payload});$('root-crud-status').textContent=error?.message||'Updated';await load()});
+}
+window.addEventListener('root:supabase-open',async()=>{
+ if(active)return;active=true;
+ $('root-login').addEventListener('submit',async e=>{e.preventDefault();$('root-auth-status').textContent='Signing in…';const {data,error}=await client.auth.signInWithPassword({email:$('root-email').value,password:$('root-password').value});if(error){$('root-auth-status').textContent=error.message;return}const role=data.user?.app_metadata?.role;if(!['owner','admin'].includes(role)){$('root-auth-status').textContent='This account does not have Owner/Admin app_metadata role.';await client.auth.signOut();return}$('root-login').classList.add('hidden');$('root-crud').classList.remove('hidden');await load()});
+ $('root-resource').addEventListener('change',()=>{const isItems=$('root-resource').value==='root_items';$('root-icon').classList.toggle('hidden',!isItems);$('root-key').placeholder=isItems?'Unique item key':'Unique project slug'});
+ $('root-create').addEventListener('click',async()=>{const resource=$('root-resource').value;const name=$('root-name').value.trim();const key=$('root-key').value.trim();if(!name||!key){$('root-crud-status').textContent='Name and key/slug are required.';return}const body=resource==='root_items'?{name,item_key:key,icon:$('root-icon').value.trim()||'circle',position:0}:{name,slug:key};const {error}=await client.functions.invoke('root-control',{method:'POST',queryParams:{resource},body});$('root-crud-status').textContent=error?.message||'Created';if(!error){$('root-name').value='';$('root-key').value='';$('root-icon').value='';await load()}});
+ $('root-signout').addEventListener('click',async()=>{await client.auth.signOut();$('root-crud').classList.add('hidden');$('root-login').classList.remove('hidden');$('root-auth-status').textContent='Signed out.'});
+});
 </script>
 </body>
 </html>
