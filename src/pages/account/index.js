@@ -1,1 +1,0 @@
-export const page={route:'account',codeName:'page-account',components:['Profile Layout','Sign In Layout','Sign Up Layout']};
