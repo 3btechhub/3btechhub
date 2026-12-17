@@ -1,5 +1,5 @@
 // Generated from the authoritative 3B TECH HUB Notion page and its three databases.
-// Do not hand-edit; regenerate from Registry, Placement and Specification.
+// Relation targets missing from the active Registry are excluded from runtime links and listed below.
 export const notionSource = {
   "source": "https://app.notion.com/p/438ad32e35748009a825c1be6ac1deb2",
   "generated_at": "2026-12-17",
@@ -12,6 +12,106 @@ export const notionSource = {
     "components": 71,
     "regions": 21
   },
+  "unresolvedReferences": [
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481e3b4f1faf0b501c858",
+      "recordName": "Gallery",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481c58d25c30c065eb441",
+      "recordName": "Intro",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574810caeece16d1bb2eb2f",
+      "recordName": "Our Products",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481539ab6ceab002df325",
+      "recordName": "Our Services",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481628b18ca90ffbf16bb",
+      "recordName": "Related Products",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812c88f2f1908fb4bbb9",
+      "recordName": "Technicians",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574812d9f78d152be1ae578",
+      "recordName": "What We Do",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e35748191a944ca9b4bf93c10",
+      "recordName": "Workshops",
+      "relation": "parent",
+      "targetId": "438ad32e357481aba77ef15448b7424e"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e357481f9b6bee26dd7af2646",
+      "recordName": "Photo",
+      "relation": "parent",
+      "targetId": "438ad32e357481c79892fce477176c28"
+    },
+    {
+      "source": "Registry",
+      "recordId": "438ad32e3574814a976cec4588324f1f",
+      "recordName": "Video",
+      "relation": "parent",
+      "targetId": "438ad32e357481c79892fce477176c28"
+    },
+    {
+      "source": "Placement",
+      "recordId": "438ad32e357481509807dc54f64e2161",
+      "recordName": "Landing Page contains Contacts",
+      "relation": "item",
+      "targetId": "438ad32e35748133b703d06b00c6ec93"
+    },
+    {
+      "source": "Specification",
+      "recordId": "438ad32e35748109be6bc0b3a816ff7c",
+      "recordName": "Hero Layout Distinction",
+      "relation": "registry_items",
+      "targetId": "438ad32e357481b9a5e4e56799af806e"
+    },
+    {
+      "source": "Specification",
+      "recordId": "438ad32e357481bf85a2c833c72f5e00",
+      "recordName": "Home Page Section Sequence",
+      "relation": "registry_items",
+      "targetId": "438ad32e35748133b703d06b00c6ec93"
+    },
+    {
+      "source": "Specification",
+      "recordId": "438ad32e35748195a956e53d3e135b0a",
+      "recordName": "Page Layout Component Hierarchy",
+      "relation": "registry_items",
+      "targetId": "438ad32e3574818d99fdff1a4afd0b2d"
+    }
+  ],
   "registry": [
     {
       "id": "438ad32e3574810d8c5cfadd5620ff22",
@@ -391,9 +491,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Home Page-এ Media Library থেকে নির্বাচিত Photo ও Video প্রদর্শনের অঞ্চল। Gallery নিজে Media ফাইল সংরক্ষণ বা আপলোড করে না।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [
         "438ad32e3574814dbf2fd94d24fd8754"
       ],
@@ -480,9 +578,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Homepage-এর প্রথম পরিচিতিমূলক Section। Intro নাম অপরিবর্তিত থাকবে, Hero নামে প্রতিস্থাপন নয়। Premium & Modern Style: Dark Premium Gradient, বড় 3B, আলাদা TECH HUB লাইন, ছোট কেন্দ্রীয় Divider এবং Tagline “Technology Services & Marketplace”; অতিরিক্ত Description বা CTA নয়।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -520,9 +616,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "বিক্রয়যোগ্য পণ্যগুলো E-commerce Product Card আকারে দেখায়।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -542,9 +636,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "প্রতিষ্ঠানের সেবাগুলো Grid আকারে দেখায়; প্রতিটি Service Card-এ Description দেখানো হয় না।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -580,9 +672,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "কোনো Service বা Category-এর সঙ্গে সম্পর্কিত Product Family Tiles দেখায়।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -618,9 +708,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Technician-দের পরিচিতি Professional Profile Card আকারে উপস্থাপন করে।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -640,9 +728,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "Buy, Sell, Repair ও Install-এর মতো প্রধান কাজ বা সেবার ধরনগুলো উপস্থাপন করে।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -662,9 +748,7 @@ export const notionSource = {
       "category": "Structure",
       "division": "Interface",
       "identity": "প্রতিষ্ঠান বা Workshop-গুলোর Business Profile Card উপস্থাপন করে।",
-      "parent": [
-        "438ad32e357481aba77ef15448b7424e"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -3266,9 +3350,7 @@ export const notionSource = {
       "category": "Content",
       "division": "Content",
       "identity": "ছবির তথ্য, ফাইল, বিবরণ ও সংরক্ষণের রেকর্ড।",
-      "parent": [
-        "438ad32e357481c79892fce477176c28"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -3384,9 +3466,7 @@ export const notionSource = {
       "category": "Content",
       "division": "Content",
       "identity": "ভিডিওর তথ্য, ফাইল, বিবরণ ও সংরক্ষণের রেকর্ড।",
-      "parent": [
-        "438ad32e357481c79892fce477176c28"
-      ],
+      "parent": [],
       "children": [],
       "parts": [],
       "used_in": [],
@@ -6221,7 +6301,7 @@ export const notionSource = {
       "specifications": []
     }
   ],
-  "placement": [
+  "placements": [
     {
       "id": "439ad32e357481c883e6c94b1725d948",
       "url": "https://app.notion.com/p/439ad32e357481c883e6c94b1725d948",
@@ -6706,9 +6786,7 @@ export const notionSource = {
       "id": "438ad32e357481509807dc54f64e2161",
       "url": "https://app.notion.com/p/438ad32e357481509807dc54f64e2161",
       "name": "Landing Page contains Contacts",
-      "item": [
-        "438ad32e35748133b703d06b00c6ec93"
-      ],
+      "item": [],
       "location": [
         "439ad32e35748135b3c9d21696dbb92b"
       ],
@@ -7813,7 +7891,7 @@ export const notionSource = {
       "notes": ""
     }
   ],
-  "specification": [
+  "specifications": [
     {
       "id": "439ad32e3574810cb9dbe3366733c418",
       "url": "https://app.notion.com/p/439ad32e3574810cb9dbe3366733c418",
@@ -8094,7 +8172,6 @@ export const notionSource = {
       "url": "https://app.notion.com/p/438ad32e35748109be6bc0b3a816ff7c",
       "name": "Hero Layout Distinction",
       "registry_items": [
-        "438ad32e357481b9a5e4e56799af806e",
         "438ad32e357481c58d25c30c065eb441"
       ],
       "type": "Design",
@@ -8121,7 +8198,6 @@ export const notionSource = {
         "438ad32e3574810caeece16d1bb2eb2f",
         "438ad32e35748191a944ca9b4bf93c10",
         "438ad32e3574812c88f2f1908fb4bbb9",
-        "438ad32e35748133b703d06b00c6ec93",
         "438ad32e357481e3b4f1faf0b501c858"
       ],
       "type": "Content",
@@ -8432,7 +8508,6 @@ export const notionSource = {
         "438ad32e35748181b246d56d8f3b2e8f",
         "438ad32e3574818f8ca1d865868eacd7",
         "438ad32e357481a4ab48f72d4896e287",
-        "438ad32e3574818d99fdff1a4afd0b2d",
         "438ad32e35748109ab6dccaa8709a1ec"
       ],
       "type": "Structure",
