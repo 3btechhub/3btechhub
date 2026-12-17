@@ -48,3 +48,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Set up Supabase CLI
+        if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy Root Control Edge Function
+        if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy root-control --project-ref sburxeuxkrilbfppxylm
+      - name: Report skipped Edge Function deployment
+        if: ${{ secrets.SUPABASE_ACCESS_TOKEN == '' }}
+        run: echo "Edge Function deployment skipped; configure SUPABASE_ACCESS_TOKEN in GitHub Actions secrets."
