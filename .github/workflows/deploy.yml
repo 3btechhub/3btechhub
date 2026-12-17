@@ -1,4 +1,4 @@
-name: Deploy blank root page to GitHub Pages
+name: Deploy 3B TECH HUB Root
 
 on:
   push:
