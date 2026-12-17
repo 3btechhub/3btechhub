@@ -1,1 +1,0 @@
-export const page={route:'error',codeName:'page-error',components:['Error Layout']};
