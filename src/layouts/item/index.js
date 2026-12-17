@@ -1,1 +1,0 @@
-export const layout={slug:"item",codeName:"layout-item",components:[],recordIds:["437ad32e35748151aa6cc4bd644e16f9","437ad32e357481a8a162c7f2259c864b"],parentPageIds:["437ad32e357481cd9ab4fc0a3882d46c","437ad32e3574813eb11bdabba5994f34"]};
