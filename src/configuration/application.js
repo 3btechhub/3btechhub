@@ -5,5 +5,5 @@ export const application={
   defaultRoute:'home',
   rootHasSlug:false,
   notionSource:'https://app.notion.com/p/438ad32e35748009a825c1be6ac1deb2',
-  registrySnapshot:{records:370,pages:34,layouts:40,components:71,placements:35,specifications:31}
+  registrySnapshot:{"registry":341,"placement":106,"specification":45,"pages":34,"layouts":13,"components":71,"regions":21}
 };
