@@ -43,8 +43,11 @@ class DocumentTitle extends HTMLElement {
     this.style.width = "100%";
     this.style.boxSizing = "border-box";
     this.style.textAlign = "center";
-    this.style.margin = "0 auto";
-    this.style.padding = "1rem 0";
+    this.style.margin = "0 0 var(--style-space-4)";
+    this.style.padding = "var(--style-space-3) var(--style-space-4) 0";
+    this.style.fontSize = "clamp(1.125rem, 3.5vw, 1.5rem)";
+    this.style.lineHeight = "1.2";
+    this.style.overflowWrap = "anywhere";
   }
 }
 
