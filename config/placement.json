@@ -132,6 +132,13 @@
       "registry_item": "Sign Out Button",
       "enabled": true,
       "condition": ""
+    },
+    {
+      "name": "Root Module Cards",
+      "structure_position": "Module Area",
+      "registry_item": "Module Card",
+      "enabled": true,
+      "condition": ""
     }
   ]
 }
