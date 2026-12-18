@@ -7,53 +7,25 @@
     "enabled": true
   },
   {
-    "name": "Sign In",
-    "registry_item": "Sign In",
-    "parent": "Root",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Sign Up",
-    "registry_item": "Sign Up",
-    "parent": "Root",
-    "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Profile",
-    "registry_item": "Profile",
-    "parent": "Root",
-    "order": 3,
-    "enabled": true
-  },
-  {
     "name": "Root Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Root",
     "order": 1,
-    "enabled": false
+    "enabled": true
+  },
+  {
+    "name": "Sign In",
+    "registry_item": "Sign In",
+    "parent": "Root",
+    "order": 2,
+    "enabled": true
   },
   {
     "name": "Sign In Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Sign In",
     "order": 1,
-    "enabled": false
-  },
-  {
-    "name": "Sign Up Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Sign Up",
-    "order": 1,
-    "enabled": false
-  },
-  {
-    "name": "Profile Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Profile",
-    "order": 1,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "Sign In Area",
@@ -63,31 +35,45 @@
     "enabled": true
   },
   {
-    "name": "Input Area",
-    "registry_item": "Input Area",
-    "parent": "Sign In Area",
+    "name": "Sign Up",
+    "registry_item": "Sign Up",
+    "parent": "Root",
+    "order": 3,
+    "enabled": true
+  },
+  {
+    "name": "Sign Up Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Sign Up",
     "order": 1,
     "enabled": true
   },
   {
-    "name": "Button Area",
-    "registry_item": "Button Area",
-    "parent": "Sign In Area",
+    "name": "Sign Up Area",
+    "registry_item": "Sign Up Area",
+    "parent": "Sign Up",
     "order": 2,
     "enabled": true
   },
   {
-    "name": "Display Area",
-    "registry_item": "Display Area",
-    "parent": "Profile",
-    "order": 2,
+    "name": "Profile",
+    "registry_item": "Profile",
+    "parent": "Root",
+    "order": 4,
     "enabled": true
   },
   {
-    "name": "Profile Button Area",
-    "registry_item": "Button Area",
+    "name": "Profile Document Title Area",
+    "registry_item": "Document Title Area",
     "parent": "Profile",
-    "order": 3,
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Profile Area",
+    "registry_item": "Profile Area",
+    "parent": "Profile",
+    "order": 2,
     "enabled": true
   }
 ]
