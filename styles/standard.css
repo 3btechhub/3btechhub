@@ -35,6 +35,8 @@
 
   --style-control-height: 44px;
   --style-content-max-width: 360px;
+  --style-structure-min-height: 120px;
+  --style-structure-max-height: 100svh;
   --style-page-gutter: 16px;
   --style-page-gutter-background: #f2f2f2;
 
@@ -143,26 +145,35 @@ canvas {
   height: auto;
 }
 
-/* One shared application Main Area shell is reused by the active page/layout. */
-main[data-structure-id="Main Area"] {
+/* Each page has its own page-level Main Area. It grows with the document
+   so normal page scrolling remains available. */
+main[data-structure-id$="Main Area"] {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  max-width: none;
+  max-width: 100%;
   min-height: 100vh;
   min-height: 100svh;
+  max-height: none;
   margin: 0;
   padding: var(--style-page-gutter);
+  overflow: visible;
   background: var(--style-page-gutter-background);
 }
 
-/* Each structural Area has an independent, visible surface.
-   This selector follows the existing Structure ID convention. */
-[data-structure-id$="Area"] {
+/* Every enabled structural Area keeps a standard empty-state size.
+   Content can grow to the viewport-height limit; excess content scrolls
+   inside the Area without escaping its boundary. */
+[data-structure-id$="Area"]:not(main[data-structure-id$="Main Area"]) {
   display: flow-root;
+  width: 100%;
   min-width: 0;
+  min-height: var(--style-structure-min-height);
   max-width: 100%;
+  max-height: var(--style-structure-max-height);
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--style-area-padding);
   border: var(--style-area-border);
   border-radius: var(--style-area-radius);
