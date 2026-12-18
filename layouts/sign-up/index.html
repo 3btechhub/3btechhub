@@ -28,14 +28,14 @@
     }
 
     [data-structure-id="Name Input Area"],
-    [data-structure-id="Input Area"] {
+    [data-structure-id="Sign Up Input Area"] {
       display: flex;
       flex-direction: column;
       gap: var(--style-space-3);
       width: 100%;
     }
 
-    [data-structure-id="Input Area"] {
+    [data-structure-id="Sign Up Input Area"] {
       margin-top: var(--style-space-3);
     }
 
@@ -57,7 +57,7 @@
       outline-offset: 2px;
     }
 
-    [data-structure-id="Button Area"] {
+    [data-structure-id="Sign Up Button Area"] {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--style-space-3);
@@ -65,7 +65,7 @@
       margin-top: var(--style-space-4);
     }
 
-    [data-structure-id="Button Area"] button {
+    [data-structure-id="Sign Up Button Area"] button {
       width: 100%;
       min-width: 0;
       min-height: var(--style-control-height);
@@ -98,12 +98,12 @@
         <input data-placement-id="Sign Up Name Input" type="text" placeholder="Name" aria-label="Name" autocomplete="name">
       </div>
 
-      <div data-structure-id="Input Area">
+      <div data-structure-id="Sign Up Input Area">
         <input data-placement-id="Sign Up Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
         <input data-placement-id="Sign Up Password Input" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
       </div>
 
-      <div data-structure-id="Button Area">
+      <div data-structure-id="Sign Up Button Area">
         <button data-placement-id="Sign Up Submit Button" type="button">Sign Up</button>
       </div>
     </section>
