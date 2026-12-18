@@ -16,6 +16,7 @@ COMPONENTS = {
     "Document Title": ("document-title", "components/document-title.js"),
     "Navigation": ("site-navigation", "components/navigation.js"),
     "Module Card": ("module-card-grid", "components/module-cards.js"),
+    "Sub Module Card": ("sub-module-card", "components/sub-module-card.js"),
 }
 
 
