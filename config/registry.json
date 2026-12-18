@@ -19,6 +19,12 @@
     {"name":"Email Input","type":["Component"]},
     {"name":"Password Input","type":["Component"]},
     {"name":"Sign Up Button","type":["Component"]},
-    {"name":"Sign In Button","type":["Component"]}
+    {"name":"Sign In Button","type":["Component"]},
+    {"name":"Profile Area","type":["Area"]},
+    {"name":"Display Area","type":["Area"]},
+    {"name":"Name Display","type":["Component"]},
+    {"name":"Email Display","type":["Component"]},
+    {"name":"Role Display","type":["Component"]},
+    {"name":"Avatar Display","type":["Component"]}
   ]
 }
