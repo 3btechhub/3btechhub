@@ -72,7 +72,16 @@ def main():
             raise ValueError(f"Registry has a missing or duplicate name: {name!r}")
         registry_by_name[name] = item
 
-    structure_nodes = structure.get("nodes", [])
+    # Structure is stored as a direct JSON array in the current configuration.
+    # Also accept the older wrapped object format for backward compatibility.
+    if isinstance(structure, list):
+        structure_nodes = structure
+    elif isinstance(structure, dict):
+        structure_nodes = structure.get("nodes", [])
+    else:
+        raise ValueError("Structure must be a JSON array or an object containing a nodes array")
+    if not isinstance(structure_nodes, list):
+        raise ValueError("Structure nodes must be a JSON array")
     structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
     placements = placement.get("placements", [])
 
