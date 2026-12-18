@@ -19,7 +19,7 @@ class ModuleCardGrid extends HTMLElement {
       const key = encodeURIComponent(item.name);
       const href = mode === "module"
         ? `layouts/module/?module=${key}`
-        : `?module=${encodeURIComponent(new URLSearchParams(location.search).get("module") || "")}&submodule=${key}`;
+        : `?module=${key}`;
       return `<a class="module-card" href="${href}"><h2 class="module-card-title">${this.escape(item.name.replace(/ Module$/, ""))}</h2></a>`;
     }).join("")}</div>`;
   }
