@@ -1,11 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 :root {
   /* Standard Style: shared design tokens */
-  --style-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --style-font-family: "Inter", sans-serif;
   --style-font-size: 16px;
   --style-font-size-small: 13px;
   --style-font-size-control: 14px;
   --style-font-weight: 400;
-  --style-line-height: 1.5;
+  --style-line-height: 1.6;
+
+  --style-heading-font-size: clamp(1.75rem, 4vw, 2.5rem);
+  --style-heading-font-weight: 600;
+  --style-heading-line-height: 1.2;
+  --style-heading-letter-spacing: -0.035em;
 
   --style-color-text: #171717;
   --style-color-text-muted: #666666;
@@ -36,4 +43,19 @@ html {
   line-height: var(--style-line-height);
   color: var(--style-color-text);
   background: var(--style-color-background);
+}
+
+/* Document Title uses the shared heading style. */
+document-title {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 0;
+  color: var(--style-color-text);
+  font-family: var(--style-font-family);
+  font-size: var(--style-heading-font-size);
+  font-weight: var(--style-heading-font-weight);
+  line-height: var(--style-heading-line-height);
+  letter-spacing: var(--style-heading-letter-spacing);
+  text-align: center;
 }
