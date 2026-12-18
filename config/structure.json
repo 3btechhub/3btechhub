@@ -138,5 +138,19 @@
     "parent": "Module Area",
     "order": 4,
     "enabled": true
+  },
+  {
+    "name": "Module Layout",
+    "registry_item": "Module Layout",
+    "parent": "Root",
+    "order": 5,
+    "enabled": true
+  },
+  {
+    "name": "Module Area",
+    "registry_item": "Module Area",
+    "parent": "Module Layout",
+    "order": 1,
+    "enabled": true
   }
 ]
