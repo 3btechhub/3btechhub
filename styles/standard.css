@@ -83,8 +83,8 @@ canvas {
   height: auto;
 }
 
-/* Every page/layout Main Area is an independent full-viewport root surface. */
-main[data-structure-id] {
+/* One shared application Main Area shell is reused by the active page/layout. */
+main[data-structure-id="Main Area"] {
   display: block;
   width: 100%;
   min-width: 0;
