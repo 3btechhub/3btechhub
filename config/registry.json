@@ -206,6 +206,12 @@
       "type": [
         "Component"
       ]
+    },
+    {
+      "name": "Module Layout",
+      "type": [
+        "Layout"
+      ]
     }
   ]
 }
