@@ -165,20 +165,21 @@
 </head>
 <body>
   <main data-structure-id="Main Area">
+    <section data-structure-id="Document Title Area"><document-title></document-title></section>
     <div data-page-id="Profile">
-      <section data-structure-id="Display Area">
-        <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
-        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Profile picture">—</div>
-        <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
-        <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
-      </section>
-      <section data-structure-id="Button Area" aria-label="Profile actions">
-        <button type="button" data-placement-id="Profile Edit Name Button">Edit Name</button>
-        <button type="button" data-placement-id="Profile Sign Out Button">Sign Out</button>
+      <section data-structure-id="Profile Area">
+        <div class="profile-display-grid">
+          <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
+          <div data-placement-id="Profile Avatar Display" role="img" aria-label="Profile picture">—</div>
+          <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
+          <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
+        </div>
+        <div class="profile-actions" aria-label="Profile actions">
+          <button type="button" data-placement-id="Profile Edit Name Button">Edit Name</button>
+          <button type="button" data-placement-id="Profile Sign Out Button">Sign Out</button>
         </div>
       </section>
     </div>
   </main>
   <script src="../../components/document-title.js"></script>
 </body>
-</html>
