@@ -27,6 +27,34 @@
       "parent": "Root",
       "order": 3,
       "enabled": true
+    },
+    {
+      "name": "Root Document Title Area",
+      "registry_item": "Document Title Area",
+      "parent": "Root",
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "name": "Sign In Document Title Area",
+      "registry_item": "Document Title Area",
+      "parent": "Sign In",
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "name": "Sign Up Document Title Area",
+      "registry_item": "Document Title Area",
+      "parent": "Sign Up",
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "name": "Profile Document Title Area",
+      "registry_item": "Document Title Area",
+      "parent": "Profile",
+      "order": 1,
+      "enabled": true
     }
   ]
 }
