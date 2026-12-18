@@ -63,10 +63,11 @@
       font-family: inherit;
       line-height: 1.4;
       overflow-wrap: anywhere;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    [data-placement-id="Profile Name Display"] {
-      font-size: var(--style-font-size);
-    }
+    [data-placement-id="Profile Name Display"] { font-size: var(--style-font-size); }
     [data-placement-id="Profile Email Display"],
     [data-placement-id="Profile Role Display"] {
       min-height: 36px;
@@ -85,13 +86,6 @@
       width: 62%;
       height: 62%;
       color: var(--style-color-text-muted);
-    }
-    [data-placement-id="Profile Name Display"],
-    [data-placement-id="Profile Email Display"],
-    [data-placement-id="Profile Role Display"] {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     [data-structure-id="Button Area"] {
       display: grid;
@@ -113,6 +107,15 @@
       color: var(--style-color-text);
       font: inherit;
       cursor: pointer;
+    }
+    [data-placement-id="Profile Sign Out Button"] {
+      border-color: #dc2626;
+      background: #dc2626;
+      color: #ffffff;
+    }
+    [data-placement-id="Profile Sign Out Button"]:hover {
+      border-color: #b91c1c;
+      background: #b91c1c;
     }
     [data-placement-id="Profile Edit Name Button"]:focus-visible,
     [data-placement-id="Profile Sign Out Button"]:focus-visible {
