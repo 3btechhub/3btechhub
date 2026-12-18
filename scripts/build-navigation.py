@@ -196,28 +196,32 @@ def main():
             else:
                 content = stylesheet_link + content
 
-        for registry_name in active_by_position.get(title, []):
-            tag, component_source = COMPONENTS[registry_name]
-            component_file = ROOT / component_source
-            if not component_file.is_file():
-                print(f"Skipped component {registry_name!r} on {title!r}: source file is missing")
+        for node in structure_nodes:
+            position_name = node["name"]
+            if not node["enabled"]:
                 continue
+            for registry_name in active_by_position.get(position_name, []):
+                tag, component_source = COMPONENTS[registry_name]
+                component_file = ROOT / component_source
+                if not component_file.is_file():
+                    print(f"Skipped component {registry_name!r} on {position_name!r}: source file is missing")
+                    continue
 
-            mount_pattern = re.compile(
-                rf"(<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>)(.*?)(</\2>)",
-                re.IGNORECASE | re.DOTALL,
-            )
-            mount = mount_pattern.search(content)
-            if not mount:
-                print(f"Skipped component {registry_name!r} on {title!r}: structural mount is missing")
-                continue
+                mount_pattern = re.compile(
+                    rf"(<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(position_name)}[\"'])[^>]*>)(.*?)(</\2>)",
+                    re.IGNORECASE | re.DOTALL,
+                )
+                mount = mount_pattern.search(content)
+                if not mount:
+                    print(f"Skipped component {registry_name!r} on {position_name!r}: structural mount is missing")
+                    continue
 
-            script_path = Path(os.path.relpath(OUT / component_source, html_file.parent)).as_posix()
-            injection = f'\n  <script src="{script_path}" defer></script>\n  <{tag}></{tag}>\n'
-            updated_mount = mount.group(0)
-            if f"<{tag}" not in updated_mount:
-                updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
-                content = content[:mount.start()] + updated_mount + content[mount.end():]
+                script_path = Path(os.path.relpath(OUT / component_source, html_file.parent)).as_posix()
+                injection = f'\n  <script src="{script_path}" defer></script>\n  <{tag}></{tag}>\n'
+                updated_mount = mount.group(0)
+                if f"<{tag}" not in updated_mount:
+                    updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
+                    content = content[:mount.start()] + updated_mount + content[mount.end():]
 
         # Navigation is a global overlay, outside every page's main Structure.
         if "<site-navigation" not in content:
