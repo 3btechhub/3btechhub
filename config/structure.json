@@ -124,5 +124,19 @@
     "parent": "Module Area",
     "order": 2,
     "enabled": true
+  },
+  {
+    "name": "Structure Module",
+    "registry_item": "Structure",
+    "parent": "Module Area",
+    "order": 3,
+    "enabled": true
+  },
+  {
+    "name": "Interface Module",
+    "registry_item": "Interface",
+    "parent": "Module Area",
+    "order": 4,
+    "enabled": true
   }
 ]
