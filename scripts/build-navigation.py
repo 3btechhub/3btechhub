@@ -177,12 +177,12 @@ def main():
         relative_parent = html_file.parent.relative_to(OUT)
         style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
 
-        if "fonts.googleapis.com/css2?family=Inter" not in content:
+        if "fonts.googleapis.com/css2?family=Nunito" not in content:
             newline = chr(10)
             font_links = (
                 '<link rel="preconnect" href="https://fonts.googleapis.com">' + newline
                 + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + newline
-                + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">' + newline
+                + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=block">' + newline
             )
             if re.search(r"</head>", content, re.IGNORECASE):
                 content = re.sub(r"</head>", "  " + font_links + "</head>", content, count=1, flags=re.IGNORECASE)
