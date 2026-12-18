@@ -15,6 +15,7 @@
 
     [data-page-id="Sign In"] {
       display: grid;
+      min-height: calc(100svh - 72px);
       place-items: center;
       padding: 24px 16px;
     }
@@ -100,6 +101,7 @@
 </head>
 <body>
   <main data-structure-id="Main Area">
+    <document-title></document-title>
     <div data-page-id="Sign In">
     <section data-structure-id="Sign In Area">
       <div data-structure-id="Input Area">
@@ -114,5 +116,6 @@
     </section>
     </div>
   </main>
+  <script src="../../components/document-title.js"></script>
 </body>
 </html>
