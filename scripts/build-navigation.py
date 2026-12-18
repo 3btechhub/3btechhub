@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the static site and generate navigation from every HTML page."""
+"""Build the static site, generate navigation, and attach shared styling."""
 from pathlib import Path
 import json
+import os
 import re
 import shutil
 
@@ -27,7 +28,6 @@ for source in html_files:
     route = "" if relative == "index.html" else relative.removesuffix("index.html")
     pages.append({"title": title, "path": route})
 
-# Root first; remaining pages follow their repository path.
 pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
 (OUT / "navigation.json").write_text(
     json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -44,14 +44,23 @@ for source in ROOT.iterdir():
 
 for html_file in OUT.rglob("*.html"):
     relative_parent = html_file.parent.relative_to(OUT)
-    script_path = Path(__import__("os").path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
+    script_path = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
+    style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
     content = html_file.read_text(encoding="utf-8")
+
+    if "styles/standard.css" not in content:
+        stylesheet_link = f'<link rel="stylesheet" href="{style_path}">\n'
+        if re.search(r"</head>", content, re.IGNORECASE):
+            content = re.sub(r"</head>", "  " + stylesheet_link + "</head>", content, count=1, flags=re.IGNORECASE)
+        else:
+            content = stylesheet_link + content
+
     if "site-navigation" not in content:
         injection = f'\n  <script src="{script_path}" defer></script>\n  <site-navigation></site-navigation>\n'
         if re.search(r"</body>", content, re.IGNORECASE):
             content = re.sub(r"</body>", injection + "</body>", content, count=1, flags=re.IGNORECASE)
         else:
             content += injection
-        html_file.write_text(content, encoding="utf-8")
+    html_file.write_text(content, encoding="utf-8")
 
-print(f"Generated navigation for {len(pages)} pages.")
+print(f"Generated navigation for {len(pages)} pages and attached Standard Style.")
