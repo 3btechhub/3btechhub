@@ -36,6 +36,13 @@
   --style-control-height: 44px;
   --style-content-max-width: 360px;
 
+  /* Every structural Area is rendered as its own visible surface. */
+  --style-area-background: #ffffff;
+  --style-area-border: var(--style-border-width) solid var(--style-color-border);
+  --style-area-radius: var(--style-radius-medium);
+  --style-area-padding: var(--style-space-4);
+  --style-area-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
   --style-motion-fast: 180ms;
   --style-motion-easing: ease;
 }
@@ -76,6 +83,19 @@ canvas {
   height: auto;
 }
 
+/* Each structural Area has an independent, visible surface.
+   This selector follows the existing Structure ID convention. */
+[data-structure-id$="Area"] {
+  display: flow-root;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--style-area-padding);
+  border: var(--style-area-border);
+  border-radius: var(--style-area-radius);
+  background: var(--style-area-background);
+  box-shadow: var(--style-area-shadow);
+}
+
 /* Keep editable controls at 16px to prevent automatic mobile browser zoom on focus. */
 input,
 select,
@@ -109,5 +129,6 @@ document-title {
 @media (max-width: 480px) {
   :root {
     --style-heading-font-size: clamp(1.375rem, 6vw, 1.75rem);
+    --style-area-padding: var(--style-space-3);
   }
 }
