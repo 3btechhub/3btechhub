@@ -11,13 +11,15 @@
     body { min-height: 100vh; min-height: 100svh; padding: 0; }
     [data-page-id="Profile"] {
       display: grid;
+      align-content: center;
+      justify-items: stretch;
+      gap: var(--style-space-4);
       width: 100%;
       max-width: var(--style-content-max-width);
       min-width: 0;
       min-height: calc(100svh - 72px);
       margin-inline: auto;
       padding: 24px 16px;
-      place-items: center;
     }
     [data-structure-id="Profile Area"] {
       display: grid;
@@ -59,9 +61,18 @@
       background: var(--style-color-surface);
       color: var(--style-color-text);
       font-family: inherit;
-      font-size: 16px;
       line-height: 1.4;
       overflow-wrap: anywhere;
+    }
+    [data-placement-id="Profile Name Display"] {
+      font-size: var(--style-font-size);
+    }
+    [data-placement-id="Profile Email Display"],
+    [data-placement-id="Profile Role Display"] {
+      min-height: 36px;
+      padding-block: 7px;
+      color: var(--style-color-text-muted);
+      font-size: var(--style-font-size-small);
     }
     [data-placement-id="Profile Avatar Display"] img {
       display: block;
@@ -69,15 +80,41 @@
       height: 100%;
       object-fit: cover;
     }
+    [data-structure-id="Button Area"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--style-space-3);
+      width: 100%;
+    }
+    [data-placement-id="Profile Edit Name Button"],
+    [data-placement-id="Profile Sign Out Button"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: var(--style-control-height);
+      padding: 10px 12px;
+      border: var(--style-border-width) solid var(--style-color-border);
+      border-radius: var(--style-radius-small);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+      font: inherit;
+      cursor: pointer;
+    }
+    [data-placement-id="Profile Edit Name Button"]:focus-visible,
+    [data-placement-id="Profile Sign Out Button"]:focus-visible {
+      outline: 2px solid var(--style-color-focus);
+      outline-offset: 2px;
+    }
     @media (max-width: 360px) {
       [data-page-id="Profile"] { padding-inline: 12px; }
-      [data-structure-id="Profile Area"] { gap: 8px; }
+      [data-structure-id="Profile Area"],
+      [data-structure-id="Button Area"] { gap: 8px; }
       [data-placement-id="Profile Name Display"],
       [data-placement-id="Profile Email Display"],
-      [data-placement-id="Profile Role Display"] {
-        padding-inline: 8px;
-        font-size: 14px;
-      }
+      [data-placement-id="Profile Role Display"],
+      [data-placement-id="Profile Edit Name Button"],
+      [data-placement-id="Profile Sign Out Button"] { padding-inline: 8px; }
       [data-placement-id="Profile Avatar Display"] { width: 64px; height: 64px; }
     }
   </style>
@@ -92,6 +129,10 @@
         <div data-placement-id="Profile Avatar Display" role="img" aria-label="Profile picture">—</div>
         <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
         <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
+      </section>
+      <section data-structure-id="Button Area" aria-label="Profile actions">
+        <button type="button" data-placement-id="Profile Edit Name Button">Edit Name</button>
+        <button type="button" data-placement-id="Profile Sign Out Button">Sign Out</button>
       </section>
     </div>
   </main>
