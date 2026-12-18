@@ -15,6 +15,7 @@
 
     [data-page-id="Sign Up"] {
       display: grid;
+      min-height: calc(100svh - 72px);
       align-content: center;
       justify-items: center;
       padding: 24px 16px;
@@ -94,11 +95,8 @@
 </head>
 <body>
   <main data-structure-id="Main Area">
+    <document-title></document-title>
     <div data-page-id="Sign Up">
-    <section data-structure-id="Sign Up Document Title Area">
-      <document-title></document-title>
-    </section>
-
     <section data-structure-id="Sign Up Area">
       <div data-structure-id="Name Input Area">
         <input data-placement-id="Sign Up Name Input" type="text" placeholder="Name" aria-label="Name" autocomplete="name">
