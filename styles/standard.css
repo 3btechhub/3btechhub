@@ -183,18 +183,21 @@ main[data-structure-id$="Main Area"] {
 }
 
 /* Root Module Area presents its two approved modules as a two-column card grid. */
-module-card-grid {
+module-card-grid,
+sub-module-card {
   display: block;
   width: 100%;
   min-width: 0;
 }
-module-card-grid .module-grid {
+module-card-grid .module-grid,
+sub-module-card .module-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--style-space-4);
   width: 100%;
 }
-module-card-grid .module-card {
+module-card-grid .module-card,
+sub-module-card .module-card {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -208,7 +211,8 @@ module-card-grid .module-card {
   color: var(--style-color-text);
   text-align: center;
 }
-module-card-grid .module-card-title {
+module-card-grid .module-card-title,
+sub-module-card .module-card-title {
   margin: 0;
   font-size: var(--style-font-size);
   font-weight: var(--style-heading-font-weight);
