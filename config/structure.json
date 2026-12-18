@@ -170,8 +170,50 @@
   {
     "name": "Document Title Area",
     "registry_item": "Document Title Area",
-    "parent": "Structure Module",
-    "order": 2,
+    "parent": "Main Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Root Module Grid",
+    "registry_item": "Module Grid",
+    "parent": "Module Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Root Module Card",
+    "registry_item": "Module Card",
+    "parent": "Root Module Grid",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Root Module Title",
+    "registry_item": "Module Title",
+    "parent": "Root Module Card",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Grid",
+    "registry_item": "Sub Module Grid",
+    "parent": "Sub Module Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Card",
+    "registry_item": "Sub Module Card",
+    "parent": "Sub Module Grid",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Title",
+    "registry_item": "Sub Module Title",
+    "parent": "Sub Module Card",
+    "order": 1,
     "enabled": true
   }
 ]
