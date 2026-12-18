@@ -83,6 +83,20 @@
       "registry_item": "Avatar Display",
       "enabled": true,
       "condition": ""
+    },
+    {
+      "name": "Profile Edit Name Button",
+      "structure_position": "Profile Button Area",
+      "registry_item": "Edit Name Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Sign Out Button",
+      "structure_position": "Profile Button Area",
+      "registry_item": "Sign Out Button",
+      "enabled": true,
+      "condition": ""
     }
   ]
 }
