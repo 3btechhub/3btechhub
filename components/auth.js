@@ -97,19 +97,65 @@ async function loadProfile(user) {
   if (avatarDisplay) {
     avatarDisplay.replaceChildren();
     avatarDisplay.setAttribute("aria-label", "Profile picture");
+    const fallback = () => {
+      avatarDisplay.replaceChildren(document.createTextNode([...name.trim()][0]?.toUpperCase() || "—"));
+    };
     if (profile?.avatar_url) {
       const image = document.createElement("img");
       image.src = profile.avatar_url;
       image.alt = name + " profile picture";
       image.referrerPolicy = "no-referrer";
-      image.addEventListener("error", () => {
-        avatarDisplay.replaceChildren(document.createTextNode([...name.trim()][0]?.toUpperCase() || "—"));
-      }, { once: true });
+      image.addEventListener("error", fallback, { once: true });
       avatarDisplay.append(image);
     } else {
-      avatarDisplay.textContent = [...name.trim()][0]?.toUpperCase() || "—";
+      fallback();
     }
   }
+
+  const editNameButton = document.querySelector('[data-placement-id="Profile Edit Name Button"]');
+  const signOutButton = document.querySelector('[data-placement-id="Profile Sign Out Button"]');
+
+  if (editNameButton) {
+    editNameButton.addEventListener("click", async () => {
+      const enteredName = window.prompt("Enter your name:", name);
+      if (enteredName === null) return;
+      const updatedName = enteredName.trim();
+      if (!updatedName) {
+        window.alert("Name cannot be empty.");
+        return;
+      }
+      editNameButton.disabled = true;
+      try {
+        const { error: updateError } = await supabase
+          .from("profiles")
+          .update({ name: updatedName })
+          .eq("id", user.id);
+        if (updateError) throw updateError;
+        if (nameDisplay) nameDisplay.textContent = updatedName;
+        if (avatarDisplay && !profile?.avatar_url) {
+          avatarDisplay.textContent = [...updatedName][0]?.toUpperCase() || "—";
+        }
+      } catch (updateError) {
+        showError(updateError);
+      } finally {
+        editNameButton.disabled = false;
+      }
+    });
+  }
+
+  if (signOutButton) {
+    signOutButton.addEventListener("click", async () => {
+      signOutButton.disabled = true;
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) {
+        showError(signOutError);
+        signOutButton.disabled = false;
+        return;
+      }
+      window.location.replace(signInUrl);
+    });
+  }
+
   if (error) {
     console.error("Profile data could not be loaded:", error);
     window.__3bProfileLoadError = true;
