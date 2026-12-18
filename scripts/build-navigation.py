@@ -49,10 +49,11 @@ for html_file in OUT.rglob("*.html"):
     content = html_file.read_text(encoding="utf-8")
 
     if "fonts.googleapis.com/css2?family=Inter" not in content:
+        newline = chr(10)
         font_links = (
-            '<link rel="preconnect" href="https://fonts.googleapis.com">\\n'
-            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\\n'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">\\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com">' + newline
+            + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + newline
+            + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">' + newline
         )
         if re.search(r"</head>", content, re.IGNORECASE):
             content = re.sub(r"</head>", "  " + font_links + "</head>", content, count=1, flags=re.IGNORECASE)
