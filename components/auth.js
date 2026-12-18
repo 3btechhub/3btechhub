@@ -136,31 +136,41 @@ async function loadProfile(user) {
 
   let nameInput = null;
   let editingName = false;
+  let originalName = nameDisplay?.textContent || "";
 
   const finishNameEdit = updatedName => {
     if (nameDisplay && nameInput) {
       nameDisplay.textContent = updatedName;
       nameInput.replaceWith(nameDisplay);
     }
+    originalName = updatedName;
     nameInput = null;
     editingName = false;
-    if (editNameButton) editNameButton.hidden = false;
-    if (signOutButton) signOutButton.textContent = "Sign Out";
+    if (editNameButton) editNameButton.textContent = "Edit Name";
+    if (signOutButton) {
+      signOutButton.textContent = "Sign Out";
+      signOutButton.removeAttribute("data-editing");
+    }
   };
 
   if (editNameButton && nameDisplay && signOutButton) {
     editNameButton.addEventListener("click", () => {
-      if (editingName) return;
+      if (editingName) {
+        finishNameEdit(originalName);
+        return;
+      }
       editingName = true;
+      originalName = nameDisplay.textContent;
       nameInput = document.createElement("input");
       nameInput.type = "text";
-      nameInput.value = nameDisplay.textContent;
+      nameInput.value = originalName;
       nameInput.autocomplete = "name";
       nameInput.setAttribute("aria-label", "Name");
       nameInput.setAttribute("data-profile-name-input", "");
       nameDisplay.replaceWith(nameInput);
-      editNameButton.hidden = true;
+      editNameButton.textContent = "Cancel";
       signOutButton.textContent = "Save";
+      signOutButton.setAttribute("data-editing", "true");
       nameInput.focus();
       nameInput.select();
     });
