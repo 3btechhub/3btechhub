@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../styles/standard.css">
   <style>
     body { min-height: 100vh; min-height: 100svh; padding: 0; }
-    [data-page-id="Profile"] {
+    [data-structure-id="Profile Area"] { display: grid; gap: var(--style-space-4); width: 100%; min-width: 0; }\n    [data-page-id="Profile"] {
       display: grid;
       align-content: center;
       justify-items: stretch;
@@ -21,7 +21,7 @@
       margin-inline: auto;
       padding: 24px 16px;
     }
-    [data-structure-id="Display Area"] {
+    .profile-display-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas: "name avatar" "email role";
@@ -108,7 +108,7 @@
       height: 62%;
       color: var(--style-color-text-muted);
     }
-    [data-structure-id="Button Area"] {
+    .profile-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--style-space-3);
@@ -151,7 +151,7 @@
     @media (max-width: 360px) {
       [data-page-id="Profile"] { padding-inline: 12px; }
       [data-structure-id="Display Area"],
-      [data-structure-id="Button Area"] { gap: 8px; }
+      .profile-actions { gap: 8px; }
       [data-placement-id="Profile Name Display"],
       [data-placement-id="Profile Email Display"],
       [data-placement-id="Profile Role Display"],
@@ -177,5 +177,5 @@
       </section>
     </div>
   </main>
-</body>
+  <script src="../../components/document-title.js"></script>\n</body>
 </html>
