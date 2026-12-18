@@ -48,6 +48,17 @@ for html_file in OUT.rglob("*.html"):
     style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
     content = html_file.read_text(encoding="utf-8")
 
+    if "fonts.googleapis.com/css2?family=Inter" not in content:
+        font_links = (
+            '<link rel="preconnect" href="https://fonts.googleapis.com">\\n'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\\n'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">\\n'
+        )
+        if re.search(r"</head>", content, re.IGNORECASE):
+            content = re.sub(r"</head>", "  " + font_links + "</head>", content, count=1, flags=re.IGNORECASE)
+        else:
+            content = font_links + content
+
     if "styles/standard.css" not in content:
         stylesheet_link = f'<link rel="stylesheet" href="{style_path}">\n'
         if re.search(r"</head>", content, re.IGNORECASE):
