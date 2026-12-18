@@ -180,6 +180,12 @@
       "type": [
         "Area"
       ]
+    },
+    {
+      "name": "Module Area",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }
