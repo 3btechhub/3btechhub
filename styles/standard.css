@@ -150,6 +150,7 @@ canvas {
 main[data-structure-id$="Main Area"] {
   display: flex;
   flex-direction: column;
+  gap: var(--style-space-4);
   width: 100%;
   min-width: 0;
   max-width: 100%;
