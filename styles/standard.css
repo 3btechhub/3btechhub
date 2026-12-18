@@ -35,6 +35,7 @@
 
   --style-control-height: 44px;
   --style-content-max-width: 360px;
+  --style-page-gutter: 16px;
 
   /* Every structural Area is rendered as its own visible surface. */
   --style-area-background: #ffffff;
@@ -93,6 +94,7 @@ main[data-structure-id="Main Area"] {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
+  padding: var(--style-page-gutter);
 }
 
 /* Each structural Area has an independent, visible surface.
@@ -131,7 +133,7 @@ document-title {
   min-width: 0;
   box-sizing: border-box;
   margin: 0 0 var(--style-space-4);
-  padding: var(--style-space-3) var(--style-space-4) 0;
+  padding: var(--style-space-3) 0 0;
   color: var(--style-color-text);
   font-family: var(--style-font-family);
   font-size: clamp(1.125rem, 3.5vw, 1.5rem);
