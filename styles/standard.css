@@ -144,15 +144,17 @@ textarea {
   resize: vertical;
 }
 
-/* Display-only content is clipped instead of overflowing its assigned area. */
+/* Display content stays inside its assigned area and can be scrolled in place. */
 output,
 [data-display],
 [data-profile-field] {
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: auto;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
 }
 
 /* One global Document Title stays at the top of the shared Main Area. */
