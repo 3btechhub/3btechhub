@@ -230,6 +230,30 @@
       "type": [
         "Component"
       ]
+    },
+    {
+      "name": "Module Grid",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Module Title",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Sub Module Grid",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Sub Module Title",
+      "type": [
+        "Component"
+      ]
     }
   ]
 }
