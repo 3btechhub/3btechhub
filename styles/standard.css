@@ -2,7 +2,7 @@
 
 :root {
   /* Standard Style: shared design tokens */
-  --style-font-family: "Inter", sans-serif;
+  --style-font-family: "Inter";
   --style-font-size: 16px;
   --style-font-size-small: 13px;
   --style-font-size-control: 14px;
