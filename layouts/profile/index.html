@@ -25,11 +25,6 @@
     }
 
     [data-structure-id="Profile Area"] {
-      width: 100%;
-      min-width: 0;
-    }
-
-    [data-structure-id="Display Area"] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
@@ -55,17 +50,9 @@
       color: var(--style-color-text);
     }
 
-    [data-placement-id="Profile Name Display"] {
-      grid-area: name;
-    }
-
-    [data-placement-id="Profile Email Display"] {
-      grid-area: email;
-    }
-
-    [data-placement-id="Profile Role Display"] {
-      grid-area: role;
-    }
+    [data-placement-id="Profile Name Display"] { grid-area: name; }
+    [data-placement-id="Profile Email Display"] { grid-area: email; }
+    [data-placement-id="Profile Role Display"] { grid-area: role; }
 
     [data-placement-id="Profile Name Display"],
     [data-placement-id="Profile Email Display"],
@@ -94,21 +81,14 @@
     }
 
     @media (max-width: 360px) {
-      [data-page-id="Profile"] {
-        padding-inline: 12px;
-      }
-
-      [data-structure-id="Display Area"] {
-        gap: 8px;
-      }
-
+      [data-page-id="Profile"] { padding-inline: 12px; }
+      [data-structure-id="Profile Area"] { gap: 8px; }
       [data-placement-id="Profile Name Display"],
       [data-placement-id="Profile Email Display"],
       [data-placement-id="Profile Role Display"] {
         padding-inline: 8px;
         font-size: 14px;
       }
-
       [data-placement-id="Profile Avatar Display"] {
         width: 64px;
         height: 64px;
@@ -121,14 +101,12 @@
     <document-title></document-title>
     <div data-page-id="Profile">
       <section data-structure-id="Profile Area">
-        <div data-structure-id="Display Area">
-          <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">
-            <span aria-hidden="true">—</span>
-          </div>
-          <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
-          <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
-          <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
+        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">
+          <span aria-hidden="true">—</span>
         </div>
+        <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
+        <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
+        <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
       </section>
     </div>
   </main>
