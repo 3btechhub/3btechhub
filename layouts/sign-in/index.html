@@ -13,13 +13,13 @@
       padding: 0;
     }
 
-    main[data-structure-id="Sign In"] {
+    [data-page-id="Sign In"] {
       display: grid;
       place-items: center;
       padding: 24px 16px;
     }
 
-    [data-structure-id="Sign In"] {
+    [data-page-id="Sign In"] {
       width: 100%;
       max-width: var(--style-content-max-width);
       min-width: 0;
@@ -99,7 +99,8 @@
   </style>
 </head>
 <body>
-  <main data-structure-id="Sign In">
+  <main data-structure-id="Main Area">
+    <div data-page-id="Sign In">
     <section data-structure-id="Sign In Area">
       <div data-structure-id="Input Area">
         <input data-placement-id="Sign In Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
@@ -111,6 +112,7 @@
         <button data-placement-id="Sign In Submit Button" type="button">Sign In</button>
       </div>
     </section>
+    </div>
   </main>
 </body>
 </html>
