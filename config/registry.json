@@ -39,7 +39,8 @@
     {
       "name": "Document Title",
       "type": [
-        "Component"
+        "Component",
+        "Module"
       ]
     },
     {
@@ -58,7 +59,8 @@
     {
       "name": "Navigation",
       "type": [
-        "Component"
+        "Component",
+        "Module"
       ]
     },
     {
