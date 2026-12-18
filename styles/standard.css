@@ -1,54 +1,102 @@
 :root {
-  /* Standard Style: shared design tokens */
+  /* Standard Style: shared, responsive design tokens */
   --style-font-family: "Nunito";
   --style-font-size: 16px;
   --style-font-size-small: 13px;
   --style-font-size-control: 14px;
   --style-font-weight: 400;
-  --style-line-height: 1.6;
+  --style-line-height: 1.5;
 
-  --style-heading-font-size: clamp(1.75rem, 4vw, 2.5rem);
+  --style-heading-font-size: clamp(1.5rem, 4vw, 2rem);
   --style-heading-font-weight: 600;
   --style-heading-line-height: 1.2;
-  --style-heading-letter-spacing: -0.035em;
+  --style-heading-letter-spacing: -0.025em;
 
   --style-color-text: #171717;
   --style-color-text-muted: #666666;
   --style-color-background: #ffffff;
   --style-color-surface: #ffffff;
-  --style-color-border: rgba(0, 0, 0, 0.12);
+  --style-color-border: rgba(0, 0, 0, 0.16);
   --style-color-border-subtle: rgba(0, 0, 0, 0.1);
   --style-color-hover: rgba(0, 0, 0, 0.07);
   --style-color-focus: currentColor;
 
   --style-border-width: 1px;
-  --style-radius-small: 9px;
-  --style-radius-medium: 16px;
+  --style-radius-small: 8px;
+  --style-radius-medium: 12px;
   --style-radius-pill: 999px;
 
-  --style-shadow-control: 0 5px 24px rgba(0, 0, 0, 0.18);
-  --style-shadow-floating: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --style-space-1: 4px;
+  --style-space-2: 8px;
+  --style-space-3: 12px;
+  --style-space-4: 16px;
+  --style-space-5: 24px;
+  --style-space-6: 32px;
+
+  --style-control-height: 44px;
+  --style-content-max-width: 360px;
 
   --style-motion-fast: 180ms;
   --style-motion-easing: ease;
 }
 
-/* Shared document defaults; component layout remains component-owned. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
+  width: 100%;
+  min-width: 0;
   font-family: var(--style-font-family);
   font-size: var(--style-font-size);
   font-weight: var(--style-font-weight);
   line-height: var(--style-line-height);
   color: var(--style-color-text);
   background: var(--style-color-background);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Document Title uses the shared heading style. */
+body {
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: inherit;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep editable controls at 16px to prevent automatic mobile browser zoom on focus. */
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Document Title follows a restrained responsive heading scale. */
 document-title {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 1rem 0;
+  padding: var(--style-space-3) 0;
   color: var(--style-color-text);
   font-family: var(--style-font-family);
   font-size: var(--style-heading-font-size);
@@ -56,4 +104,10 @@ document-title {
   line-height: var(--style-heading-line-height);
   letter-spacing: var(--style-heading-letter-spacing);
   text-align: center;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --style-heading-font-size: clamp(1.375rem, 6vw, 1.75rem);
+  }
 }
