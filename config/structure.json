@@ -110,5 +110,19 @@
     "parent": "Root Main Area",
     "order": 2,
     "enabled": true
+  },
+  {
+    "name": "Navigation Module",
+    "registry_item": "Navigation",
+    "parent": "Module Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Document Title Module",
+    "registry_item": "Document Title",
+    "parent": "Module Area",
+    "order": 2,
+    "enabled": true
   }
 ]
