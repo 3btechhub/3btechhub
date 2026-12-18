@@ -18,19 +18,15 @@
       min-height: calc(100svh - 72px);
       place-items: center;
       padding: 24px 16px;
-    }
-
-    [data-page-id="Sign In"] {
       width: 100%;
       max-width: var(--style-content-max-width);
       min-width: 0;
       margin-inline: auto;
     }
 
-    [data-structure-id="Sign In Area"] {
-      width: 100%;
-      min-width: 0;
-    }
+    [data-structure-id="Sign In Area"] { width: 100%; min-width: 0; }
+
+    #sign-in-form { width: 100%; min-width: 0; }
 
     [data-structure-id="Input Area"] {
       display: flex;
@@ -79,23 +75,20 @@
       cursor: pointer;
     }
 
+    [data-structure-id="Button Area"] button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
     [data-placement-id="Sign In Submit Button"] {
       background: var(--style-color-text) !important;
       color: var(--style-color-background) !important;
     }
 
     @media (max-width: 360px) {
-      body {
-        padding-inline: 12px;
-      }
-
-      [data-structure-id="Button Area"] {
-        gap: 8px;
-      }
-
-      [data-structure-id="Button Area"] button {
-        padding-inline: 8px;
-      }
+      body { padding-inline: 12px; }
+      [data-structure-id="Button Area"] { gap: 8px; }
+      [data-structure-id="Button Area"] button { padding-inline: 8px; }
     }
   </style>
 </head>
@@ -103,19 +96,22 @@
   <main data-structure-id="Main Area">
     <document-title></document-title>
     <div data-page-id="Sign In">
-    <section data-structure-id="Sign In Area">
-      <div data-structure-id="Input Area">
-        <input data-placement-id="Sign In Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
-        <input data-placement-id="Sign In Password Input" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
-      </div>
+      <section data-structure-id="Sign In Area">
+        <form id="sign-in-form">
+          <div data-structure-id="Input Area">
+            <input data-placement-id="Sign In Email Input" name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+            <input data-placement-id="Sign In Password Input" name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+          </div>
 
-      <div data-structure-id="Button Area">
-        <button data-placement-id="Sign In Sign Up Button" type="button" onclick="window.location.href='../sign-up/index.html'">Sign Up</button>
-        <button data-placement-id="Sign In Submit Button" type="button">Sign In</button>
-      </div>
-    </section>
+          <div data-structure-id="Button Area">
+            <button data-placement-id="Sign In Sign Up Button" type="button" onclick="window.location.href='../sign-up/index.html'">Sign Up</button>
+            <button data-placement-id="Sign In Submit Button" type="submit">Sign In</button>
+          </div>
+        </form>
+      </section>
     </div>
   </main>
   <script src="../../components/document-title.js"></script>
+  <script type="module" src="../../components/auth.js"></script>
 </body>
 </html>
