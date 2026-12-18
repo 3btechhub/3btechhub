@@ -2,65 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>Sign In</title>
   <link rel="stylesheet" href="../../styles/standard.css">
   <style>
     body {
       min-height: 100vh;
-      margin: 0;
+      min-height: 100svh;
       display: grid;
       place-items: center;
+      padding: 24px 16px;
     }
 
     [data-structure-id="Sign In"] {
-      width: min(100% - 32px, 380px);
+      width: 100%;
+      max-width: var(--style-content-max-width);
+      min-width: 0;
+      margin-inline: auto;
     }
 
     [data-structure-id="Sign In Area"] {
       width: 100%;
+      min-width: 0;
     }
 
     [data-structure-id="Input Area"] {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--style-space-3);
+      width: 100%;
     }
 
     [data-placement-id="Sign In Email Input"],
     [data-placement-id="Sign In Password Input"] {
+      display: block;
       width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
+      min-width: 0;
+      min-height: var(--style-control-height);
+      padding: 10px 12px;
       border: var(--style-border-width) solid var(--style-color-border);
       border-radius: var(--style-radius-small);
       background: var(--style-color-surface);
       color: var(--style-color-text);
-      font: inherit;
-      outline-offset: 3px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      outline-offset: 2px;
     }
 
     [data-structure-id="Button Area"] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      gap: var(--style-space-3);
+      width: 100%;
+      margin-top: var(--style-space-4);
     }
 
     [data-structure-id="Button Area"] button {
-      min-height: 46px;
-      padding: 10px 14px;
+      width: 100%;
+      min-width: 0;
+      min-height: var(--style-control-height);
+      padding: 9px 12px;
       border: var(--style-border-width) solid var(--style-color-border);
       border-radius: var(--style-radius-small);
       background: var(--style-color-surface);
       color: var(--style-color-text);
-      font: inherit;
+      font-family: inherit;
+      font-size: var(--style-font-size-control);
+      line-height: 1.4;
       cursor: pointer;
     }
 
     [data-placement-id="Sign In Submit Button"] {
       background: var(--style-color-text) !important;
       color: var(--style-color-background) !important;
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding-inline: 12px;
+      }
+
+      [data-structure-id="Button Area"] {
+        gap: 8px;
+      }
+
+      [data-structure-id="Button Area"] button {
+        padding-inline: 8px;
+      }
     }
   </style>
 </head>
