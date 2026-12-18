@@ -28,8 +28,8 @@ class SiteNavigation extends HTMLElement {
           bottom: max(18px, env(safe-area-inset-bottom));
           transform: translateX(-50%);
           z-index: 10000;
-          font: inherit;
-          color: #171717;
+          font-family: var(--style-font-family, inherit);
+          color: var(--style-color-text, #171717);
         }
         site-navigation .navigation-trigger {
           display: inline-flex;
@@ -38,22 +38,22 @@ class SiteNavigation extends HTMLElement {
           gap: 10px;
           min-height: 46px;
           padding: 0 20px;
-          border: 1px solid rgba(0,0,0,.12);
-          border-radius: 999px;
-          background: #fff;
+          border: var(--style-border-width, 1px) solid var(--style-color-border, rgba(0,0,0,.12));
+          border-radius: var(--style-radius-pill, 999px);
+          background: var(--style-color-surface, #fff);
           color: inherit;
-          box-shadow: 0 5px 24px rgba(0,0,0,.18);
+          box-shadow: var(--style-shadow-control, 0 5px 24px rgba(0,0,0,.18));
           font: inherit;
-          font-size: 14px;
+          font-size: var(--style-font-size-control, 14px);
           cursor: pointer;
         }
         site-navigation .navigation-trigger:focus-visible,
         site-navigation a:focus-visible {
-          outline: 2px solid currentColor;
+          outline: 2px solid var(--style-color-focus, currentColor);
           outline-offset: 3px;
         }
         site-navigation .navigation-chevron {
-          transition: transform .18s ease;
+          transition: transform var(--style-motion-fast, 180ms) var(--style-motion-easing, ease);
         }
         site-navigation[open] .navigation-chevron {
           transform: rotate(180deg);
@@ -69,14 +69,16 @@ class SiteNavigation extends HTMLElement {
           padding: 8px;
           margin: 0;
           list-style: none;
-          border: 1px solid rgba(0,0,0,.1);
-          border-radius: 16px;
-          background: #fff;
-          box-shadow: 0 8px 32px rgba(0,0,0,.2);
+          border: var(--style-border-width, 1px) solid var(--style-color-border-subtle, rgba(0,0,0,.1));
+          border-radius: var(--style-radius-medium, 16px);
+          background: var(--style-color-surface, #fff);
+          box-shadow: var(--style-shadow-floating, 0 8px 32px rgba(0,0,0,.2));
           opacity: 0;
           visibility: hidden;
           pointer-events: none;
-          transition: opacity .18s ease, transform .18s ease, visibility .18s;
+          transition: opacity var(--style-motion-fast, 180ms) var(--style-motion-easing, ease),
+                      transform var(--style-motion-fast, 180ms) var(--style-motion-easing, ease),
+                      visibility var(--style-motion-fast, 180ms);
         }
         site-navigation[open] .navigation-menu {
           transform: translate(-50%, 0);
@@ -87,19 +89,19 @@ class SiteNavigation extends HTMLElement {
         site-navigation .navigation-menu a {
           display: block;
           padding: 11px 12px;
-          border-radius: 9px;
+          border-radius: var(--style-radius-small, 9px);
           color: inherit;
           text-decoration: none;
-          font-size: 14px;
+          font-size: var(--style-font-size-control, 14px);
         }
         site-navigation .navigation-menu a:hover,
         site-navigation .navigation-menu a[aria-current="page"] {
-          background: rgba(0,0,0,.07);
+          background: var(--style-color-hover, rgba(0,0,0,.07));
         }
         site-navigation .navigation-status {
           padding: 10px 12px;
-          color: #666;
-          font-size: 13px;
+          color: var(--style-color-text-muted, #666);
+          font-size: var(--style-font-size-small, 13px);
         }
         @media (prefers-reduced-motion: reduce) {
           site-navigation *,
