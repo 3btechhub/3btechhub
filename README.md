@@ -7,30 +7,44 @@ A blank website foundation with separate Registry, Structure, and Placement conf
 Notion is the authoritative source for application identity and configuration. The JSON files in `config/` are deployment copies of the approved Notion data:
 
 - `registry.json` — item names and types.
-- `structure.json` — structural hierarchy and order.
-- `placement.json` — component assignments to structural positions.
+- `structure.json` — structural hierarchy, order, and each position's independent enabled state.
+- `placement.json` — component assignments and each assignment's independent enabled state.
 
 Do not add an item to GitHub configuration unless it exists in the approved Notion source.
 
+## Independent activation controls
+
+Structure and Placement use separate switches:
+
+- `structure.nodes[].enabled` controls the structural position (Area).
+- `placement.placements[].enabled` controls the assigned component.
+- Area ON + Component ON: render the component in the area when the placement is valid.
+- Area ON + Component OFF: retain the area and leave it empty.
+- Area OFF + Component ON: retain the component's enabled configuration but do not render it in the disabled area.
+- Area OFF + Component OFF: hide the area and keep the component inactive.
+
+Neither switch changes or deletes the other configuration. Disabling a structural position hides only its own structural mount; the parent and unrelated positions remain intact. A component is never moved to another position automatically.
+
 ## Current structure
 
-| Structure item | Parent | Order |
-|---|---|---:|
-| Root | — | 1 |
-| Sign In | Root | 1 |
-| Sign Up | Root | 2 |
-| Profile | Root | 3 |
+| Structure item | Parent | Order | Enabled |
+|---|---|---:|---|
+| Root | — | 1 | true |
+| Sign In | Root | 1 | true |
+| Sign Up | Root | 2 | true |
+| Profile | Root | 3 | true |
 
-Each HTML page contains only its permanent structural mount. The mounts remain present even when no components are assigned.
+Each HTML page contains a permanent structural mount. The mount remains in the document even when its position is disabled or no component is assigned.
 
 ## Placement
 
 There are currently no active placements.
 
-Components are not inserted automatically. The build process only loads a component when a valid, enabled Placement entry explicitly assigns a Registry Component to an existing Structure position.
+Components are not inserted automatically. The build process only loads a component when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
 
 - Empty placements leave the structural mount unchanged.
-- Disabled placements are ignored.
+- Disabled placements are ignored without changing Structure.
+- Placements targeting a disabled Structure position are not rendered.
 - A missing component file or mount is skipped without removing its parent structure.
 - Unsupported non-empty conditions are skipped safely; arbitrary code is never evaluated as a condition.
 
@@ -47,7 +61,7 @@ Both remain available in the repository but are not loaded unless Placement expl
 
 ## Build and deployment
 
-`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, checks that each HTML page has a matching Structure node, and applies only valid enabled placements.
+`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, checks that each HTML page has a matching Structure node, applies Structure enabled states independently, and then applies only valid enabled placements.
 
 GitHub Actions workflow: `.github/workflows/deploy-pages.yml`
 
