@@ -5,14 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Profile</title>
+  <script>document.documentElement.classList.add("auth-pending");</script>
   <link rel="stylesheet" href="../../styles/standard.css">
   <style>
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 0;
-    }
-
+    body { min-height: 100vh; min-height: 100svh; padding: 0; }
     [data-page-id="Profile"] {
       display: grid;
       width: 100%;
@@ -23,26 +19,23 @@
       padding: 24px 16px;
       place-items: center;
     }
-
     [data-structure-id="Profile Area"] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        "avatar name"
-        "email role";
+      grid-template-areas: "name avatar" "email role";
       align-items: center;
       gap: var(--style-space-3);
       width: 100%;
       min-width: 0;
     }
-
+    [data-placement-id="Profile Name Display"] { grid-area: name; }
     [data-placement-id="Profile Avatar Display"] {
       grid-area: avatar;
       display: grid;
       width: 76px;
       height: 76px;
       place-items: center;
-      justify-self: start;
+      justify-self: end;
       overflow: hidden;
       border: var(--style-border-width) solid var(--style-color-border);
       border-radius: 50%;
@@ -50,11 +43,8 @@
       color: var(--style-color-text);
       font-size: 28px;
     }
-
-    [data-placement-id="Profile Name Display"] { grid-area: name; }
     [data-placement-id="Profile Email Display"] { grid-area: email; }
     [data-placement-id="Profile Role Display"] { grid-area: role; }
-
     [data-placement-id="Profile Name Display"],
     [data-placement-id="Profile Email Display"],
     [data-placement-id="Profile Role Display"] {
@@ -73,14 +63,12 @@
       line-height: 1.4;
       overflow-wrap: anywhere;
     }
-
     [data-placement-id="Profile Avatar Display"] img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-
     @media (max-width: 360px) {
       [data-page-id="Profile"] { padding-inline: 12px; }
       [data-structure-id="Profile Area"] { gap: 8px; }
@@ -90,26 +78,23 @@
         padding-inline: 8px;
         font-size: 14px;
       }
-      [data-placement-id="Profile Avatar Display"] {
-        width: 64px;
-        height: 64px;
-      }
+      [data-placement-id="Profile Avatar Display"] { width: 64px; height: 64px; }
     }
   </style>
+  <script type="module" src="../../components/auth.js"></script>
 </head>
 <body>
   <main data-structure-id="Main Area">
     <document-title></document-title>
     <div data-page-id="Profile">
       <section data-structure-id="Profile Area">
-        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">—</div>
         <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
+        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Profile picture">—</div>
         <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
         <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
       </section>
     </div>
   </main>
   <script src="../../components/document-title.js"></script>
-  <script type="module" src="../../components/auth.js"></script>
 </body>
 </html>
