@@ -168,6 +168,18 @@
       "type": [
         "Component"
       ]
+    },
+    {
+      "name": "Main Area",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Sign Up Area",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }
