@@ -33,14 +33,18 @@ Neither switch changes or deletes the other configuration. Disabling a structura
 | Sign In | Root | 1 | true |
 | Sign Up | Root | 2 | true |
 | Profile | Root | 3 | true |
+| Root Document Title Area | Root | 1 | true |
+| Sign In Document Title Area | Sign In | 1 | true |
+| Sign Up Document Title Area | Sign Up | 1 | true |
+| Profile Document Title Area | Profile | 1 | true |
 
 Each HTML page contains a permanent structural mount. The mount remains in the document even when its position is disabled or no component is assigned.
 
 ## Placement
 
-There are currently no active placements.
+There are four enabled placements. Each assigns the Document Title component to the corresponding Document Title Area on Root, Sign In, Sign Up, and Profile.
 
-Components are not inserted automatically. The build process only loads a component when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
+The build process loads a page-scoped component only when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
 
 - Empty placements leave the structural mount unchanged.
 - Disabled placements are ignored without changing Structure.
@@ -51,9 +55,9 @@ Components are not inserted automatically. The build process only loads a compon
 ## Components
 
 - `components/document-title.js` — optional Document Title component.
-- `components/navigation.js` — optional Navigation component.
+- `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
 
-Both remain available in the repository but are not loaded unless Placement explicitly assigns them.
+Document Title is loaded through the four explicit Placement records. Navigation is the approved application-wide overlay; it is not assigned to any page-specific Structure Position.
 
 ## Shared style
 
@@ -61,7 +65,7 @@ Both remain available in the repository but are not loaded unless Placement expl
 
 ## Build and deployment
 
-`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, checks that each HTML page has a matching Structure node, applies Structure enabled states independently, and then applies only valid enabled placements.
+`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, maps HTML documents to page-level Shell/Layout nodes, keeps child Area mounts inside their pages, applies each Structure enabled state independently, applies valid enabled placements to their exact Area mounts, and injects the global Navigation overlay outside each page's main Structure.
 
 GitHub Actions workflow: `.github/workflows/deploy-pages.yml`
 
