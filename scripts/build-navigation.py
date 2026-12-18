@@ -98,12 +98,18 @@ def main():
         route = "" if relative == "index.html" else relative.removesuffix("index.html")
         pages.append({"title": title, "path": route})
 
-    # Every HTML page must have an explicit structural identity.
+    # Published pages map only to page-level Shell/Layout/Entry nodes.
+    # Child Areas are structural mounts inside those pages, not separate HTML pages.
     for title in page_by_title:
-        if title not in structure_by_name:
+        node = structure_by_name.get(title)
+        if node is None:
             raise ValueError(f"HTML page {title!r} is missing from Structure")
-    for node_name in structure_by_name:
-        if node_name not in page_by_title:
+        node_type = registry_by_name[node["registry_item"]].get("type", [])
+        if not any(kind in node_type for kind in ("Shell", "Entry", "Layout")):
+            raise ValueError(f"HTML page {title!r} must map to a page-level Shell, Entry, or Layout item")
+    for node_name, node in structure_by_name.items():
+        node_type = registry_by_name[node["registry_item"]].get("type", [])
+        if any(kind in node_type for kind in ("Shell", "Entry", "Layout")) and node_name not in page_by_title:
             raise ValueError(f"Structure page {node_name!r} has no matching HTML document")
 
     pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
@@ -153,9 +159,13 @@ def main():
     for title, (source, relative) in page_by_title.items():
         html_file = OUT / relative
         content = html_file.read_text(encoding="utf-8")
-        if not structure_by_name[title]["enabled"]:
+        # Apply each structural position's switch to its own mount only.
+        for node in structure_nodes:
+            if node["enabled"]:
+                continue
+            position_name = node["name"]
             mount_pattern = re.compile(
-                rf"<main\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>",
+                rf"<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(position_name)}[\"'])[^>]*>",
                 re.IGNORECASE,
             )
             mount = mount_pattern.search(content)
@@ -164,8 +174,6 @@ def main():
                 if not re.search(r"\bhidden(?:\s|=|>)", opening_tag, re.IGNORECASE):
                     hidden_tag = opening_tag[:-1] + ' hidden aria-hidden="true">'
                     content = content[:mount.start()] + hidden_tag + content[mount.end():]
-            else:
-                print(f"Disabled Structure position {title!r} has no structural mount")
         relative_parent = html_file.parent.relative_to(OUT)
         style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
 
@@ -196,7 +204,7 @@ def main():
                 continue
 
             mount_pattern = re.compile(
-                rf"<main\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>(.*?)</main>",
+                rf"(<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>)(.*?)(</\2>)",
                 re.IGNORECASE | re.DOTALL,
             )
             mount = mount_pattern.search(content)
@@ -208,8 +216,20 @@ def main():
             injection = f'\n  <script src="{script_path}" defer></script>\n  <{tag}></{tag}>\n'
             updated_mount = mount.group(0)
             if f"<{tag}" not in updated_mount:
-                updated_mount = updated_mount.replace("</main>", injection + "</main>")
+                updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
                 content = content[:mount.start()] + updated_mount + content[mount.end():]
+
+        # Navigation is a global overlay, outside every page's main Structure.
+        if "<site-navigation" not in content:
+            navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
+            global_navigation = (
+                f'\n  <script src="{navigation_script}" defer></script>\n'
+                '  <site-navigation></site-navigation>\n'
+            )
+            if re.search(r"</body>", content, re.IGNORECASE):
+                content = re.sub(r"</body>", lambda match: global_navigation + match.group(0), content, count=1, flags=re.IGNORECASE)
+            else:
+                content += global_navigation
 
         html_file.write_text(content, encoding="utf-8")
 
