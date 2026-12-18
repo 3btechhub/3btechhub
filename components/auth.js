@@ -98,7 +98,26 @@ async function loadProfile(user) {
     avatarDisplay.replaceChildren();
     avatarDisplay.setAttribute("aria-label", "Profile picture");
     const fallback = () => {
-      avatarDisplay.replaceChildren(document.createTextNode([...name.trim()][0]?.toUpperCase() || "—"));
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      const head = document.createElementNS(svgNS, "circle");
+      head.setAttribute("cx", "32");
+      head.setAttribute("cy", "21");
+      head.setAttribute("r", "12");
+      const shoulders = document.createElementNS(svgNS, "path");
+      shoulders.setAttribute("d", "M9 59c1-14 10-22 23-22s22 8 23 22");
+      shoulders.setAttribute("stroke-linecap", "round");
+      shoulders.setAttribute("stroke-linejoin", "round");
+      svg.append(head, shoulders);
+      svg.setAttribute("fill", "currentColor");
+      shoulders.setAttribute("fill", "none");
+      shoulders.setAttribute("stroke", "currentColor");
+      shoulders.setAttribute("stroke-width", "5");
+      avatarDisplay.replaceChildren(svg);
+      avatarDisplay.setAttribute("aria-label", "Default human avatar");
     };
     if (profile?.avatar_url) {
       const image = document.createElement("img");
@@ -132,9 +151,7 @@ async function loadProfile(user) {
           .eq("id", user.id);
         if (updateError) throw updateError;
         if (nameDisplay) nameDisplay.textContent = updatedName;
-        if (avatarDisplay && !profile?.avatar_url) {
-          avatarDisplay.textContent = [...updatedName][0]?.toUpperCase() || "—";
-        }
+        // The generic human avatar remains the fallback when no profile picture exists.
       } catch (updateError) {
         showError(updateError);
       } finally {
