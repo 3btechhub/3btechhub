@@ -13,14 +13,14 @@
       padding: 0;
     }
 
-    main[data-structure-id="Sign Up"] {
+    [data-page-id="Sign Up"] {
       display: grid;
       align-content: center;
       justify-items: center;
       padding: 24px 16px;
     }
 
-    [data-structure-id="Sign Up"] {
+    [data-page-id="Sign Up"] {
       width: 100%;
       max-width: var(--style-content-max-width);
       min-width: 0;
@@ -93,7 +93,8 @@
   </style>
 </head>
 <body>
-  <main data-structure-id="Sign Up">
+  <main data-structure-id="Main Area">
+    <div data-page-id="Sign Up">
     <section data-structure-id="Sign Up Document Title Area">
       <document-title></document-title>
     </section>
@@ -112,6 +113,7 @@
         <button data-placement-id="Sign Up Submit Button" type="button">Sign Up</button>
       </div>
     </section>
+    </div>
   </main>
 
   <script src="../../components/document-title.js"></script>
