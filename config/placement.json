@@ -1,3 +1,32 @@
 {
-  "placements": []
+  "placements": [
+    {
+      "name": "Root Document Title",
+      "structure_position": "Root Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign In Document Title",
+      "structure_position": "Sign In Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Document Title",
+      "structure_position": "Sign Up Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Document Title",
+      "structure_position": "Profile Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    }
+  ]
 }
