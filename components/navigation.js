@@ -1,0 +1,176 @@
+class SiteNavigation extends HTMLElement {
+  connectedCallback() {
+    if (this.initialized) return;
+    this.initialized = true;
+    this.renderShell();
+    this.loadPages();
+    this.onDocumentClick = event => {
+      if (!this.contains(event.target)) this.closeMenu();
+    };
+    this.onKeydown = event => {
+      if (event.key === "Escape") this.closeMenu();
+    };
+    document.addEventListener("click", this.onDocumentClick);
+    document.addEventListener("keydown", this.onKeydown);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener("click", this.onDocumentClick);
+    document.removeEventListener("keydown", this.onKeydown);
+  }
+
+  renderShell() {
+    this.innerHTML = `
+      <style>
+        site-navigation {
+          position: fixed;
+          left: 50%;
+          bottom: max(18px, env(safe-area-inset-bottom));
+          transform: translateX(-50%);
+          z-index: 10000;
+          font: inherit;
+          color: #171717;
+        }
+        site-navigation .navigation-trigger {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          min-height: 46px;
+          padding: 0 20px;
+          border: 1px solid rgba(0,0,0,.12);
+          border-radius: 999px;
+          background: #fff;
+          color: inherit;
+          box-shadow: 0 5px 24px rgba(0,0,0,.18);
+          font: inherit;
+          font-size: 14px;
+          cursor: pointer;
+        }
+        site-navigation .navigation-trigger:focus-visible,
+        site-navigation a:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 3px;
+        }
+        site-navigation .navigation-chevron {
+          transition: transform .18s ease;
+        }
+        site-navigation[open] .navigation-chevron {
+          transform: rotate(180deg);
+        }
+        site-navigation .navigation-menu {
+          position: absolute;
+          left: 50%;
+          bottom: calc(100% + 10px);
+          transform: translate(-50%, 8px);
+          width: min(280px, calc(100vw - 32px));
+          max-height: min(60vh, 420px);
+          overflow-y: auto;
+          padding: 8px;
+          margin: 0;
+          list-style: none;
+          border: 1px solid rgba(0,0,0,.1);
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 8px 32px rgba(0,0,0,.2);
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition: opacity .18s ease, transform .18s ease, visibility .18s;
+        }
+        site-navigation[open] .navigation-menu {
+          transform: translate(-50%, 0);
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+        }
+        site-navigation .navigation-menu a {
+          display: block;
+          padding: 11px 12px;
+          border-radius: 9px;
+          color: inherit;
+          text-decoration: none;
+          font-size: 14px;
+        }
+        site-navigation .navigation-menu a:hover,
+        site-navigation .navigation-menu a[aria-current="page"] {
+          background: rgba(0,0,0,.07);
+        }
+        site-navigation .navigation-status {
+          padding: 10px 12px;
+          color: #666;
+          font-size: 13px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          site-navigation *,
+          site-navigation *::before,
+          site-navigation *::after {
+            transition: none !important;
+          }
+        }
+      </style>
+      <ul class="navigation-menu" id="site-navigation-menu" aria-label="Page navigation">
+        <li class="navigation-status">Loading pages…</li>
+      </ul>
+      <button class="navigation-trigger" type="button" aria-expanded="false" aria-controls="site-navigation-menu">
+        <span>Menu</span><span class="navigation-chevron" aria-hidden="true">⌃</span>
+      </button>
+    `;
+    this.button = this.querySelector(".navigation-trigger");
+    this.menu = this.querySelector(".navigation-menu");
+    this.button.addEventListener("click", () => {
+      const shouldOpen = !this.hasAttribute("open");
+      this.toggleAttribute("open", shouldOpen);
+      this.button.setAttribute("aria-expanded", String(shouldOpen));
+    });
+  }
+
+  async loadPages() {
+    try {
+      const script = [...document.scripts].find(item =>
+        new URL(item.src, location.href).pathname.endsWith("/components/navigation.js")
+      );
+      if (!script) throw new Error("Navigation script URL not found");
+      const scriptUrl = new URL(script.src, location.href);
+      const siteBase = scriptUrl.pathname.slice(0, -"components/navigation.js".length);
+      const response = await fetch(siteBase + "navigation.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Navigation data unavailable");
+      const pages = await response.json();
+      this.menu.replaceChildren();
+      pages.forEach(page => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        const target = siteBase + page.path.replace(/^\//, "");
+        link.href = target;
+        link.textContent = page.title;
+        const currentPath = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
+        const targetPath = new URL(target, location.origin).pathname.replace(/\/$/, "");
+        if (currentPath === targetPath) link.setAttribute("aria-current", "page");
+        link.addEventListener("click", () => this.closeMenu());
+        item.append(link);
+        this.menu.append(item);
+      });
+      if (!pages.length) this.showStatus("No pages found.");
+    } catch (error) {
+      this.showStatus("Navigation could not be loaded.");
+      console.error("Site navigation:", error);
+    }
+  }
+
+  showStatus(message) {
+    this.menu.innerHTML = "";
+    const item = document.createElement("li");
+    item.className = "navigation-status";
+    item.textContent = message;
+    this.menu.append(item);
+  }
+
+  closeMenu() {
+    this.removeAttribute("open");
+    this.button?.setAttribute("aria-expanded", "false");
+  }
+}
+
+if (!customElements.get("site-navigation")) {
+  customElements.define("site-navigation", SiteNavigation);
+}
