@@ -56,6 +56,7 @@ The build process loads a page-scoped component only when a valid, enabled Place
 
 - `components/document-title.js` — optional Document Title component.
 - `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
+- `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
 
 Document Title is loaded through the four explicit Placement records. Navigation is the approved application-wide overlay; it is not assigned to any page-specific Structure Position.
 
@@ -77,4 +78,4 @@ Published site: https://3btechhub.github.io/3btechhub/
 
 ## Current implementation boundary
 
-The Root, Sign In, Sign Up, and Profile pages are empty structural shells. No authentication, forms, business content, or active UI component placements are implemented. Supabase functionality is not part of the current frontend build.
+The Sign In and Sign Up layouts use Supabase Auth email/password flows. Sign Up creates accounts with a server-assigned Member role. Profile requires an authenticated session and reads the current user's name, email, role, and optional avatar from Supabase Auth and `public.profiles`. The `profiles` table uses Row Level Security and prevents users from changing their own role. Business content remains outside the current implementation.
