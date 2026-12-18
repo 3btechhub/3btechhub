@@ -139,6 +139,20 @@
       "registry_item": "Module Card",
       "enabled": true,
       "condition": ""
+    },
+    {
+      "name": "Module Title",
+      "structure_position": "Module Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sub Module Cards",
+      "structure_position": "Sub Module Area",
+      "registry_item": "Module Card",
+      "enabled": true,
+      "condition": ""
     }
   ]
 }
