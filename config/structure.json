@@ -82,5 +82,12 @@
     "parent": "Profile",
     "order": 2,
     "enabled": true
+  },
+  {
+    "name": "Profile Button Area",
+    "registry_item": "Button Area",
+    "parent": "Profile",
+    "order": 3,
+    "enabled": true
   }
 ]
