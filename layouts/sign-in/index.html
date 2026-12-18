@@ -4,10 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign In</title>
+  <link rel="stylesheet" href="../../styles/standard.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    [data-structure-id="Sign In"] {
+      width: min(100% - 32px, 380px);
+    }
+
+    [data-structure-id="Sign In Area"] {
+      width: 100%;
+    }
+
+    [data-structure-id="Input Area"] {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    [data-placement-id="Sign In Email Input"],
+    [data-placement-id="Sign In Password Input"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: var(--style-border-width) solid var(--style-color-border);
+      border-radius: var(--style-radius-small);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+      font: inherit;
+      outline-offset: 3px;
+    }
+
+    [data-structure-id="Button Area"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    [data-structure-id="Button Area"] button {
+      min-height: 46px;
+      padding: 10px 14px;
+      border: var(--style-border-width) solid var(--style-color-border);
+      border-radius: var(--style-radius-small);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    [data-placement-id="Sign In Submit Button"] {
+      background: var(--style-color-text) !important;
+      color: var(--style-color-background) !important;
+    }
+  </style>
 </head>
 <body>
   <main data-structure-id="Sign In">
-    <section data-structure-id="Sign In Document Title Area"></section>
+    <section data-structure-id="Sign In Document Title Area">
+      <document-title></document-title>
+    </section>
+
+    <section data-structure-id="Sign In Area">
+      <div data-structure-id="Input Area">
+        <input data-placement-id="Sign In Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <input data-placement-id="Sign In Password Input" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+      </div>
+
+      <div data-structure-id="Button Area">
+        <button data-placement-id="Sign In Sign Up Button" type="button">Sign Up</button>
+        <button data-placement-id="Sign In Submit Button" type="button">Sign In</button>
+      </div>
+    </section>
   </main>
+
+  <script src="../../components/document-title.js"></script>
 </body>
 </html>
