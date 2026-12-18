@@ -30,70 +30,105 @@
     },
     {
       "name": "Sign In Email Input",
-      "structure_position": "Input Area",
+      "structure_position": "Sign In Area",
       "registry_item": "Email Input",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Sign In Password Input",
-      "structure_position": "Input Area",
+      "structure_position": "Sign In Area",
       "registry_item": "Password Input",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Sign In Sign Up Button",
-      "structure_position": "Button Area",
+      "structure_position": "Sign In Area",
       "registry_item": "Sign Up Button",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Sign In Submit Button",
-      "structure_position": "Button Area",
+      "structure_position": "Sign In Area",
+      "registry_item": "Sign In Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Name Input",
+      "structure_position": "Sign Up Area",
+      "registry_item": "Name Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Email Input",
+      "structure_position": "Sign Up Area",
+      "registry_item": "Email Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Password Input",
+      "structure_position": "Sign Up Area",
+      "registry_item": "Password Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Submit Button",
+      "structure_position": "Sign Up Area",
+      "registry_item": "Sign Up Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sign Up Sign In Button",
+      "structure_position": "Sign Up Area",
       "registry_item": "Sign In Button",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Name Display",
-      "structure_position": "Display Area",
+      "structure_position": "Profile Area",
       "registry_item": "Name Display",
       "enabled": true,
       "condition": ""
     },
     {
+      "name": "Profile Avatar Display",
+      "structure_position": "Profile Area",
+      "registry_item": "Avatar Display",
+      "enabled": true,
+      "condition": ""
+    },
+    {
       "name": "Profile Email Display",
-      "structure_position": "Display Area",
+      "structure_position": "Profile Area",
       "registry_item": "Email Display",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Role Display",
-      "structure_position": "Display Area",
+      "structure_position": "Profile Area",
       "registry_item": "Role Display",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Profile Avatar Display",
-      "structure_position": "Display Area",
-      "registry_item": "Avatar Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
       "name": "Profile Edit Name Button",
-      "structure_position": "Profile Button Area",
+      "structure_position": "Profile Area",
       "registry_item": "Edit Name Button",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Sign Out Button",
-      "structure_position": "Profile Button Area",
+      "structure_position": "Profile Area",
       "registry_item": "Sign Out Button",
       "enabled": true,
       "condition": ""
