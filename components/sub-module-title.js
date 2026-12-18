@@ -10,7 +10,9 @@ class SubModuleTitle extends HTMLElement {
     const response = await fetch("../../config/structure.json");
     const nodes = JSON.parse(await response.text());
     const node = nodes.find(item => item.name === selected && item.enabled);
-    this.textContent = node ? node.name.replace(/ Module$/, "") : "";
+    const heading = document.createElement("h1");
+    heading.textContent = node ? node.name.replace(/ Module$/, "") : "";
+    this.replaceChildren(heading);
   }
 }
 
