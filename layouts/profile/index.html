@@ -80,6 +80,19 @@
       height: 100%;
       object-fit: cover;
     }
+    [data-placement-id="Profile Avatar Display"] svg {
+      display: block;
+      width: 62%;
+      height: 62%;
+      color: var(--style-color-text-muted);
+    }
+    [data-placement-id="Profile Name Display"],
+    [data-placement-id="Profile Email Display"],
+    [data-placement-id="Profile Role Display"] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     [data-structure-id="Button Area"] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
