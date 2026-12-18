@@ -78,4 +78,21 @@ Published site: https://3btechhub.github.io/3btechhub/
 
 ## Current implementation boundary
 
-The Sign In and Sign Up layouts use Supabase Auth email/password flows. Sign Up creates accounts with a server-assigned Member role. Profile requires an authenticated session and reads the current user's name, email, role, and optional avatar from Supabase Auth and `public.profiles`. The `profiles` table uses Row Level Security and prevents users from changing their own role. Business content remains outside the current implementation.
+The Sign In and Sign Up layouts use Supabase Auth email/password flows. Sign Up creates accounts with a server-assigned Member role. Profile requires a verified authenticated session and displays the current user in this order: Name | Profile Picture/Fallback Avatar; Email | Role. The profiles table uses Row Level Security and prevents users from changing their own role.
+
+### Authentication routing
+
+| Current route | Session state | Result |
+|---|---|---|
+| Root (/) | Signed out | Replace route with Sign In |
+| Root (/) | Signed in | Replace route with Profile |
+| Sign In | Signed out | Show Sign In form |
+| Sign In | Signed in | Replace route with Profile |
+| Sign Up | Signed out | Show Sign Up form |
+| Sign Up | Signed in | Replace route with Profile |
+| Sign Up submitted | Email confirmation required | Redirect to Sign In with confirmation notice |
+| Email confirmation callback | Session established | Replace route with Profile |
+| Profile | Signed out or invalid session | Replace route with Sign In |
+| Profile | Signed in | Verify user, load own profile, then reveal page |
+
+The auth-pending document state hides the body before first paint. The shared auth module resolves the persisted session and any required profile data before revealing the page, preventing unauthenticated content flashes and placeholder-to-user-data flashes. Route transitions use location.replace so Back does not reopen a protected or inappropriate auth route.
