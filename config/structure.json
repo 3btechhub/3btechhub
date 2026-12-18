@@ -4,25 +4,29 @@
       "name": "Root",
       "registry_item": "Root",
       "parent": null,
-      "order": 1
+      "order": 1,
+      "enabled": true
     },
     {
       "name": "Sign In",
       "registry_item": "Sign In",
       "parent": "Root",
-      "order": 1
+      "order": 1,
+      "enabled": true
     },
     {
       "name": "Sign Up",
       "registry_item": "Sign Up",
       "parent": "Root",
-      "order": 2
+      "order": 2,
+      "enabled": true
     },
     {
       "name": "Profile",
       "registry_item": "Profile",
       "parent": "Root",
-      "order": 3
+      "order": 3,
+      "enabled": true
     }
   ]
 }
