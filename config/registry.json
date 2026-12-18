@@ -212,6 +212,18 @@
       "type": [
         "Layout"
       ]
+    },
+    {
+      "name": "Module Title Area",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Sub Module Area",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }
