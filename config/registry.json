@@ -188,6 +188,24 @@
       "type": [
         "Area"
       ]
+    },
+    {
+      "name": "Structure",
+      "type": [
+        "Module"
+      ]
+    },
+    {
+      "name": "Interface",
+      "type": [
+        "Module"
+      ]
+    },
+    {
+      "name": "Module Card",
+      "type": [
+        "Component"
+      ]
     }
   ]
 }
