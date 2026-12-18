@@ -83,6 +83,17 @@ canvas {
   height: auto;
 }
 
+/* Every page/layout Main Area is an independent full-viewport root surface. */
+main[data-structure-id] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+}
+
 /* Each structural Area has an independent, visible surface.
    This selector follows the existing Structure ID convention. */
 [data-structure-id$="Area"] {
