@@ -71,6 +71,22 @@
       overscroll-behavior-x: contain;
     }
     [data-placement-id="Profile Name Display"] { font-size: var(--style-font-size); }
+    [data-profile-name-input] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: var(--style-control-height);
+      min-height: var(--style-control-height);
+      max-height: var(--style-control-height);
+      padding: 10px 12px;
+      border: var(--style-border-width) solid var(--style-color-focus);
+      border-radius: var(--style-radius-small);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+      font: inherit;
+      font-size: var(--style-font-size);
+    }
+    [data-placement-id="Profile Edit Name Button"][hidden] { display: none; }
     [data-placement-id="Profile Email Display"],
     [data-placement-id="Profile Role Display"] {
       height: 36px;
