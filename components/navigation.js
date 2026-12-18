@@ -18,6 +18,7 @@ class SiteNavigation extends HTMLElement {
   disconnectedCallback() {
     document.removeEventListener("click", this.onDocumentClick);
     document.removeEventListener("keydown", this.onKeydown);
+    this.systemColorPreference?.removeEventListener?.("change", this.onSystemColorChange);
   }
 
   applyGlobalInteractionRules() {
@@ -147,7 +148,10 @@ class SiteNavigation extends HTMLElement {
           background: var(--style-color-hover, rgba(0,0,0,.07));
         }
         site-navigation .navigation-color-toggle {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
           width: 100%;
           padding: 11px 12px;
           border: 0;
@@ -158,6 +162,32 @@ class SiteNavigation extends HTMLElement {
           font: inherit;
           font-size: var(--style-font-size-control, 14px);
           cursor: pointer;
+        }
+        site-navigation .navigation-color-switch {
+          position: relative;
+          flex: 0 0 40px;
+          width: 40px;
+          height: 22px;
+          border-radius: 999px;
+          background: var(--style-color-border, #999);
+          transition: background var(--style-motion-fast, 180ms) ease;
+        }
+        site-navigation .navigation-color-switch::after {
+          content: "";
+          position: absolute;
+          top: 3px;
+          left: 3px;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: var(--style-color-surface, #fff);
+          transition: transform var(--style-motion-fast, 180ms) ease;
+        }
+        site-navigation .navigation-color-toggle[aria-checked="true"] .navigation-color-switch {
+          background: var(--style-color-focus, #2563eb);
+        }
+        site-navigation .navigation-color-toggle[aria-checked="true"] .navigation-color-switch::after {
+          transform: translateX(18px);
         }
         site-navigation .navigation-status {
           padding: 10px 12px;
@@ -175,7 +205,9 @@ class SiteNavigation extends HTMLElement {
       <ul class="navigation-menu" id="site-navigation-menu" aria-label="Page navigation">
         <li class="navigation-status">Loading pages…</li>
         <li class="navigation-color-item">
-          <button class="navigation-color-toggle" type="button">Color: System</button>
+          <button class="navigation-color-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+            <span>Dark Mode</span><span class="navigation-color-switch" aria-hidden="true"></span>
+          </button>
         </li>
       </ul>
       <button class="navigation-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation-menu">
@@ -191,7 +223,12 @@ class SiteNavigation extends HTMLElement {
     this.menu = this.querySelector(".navigation-menu");
     this.colorToggle = this.querySelector(".navigation-color-toggle");
     this.initializeColorMode();
-    this.colorToggle.addEventListener("click", () => this.cycleColorMode());
+    this.colorToggle.addEventListener("click", () => this.toggleColorMode());
+    this.systemColorPreference = window.matchMedia("(prefers-color-scheme: dark)");
+    this.onSystemColorChange = () => {
+      if (!localStorage.getItem("3b-color-mode")) this.updateColorModeLabel();
+    };
+    this.systemColorPreference.addEventListener?.("change", this.onSystemColorChange);
     this.button.addEventListener("click", () => {
       const shouldOpen = !this.hasAttribute("open");
       this.toggleAttribute("open", shouldOpen);
@@ -211,25 +248,25 @@ class SiteNavigation extends HTMLElement {
     this.updateColorModeLabel();
   }
 
-  cycleColorMode() {
-    const current = document.documentElement.dataset.colorMode || "system";
-    const next = current === "system" ? "light" : current === "light" ? "dark" : "system";
-    if (next === "system") {
-      document.documentElement.removeAttribute("data-color-mode");
-      localStorage.removeItem("3b-color-mode");
-    } else {
-      document.documentElement.dataset.colorMode = next;
-      localStorage.setItem("3b-color-mode", next);
-    }
+  toggleColorMode() {
+    const explicitMode = document.documentElement.dataset.colorMode;
+    const currentlyDark = explicitMode
+      ? explicitMode === "dark"
+      : this.systemColorPreference?.matches === true;
+    const next = currentlyDark ? "light" : "dark";
+    document.documentElement.dataset.colorMode = next;
+    localStorage.setItem("3b-color-mode", next);
     this.updateColorModeLabel();
   }
 
   updateColorModeLabel() {
-    const mode = document.documentElement.dataset.colorMode || "system";
+    const explicitMode = document.documentElement.dataset.colorMode;
+    const isDark = explicitMode
+      ? explicitMode === "dark"
+      : this.systemColorPreference?.matches === true;
     if (this.colorToggle) {
-      const label = mode[0].toUpperCase() + mode.slice(1);
-      this.colorToggle.textContent = "Color: " + label;
-      this.colorToggle.setAttribute("aria-label", "Color mode: " + label + ". Activate to change.");
+      this.colorToggle.setAttribute("aria-checked", String(isDark));
+      this.colorToggle.setAttribute("aria-label", "Dark mode " + (isDark ? "on" : "off") + ". Activate to switch to " + (isDark ? "light" : "dark") + " mode.");
     }
   }
 
