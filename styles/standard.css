@@ -36,6 +36,7 @@
   --style-control-height: 44px;
   --style-content-max-width: 360px;
   --style-page-gutter: 16px;
+  --style-page-gutter-background: #f2f2f2;
 
   /* Every structural Area is rendered as its own visible surface. */
   --style-area-background: #ffffff;
@@ -99,6 +100,7 @@ main[data-structure-id="Main Area"] {
   min-height: 100svh;
   margin: 0;
   padding: var(--style-page-gutter);
+  background: var(--style-page-gutter-background);
 }
 
 /* Each structural Area has an independent, visible surface.
