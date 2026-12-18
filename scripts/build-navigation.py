@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static site, generate navigation, and attach shared styling."""
+"""Build the static site using separate Registry, Structure, and Placement data."""
 from pathlib import Path
 import json
 import os
@@ -8,71 +8,199 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
+CONFIG = ROOT / "config"
 IGNORE_DIRS = {".git", ".github", "_site", "scripts"}
 
-if OUT.exists():
-    shutil.rmtree(OUT)
-OUT.mkdir()
+# Registry identity resolves to a component's custom-element tag and source file.
+COMPONENTS = {
+    "Document Title": ("document-title", "components/document-title.js"),
+    "Navigation": ("site-navigation", "components/navigation.js"),
+}
 
-pages = []
-html_files = sorted(
-    path for path in ROOT.rglob("*.html")
-    if not any(part in IGNORE_DIRS for part in path.relative_to(ROOT).parts)
-)
 
-for source in html_files:
-    relative = source.relative_to(ROOT).as_posix()
-    content = source.read_text(encoding="utf-8")
-    match = re.search(r"<title[^>]*>(.*?)</title>", content, re.IGNORECASE | re.DOTALL)
-    title = re.sub(r"\s+", " ", match.group(1)).strip() if match else source.parent.name or "Home"
-    route = "" if relative == "index.html" else relative.removesuffix("index.html")
-    pages.append({"title": title, "path": route})
+def read_json(name):
+    path = CONFIG / name
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
 
-pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
-(OUT / "navigation.json").write_text(
-    json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8"
-)
 
-for source in ROOT.iterdir():
-    if source.name in IGNORE_DIRS or source.name in {"README.md"}:
-        continue
-    destination = OUT / source.name
-    if source.is_dir():
-        shutil.copytree(source, destination, ignore=shutil.ignore_patterns(".git"))
-    elif source.is_file():
-        shutil.copy2(source, destination)
+def validate_structure(nodes, registry_names):
+    by_name = {}
+    for node in nodes:
+        name = node.get("name")
+        if not name or name in by_name:
+            raise ValueError(f"Structure has a missing or duplicate name: {name!r}")
+        if node.get("registry_item") not in registry_names:
+            raise ValueError(f"Structure item {name!r} references an unknown Registry item")
+        if not isinstance(node.get("order"), int):
+            raise ValueError(f"Structure item {name!r} must have an integer order")
+        by_name[name] = node
 
-for html_file in OUT.rglob("*.html"):
-    relative_parent = html_file.parent.relative_to(OUT)
-    script_path = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
-    style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
-    content = html_file.read_text(encoding="utf-8")
+    roots = [node for node in nodes if node.get("parent") is None]
+    if len(roots) != 1 or roots[0]["name"] != "Root":
+        raise ValueError("Structure must have exactly one root node named 'Root'")
 
-    if "fonts.googleapis.com/css2?family=Inter" not in content:
-        newline = chr(10)
-        font_links = (
-            '<link rel="preconnect" href="https://fonts.googleapis.com">' + newline
-            + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + newline
-            + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">' + newline
-        )
-        if re.search(r"</head>", content, re.IGNORECASE):
-            content = re.sub(r"</head>", "  " + font_links + "</head>", content, count=1, flags=re.IGNORECASE)
-        else:
-            content = font_links + content
+    for node in nodes:
+        parent = node.get("parent")
+        if parent is not None and parent not in by_name:
+            raise ValueError(f"Structure item {node['name']!r} has an unknown parent {parent!r}")
 
-    if "styles/standard.css" not in content:
-        stylesheet_link = f'<link rel="stylesheet" href="{style_path}">\n'
-        if re.search(r"</head>", content, re.IGNORECASE):
-            content = re.sub(r"</head>", "  " + stylesheet_link + "</head>", content, count=1, flags=re.IGNORECASE)
-        else:
-            content = stylesheet_link + content
+        seen = set()
+        current = node
+        while current.get("parent") is not None:
+            current_name = current["name"]
+            if current_name in seen:
+                raise ValueError(f"Structure contains a parent cycle at {current_name!r}")
+            seen.add(current_name)
+            current = by_name[current["parent"]]
 
-    if "site-navigation" not in content:
-        injection = f'\n  <script src="{script_path}" defer></script>\n  <site-navigation></site-navigation>\n'
-        if re.search(r"</body>", content, re.IGNORECASE):
-            content = re.sub(r"</body>", injection + "</body>", content, count=1, flags=re.IGNORECASE)
-        else:
-            content += injection
-    html_file.write_text(content, encoding="utf-8")
+    return by_name
 
-print(f"Generated navigation for {len(pages)} pages and attached Standard Style.")
+
+def main():
+    registry = read_json("registry.json")
+    structure = read_json("structure.json")
+    placement = read_json("placement.json")
+
+    registry_items = registry.get("items", [])
+    registry_by_name = {}
+    for item in registry_items:
+        name = item.get("name")
+        if not name or name in registry_by_name:
+            raise ValueError(f"Registry has a missing or duplicate name: {name!r}")
+        registry_by_name[name] = item
+
+    structure_nodes = structure.get("nodes", [])
+    structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
+    placements = placement.get("placements", [])
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+
+    html_files = sorted(
+        path for path in ROOT.rglob("*.html")
+        if not any(part in IGNORE_DIRS for part in path.relative_to(ROOT).parts)
+    )
+
+    page_by_title = {}
+    pages = []
+    for source in html_files:
+        relative = source.relative_to(ROOT).as_posix()
+        content = source.read_text(encoding="utf-8")
+        match = re.search(r"<title[^>]*>(.*?)</title>", content, re.IGNORECASE | re.DOTALL)
+        title = re.sub(r"\s+", " ", match.group(1)).strip() if match else source.parent.name or "Home"
+        if title in page_by_title:
+            raise ValueError(f"More than one HTML page has the title {title!r}")
+        page_by_title[title] = (source, relative)
+        route = "" if relative == "index.html" else relative.removesuffix("index.html")
+        pages.append({"title": title, "path": route})
+
+    # Every HTML page must have an explicit structural identity.
+    for title in page_by_title:
+        if title not in structure_by_name:
+            raise ValueError(f"HTML page {title!r} is missing from Structure")
+    for node_name in structure_by_name:
+        if node_name not in page_by_title:
+            raise ValueError(f"Structure page {node_name!r} has no matching HTML document")
+
+    pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
+    (OUT / "navigation.json").write_text(
+        json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    for source in ROOT.iterdir():
+        if source.name in IGNORE_DIRS or source.name in {"README.md"}:
+            continue
+        destination = OUT / source.name
+        if source.is_dir():
+            shutil.copytree(source, destination, ignore=shutil.ignore_patterns(".git"))
+        elif source.is_file():
+            shutil.copy2(source, destination)
+
+    # Placement is applied only after the complete Structure has been validated.
+    active_by_position = {}
+    for item in placements:
+        try:
+            if not isinstance(item.get("enabled"), bool):
+                raise ValueError("enabled must be true or false")
+            if not item["enabled"]:
+                continue
+
+            position = item.get("structure_position")
+            registry_name = item.get("registry_item")
+            if position not in structure_by_name:
+                raise ValueError(f"unknown Structure position {position!r}")
+            if registry_name not in registry_by_name:
+                raise ValueError(f"unknown Registry item {registry_name!r}")
+            if item.get("condition", "").strip():
+                raise ValueError("non-empty conditions are not enabled until a condition language is specified")
+
+            registry_type = registry_by_name[registry_name].get("type", [])
+            if "Component" not in registry_type:
+                raise ValueError(f"Registry item {registry_name!r} is not a Component")
+            if registry_name not in COMPONENTS:
+                raise ValueError(f"no component renderer is registered for {registry_name!r}")
+
+            active_by_position.setdefault(position, []).append(registry_name)
+        except Exception as error:
+            print(f"Skipped placement {item.get('name', '<unnamed>')!r}: {error}")
+
+    for title, (source, relative) in page_by_title.items():
+        html_file = OUT / relative
+        content = html_file.read_text(encoding="utf-8")
+        relative_parent = html_file.parent.relative_to(OUT)
+        style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
+
+        if "fonts.googleapis.com/css2?family=Inter" not in content:
+            newline = chr(10)
+            font_links = (
+                '<link rel="preconnect" href="https://fonts.googleapis.com">' + newline
+                + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + newline
+                + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">' + newline
+            )
+            if re.search(r"</head>", content, re.IGNORECASE):
+                content = re.sub(r"</head>", "  " + font_links + "</head>", content, count=1, flags=re.IGNORECASE)
+            else:
+                content = font_links + content
+
+        if "styles/standard.css" not in content:
+            stylesheet_link = f'<link rel="stylesheet" href="{style_path}">\n'
+            if re.search(r"</head>", content, re.IGNORECASE):
+                content = re.sub(r"</head>", "  " + stylesheet_link + "</head>", content, count=1, flags=re.IGNORECASE)
+            else:
+                content = stylesheet_link + content
+
+        for registry_name in active_by_position.get(title, []):
+            tag, component_source = COMPONENTS[registry_name]
+            component_file = ROOT / component_source
+            if not component_file.is_file():
+                print(f"Skipped component {registry_name!r} on {title!r}: source file is missing")
+                continue
+
+            mount_pattern = re.compile(
+                rf"<main\\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>(.*?)</main>",
+                re.IGNORECASE | re.DOTALL,
+            )
+            mount = mount_pattern.search(content)
+            if not mount:
+                print(f"Skipped component {registry_name!r} on {title!r}: structural mount is missing")
+                continue
+
+            script_path = Path(os.path.relpath(OUT / component_source, html_file.parent)).as_posix()
+            injection = f'\n  <script src="{script_path}" defer></script>\n  <{tag}></{tag}>\n'
+            updated_mount = mount.group(0)
+            if f"<{tag}" not in updated_mount:
+                updated_mount = updated_mount.replace("</main>", injection + "</main>")
+                content = content[:mount.start()] + updated_mount + content[mount.end():]
+
+        html_file.write_text(content, encoding="utf-8")
+
+    print(
+        f"Built {len(structure_nodes)} structural pages and checked "
+        f"{len(placements)} independent placements."
+    )
+
+
+if __name__ == "__main__":
+    main()
