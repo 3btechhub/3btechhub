@@ -15,6 +15,7 @@ IGNORE_DIRS = {".git", ".github", "_site", "scripts"}
 COMPONENTS = {
     "Document Title": ("document-title", "components/document-title.js"),
     "Navigation": ("site-navigation", "components/navigation.js"),
+    "Module Card": ("module-card-grid", "components/module-cards.js"),
 }
 
 
