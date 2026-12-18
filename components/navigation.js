@@ -67,9 +67,11 @@ class SiteNavigation extends HTMLElement {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 10px;
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
           min-height: 46px;
-          padding: 0 20px;
+          padding: 0;
           border: var(--style-border-width, 1px) solid var(--style-color-border, rgba(0,0,0,.12));
           border-radius: var(--style-radius-pill, 999px);
           background: var(--style-color-surface, #fff);
@@ -84,11 +86,24 @@ class SiteNavigation extends HTMLElement {
           outline: 2px solid var(--style-color-focus, currentColor);
           outline-offset: 3px;
         }
-        site-navigation .navigation-chevron {
-          transition: transform var(--style-motion-fast, 180ms) var(--style-motion-easing, ease);
+        site-navigation .navigation-icon {
+          display: block;
+          width: 22px;
+          height: 22px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
         }
-        site-navigation[open] .navigation-chevron {
-          transform: rotate(180deg);
+        site-navigation .navigation-icon-close {
+          display: none;
+        }
+        site-navigation[open] .navigation-icon-menu {
+          display: none;
+        }
+        site-navigation[open] .navigation-icon-close {
+          display: block;
         }
         site-navigation .navigation-menu {
           position: absolute;
@@ -146,8 +161,13 @@ class SiteNavigation extends HTMLElement {
       <ul class="navigation-menu" id="site-navigation-menu" aria-label="Page navigation">
         <li class="navigation-status">Loading pages…</li>
       </ul>
-      <button class="navigation-trigger" type="button" aria-expanded="false" aria-controls="site-navigation-menu">
-        <span>Menu</span><span class="navigation-chevron" aria-hidden="true">⌃</span>
+      <button class="navigation-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation-menu">
+        <svg class="navigation-icon navigation-icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg class="navigation-icon navigation-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
       </button>
     `;
     this.button = this.querySelector(".navigation-trigger");
@@ -156,6 +176,7 @@ class SiteNavigation extends HTMLElement {
       const shouldOpen = !this.hasAttribute("open");
       this.toggleAttribute("open", shouldOpen);
       this.button.setAttribute("aria-expanded", String(shouldOpen));
+      this.button.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
     });
   }
 
@@ -202,6 +223,7 @@ class SiteNavigation extends HTMLElement {
   closeMenu() {
     this.removeAttribute("open");
     this.button?.setAttribute("aria-expanded", "false");
+    this.button?.setAttribute("aria-label", "Open navigation");
   }
 }
 
