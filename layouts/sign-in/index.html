@@ -29,7 +29,7 @@
 
     #sign-in-form { width: 100%; min-width: 0; }
 
-    [data-structure-id="Input Area"] {
+    .sign-in-inputs {
       display: flex;
       flex-direction: column;
       gap: var(--style-space-3);
@@ -53,7 +53,7 @@
       outline-offset: 2px;
     }
 
-    [data-structure-id="Button Area"] {
+    .sign-in-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--style-space-3);
@@ -61,7 +61,7 @@
       margin-top: var(--style-space-4);
     }
 
-    [data-structure-id="Button Area"] button {
+    .sign-in-actions button {
       width: 100%;
       min-width: 0;
       min-height: var(--style-control-height);
@@ -76,7 +76,7 @@
       cursor: pointer;
     }
 
-    [data-structure-id="Button Area"] button:disabled {
+    .sign-in-actions button:disabled {
       opacity: .6;
       cursor: wait;
     }
@@ -88,23 +88,23 @@
 
     @media (max-width: 360px) {
       body { padding-inline: 12px; }
-      [data-structure-id="Button Area"] { gap: 8px; }
-      [data-structure-id="Button Area"] button { padding-inline: 8px; }
+      .sign-in-actions { gap: 8px; }
+      .sign-in-actions button { padding-inline: 8px; }
     }
   </style>
 </head>
 <body>
   <main data-structure-id="Main Area">
-    <document-title></document-title>
+    <section data-structure-id="Document Title Area"><document-title></document-title></section>
     <div data-page-id="Sign In">
       <section data-structure-id="Sign In Area">
         <form id="sign-in-form">
-          <div data-structure-id="Input Area">
+          <div class="sign-in-inputs">
             <input data-placement-id="Sign In Email Input" name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
             <input data-placement-id="Sign In Password Input" name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
           </div>
 
-          <div data-structure-id="Button Area">
+          <div class="sign-in-actions">
             <button data-placement-id="Sign In Sign Up Button" type="button" onclick="window.location.href='../sign-up/index.html'">Sign Up</button>
             <button data-placement-id="Sign In Submit Button" type="submit">Sign In</button>
           </div>
