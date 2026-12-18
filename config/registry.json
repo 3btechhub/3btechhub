@@ -1,81 +1,24 @@
 {
   "items": [
-    {
-      "name": "Standard Style",
-      "type": [
-        "Stylesheet"
-      ]
-    },
-    {
-      "name": "Profile",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Deploy Pages",
-      "type": [
-        "Workflow"
-      ]
-    },
-    {
-      "name": "Sign In",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Sign Up",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Supabase",
-      "type": [
-        "Platform"
-      ]
-    },
-    {
-      "name": "Document Title",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Root",
-      "type": [
-        "Shell",
-        "Entry"
-      ]
-    },
-    {
-      "name": "GitHub",
-      "type": [
-        "Platform"
-      ]
-    },
-    {
-      "name": "Navigation",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Build Navigation",
-      "type": [
-        "Build Script"
-      ]
-    },
-    {
-      "name": "root-control",
-      "type": [
-        "Edge Function"
-      ]
-    }
-    ,{
-      "name": "Document Title Area",
-      "type": ["Area"]
-    }
+    {"name":"Standard Style","type":["Stylesheet"]},
+    {"name":"Profile","type":["Layout"]},
+    {"name":"Deploy Pages","type":["Workflow"]},
+    {"name":"Sign In","type":["Layout"]},
+    {"name":"Sign Up","type":["Layout"]},
+    {"name":"Supabase","type":["Platform"]},
+    {"name":"Document Title","type":["Component"]},
+    {"name":"Root","type":["Shell","Entry"]},
+    {"name":"GitHub","type":["Platform"]},
+    {"name":"Navigation","type":["Component"]},
+    {"name":"Build Navigation","type":["Build Script"]},
+    {"name":"root-control","type":["Edge Function"]},
+    {"name":"Document Title Area","type":["Area"]},
+    {"name":"Sign In Area","type":["Area"]},
+    {"name":"Input Area","type":["Area"]},
+    {"name":"Button Area","type":["Area"]},
+    {"name":"Email Input","type":["Component"]},
+    {"name":"Password Input","type":["Component"]},
+    {"name":"Sign Up Button","type":["Component"]},
+    {"name":"Sign In Button","type":["Component"]}
   ]
 }
