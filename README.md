@@ -1,64 +1,62 @@
 # 3B TECH HUB
 
-A minimal blank website foundation. The current implementation contains the Root page, three blank layouts, and one shared Document Title component.
+A blank website foundation with separate Registry, Structure, and Placement configuration.
 
-## Current pages
+## Source of truth
 
-| Page | Source file | Published path |
-|---|---|---|
-| Root | `index.html` | `/` |
-| Sign In | `layouts/sign-in/index.html` | `/layouts/sign-in/` |
-| Sign Up | `layouts/sign-up/index.html` | `/layouts/sign-up/` |
-| Profile | `layouts/profile/index.html` | `/layouts/profile/` |
+Notion is the authoritative source for application identity and configuration. The JSON files in `config/` are deployment copies of the approved Notion data:
 
-## Shared component
+- `registry.json` — item names and types.
+- `structure.json` — structural hierarchy and order.
+- `placement.json` — component assignments to structural positions.
 
-`components/document-title.js` defines the `<document-title>` custom element.
+Do not add an item to GitHub configuration unless it exists in the approved Notion source.
 
-- Reads the page name from the document's `<title>`.
-- Displays that name centered at the top of the page.
-- Uses heading accessibility semantics (`role="heading"`, `aria-level="1"`).
-- Watches for document-title changes and refreshes the displayed name.
-- Is loaded by Root and all three layouts.
+## Current structure
 
-Each page currently contains only its page title and the shared Document Title component. The layouts are intentionally blank shells; no forms, navigation, authentication, database integration, or additional page content has been added.
+| Structure item | Parent | Order |
+|---|---|---:|
+| Root | — | 1 |
+| Sign In | Root | 1 |
+| Sign Up | Root | 2 |
+| Profile | Root | 3 |
 
-## Repository structure
+Each HTML page contains only its permanent structural mount. The mounts remain present even when no components are assigned.
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
-├── components/
-│   └── document-title.js
-├── layouts/
-│   ├── sign-in/
-│   │   └── index.html
-│   ├── sign-up/
-│   │   └── index.html
-│   └── profile/
-│       └── index.html
-└── index.html
-```
+## Placement
 
-## Deployment
+There are currently no active placements.
+
+Components are not inserted automatically. The build process only loads a component when a valid, enabled Placement entry explicitly assigns a Registry Component to an existing Structure position.
+
+- Empty placements leave the structural mount unchanged.
+- Disabled placements are ignored.
+- A missing component file or mount is skipped without removing its parent structure.
+- Unsupported non-empty conditions are skipped safely; arbitrary code is never evaluated as a condition.
+
+## Components
+
+- `components/document-title.js` — optional Document Title component.
+- `components/navigation.js` — optional Navigation component.
+
+Both remain available in the repository but are not loaded unless Placement explicitly assigns them.
+
+## Shared style
+
+`styles/standard.css` contains the shared Inter typography and design tokens. The stylesheet is attached as a global document default; it does not define page structure or place UI components.
+
+## Build and deployment
+
+`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, checks that each HTML page has a matching Structure node, and applies only valid enabled placements.
 
 GitHub Actions workflow: `.github/workflows/deploy-pages.yml`
 
 - Deploys on pushes to `main`.
 - Can also be started manually with `workflow_dispatch`.
-- Publishes the repository root to GitHub Pages.
+- Publishes `_site/` to GitHub Pages.
 
 Published site: https://3btechhub.github.io/3btechhub/
 
 ## Current implementation boundary
 
-This repository records only the work implemented so far. The Notion Registry, Structure, Placement, and Specification databases/pages have not been implemented in this repository. No Supabase integration or application functionality is currently included.
-
-
-## Floating navigation
-
-`components/navigation.js` defines the shared `<site-navigation>` component. The deployment build injects it into every HTML page, so pages do not need manual navigation markup.
-
-`scripts/build-navigation.py` scans all repository HTML pages, reads each document title, and generates `navigation.json` during deployment. The menu therefore reflects newly added or removed pages on the next deployment. It includes the Root page and every layout page.
+The Root, Sign In, Sign Up, and Profile pages are empty structural shells. No authentication, forms, business content, or active UI component placements are implemented. Supabase functionality is not part of the current frontend build.
