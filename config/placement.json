@@ -144,13 +144,13 @@
       "name": "Module Title",
       "structure_position": "Module Title Area",
       "registry_item": "Document Title",
-      "enabled": true,
+      "enabled": false,
       "condition": ""
     },
     {
-      "name": "Sub Module Cards",
+      "name": "Sub Module Card",
       "structure_position": "Sub Module Area",
-      "registry_item": "Module Card",
+      "registry_item": "Sub Module Card",
       "enabled": true,
       "condition": ""
     }
