@@ -63,11 +63,12 @@
       color: var(--style-color-text);
       font-family: inherit;
       line-height: 1.4;
-      overflow-wrap: anywhere;
-      overflow: auto;
+      overflow-x: auto;
+      overflow-y: hidden;
       text-overflow: clip;
-      white-space: normal;
-      overscroll-behavior: contain;
+      white-space: nowrap;
+      overflow-wrap: normal;
+      overscroll-behavior-x: contain;
     }
     [data-placement-id="Profile Name Display"] { font-size: var(--style-font-size); }
     [data-placement-id="Profile Email Display"],
