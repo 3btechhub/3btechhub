@@ -50,11 +50,12 @@
     [data-placement-id="Profile Name Display"],
     [data-placement-id="Profile Email Display"],
     [data-placement-id="Profile Role Display"] {
-      display: flex;
-      align-items: center;
+      display: block;
       width: 100%;
       min-width: 0;
+      height: var(--style-control-height);
       min-height: var(--style-control-height);
+      max-height: var(--style-control-height);
       padding: 10px 12px;
       border: var(--style-border-width) solid var(--style-color-border);
       border-radius: var(--style-radius-small);
@@ -71,7 +72,9 @@
     [data-placement-id="Profile Name Display"] { font-size: var(--style-font-size); }
     [data-placement-id="Profile Email Display"],
     [data-placement-id="Profile Role Display"] {
+      height: 36px;
       min-height: 36px;
+      max-height: 36px;
       padding-block: 7px;
       color: var(--style-color-text-muted);
       font-size: var(--style-font-size-small);
