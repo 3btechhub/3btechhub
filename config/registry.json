@@ -1,0 +1,75 @@
+{
+  "items": [
+    {
+      "name": "Standard Style",
+      "type": []
+    },
+    {
+      "name": "Profile",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Deploy Pages",
+      "type": [
+        "Workflow"
+      ]
+    },
+    {
+      "name": "Sign In",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Sign Up",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Supabase",
+      "type": [
+        "Platform"
+      ]
+    },
+    {
+      "name": "Document Title",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Root",
+      "type": [
+        "Shell",
+        "Entry"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "type": [
+        "Platform"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Build Navigation",
+      "type": [
+        "Build Script"
+      ]
+    },
+    {
+      "name": "root-control",
+      "type": [
+        "Edge Function"
+      ]
+    }
+  ]
+}
