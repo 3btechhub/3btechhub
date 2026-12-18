@@ -58,28 +58,28 @@
     },
     {
       "name": "Profile Name Display",
-      "structure_position": "Profile Area",
+      "structure_position": "Display Area",
       "registry_item": "Name Display",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Email Display",
-      "structure_position": "Profile Area",
+      "structure_position": "Display Area",
       "registry_item": "Email Display",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Role Display",
-      "structure_position": "Profile Area",
+      "structure_position": "Display Area",
       "registry_item": "Role Display",
       "enabled": true,
       "condition": ""
     },
     {
       "name": "Profile Avatar Display",
-      "structure_position": "Profile Area",
+      "structure_position": "Display Area",
       "registry_item": "Avatar Display",
       "enabled": true,
       "condition": ""
