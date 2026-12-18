@@ -155,13 +155,13 @@ def main():
         content = html_file.read_text(encoding="utf-8")
         if not structure_by_name[title]["enabled"]:
             mount_pattern = re.compile(
-                rf"<main\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(title)}[\\\"'])[^>]*>",
+                rf"<main\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>",
                 re.IGNORECASE,
             )
             mount = mount_pattern.search(content)
             if mount:
                 opening_tag = mount.group(0)
-                if not re.search(r"\\bhidden(?:\\s|=|>)", opening_tag, re.IGNORECASE):
+                if not re.search(r"\bhidden(?:\s|=|>)", opening_tag, re.IGNORECASE):
                     hidden_tag = opening_tag[:-1] + ' hidden aria-hidden="true">'
                     content = content[:mount.start()] + hidden_tag + content[mount.end():]
             else:
