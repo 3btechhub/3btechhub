@@ -142,8 +142,22 @@ class SiteNavigation extends HTMLElement {
           font-size: var(--style-font-size-control, 14px);
         }
         site-navigation .navigation-menu a:hover,
-        site-navigation .navigation-menu a[aria-current="page"] {
+        site-navigation .navigation-menu a[aria-current="page"],
+        site-navigation .navigation-color-toggle:hover {
           background: var(--style-color-hover, rgba(0,0,0,.07));
+        }
+        site-navigation .navigation-color-toggle {
+          display: block;
+          width: 100%;
+          padding: 11px 12px;
+          border: 0;
+          border-radius: var(--style-radius-small, 9px);
+          background: transparent;
+          color: inherit;
+          text-align: left;
+          font: inherit;
+          font-size: var(--style-font-size-control, 14px);
+          cursor: pointer;
         }
         site-navigation .navigation-status {
           padding: 10px 12px;
@@ -160,6 +174,9 @@ class SiteNavigation extends HTMLElement {
       </style>
       <ul class="navigation-menu" id="site-navigation-menu" aria-label="Page navigation">
         <li class="navigation-status">Loading pages…</li>
+        <li class="navigation-color-item">
+          <button class="navigation-color-toggle" type="button">Color: System</button>
+        </li>
       </ul>
       <button class="navigation-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation-menu">
         <svg class="navigation-icon navigation-icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -172,12 +189,48 @@ class SiteNavigation extends HTMLElement {
     `;
     this.button = this.querySelector(".navigation-trigger");
     this.menu = this.querySelector(".navigation-menu");
+    this.colorToggle = this.querySelector(".navigation-color-toggle");
+    this.initializeColorMode();
+    this.colorToggle.addEventListener("click", () => this.cycleColorMode());
     this.button.addEventListener("click", () => {
       const shouldOpen = !this.hasAttribute("open");
       this.toggleAttribute("open", shouldOpen);
       this.button.setAttribute("aria-expanded", String(shouldOpen));
       this.button.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
     });
+  }
+
+  initializeColorMode() {
+    const savedMode = localStorage.getItem("3b-color-mode");
+    if (savedMode === "light" || savedMode === "dark") {
+      document.documentElement.dataset.colorMode = savedMode;
+    } else {
+      document.documentElement.removeAttribute("data-color-mode");
+      localStorage.removeItem("3b-color-mode");
+    }
+    this.updateColorModeLabel();
+  }
+
+  cycleColorMode() {
+    const current = document.documentElement.dataset.colorMode || "system";
+    const next = current === "system" ? "light" : current === "light" ? "dark" : "system";
+    if (next === "system") {
+      document.documentElement.removeAttribute("data-color-mode");
+      localStorage.removeItem("3b-color-mode");
+    } else {
+      document.documentElement.dataset.colorMode = next;
+      localStorage.setItem("3b-color-mode", next);
+    }
+    this.updateColorModeLabel();
+  }
+
+  updateColorModeLabel() {
+    const mode = document.documentElement.dataset.colorMode || "system";
+    if (this.colorToggle) {
+      const label = mode[0].toUpperCase() + mode.slice(1);
+      this.colorToggle.textContent = "Color: " + label;
+      this.colorToggle.setAttribute("aria-label", "Color mode: " + label + ". Activate to change.");
+    }
   }
 
   async loadPages() {
