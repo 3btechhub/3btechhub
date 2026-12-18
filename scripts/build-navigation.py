@@ -179,7 +179,7 @@ def main():
                 continue
 
             mount_pattern = re.compile(
-                rf"<main\\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>(.*?)</main>",
+                rf"<main\b(?=[^>]*data-structure-id=[\"']{re.escape(title)}[\"'])[^>]*>(.*?)</main>",
                 re.IGNORECASE | re.DOTALL,
             )
             mount = mount_pattern.search(content)
