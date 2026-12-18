@@ -54,6 +54,10 @@
   box-sizing: border-box;
 }
 
+html.auth-pending body {
+  visibility: hidden;
+}
+
 html {
   width: 100%;
   min-width: 0;
