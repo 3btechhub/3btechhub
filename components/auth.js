@@ -134,34 +134,65 @@ async function loadProfile(user) {
   const editNameButton = document.querySelector('[data-placement-id="Profile Edit Name Button"]');
   const signOutButton = document.querySelector('[data-placement-id="Profile Sign Out Button"]');
 
-  if (editNameButton) {
-    editNameButton.addEventListener("click", async () => {
-      const enteredName = window.prompt("Enter your name:", name);
-      if (enteredName === null) return;
-      const updatedName = enteredName.trim();
-      if (!updatedName) {
-        window.alert("Name cannot be empty.");
+  let nameInput = null;
+  let editingName = false;
+
+  const finishNameEdit = updatedName => {
+    if (nameDisplay && nameInput) {
+      nameDisplay.textContent = updatedName;
+      nameInput.replaceWith(nameDisplay);
+    }
+    nameInput = null;
+    editingName = false;
+    if (editNameButton) editNameButton.hidden = false;
+    if (signOutButton) signOutButton.textContent = "Sign Out";
+  };
+
+  if (editNameButton && nameDisplay && signOutButton) {
+    editNameButton.addEventListener("click", () => {
+      if (editingName) return;
+      editingName = true;
+      nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.value = nameDisplay.textContent;
+      nameInput.autocomplete = "name";
+      nameInput.setAttribute("aria-label", "Name");
+      nameInput.setAttribute("data-profile-name-input", "");
+      nameDisplay.replaceWith(nameInput);
+      editNameButton.hidden = true;
+      signOutButton.textContent = "Save";
+      nameInput.focus();
+      nameInput.select();
+    });
+
+    signOutButton.addEventListener("click", async () => {
+      if (editingName) {
+        const updatedName = nameInput.value.trim();
+        if (!updatedName) {
+          window.alert("Name cannot be empty.");
+          nameInput.focus();
+          return;
+        }
+        signOutButton.disabled = true;
+        editNameButton.disabled = true;
+        try {
+          const { error: updateError } = await supabase
+            .from("profiles")
+            .update({ name: updatedName })
+            .eq("id", user.id);
+          if (updateError) throw updateError;
+          finishNameEdit(updatedName);
+          // The generic human avatar remains the fallback when no profile picture exists.
+        } catch (updateError) {
+          showError(updateError);
+          nameInput?.focus();
+        } finally {
+          signOutButton.disabled = false;
+          editNameButton.disabled = false;
+        }
         return;
       }
-      editNameButton.disabled = true;
-      try {
-        const { error: updateError } = await supabase
-          .from("profiles")
-          .update({ name: updatedName })
-          .eq("id", user.id);
-        if (updateError) throw updateError;
-        if (nameDisplay) nameDisplay.textContent = updatedName;
-        // The generic human avatar remains the fallback when no profile picture exists.
-      } catch (updateError) {
-        showError(updateError);
-      } finally {
-        editNameButton.disabled = false;
-      }
-    });
-  }
 
-  if (signOutButton) {
-    signOutButton.addEventListener("click", async () => {
       signOutButton.disabled = true;
       const { error: signOutError } = await supabase.auth.signOut();
       if (signOutError) {
