@@ -1,12 +1,16 @@
 {
   "placements": [
-    {"name":"Root Document Title","structure_position":"Root Document Title Area","registry_item":"Document Title","enabled":true,"condition":""},
-    {"name":"Sign In Document Title","structure_position":"Sign In Document Title Area","registry_item":"Document Title","enabled":true,"condition":""},
-    {"name":"Sign Up Document Title","structure_position":"Sign Up Document Title Area","registry_item":"Document Title","enabled":true,"condition":""},
-    {"name":"Profile Document Title","structure_position":"Profile Document Title Area","registry_item":"Document Title","enabled":true,"condition":""},
+    {"name":"Root Document Title","structure_position":"Root Document Title Area","registry_item":"Document Title","enabled":false,"condition":""},
+    {"name":"Sign In Document Title","structure_position":"Sign In Document Title Area","registry_item":"Document Title","enabled":false,"condition":""},
+    {"name":"Sign Up Document Title","structure_position":"Sign Up Document Title Area","registry_item":"Document Title","enabled":false,"condition":""},
+    {"name":"Profile Document Title","structure_position":"Profile Document Title Area","registry_item":"Document Title","enabled":false,"condition":""},
     {"name":"Sign In Email Input","structure_position":"Input Area","registry_item":"Email Input","enabled":true,"condition":""},
     {"name":"Sign In Password Input","structure_position":"Input Area","registry_item":"Password Input","enabled":true,"condition":""},
     {"name":"Sign In Sign Up Button","structure_position":"Button Area","registry_item":"Sign Up Button","enabled":true,"condition":""},
-    {"name":"Sign In Submit Button","structure_position":"Button Area","registry_item":"Sign In Button","enabled":true,"condition":""}
+    {"name":"Sign In Submit Button","structure_position":"Button Area","registry_item":"Sign In Button","enabled":true,"condition":""},
+    {"name":"Profile Name Display","structure_position":"Display Area","registry_item":"Name Display","enabled":true,"condition":""},
+    {"name":"Profile Email Display","structure_position":"Display Area","registry_item":"Email Display","enabled":true,"condition":""},
+    {"name":"Profile Role Display","structure_position":"Display Area","registry_item":"Role Display","enabled":true,"condition":""},
+    {"name":"Profile Avatar Display","structure_position":"Display Area","registry_item":"Avatar Display","enabled":true,"condition":""}
   ]
 }
