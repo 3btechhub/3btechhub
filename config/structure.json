@@ -215,5 +215,19 @@
     "parent": "Sub Module Card",
     "order": 1,
     "enabled": true
+  },
+  {
+    "name": "Sub Module Layout",
+    "registry_item": "Sub Module Layout",
+    "parent": "Root",
+    "order": 6,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Layout Sub Module Title",
+    "registry_item": "Sub Module Title",
+    "parent": "Sub Module Layout",
+    "order": 1,
+    "enabled": true
   }
 ]
