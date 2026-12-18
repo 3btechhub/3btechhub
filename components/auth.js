@@ -216,11 +216,6 @@ async function initialize() {
     if (error) throw error;
     const session = data.session;
 
-    if (page === "Root") {
-      window.location.replace(session ? profileUrl : signInUrl);
-      return;
-    }
-
     if ((page === "Sign In" || page === "Sign Up") && session) {
       window.location.replace(profileUrl);
       return;
@@ -252,7 +247,7 @@ async function initialize() {
 
     supabase.auth.onAuthStateChange((event, nextSession) => {
       if (event === "SIGNED_OUT" && page === "Profile") window.location.replace(signInUrl);
-      else if (event === "SIGNED_IN" && page !== "Profile") window.location.replace(profileUrl);
+      else if (event === "SIGNED_IN" && (page === "Sign In" || page === "Sign Up")) window.location.replace(profileUrl);
       window.__3bAuthState = { authenticated: Boolean(nextSession), page };
       window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
     });
