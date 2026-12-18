@@ -48,6 +48,7 @@
       border-radius: 50%;
       background: var(--style-color-surface);
       color: var(--style-color-text);
+      font-size: 28px;
     }
 
     [data-placement-id="Profile Name Display"] { grid-area: name; }
@@ -101,9 +102,7 @@
     <document-title></document-title>
     <div data-page-id="Profile">
       <section data-structure-id="Profile Area">
-        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">
-          <span aria-hidden="true">—</span>
-        </div>
+        <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">—</div>
         <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
         <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
         <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
@@ -111,5 +110,6 @@
     </div>
   </main>
   <script src="../../components/document-title.js"></script>
+  <script type="module" src="../../components/auth.js"></script>
 </body>
 </html>
