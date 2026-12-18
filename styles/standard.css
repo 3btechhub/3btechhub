@@ -128,7 +128,31 @@ button {
 input,
 select,
 textarea {
+  min-width: 0;
   font-size: 16px;
+}
+
+/* Long input values remain accessible by scrolling; textareas can be resized. */
+input {
+  overflow-x: auto;
+  text-overflow: clip;
+}
+
+textarea {
+  min-height: var(--style-control-height);
+  overflow: auto;
+  resize: vertical;
+}
+
+/* Display-only content is clipped instead of overflowing its assigned area. */
+output,
+[data-display],
+[data-profile-field] {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* One global Document Title stays at the top of the shared Main Area. */
