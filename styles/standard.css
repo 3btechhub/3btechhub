@@ -85,7 +85,8 @@ canvas {
 
 /* One shared application Main Area shell is reused by the active page/layout. */
 main[data-structure-id="Main Area"] {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-width: 0;
   max-width: none;
@@ -122,19 +123,23 @@ textarea {
   font-size: 16px;
 }
 
-/* Document Title follows a restrained responsive heading scale. */
+/* One global Document Title stays at the top of the shared Main Area. */
 document-title {
   display: block;
+  flex: 0 0 auto;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
-  padding: var(--style-space-3) 0;
+  margin: 0 0 var(--style-space-4);
+  padding: var(--style-space-3) var(--style-space-4) 0;
   color: var(--style-color-text);
   font-family: var(--style-font-family);
-  font-size: var(--style-heading-font-size);
+  font-size: clamp(1.125rem, 3.5vw, 1.5rem);
   font-weight: var(--style-heading-font-weight);
   line-height: var(--style-heading-line-height);
   letter-spacing: var(--style-heading-letter-spacing);
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 480px) {
