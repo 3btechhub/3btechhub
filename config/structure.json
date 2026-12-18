@@ -77,8 +77,8 @@
     "enabled": true
   },
   {
-    "name": "Profile Area",
-    "registry_item": "Profile Area",
+    "name": "Display Area",
+    "registry_item": "Display Area",
     "parent": "Profile",
     "order": 2,
     "enabled": true
