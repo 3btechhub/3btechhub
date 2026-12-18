@@ -147,10 +147,24 @@
     "enabled": true
   },
   {
-    "name": "Module Area",
-    "registry_item": "Module Area",
+    "name": "Main Area",
+    "registry_item": "Main Area",
     "parent": "Module Layout",
     "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Module Title Area",
+    "registry_item": "Module Title Area",
+    "parent": "Main Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Area",
+    "registry_item": "Sub Module Area",
+    "parent": "Main Area",
+    "order": 2,
     "enabled": true
   }
 ]
