@@ -2,14 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>Profile</title>
   <link rel="stylesheet" href="../../styles/standard.css">
+  <style>
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 0;
+    }
+
+    [data-page-id="Profile"] {
+      display: grid;
+      width: 100%;
+      max-width: var(--style-content-max-width);
+      min-width: 0;
+      min-height: calc(100svh - 72px);
+      margin-inline: auto;
+      padding: 24px 16px;
+      place-items: center;
+    }
+
+    [data-structure-id="Profile Area"] {
+      width: 100%;
+      min-width: 0;
+    }
+
+    [data-structure-id="Display Area"] {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--style-space-3);
+      width: 100%;
+      min-width: 0;
+    }
+
+    [data-placement-id="Profile Name Display"],
+    [data-placement-id="Profile Email Display"],
+    [data-placement-id="Profile Role Display"] {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      min-height: var(--style-control-height);
+      padding: 10px 12px;
+      border: var(--style-border-width) solid var(--style-color-border);
+      border-radius: var(--style-radius-small);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    [data-placement-id="Profile Avatar Display"] {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      overflow: hidden;
+      border: var(--style-border-width) solid var(--style-color-border);
+      border-radius: 50%;
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
+    }
+
+    [data-placement-id="Profile Avatar Display"] img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 360px) {
+      [data-page-id="Profile"] {
+        padding-inline: 12px;
+      }
+    }
+  </style>
 </head>
 <body>
   <main data-structure-id="Main Area">
     <document-title></document-title>
     <div data-page-id="Profile">
+      <section data-structure-id="Profile Area">
+        <div data-structure-id="Display Area">
+          <div data-placement-id="Profile Name Display" data-profile-field="name">—</div>
+          <div data-placement-id="Profile Email Display" data-profile-field="email">—</div>
+          <div data-placement-id="Profile Role Display" data-profile-field="role">—</div>
+          <div data-placement-id="Profile Avatar Display" role="img" aria-label="Avatar">
+            <span aria-hidden="true">—</span>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
   <script src="../../components/document-title.js"></script>
