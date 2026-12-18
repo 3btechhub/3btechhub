@@ -16,12 +16,8 @@
     [data-page-id="Sign Up"] {
       display: grid;
       min-height: calc(100svh - 72px);
-      align-content: center;
-      justify-items: center;
+      place-items: center;
       padding: 24px 16px;
-    }
-
-    [data-page-id="Sign Up"] {
       width: 100%;
       max-width: var(--style-content-max-width);
       min-width: 0;
@@ -33,16 +29,12 @@
       min-width: 0;
     }
 
-    [data-structure-id="Name Input Area"],
     [data-structure-id="Sign Up Input Area"] {
       display: flex;
       flex-direction: column;
       gap: var(--style-space-3);
       width: 100%;
-    }
-
-    [data-structure-id="Sign Up Input Area"] {
-      margin-top: var(--style-space-3);
+      min-width: 0;
     }
 
     [data-placement-id="Sign Up Name Input"],
@@ -65,7 +57,7 @@
 
     [data-structure-id="Sign Up Button Area"] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--style-space-3);
       width: 100%;
       margin-top: var(--style-space-4);
@@ -78,17 +70,30 @@
       padding: 9px 12px;
       border: var(--style-border-width) solid var(--style-color-border);
       border-radius: var(--style-radius-small);
-      background: var(--style-color-text);
-      color: var(--style-color-background);
+      background: var(--style-color-surface);
+      color: var(--style-color-text);
       font-family: inherit;
       font-size: var(--style-font-size-control);
       line-height: 1.4;
       cursor: pointer;
     }
 
+    [data-placement-id="Sign Up Sign In Button"] {
+      background: var(--style-color-text) !important;
+      color: var(--style-color-background) !important;
+    }
+
     @media (max-width: 360px) {
       body {
         padding-inline: 12px;
+      }
+
+      [data-structure-id="Sign Up Button Area"] {
+        gap: 8px;
+      }
+
+      [data-structure-id="Sign Up Button Area"] button {
+        padding-inline: 8px;
       }
     }
   </style>
@@ -97,20 +102,18 @@
   <main data-structure-id="Main Area">
     <document-title></document-title>
     <div data-page-id="Sign Up">
-    <section data-structure-id="Sign Up Area">
-      <div data-structure-id="Name Input Area">
-        <input data-placement-id="Sign Up Name Input" type="text" placeholder="Name" aria-label="Name" autocomplete="name">
-      </div>
+      <section data-structure-id="Sign Up Area">
+        <div data-structure-id="Sign Up Input Area">
+          <input data-placement-id="Sign Up Name Input" type="text" placeholder="Name" aria-label="Name" autocomplete="name">
+          <input data-placement-id="Sign Up Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+          <input data-placement-id="Sign Up Password Input" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
+        </div>
 
-      <div data-structure-id="Sign Up Input Area">
-        <input data-placement-id="Sign Up Email Input" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
-        <input data-placement-id="Sign Up Password Input" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
-      </div>
-
-      <div data-structure-id="Sign Up Button Area">
-        <button data-placement-id="Sign Up Submit Button" type="button">Sign Up</button>
-      </div>
-    </section>
+        <div data-structure-id="Sign Up Button Area">
+          <button data-placement-id="Sign Up Submit Button" type="button">Sign Up</button>
+          <button data-placement-id="Sign Up Sign In Button" type="button" onclick="window.location.href='../sign-in/index.html'">Sign In</button>
+        </div>
+      </section>
     </div>
   </main>
 
