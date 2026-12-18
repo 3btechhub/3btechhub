@@ -1,6 +1,6 @@
 # 3B TECH HUB
 
-A minimal blank website foundation. The current implementation contains the Root page, four blank layouts, and one shared page-name component.
+A minimal blank website foundation. The current implementation contains the Root page, four blank layouts, and one shared Document Title component.
 
 ## Current pages
 
@@ -14,7 +14,7 @@ A minimal blank website foundation. The current implementation contains the Root
 
 ## Shared component
 
-`components/name-display.js` defines the `<name-display>` custom element.
+`components/document-title.js` defines the `<document-title>` custom element.
 
 - Reads the page name from the document's `<title>`.
 - Displays that name centered at the top of the page.
@@ -22,7 +22,7 @@ A minimal blank website foundation. The current implementation contains the Root
 - Watches for document-title changes and refreshes the displayed name.
 - Is loaded by Root and all four layouts.
 
-Each page currently contains only its page title and the shared Name Display component. The layouts are intentionally blank shells; no forms, navigation, authentication, database integration, or additional page content has been added.
+Each page currently contains only its page title and the shared Document Title component. The layouts are intentionally blank shells; no forms, navigation, authentication, database integration, or additional page content has been added.
 
 ## Repository structure
 
@@ -32,7 +32,7 @@ Each page currently contains only its page title and the shared Name Display com
 │   └── workflows/
 │       └── deploy-pages.yml
 ├── components/
-│   └── name-display.js
+│   └── document-title.js
 ├── layouts/
 │   ├── overview/
 │   │   └── index.html
