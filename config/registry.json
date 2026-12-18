@@ -2,7 +2,9 @@
   "items": [
     {
       "name": "Standard Style",
-      "type": []
+      "type": [
+        "Stylesheet"
+      ]
     },
     {
       "name": "Profile",
