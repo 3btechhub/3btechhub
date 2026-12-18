@@ -224,6 +224,12 @@
       "type": [
         "Area"
       ]
+    },
+    {
+      "name": "Sub Module Card",
+      "type": [
+        "Component"
+      ]
     }
   ]
 }
