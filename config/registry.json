@@ -73,5 +73,9 @@
         "Edge Function"
       ]
     }
+    ,{
+      "name": "Document Title Area",
+      "type": ["Area"]
+    }
   ]
 }
