@@ -34,6 +34,8 @@ def validate_structure(nodes, registry_names):
             raise ValueError(f"Structure item {name!r} references an unknown Registry item")
         if not isinstance(node.get("order"), int):
             raise ValueError(f"Structure item {name!r} must have an integer order")
+        if not isinstance(node.get("enabled"), bool):
+            raise ValueError(f"Structure item {name!r} must have enabled set to true or false")
         by_name[name] = node
 
     roots = [node for node in nodes if node.get("parent") is None]
@@ -131,6 +133,8 @@ def main():
             registry_name = item.get("registry_item")
             if position not in structure_by_name:
                 raise ValueError(f"unknown Structure position {position!r}")
+            if not structure_by_name[position]["enabled"]:
+                raise ValueError(f"Structure position {position!r} is disabled")
             if registry_name not in registry_by_name:
                 raise ValueError(f"unknown Registry item {registry_name!r}")
             if item.get("condition", "").strip():
@@ -149,6 +153,19 @@ def main():
     for title, (source, relative) in page_by_title.items():
         html_file = OUT / relative
         content = html_file.read_text(encoding="utf-8")
+        if not structure_by_name[title]["enabled"]:
+            mount_pattern = re.compile(
+                rf"<main\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(title)}[\\\"'])[^>]*>",
+                re.IGNORECASE,
+            )
+            mount = mount_pattern.search(content)
+            if mount:
+                opening_tag = mount.group(0)
+                if not re.search(r"\\bhidden(?:\\s|=|>)", opening_tag, re.IGNORECASE):
+                    hidden_tag = opening_tag[:-1] + ' hidden aria-hidden="true">'
+                    content = content[:mount.start()] + hidden_tag + content[mount.end():]
+            else:
+                print(f"Disabled Structure position {title!r} has no structural mount")
         relative_parent = html_file.parent.relative_to(OUT)
         style_path = Path(os.path.relpath(OUT / "styles" / "standard.css", html_file.parent)).as_posix()
 
