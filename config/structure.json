@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "name": "Root",
+      "registry_item": "Root",
+      "parent": null,
+      "order": 1
+    },
+    {
+      "name": "Sign In",
+      "registry_item": "Sign In",
+      "parent": "Root",
+      "order": 1
+    },
+    {
+      "name": "Sign Up",
+      "registry_item": "Sign Up",
+      "parent": "Root",
+      "order": 2
+    },
+    {
+      "name": "Profile",
+      "registry_item": "Profile",
+      "parent": "Root",
+      "order": 3
+    }
+  ]
+}
