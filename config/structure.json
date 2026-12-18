@@ -103,5 +103,12 @@
     "parent": "Profile Main Area",
     "order": 2,
     "enabled": true
+  },
+  {
+    "name": "Module Area",
+    "registry_item": "Module Area",
+    "parent": "Root Main Area",
+    "order": 2,
+    "enabled": true
   }
 ]
