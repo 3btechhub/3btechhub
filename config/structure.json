@@ -114,7 +114,7 @@
   {
     "name": "Navigation Module",
     "registry_item": "Navigation",
-    "parent": "Module Area",
+    "parent": "Structure Module",
     "order": 1,
     "enabled": true
   },
@@ -164,6 +164,13 @@
     "name": "Sub Module Area",
     "registry_item": "Sub Module Area",
     "parent": "Main Area",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "name": "Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Structure Module",
     "order": 2,
     "enabled": true
   }
