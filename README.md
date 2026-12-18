@@ -58,3 +58,10 @@ Published site: https://3btechhub.github.io/3btechhub/
 ## Current implementation boundary
 
 This repository records only the work implemented so far. The Notion Registry, Structure, Placement, and Specification databases/pages have not been implemented in this repository. No Supabase integration or application functionality is currently included.
+
+
+## Floating navigation
+
+`components/navigation.js` defines the shared `<site-navigation>` component. The deployment build injects it into every HTML page, so pages do not need manual navigation markup.
+
+`scripts/build-navigation.py` scans all repository HTML pages, reads each document title, and generates `navigation.json` during deployment. The menu therefore reflects newly added or removed pages on the next deployment. It includes the Root page and every layout page.
