@@ -254,6 +254,12 @@
       "type": [
         "Component"
       ]
+    },
+    {
+      "name": "Sub Module Layout",
+      "type": [
+        "Layout"
+      ]
     }
   ]
 }
