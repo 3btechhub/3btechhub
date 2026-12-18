@@ -27,7 +27,7 @@ class SiteNavigation extends HTMLElement {
           left: 50%;
           bottom: max(18px, env(safe-area-inset-bottom));
           transform: translateX(-50%);
-          z-index: 10000;
+          z-index: 2147483647;
           font-family: var(--style-font-family, inherit);
           color: var(--style-color-text, #171717);
         }
