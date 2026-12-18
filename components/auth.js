@@ -3,15 +3,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 const SUPABASE_URL = "https://sburxeuxkrilbfppxylm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true
-  }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
 
-const page = document.querySelector("[data-page-id]")?.dataset.pageId;
-const route = (relativePath) => new URL(relativePath, window.location.href).href;
+const page = document.querySelector("[data-page-id]")?.dataset.pageId || "Root";
+const signInUrl = new URL("../layouts/sign-in/index.html", import.meta.url).href;
+const signUpUrl = new URL("../layouts/sign-up/index.html", import.meta.url).href;
+const profileUrl = new URL("../layouts/profile/index.html", import.meta.url).href;
 
 function showError(error) {
   window.alert(error?.message || "Authentication failed. Please try again.");
@@ -25,25 +23,27 @@ function setBusy(form, busy) {
   }
 }
 
+function revealPage(session) {
+  window.__3bAuthState = { authenticated: Boolean(session), page };
+  document.documentElement.classList.remove("auth-pending");
+  window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
+}
+
 async function handleSignIn() {
   const form = document.querySelector("#sign-in-form");
   if (!form) return;
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
     setBusy(form, true);
-
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      window.location.replace(route("../profile/index.html"));
+      window.location.replace(profileUrl);
     } catch (error) {
       showError(error);
-    } finally {
       setBusy(form, false);
     }
   });
@@ -52,60 +52,39 @@ async function handleSignIn() {
 async function handleSignUp() {
   const form = document.querySelector("#sign-up-form");
   if (!form) return;
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
     setBusy(form, true);
-
     try {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-          data: { full_name: name },
-          emailRedirectTo: route("../profile/index.html")
-        }
+        options: { data: { full_name: name }, emailRedirectTo: profileUrl }
       });
       if (error) throw error;
-
-      if (data.session) {
-        window.location.replace(route("../profile/index.html"));
-      } else {
-        window.alert("Account created. Check your email and confirm your address before signing in.");
-      }
+      if (data.session) window.location.replace(profileUrl);
+      else window.location.replace(signInUrl + "?status=confirm-email");
     } catch (error) {
       showError(error);
-    } finally {
       setBusy(form, false);
     }
   });
 }
 
-async function loadProfile() {
-  const { data: userResult, error: userError } = await supabase.auth.getUser();
-  if (userError || !userResult.user) {
-    window.location.replace(route("../sign-in/index.html"));
-    return;
-  }
-
-  const user = userResult.user;
+async function loadProfile(user) {
   const { data: profile, error } = await supabase
     .from("profiles")
     .select("name, avatar_url, role")
     .eq("id", user.id)
-    .single();
+    .maybeSingle();
 
-  if (error) {
-    showError(error);
-    return;
-  }
+  const name = profile?.name || user.user_metadata?.full_name
+    || user.user_metadata?.name || user.email?.split("@")[0] || "—";
 
-  const name = profile.name || user.user_metadata?.full_name || "—";
   const nameDisplay = document.querySelector('[data-profile-field="name"]');
   const emailDisplay = document.querySelector('[data-profile-field="email"]');
   const roleDisplay = document.querySelector('[data-profile-field="role"]');
@@ -113,23 +92,81 @@ async function loadProfile() {
 
   if (nameDisplay) nameDisplay.textContent = name;
   if (emailDisplay) emailDisplay.textContent = user.email || "—";
-  if (roleDisplay) roleDisplay.textContent = profile.role || "Member";
+  if (roleDisplay) roleDisplay.textContent = profile?.role || "—";
 
   if (avatarDisplay) {
     avatarDisplay.replaceChildren();
-    if (profile.avatar_url) {
+    avatarDisplay.setAttribute("aria-label", "Profile picture");
+    if (profile?.avatar_url) {
       const image = document.createElement("img");
       image.src = profile.avatar_url;
-      image.alt = "Profile avatar";
+      image.alt = name + " profile picture";
       image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => {
+        avatarDisplay.replaceChildren(document.createTextNode([...name.trim()][0]?.toUpperCase() || "—"));
+      }, { once: true });
       avatarDisplay.append(image);
     } else {
       avatarDisplay.textContent = [...name.trim()][0]?.toUpperCase() || "—";
-      avatarDisplay.setAttribute("aria-label", "Profile avatar");
     }
+  }
+  if (error) {
+    console.error("Profile data could not be loaded:", error);
+    window.__3bProfileLoadError = true;
   }
 }
 
-if (page === "Sign In") await handleSignIn();
-if (page === "Sign Up") await handleSignUp();
-if (page === "Profile") await loadProfile();
+async function initialize() {
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    const session = data.session;
+
+    if (page === "Root") {
+      window.location.replace(session ? profileUrl : signInUrl);
+      return;
+    }
+
+    if ((page === "Sign In" || page === "Sign Up") && session) {
+      window.location.replace(profileUrl);
+      return;
+    }
+
+    if (page === "Profile") {
+      if (!session) {
+        window.location.replace(signInUrl);
+        return;
+      }
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (userError || !userData.user) {
+        window.location.replace(signInUrl);
+        return;
+      }
+      await loadProfile(userData.user);
+    }
+
+    if (page === "Sign In") await handleSignIn();
+    if (page === "Sign Up") await handleSignUp();
+    revealPage(session);
+
+    if (page === "Sign In" && new URLSearchParams(location.search).get("status") === "confirm-email") {
+      window.alert("Account created. Confirm your email, then sign in.");
+    }
+    if (window.__3bProfileLoadError) {
+      window.alert("Your account is signed in, but profile details could not be fully loaded.");
+    }
+
+    supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === "SIGNED_OUT" && page === "Profile") window.location.replace(signInUrl);
+      else if (event === "SIGNED_IN" && page !== "Profile") window.location.replace(profileUrl);
+      window.__3bAuthState = { authenticated: Boolean(nextSession), page };
+      window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
+    });
+  } catch (error) {
+    console.error("Authentication initialization failed:", error);
+    document.documentElement.classList.remove("auth-pending");
+    window.alert("Authentication could not be verified. Please reload and try again.");
+  }
+}
+
+window.__3bAuthReady = initialize();
