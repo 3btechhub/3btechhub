@@ -2,6 +2,7 @@ class SiteNavigation extends HTMLElement {
   connectedCallback() {
     if (this.initialized) return;
     this.initialized = true;
+    this.applyGlobalInteractionRules();
     this.renderShell();
     this.loadPages();
     this.onDocumentClick = event => {
@@ -17,6 +18,37 @@ class SiteNavigation extends HTMLElement {
   disconnectedCallback() {
     document.removeEventListener("click", this.onDocumentClick);
     document.removeEventListener("keydown", this.onKeydown);
+  }
+
+  applyGlobalInteractionRules() {
+    if (document.getElementById("global-interaction-rules")) return;
+    const style = document.createElement("style");
+    style.id = "global-interaction-rules";
+    style.textContent = `
+      *,
+      *::before,
+      *::after {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body,
+      body * {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      input,
+      textarea,
+      select,
+      [contenteditable=""],
+      [contenteditable="true"],
+      [contenteditable="plaintext-only"],
+      [role="textbox"] {
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-touch-callout: default;
+      }
+    `;
+    document.head.append(style);
   }
 
   renderShell() {
