@@ -22,7 +22,7 @@ Repeated Layout labels such as Text and Navigation belong to their respective pa
 
 ## Runtime structure
 
-Every implemented Page and Layout uses the same mandatory foundation:
+Every Page and every Layout occurrence in the approved catalog has a Structure definition with the same mandatory foundation:
 
 ```text
 Page / Layout
@@ -31,12 +31,12 @@ Page / Layout
     └── Document Title Area
 ```
 
-The current authenticated runtime keeps Root, Sign In, Sign Up, and Profile. Sign In, Sign Up, and Profile remain Account layouts. Authentication, profile data, and role protections are retained.
+The current published HTML documents remain Root, Sign In, Sign Up, and Profile. Sign In, Sign Up, and Profile remain Account layouts. The other catalog entries now have complete logical Structure foundations but are not published as individual HTML routes until they are implemented. Authentication, profile data, and role protections are retained.
 
 ## Registry, Structure, and Placement
 
 - `config/registry.json` — implementation item identities and types.
-- `config/structure.json` — current runtime page hierarchy and mandatory structural areas.
+- `config/structure.json` — Page and Layout hierarchy, mandatory structural areas, and the `rendered` flag that distinguishes published HTML documents from catalog-only definitions.
 - `config/placement.json` — component assignments to exact structural areas.
 - `config/page-layouts.json` — approved Page-to-Layout catalog.
 
