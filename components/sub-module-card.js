@@ -22,9 +22,12 @@ class SubModuleCard extends HTMLElement {
       for (const name of module.sub_modules) {
         if (typeof name !== "string" || !name.trim()) continue;
 
-        const card = document.createElement("a");
+        const card = document.createElement("button");
+        card.type = "button";
         card.className = "module-card";
-        card.href = `../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`;
+        card.addEventListener("click", () => {
+          window.location.assign(`../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`);
+        });
 
         const title = document.createElement("h2");
         title.className = "module-card-title";
