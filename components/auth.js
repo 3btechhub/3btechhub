@@ -31,15 +31,17 @@ function revealPage(session) {
 }
 
 function wireNavigationButtons() {
-  document.querySelector('[data-element="Sign In Button"]')?.addEventListener("click", () => {
-    window.location.assign(signInUrl);
-  });
-  document.querySelector('[data-element="Sign Up Button"]')?.addEventListener("click", () => {
-    window.location.assign(signUpUrl);
-  });
-  document.querySelector('[data-element="Reset Password Button"]')?.addEventListener("click", () => {
-    window.location.assign(resetPasswordUrl);
-  });
+  const routes = [
+    ["Sign In Button", "Sign In", signInUrl],
+    ["Sign Up Button", "Sign Up", signUpUrl],
+    ["Reset Password Button", "Reset Password", resetPasswordUrl]
+  ];
+  for (const [elementName, targetPage, targetUrl] of routes) {
+    if (page === targetPage) continue;
+    document.querySelector('[data-element="' + elementName + '"]')?.addEventListener("click", () => {
+      window.location.assign(targetUrl);
+    });
+  }
 }
 
 async function handleSignIn() {
