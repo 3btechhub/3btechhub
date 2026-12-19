@@ -6,11 +6,19 @@
   <meta name="color-scheme" content="light dark">
   <title>Sign Up</title>
   <link rel="stylesheet" href="../../../styles/standard.css">
+  <script defer src="../../../components/document-title.js"></script>
 </head>
 <body>
-  <main data-page-id="Sign Up" data-structure-id="Account / Sign Up Main Area">
-    <div data-structure-id="Account / Sign Up Navigation"></div>
-    <section data-structure-id="Account / Sign Up Document Title Area"><h1>Sign Up</h1></section>
+  <main data-page-layout="Sign Up" data-type="Layout">
+    <document-title data-component="Document Title"><span data-element="Title Display">Sign Up</span></document-title>
+    <form class="component-form" data-component="Sign Up Form" novalidate>
+<label class="component-field" data-element="Name Input"><span>Name Input</span><input type="text" name="name" autocomplete="name" aria-label="Name Input"></label>
+<label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input"></label>
+<label class="component-field" data-element="Password Input"><span>Password Input</span><input type="password" name="password" autocomplete="current-password" aria-label="Password Input"></label>
+<button class="component-button" type="button" data-element="Reset Password Button">Reset Password</button>
+<button class="component-button" type="submit" data-element="Sign In Button">Sign In</button>
+<button class="component-button" type="submit" data-element="Sign Up Button">Sign Up</button>
+</form>
   </main>
 </body>
 </html>

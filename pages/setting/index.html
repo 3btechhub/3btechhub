@@ -6,11 +6,16 @@
   <meta name="color-scheme" content="light dark">
   <title>Setting</title>
   <link rel="stylesheet" href="../../styles/standard.css">
+  <script defer src="../../components/document-title.js"></script>
 </head>
 <body>
-  <main data-page-id="Setting" data-structure-id="Setting Main Area">
-    <div data-structure-id="Setting Navigation"></div>
-    <section data-structure-id="Setting Document Title Area"><h1>Setting</h1></section>
+  <main data-page-layout="Setting" data-type="Page">
+    <document-title data-component="Document Title"><span data-element="Title Display">Setting</span></document-title>
+    <section class="component-card-grid" data-component="Card Grid" aria-label="Card Grid"><button class="component-card" type="button" data-page-target="activity"><span data-element="Title Display">Activity</span></button>
+<button class="component-card" type="button" data-page-target="brand"><span data-element="Title Display">Brand</span></button>
+<button class="component-card" type="button" data-page-target="feature"><span data-element="Title Display">Feature</span></button>
+<button class="component-card" type="button" data-page-target="navigation"><span data-element="Title Display">Navigation</span></button>
+<button class="component-card" type="button" data-page-target="notification"><span data-element="Title Display">Notification</span></button></section>
   </main>
 </body>
 </html>

@@ -335,3 +335,13 @@ document-title {
   min-height: 64px;
   height: auto;
 }
+
+
+/* Components and Elements defined by the Notion Element & Component database. */
+.component-form { display: grid; gap: var(--style-space-3); width: min(100%, var(--style-content-max-width)); margin-inline: auto; }
+.component-field { display: grid; gap: var(--style-space-1); min-width: 0; color: var(--style-color-text); font-size: var(--style-font-size-small); }
+.component-field input { width: 100%; min-height: var(--style-control-height); padding: 0 var(--style-space-3); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); }
+.component-button { min-height: var(--style-control-height); padding: var(--style-space-2) var(--style-space-4); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); cursor: pointer; }
+.component-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--style-space-4); width: 100%; }
+.component-card { display: grid; place-items: center; min-height: var(--style-structure-min-height); min-width: 0; padding: var(--style-space-4); border: var(--style-area-border); border-radius: var(--style-area-radius); color: var(--style-color-text); background: var(--style-area-background); cursor: pointer; }
+.component-card [data-element="Title Display"] { overflow-wrap: anywhere; text-align: center; }

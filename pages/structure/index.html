@@ -6,11 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <title>Structure</title>
   <link rel="stylesheet" href="../../styles/standard.css">
+  <script defer src="../../components/document-title.js"></script>
 </head>
 <body>
-  <main data-page-id="Structure" data-structure-id="Structure Main Area">
-    <div data-structure-id="Structure Navigation"></div>
-    <section data-structure-id="Structure Document Title Area"><h1>Structure</h1></section>
+  <main data-page-layout="Structure" data-type="Page">
+    <document-title data-component="Document Title"><span data-element="Title Display">Structure</span></document-title>
+    <section class="component-card-grid" data-component="Card Grid" aria-label="Card Grid"><button class="component-card" type="button" data-page-target="layout"><span data-element="Title Display">Layout</span></button>
+<button class="component-card" type="button" data-page-target="page"><span data-element="Title Display">Page</span></button></section>
   </main>
 </body>
 </html>

@@ -6,11 +6,14 @@
   <meta name="color-scheme" content="light dark">
   <title>Administration</title>
   <link rel="stylesheet" href="../../styles/standard.css">
+  <script defer src="../../components/document-title.js"></script>
 </head>
 <body>
-  <main data-page-id="Administration" data-structure-id="Administration Main Area">
-    <div data-structure-id="Administration Navigation"></div>
-    <section data-structure-id="Administration Document Title Area"><h1>Administration</h1></section>
+  <main data-page-layout="Administration" data-type="Page">
+    <document-title data-component="Document Title"><span data-element="Title Display">Administration</span></document-title>
+    <section class="component-card-grid" data-component="Card Grid" aria-label="Card Grid"><button class="component-card" type="button" data-page-target="permission"><span data-element="Title Display">Permission</span></button>
+<button class="component-card" type="button" data-page-target="role"><span data-element="Title Display">Role</span></button>
+<button class="component-card" type="button" data-page-target="user"><span data-element="Title Display">User</span></button></section>
   </main>
 </body>
 </html>

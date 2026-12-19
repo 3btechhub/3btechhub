@@ -1,153 +1,422 @@
-[
-  {
-    "page": "Root",
-    "layouts": [],
-    "areas": [
-      {
-        "name": "Page Card",
-        "structure": "Root Page Card"
-      }
-    ]
-  },
-  {
-    "page": "Profile",
-    "layouts": [
-      "Login",
-      "Create",
-      "Forgot"
-    ],
-    "areas": [
-      {
-        "name": "Profile Display",
-        "structure": "Profile Display"
-      }
-    ],
-    "layout_areas": {
-      "Login": [
-        {
-          "name": "Login Form",
-          "structure": "Profile / Login Login Form"
-        }
+{
+  "source": "Notion: Page and Layout + Element & Component",
+  "items": [
+    {
+      "name": "Activity",
+      "type": "Layout",
+      "parent": [
+        "Setting"
       ],
-      "Create": [
-        {
-          "name": "Create Form",
-          "structure": "Profile / Create Create Form"
-        }
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Brand",
+      "type": "Layout",
+      "parent": [
+        "Setting"
       ],
-      "Forgot": [
-        {
-          "name": "Forgot Form",
-          "structure": "Profile / Forgot Forgot Form"
-        }
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Color",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Direction",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Feature",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "File",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Icon",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Language",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Layout",
+      "type": "Layout",
+      "parent": [
+        "Structure"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Notification",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Page",
+      "type": "Layout",
+      "parent": [
+        "Structure"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Permission",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Profile",
+      "type": "Layout",
+      "parent": [
+        "Account"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Region",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Relation",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Reset Password",
+      "type": "Layout",
+      "parent": [
+        "Account"
+      ],
+      "children": [],
+      "components": [
+        "Reset Password Form",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Role",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Sign In",
+      "type": "Layout",
+      "parent": [
+        "Account"
+      ],
+      "children": [],
+      "components": [
+        "Sign In Form",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Sign Up",
+      "type": "Layout",
+      "parent": [
+        "Account"
+      ],
+      "children": [],
+      "components": [
+        "Sign Up Form",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Theme",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "User",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Video",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Account",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Profile",
+        "Reset Password",
+        "Sign In",
+        "Sign Up"
+      ],
+      "components": [
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Administration",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Permission",
+        "Role",
+        "User"
+      ],
+      "components": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "File",
+        "Icon",
+        "Image",
+        "Relation",
+        "Video"
+      ],
+      "components": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Preference",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Color",
+        "Direction",
+        "Language",
+        "Region",
+        "Theme"
+      ],
+      "components": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Root",
+      "type": "Page",
+      "parent": [],
+      "children": [],
+      "components": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Setting",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Activity",
+        "Brand",
+        "Feature",
+        "Navigation",
+        "Notification"
+      ],
+      "components": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Structure",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Layout",
+        "Page"
+      ],
+      "components": [
+        "Card Grid",
+        "Document Title"
       ]
     }
-  },
-  {
-    "page": "Structure",
-    "layouts": [
-      "Page",
-      "Layout",
-      "Section",
-      "Area"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Structure Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Design",
-    "layouts": [
-      "Color",
-      "Typography",
-      "Size",
-      "Spacing",
-      "Position",
-      "Responsive Design"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Design Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Content",
-    "layouts": [
-      "Text",
-      "Images",
-      "Videos",
-      "Files"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Content Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Functionality",
-    "layouts": [
-      "Conditions",
-      "Validation",
-      "Navigation"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Functionality Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Administration",
-    "layouts": [
-      "User",
-      "Role",
-      "Permission"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Administration Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Preference",
-    "layouts": [
-      "Region",
-      "Theme",
-      "Language",
-      "Direction"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Preference Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Setting",
-    "layouts": [
-      "Brand",
-      "Feature",
-      "Activity",
-      "Components"
-    ],
-    "layout_areas": {
-      "Components": [
-        {
-          "name": "Layout Card",
-          "structure": "Setting / Components Layout Card"
-        }
+  ],
+  "components": [
+    {
+      "name": "Sign In Form",
+      "type": "Component",
+      "parts": [
+        "Email Input",
+        "Password Input",
+        "Sign In Button",
+        "Sign Up Button",
+        "Reset Password Button",
+        "Name Input"
+      ]
+    },
+    {
+      "name": "Sign Up Form",
+      "type": "Component",
+      "parts": [
+        "Name Input",
+        "Email Input",
+        "Password Input",
+        "Reset Password Button",
+        "Sign In Button",
+        "Sign Up Button"
+      ]
+    },
+    {
+      "name": "Reset Password Form",
+      "type": "Component",
+      "parts": [
+        "Send Request Button",
+        "Name Input",
+        "Email Input",
+        "Password Input",
+        "Sign In Button"
+      ]
+    },
+    {
+      "name": "Card Grid",
+      "type": "Component",
+      "parts": [
+        "Title Display"
+      ]
+    },
+    {
+      "name": "Document Title",
+      "type": "Component",
+      "parts": [
+        "Title Display"
       ]
     }
-  }
-]
+  ]
+}
