@@ -60,49 +60,25 @@ def validate_structure(nodes, registry_names):
 
 
 def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
-    """Validate every page's mandatory Navigation and Main Area foundations."""
+    """Validate Main Area with Navigation and Document Title Area as its mandatory children."""
     standard_pages = {"Root", "Sign In", "Sign Up", "Profile"}
-    special_pages = {}
     for page_title, (source, relative) in page_by_title.items():
         direct = [node for node in structure_nodes if node.get("parent") == page_title]
-        nav = [node for node in direct if node.get("registry_item") == "Navigation"]
-        if len(nav) != 1 or not nav[0].get("enabled"):
-            raise ValueError(f"Page {page_title!r} must have exactly one enabled direct-child Navigation")
         main = [node for node in direct if node.get("registry_item") == "Main Area"]
         if len(main) != 1 or not main[0].get("enabled"):
             raise ValueError(f"Page {page_title!r} must have exactly one enabled direct-child Main Area")
-        required = [nav[0]["name"], main[0]["name"]]
 
-        if page_title in standard_pages:
-            title = [
-                node for node in structure_nodes
-                if node.get("parent") == main[0]["name"]
-                and node.get("registry_item") == "Document Title Area"
-            ]
-            if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 1:
-                raise ValueError(f"Page {page_title!r} requires Document Title Area as first child of Main Area")
-            required.append(title[0]["name"])
-        elif page_title in special_pages:
-            outer_registry, child_registry = special_pages[page_title]
-            outer = [
-                node for node in structure_nodes
-                if node.get("parent") == main[0]["name"]
-                and node.get("registry_item") == outer_registry
-            ]
-            if len(outer) != 1 or not outer[0].get("enabled"):
-                raise ValueError(f"Page {page_title!r} requires exactly one enabled {outer_registry} inside Main Area")
-            required.append(outer[0]["name"])
-            children = [node for node in structure_nodes if node.get("parent") == outer[0]["name"]]
-            for index, child_registry_item in enumerate(child_registry, start=1):
-                found = [node for node in children if node.get("registry_item") == child_registry_item]
-                if len(found) != 1:
-                    raise ValueError(f"Page {page_title!r} requires exactly one {child_registry_item} inside {outer_registry}")
-                if not found[0].get("enabled") or found[0].get("order") != index:
-                    raise ValueError(f"Page {page_title!r} requires enabled {child_registry_item} at order {index}")
-                required.append(found[0]["name"])
-        else:
+        children = [node for node in structure_nodes if node.get("parent") == main[0]["name"]]
+        nav = [node for node in children if node.get("registry_item") == "Navigation"]
+        if len(nav) != 1 or not nav[0].get("enabled") or nav[0].get("order") != 1:
+            raise ValueError(f"Page {page_title!r} requires Navigation as the first enabled child of Main Area")
+        title = [node for node in children if node.get("registry_item") == "Document Title Area"]
+        if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
+            raise ValueError(f"Page {page_title!r} requires Document Title Area as the second enabled child of Main Area")
+        if page_title not in standard_pages:
             raise ValueError(f"No approved page foundation defined for {page_title!r}")
 
+        required = [main[0]["name"], nav[0]["name"], title[0]["name"]]
         html = source.read_text(encoding="utf-8")
         for position in required:
             pattern = re.compile(
@@ -114,6 +90,7 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
                 raise ValueError(f"Page {page_title!r} is missing structural mount {position!r}")
         if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
             raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
+
 def main():
     registry = read_json("registry.json")
     structure = read_json("structure.json")
@@ -289,10 +266,14 @@ def main():
                     updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
                     content = content[:mount.start()] + updated_mount + content[mount.end():]
 
-        # Navigation is rendered inside the permanent root structural mount.
+        # Navigation is rendered inside each page Main Area structural mount.
+        main_node = next(
+            node for node in structure_nodes
+            if node.get("parent") == title and node.get("registry_item") == "Main Area"
+        )
         navigation_node = next(
             node for node in structure_nodes
-            if node.get("parent") == title and node.get("registry_item") == "Navigation"
+            if node.get("parent") == main_node["name"] and node.get("registry_item") == "Navigation"
         )
         navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
         navigation_mount = re.compile(
