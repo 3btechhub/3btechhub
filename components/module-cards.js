@@ -24,7 +24,7 @@ class ModuleCardGrid extends HTMLElement {
         ? `layouts/module/?module=${encodeURIComponent(name)}`
         : `../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`;
 
-      const title = document.createElement("h2");
+      const title = document.createElement(mode === "module" ? "module-title-display" : "sub-module-title-display");
       title.className = "module-card-title";
       title.textContent = name;
       card.append(title);
@@ -42,14 +42,16 @@ class SubModuleCardGrid extends ModuleCardGrid {
     const response = await fetch("../../config/modules.json");
     const data = await response.json();
     const module = data.modules.find(item => item.name === selected);
-    const title = document.querySelector("document-title");
-    if (title && module) {
-      document.title = module.name;
-      title.textContent = module.name;
-    }
+    if (module) document.title = module.name;
     if (module) this.replaceChildren(this.gridMarkup(module.sub_modules, "submodule"));
   }
 }
 
+if (!customElements.get("module-title-display")) {
+  customElements.define("module-title-display", class extends HTMLElement {});
+}
+if (!customElements.get("sub-module-title-display")) {
+  customElements.define("sub-module-title-display", class extends HTMLElement {});
+}
 if (!customElements.get("module-card-grid")) customElements.define("module-card-grid", ModuleCardGrid);
 if (!customElements.get("sub-module-card-grid")) customElements.define("sub-module-card-grid", SubModuleCardGrid);
