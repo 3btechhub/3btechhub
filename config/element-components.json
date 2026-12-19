@@ -58,15 +58,10 @@
     },
     {
       "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-      "name": "Card Grid",
+      "name": "Page Card",
       "type": "Component",
       "pageLayouts": [
-        "Structure",
-        "Setting",
-        "Root",
-        "Preference",
-        "Content",
-        "Administration"
+        "Root"
       ],
       "parts": [
         "Title Display"
