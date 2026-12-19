@@ -172,12 +172,6 @@
       ]
     },
     {
-      "name": "Module Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Structure",
       "type": [
         "Module"
@@ -251,6 +245,24 @@
     },
     {
       "name": "Module Title Area",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Main Area",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Document Title Area",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Module Grid Area",
       "type": [
         "Area"
       ]
