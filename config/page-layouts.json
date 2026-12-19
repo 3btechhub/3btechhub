@@ -11,12 +11,7 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -29,12 +24,7 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -47,12 +37,7 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -65,12 +50,7 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -83,12 +63,7 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -101,12 +76,7 @@
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -119,12 +89,7 @@
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -137,12 +102,7 @@
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -155,12 +115,7 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -173,12 +128,7 @@
         "Structure"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -191,12 +141,7 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -209,12 +154,7 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -227,12 +167,7 @@
         "Structure"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -245,12 +180,7 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -263,12 +193,7 @@
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -281,12 +206,7 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -299,12 +219,7 @@
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -317,12 +232,7 @@
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380af8178cb4bdee5aa06"
@@ -336,12 +246,7 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -354,12 +259,7 @@
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380dcad02f25ca1f5fdd9"
@@ -373,12 +273,7 @@
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380828bcfce6a03bb72b8"
@@ -392,12 +287,7 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -410,12 +300,7 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -428,12 +313,7 @@
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -449,12 +329,7 @@
         "Reset Password",
         "Profile"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98"
       ]
@@ -469,12 +344,7 @@
         "Role",
         "Permission"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
@@ -492,12 +362,7 @@
         "Relation",
         "File"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
@@ -515,12 +380,7 @@
         "Color",
         "Direction"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
@@ -532,12 +392,7 @@
       "type": "Page",
       "parent": [],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
@@ -555,12 +410,7 @@
         "Feature",
         "Brand"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
@@ -575,12 +425,7 @@
         "Page",
         "Layout"
       ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
+      "permissions": [],
       "components": [
         "43b6156ae4b38042a76bfc5f182a3f98",
         "43b6156ae4b380d99c3fe571fa4cd2ff"
