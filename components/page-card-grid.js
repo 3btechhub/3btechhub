@@ -22,7 +22,6 @@ class PageCardGrid extends HTMLElement {
         cache: "no-store",
         headers: {
           apikey: "sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT",
-          Authorization: "Bearer sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT",
           Accept: "application/json"
         }
       });
