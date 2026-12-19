@@ -406,54 +406,6 @@
       ]
     },
     {
-      "name": "Structure",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Components",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Design",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Content",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Functionality",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Administration",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Preference",
-      "type": [
-        "Page"
-      ]
-    },
-    {
-      "name": "Setting",
-      "type": [
-        "Page"
-      ]
-    },
-    {
       "name": "Login",
       "type": [
         "Layout"
