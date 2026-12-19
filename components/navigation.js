@@ -289,10 +289,14 @@ class SiteNavigation extends HTMLElement {
       this.menu.replaceChildren();
       pages.forEach(page => {
         const item = document.createElement("li");
-        const link = document.createElement("a");
+        const link = document.createElement("button");
+        link.type = "button";
         const target = siteBase + page.path.replace(/^\//, "");
-        link.href = target;
         link.textContent = page.title;
+        link.addEventListener("click", () => {
+          this.closeMenu();
+          window.location.assign(target);
+        });
         const currentPath = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
         const targetPath = new URL(target, location.origin).pathname.replace(/\/$/, "");
         if (currentPath === targetPath) link.setAttribute("aria-current", "page");
