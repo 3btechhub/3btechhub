@@ -15,8 +15,10 @@ IGNORE_DIRS = {".git", ".github", "_site", "scripts"}
 COMPONENTS = {
     "Document Title": ("document-title", "components/document-title.js"),
     "Navigation": ("site-navigation", "components/navigation.js"),
-    "Module Card": ("module-card-grid", "components/module-cards.js"),
-    "Sub Module Card": ("sub-module-card", "components/sub-module-card.js"),
+    "Module Grid": ("module-card-grid", "components/module-cards.js"),
+    "Sub Module Grid": ("sub-module-card-grid", "components/module-cards.js"),
+    "Module Title Display": ("module-title-display", "components/module-cards.js"),
+    "Sub Module Title Display": ("sub-module-title-display", "components/module-cards.js"),
 }
 
 
@@ -61,38 +63,39 @@ def validate_structure(nodes, registry_names):
     return by_name
 
 
-def validate_page_navigation(structure_nodes, structure_by_name, registry_by_name, page_by_title):
-    """Enforce one permanent Navigation root for every published Page Layout."""
+def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
+    """Enforce permanent Navigation and Main Area roots plus Document Title Area."""
     page_kinds = {"Shell", "Entry", "Layout"}
     for page_title, (source, relative) in page_by_title.items():
         page_node = structure_by_name[page_title]
         kinds = set(registry_by_name[page_node["registry_item"]].get("type", []))
         if not kinds.intersection(page_kinds):
             continue
-
         direct_children = [node for node in structure_nodes if node.get("parent") == page_title]
-        navigation_nodes = [
-            node for node in direct_children
-            if node.get("registry_item") == "Navigation"
-        ]
-        if len(direct_children) != 1 or len(navigation_nodes) != 1:
-            raise ValueError(
-                f"Page {page_title!r} must have exactly one direct-child Navigation root"
-            )
-        navigation = navigation_nodes[0]
-        navigation_types = set(registry_by_name["Navigation"].get("type", []))
-        if not navigation.get("enabled") or "Component" not in navigation_types:
-            raise ValueError(f"Page {page_title!r} must keep Navigation enabled and permanent")
-
+        nav_nodes = [node for node in direct_children if node.get("registry_item") == "Navigation"]
+        main_nodes = [node for node in direct_children if node.get("registry_item") == "Main Area"]
+        if len(nav_nodes) != 1 or len(main_nodes) != 1:
+            raise ValueError(f"Page {page_title!r} must have exactly one direct-child Navigation and Main Area")
+        navigation, main_area = nav_nodes[0], main_nodes[0]
+        if not navigation.get("enabled") or not main_area.get("enabled"):
+            raise ValueError(f"Page {page_title!r} must keep Navigation and Main Area enabled")
+        if "Component" not in set(registry_by_name["Navigation"].get("type", [])):
+            raise ValueError("Navigation must remain a Registry Component")
+        if "Area" not in set(registry_by_name["Main Area"].get("type", [])):
+            raise ValueError("Main Area must remain a Registry Area")
+        main_children = [node for node in structure_nodes if node.get("parent") == main_area["name"]]
+        title_nodes = [node for node in main_children if node.get("registry_item") == "Document Title Area"]
+        if len(title_nodes) != 1 or not title_nodes[0].get("enabled"):
+            raise ValueError(f"Page {page_title!r} must have exactly one enabled Document Title Area under Main Area")
+        if title_nodes[0].get("order") != 1:
+            raise ValueError(f"Document Title Area must be the first child of Main Area on {page_title!r}")
         html = source.read_text(encoding="utf-8")
-        mount_pattern = re.compile(
-            rf"""<[a-z][\w:-]*\b(?=[^>]*data-structure-id=["']{re.escape(navigation['name'])}["'])[^>]*>""",
-            re.IGNORECASE,
-        )
-        if not mount_pattern.search(html):
-            raise ValueError(
-                f"Page {page_title!r} must render its permanent Navigation structural mount"
-            )
+        for required in (navigation["name"], main_area["name"], title_nodes[0]["name"]):
+            pattern = re.compile("<[a-z][\\w:-]*\\b(?=[^>]*data-structure-id=" + chr(34) + re.escape(required) + chr(34) + ")[^>]*>", re.IGNORECASE)
+            if not pattern.search(html):
+                raise ValueError(f"Page {page_title!r} is missing required structural mount {required!r}")
+        if re.search(r"<\\s*a(?:\\s|>)", html, re.IGNORECASE):
+            raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
 
 def main():
     registry = read_json("registry.json")
@@ -142,7 +145,7 @@ def main():
         route = "" if relative == "index.html" else relative.removesuffix("index.html")
         pages.append({"title": title, "path": route})
 
-    validate_page_navigation(structure_nodes, structure_by_name, registry_by_name, page_by_title)
+    validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title)
 
     # Published pages map only to page-level Shell/Layout/Entry nodes.
     # Child Areas are structural mounts inside those pages, not separate HTML pages.
