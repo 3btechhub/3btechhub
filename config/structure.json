@@ -218,7 +218,7 @@
   },
   {
     "name": "Sub Module Title Area",
-    "registry_item": "Sub Module Title",
+    "registry_item": "Sub Module Title Area",
     "parent": "Sub Module Layout",
     "order": 1,
     "enabled": true
