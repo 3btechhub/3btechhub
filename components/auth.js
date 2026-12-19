@@ -77,24 +77,52 @@ async function handleCreate() {
 }
 
 
-async function handleForgot() {
-  const form = document.querySelector("#forgot-form");
-  if (!form) return;
-  form.addEventListener("submit", async event => {
+async function handleForgot(session) {
+  const requestForm = document.querySelector("#forgot-form");
+  const resetForm = document.querySelector("#reset-password-form");
+
+  if (session) {
+    if (requestForm) requestForm.hidden = true;
+    if (resetForm) {
+      resetForm.hidden = false;
+      resetForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!resetForm.reportValidity()) return;
+        const password = resetForm.elements.password.value;
+        setBusy(resetForm, true);
+        try {
+          const { error } = await supabase.auth.updateUser({ password });
+          if (error) throw error;
+          window.alert("Password updated.");
+          window.location.replace(profileUrl);
+        } catch (error) {
+          showError(error);
+          setBusy(resetForm, false);
+        }
+      }, { once: true });
+    }
+    return;
+  }
+
+  if (!requestForm) return;
+  if (resetForm) resetForm.hidden = true;
+  requestForm.hidden = false;
+  requestForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    const email = form.elements.email.value.trim();
-    setBusy(form, true);
+    if (!requestForm.reportValidity()) return;
+    const email = requestForm.elements.email.value.trim();
+    setBusy(requestForm, true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: loginUrl });
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: forgotUrl });
       if (error) throw error;
       window.alert("If an account exists for this email, a password reset message has been sent.");
-      window.location.replace(loginUrl);
+      requestForm.reset();
+      setBusy(requestForm, false);
     } catch (error) {
       showError(error);
-      setBusy(form, false);
+      setBusy(requestForm, false);
     }
-  });
+  }, { once: true });
 }
 
 async function loadProfile(user) {
@@ -248,7 +276,7 @@ async function initialize() {
     if (error) throw error;
     const session = data.session;
 
-    if ((page === "Login" || page === "Create" || page === "Forgot") && session) {
+    if ((page === "Login" || page === "Create") && session) {
       window.location.replace(profileUrl);
       return;
     }
@@ -268,7 +296,7 @@ async function initialize() {
 
     if (page === "Login") await handleLogin();
     if (page === "Create") await handleCreate();
-    if (page === "Forgot") await handleForgot();
+    if (page === "Forgot") await handleForgot(session);
     revealPage(session);
 
     if (page === "Login" && new URLSearchParams(location.search).get("status") === "confirm-email") {
