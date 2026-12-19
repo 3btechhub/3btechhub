@@ -150,7 +150,7 @@
     "name": "Sub Module Area",
     "registry_item": "Sub Module Area",
     "parent": "Module Layout Main Area",
-    "order": 2,
+    "order": 3,
     "enabled": true
   },
   {
@@ -235,6 +235,13 @@
     "registry_item": "Document Title Area",
     "parent": "Sub Module Layout Main Area",
     "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Module Layout Module Title Area",
+    "registry_item": "Module Title Area",
+    "parent": "Module Layout Main Area",
+    "order": 2,
     "enabled": true
   }
 ]
