@@ -35,8 +35,6 @@ Profile is a Page. Login, Create, and Forgot are its Layout documents and use th
 - `config/page-layouts.json`: authoritative Page-to-Layout catalog.
 - `scripts/build-navigation.py`: validates and builds the standalone documents and navigation data.
 
-The legacy Account, Sign In, Sign Up, Module, and Sub Module document structures are not part of the current model.
-
 ## Navigation policy
 
 In-app navigation uses buttons and explicit route changes. HTML anchor navigation is not used.
