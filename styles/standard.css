@@ -1,54 +1,139 @@
 :root {
-  /* Standard Style: shared, responsive design tokens */
-  --style-font-family: "Nunito";
+  /* Generated from the current Notion Standard Stylesheet database. */
+  --accent-color: #F59E0B;
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 250ms;
+  --animation-duration-slow: 350ms;
+  --animation-easing: ease-in-out;
+  --animation-transition: all 300ms ease-in-out;
+  --background-color: #FFFFFF;
+  --border-color: #E2E8F0;
+  --border-radius-full: 9999px;
+  --border-radius-lg: 12px;
+  --border-radius-md: 8px;
+  --border-radius-sm: 4px;
+  --border-radius-xl: 16px;
+  --border-radius-xs: 2px;
+  --border-style: solid;
+  --border-width: 1px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 640px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-xs: 480px;
+  --button-border-radius: 6px;
+  --button-cursor: pointer;
+  --button-font-size: 14px;
+  --button-font-weight: 600;
+  --button-height: 40px;
+  --button-padding: 12px 16px;
+  --container-width: 1200px;
+  --content-width: 960px;
+  --error-color: #DC2626;
+  --font-family: Inter, sans-serif;
+  --font-size-2xl: clamp(1.75rem, 4vw, 2.5rem);
+  --font-size-lg: 18px;
+  --font-size-md: 16px;
+  --font-size-sm: 14px;
+  --font-size-xl: clamp(1.25rem, 2vw, 1.5rem);
+  --font-size-xs: 12px;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --footer-height: 64px;
+  --grid-columns: 12;
+  --grid-gap: clamp(16px, 2vw, 24px);
+  --gutter: clamp(16px, 4vw, 48px);
+  --header-height: 64px;
+  --info-color: #0284C7;
+  --input-background-color: #FFFFFF;
+  --input-border-radius: 6px;
+  --input-border-width: 1px;
+  --input-focus-color: #2563EB;
+  --input-font-size: 14px;
+  --input-height: 40px;
+  --input-padding: 10px 12px;
+  --letter-spacing: 0px;
+  --line-height: 1.5;
+  --main-area-padding: clamp(16px, 2vw, 24px);
+  --main-area-width: 100%;
+  --navigation-height: 56px;
+  --primary-color: #2563EB;
+  --secondary-color: #475569;
+  --secondary-text-color: #64748B;
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.10);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.10);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.10);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --sidebar-width: 260px;
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --success-color: #16A34A;
+  --surface-color: #F8FAFC;
+  --text-color: #0F172A;
+  --warning-color: #F59E0B;
+  --z-index-base: 0;
+  --z-index-dropdown: 100;
+  --z-index-modal: 400;
+  --z-index-notification: 600;
+  --z-index-overlay: 300;
+  --z-index-sticky: 200;
+  --z-index-tooltip: 500;
+
+  /* Compatibility aliases consumed by the existing application styles. */
+  --style-font-family: Inter, sans-serif;
   --style-font-size: 16px;
-  --style-font-size-small: 13px;
+  --style-font-size-small: 14px;
   --style-font-size-control: 14px;
   --style-font-weight: 400;
   --style-line-height: 1.5;
-
-  --style-heading-font-size: clamp(1.5rem, 4vw, 2rem);
+  --style-heading-font-size: clamp(1.75rem, 4vw, 2.5rem);
   --style-heading-font-weight: 600;
-  --style-heading-line-height: 1.2;
-  --style-heading-letter-spacing: -0.025em;
-
-  --style-color-text: #171717;
-  --style-color-text-muted: #666666;
-  --style-color-background: #ffffff;
-  --style-color-surface: #ffffff;
-  --style-color-border: rgba(0, 0, 0, 0.16);
-  --style-color-border-subtle: rgba(0, 0, 0, 0.1);
-  --style-color-hover: rgba(0, 0, 0, 0.07);
-  --style-color-focus: currentColor;
-
+  --style-heading-letter-spacing: 0px;
+  --style-color-text: #0F172A;
+  --style-color-text-muted: #64748B;
+  --style-color-background: #FFFFFF;
+  --style-color-surface: #F8FAFC;
+  --style-color-border: #E2E8F0;
+  --style-color-border-subtle: #E2E8F0;
+  --style-color-focus: #2563EB;
   --style-border-width: 1px;
-  --style-radius-small: 8px;
-  --style-radius-medium: 12px;
-  --style-radius-pill: 999px;
-
+  --style-radius-small: 4px;
+  --style-radius-medium: 8px;
+  --style-radius-pill: 9999px;
   --style-space-1: 4px;
   --style-space-2: 8px;
   --style-space-3: 12px;
   --style-space-4: 16px;
   --style-space-5: 24px;
   --style-space-6: 32px;
-
-  --style-control-height: 44px;
-  --style-content-max-width: 360px;
+  --style-control-height: 40px;
+  --style-content-max-width: 960px;
+  --style-page-gutter: clamp(16px, 4vw, 48px);
+  --style-page-gutter-background: #FFFFFF;
+  --style-area-background: #F8FAFC;
+  --style-area-padding: clamp(16px, 2vw, 24px);
+  --style-motion-fast: 150ms;
+  --style-motion-easing: ease-in-out;
+  --style-heading-line-height: 1.2;
   --style-structure-min-height: 120px;
   --style-structure-max-height: 100svh;
-  --style-page-gutter: 16px;
-  --style-page-gutter-background: #f2f2f2;
-
-  /* Every structural Area is rendered as its own visible surface. */
-  --style-area-background: #ffffff;
-  --style-area-border: var(--style-border-width) solid var(--style-color-border);
-  --style-area-radius: var(--style-radius-medium);
-  --style-area-padding: var(--style-space-4);
-  --style-area-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-
-  --style-motion-fast: 180ms;
-  --style-motion-easing: ease;
+  --style-area-border: var(--border-width) var(--border-style) var(--border-color);
+  --style-area-radius: var(--border-radius-md);
+  --style-area-shadow: var(--shadow-xs);
+  --style-area-padding: var(--main-area-padding);
 }
 
 /* System is the default. An explicit user choice overrides the OS preference. */
