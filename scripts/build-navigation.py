@@ -2,6 +2,7 @@
 """Build the static site using separate Registry, Structure, and Placement data."""
 from pathlib import Path
 import json
+import html as html_module
 import os
 import re
 import shutil
@@ -296,6 +297,47 @@ def main():
     for title, (source, relative) in page_by_title.items():
         html_file = OUT / relative
         content = html_file.read_text(encoding="utf-8")
+        # Render every declared page/layout Area as a visible, named structural frame.
+        main_node = next(
+            n for n in structure_nodes
+            if n.get("parent") == title and n.get("registry_item") == "Main Area"
+        )
+        mandatory_area_names = {"Main Area", "Navigation", "Document Title Area"}
+        page_areas = [
+            n for n in structure_nodes
+            if n.get("parent") == main_node["name"]
+            and "Area" in registry_by_name[n["registry_item"]].get("type", [])
+            and n["registry_item"] not in mandatory_area_names
+        ]
+        for area_node in page_areas:
+            if not area_node.get("enabled"):
+                continue
+            area_id = area_node["name"]
+            label = html_module.escape(area_node["registry_item"], quote=True)
+            mount_pattern = re.compile(
+                rf"<([a-z][\\w:-]*)\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(area_id)}[\\\"'])[^>]*>",
+                re.IGNORECASE,
+            )
+            mount = mount_pattern.search(content)
+            if mount:
+                opening = mount.group(0)
+                if not re.search(r"\\bclass=[\\\"'][^\\\"']*\\bstructure-area\\b", opening):
+                    if re.search(r"\\bclass=[\\\"']", opening):
+                        opening = re.sub(r"(\\bclass=[\\\"'])([^\\\"']*)", r"\\1\\2 structure-area", opening, count=1)
+                    else:
+                        opening = opening[:-1] + ' class="structure-area">'
+                if "data-area-label=" not in opening:
+                    opening = opening[:-1] + f' data-area-label="{label}">'
+                content = content[:mount.start()] + opening + content[mount.end():]
+            else:
+                generated = (
+                    f'<section class="structure-area" data-structure-id="{html_module.escape(area_id, quote=True)}" '
+                    f'data-area-label="{label}"></section>\\n'
+                )
+                main_close = content.lower().find("</main>")
+                if main_close < 0:
+                    raise ValueError(f"{title!r} has no Main Area closing tag for {area_id!r}")
+                content = content[:main_close] + generated + content[main_close:]
         # Apply each structural position's switch to its own mount only.
         for node in structure_nodes:
             if node["enabled"]:
