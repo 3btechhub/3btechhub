@@ -1,3 +1,13 @@
+const PAGE_ROUTES = [
+  { title: "Root", path: "index.html" },
+  { title: "Account", path: "pages/account/index.html" },
+  { title: "Administration", path: "pages/administration/index.html" },
+  { title: "Content", path: "pages/content/index.html" },
+  { title: "Preference", path: "pages/preference/index.html" },
+  { title: "Setting", path: "pages/setting/index.html" },
+  { title: "Structure", path: "pages/structure/index.html" }
+];
+
 class SiteNavigation extends HTMLElement {
   connectedCallback() {
     if (this.initialized) return;
@@ -276,37 +286,36 @@ class SiteNavigation extends HTMLElement {
   }
 
   async loadPages() {
-    try {
-      const script = [...document.scripts].find(item =>
-        new URL(item.src, location.href).pathname.endsWith("/components/navigation.js")
-      );
-      if (!script) throw new Error("Navigation script URL not found");
-      const scriptUrl = new URL(script.src, location.href);
-      const siteBase = scriptUrl.pathname.slice(0, -"components/navigation.js".length);
-      const response = await fetch(siteBase + "navigation.json", { cache: "no-cache" });
-      if (!response.ok) throw new Error("Navigation data unavailable");
-      const pages = await response.json();
-      this.menu.replaceChildren();
-      pages.forEach(page => {
-        const item = document.createElement("li");
-        const link = document.createElement("button");
-        link.type = "button";
-        const target = siteBase + page.path.replace(/^\//, "");
-        link.textContent = page.title;
-        link.addEventListener("click", () => {
-          this.closeMenu();
-          window.location.assign(target);
-        });
-        const currentPath = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
-        const targetPath = new URL(target, location.origin).pathname.replace(/\/$/, "");
-        if (currentPath === targetPath) link.setAttribute("aria-current", "page");
-        item.append(link);
-        this.menu.append(item);
-      });
-      if (!pages.length) this.showStatus("No pages found.");
-    } catch (error) {
+    const script = [...document.scripts].find(item =>
+      new URL(item.src, location.href).pathname.endsWith("/components/navigation.js")
+    );
+    if (!script) {
       this.showStatus("Navigation could not be loaded.");
-      console.error("Site navigation:", error);
+      return;
+    }
+
+    const scriptUrl = new URL(script.src, location.href);
+    const siteBase = scriptUrl.pathname.slice(0, -"components/navigation.js".length);
+    const colorItem = this.menu.querySelector(".navigation-color-item");
+    this.menu.querySelector(".navigation-status")?.remove();
+
+    for (const page of PAGE_ROUTES) {
+      const item = document.createElement("li");
+      const control = document.createElement("button");
+      const target = siteBase + page.path;
+      control.type = "button";
+      control.textContent = page.title;
+      control.addEventListener("click", () => {
+        this.closeMenu();
+        window.location.assign(target);
+      });
+
+      const currentPath = location.pathname.replace(/index\\.html$/, "").replace(/\\/$/, "");
+      const targetPath = new URL(target, location.origin).pathname.replace(/index\\.html$/, "").replace(/\\/$/, "");
+      if (currentPath === targetPath) control.setAttribute("aria-current", "page");
+
+      item.append(control);
+      this.menu.insertBefore(item, colorItem || null);
     }
   }
 
