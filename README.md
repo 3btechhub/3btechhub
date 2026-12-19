@@ -25,20 +25,20 @@ Structure and Placement use separate switches:
 
 Neither switch changes or deletes the other configuration. Disabling a structural position hides only its own structural mount; the parent and unrelated positions remain intact. A component is never moved to another position automatically.
 
-## Current structure
+## Current Page Layout structure
 
-| Structure item | Parent | Order | Enabled |
-|---|---|---:|---|
-| Root | — | 1 | true |
-| Sign In | Root | 1 | true |
-| Sign Up | Root | 2 | true |
-| Profile | Root | 3 | true |
-| Root Document Title Area | Root | 1 | true |
-| Sign In Document Title Area | Sign In | 1 | true |
-| Sign Up Document Title Area | Sign Up | 1 | true |
-| Profile Document Title Area | Profile | 1 | true |
+Every Page Layout has two mandatory direct children: Navigation and Main Area. Main Area has exactly one mandatory Document Title Area as its first child.
 
-Each HTML page contains a permanent structural mount. The mount remains in the document even when its position is disabled or no component is assigned.
+| Page Layout | Required structure |
+|---|---|
+| Root | Navigation; Main Area → Document Title Area, Module Grid Area |
+| Sign In | Navigation; Main Area → Document Title Area, Sign In Area |
+| Sign Up | Navigation; Main Area → Document Title Area, Sign Up Area |
+| Profile | Navigation; Main Area → Document Title Area, Profile Area |
+| Module Layout | Navigation; Main Area → Document Title Area, Module Title Area, Sub Module Area |
+| Sub Module Layout | Navigation; Main Area → Document Title Area, Sub Module Title Area |
+
+Navigation, Main Area, and Document Title Area are permanent. The build rejects missing, duplicated, disabled, or incorrectly nested required foundations. Remaining page-specific Areas stay under their own Main Area.
 
 ## Placement
 
@@ -58,7 +58,7 @@ The build process loads a page-scoped component only when a valid, enabled Place
 - `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
 - `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
 
-Document Title is loaded through the four explicit Placement records. Navigation is the approved application-wide overlay; it is not assigned to any page-specific Structure Position.
+Document Title is loaded through the four explicit Placement records. Navigation is injected into the mandatory Navigation position on every Page Layout.
 
 ## Shared style
 
