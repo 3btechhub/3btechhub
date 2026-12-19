@@ -2,30 +2,34 @@ class ModuleCardGrid extends HTMLElement {
   connectedCallback() {
     if (this.initialized) return;
     this.initialized = true;
-    this.renderRootModules();
+    this.renderModules();
   }
 
-  async renderRootModules() {
-    const response = await fetch("./config/structure.json");
-    const nodes = JSON.parse(await response.text());
-    const modules = nodes
-      .filter(node => node.parent === "Module Area" && node.enabled)
-      .sort((a, b) => a.order - b.order);
-    this.innerHTML = this.gridMarkup(modules, "module");
+  async renderModules() {
+    const response = await fetch("./config/modules.json");
+    const data = await response.json();
+    this.innerHTML = this.gridMarkup(data.modules, "module");
   }
 
   gridMarkup(items, mode) {
-    return `<div class="module-grid" aria-label="${mode === "module" ? "Modules" : "Sub modules"}">${items.map(item => {
-      const key = encodeURIComponent(item.name);
-      const href = mode === "module"
-        ? `layouts/module/?module=${key}`
-        : `../../layouts/sub-module/?submodule=${key}`;
-      return `<a class="module-card" href="${href}"><h2 class="module-card-title">${this.escape(item.name.replace(/ Module$/, ""))}</h2></a>`;
-    }).join("")}</div>`;
-  }
+    const grid = document.createElement("div");
+    grid.className = "module-grid";
+    grid.setAttribute("aria-label", mode === "module" ? "Modules" : "Sub Modules");
 
-  escape(value) {
-    return value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    for (const item of items) {
+      const card = document.createElement("a");
+      card.className = "module-card";
+      card.href = mode === "module"
+        ? `layouts/module/?module=${encodeURIComponent(item.name)}`
+        : `../../layouts/sub-module/?submodule=${encodeURIComponent(item)}`;
+
+      const title = document.createElement("h2");
+      title.className = "module-card-title";
+      title.textContent = mode === "module" ? item.name : item;
+      card.append(title);
+      grid.append(card);
+    }
+    return grid;
   }
 }
 
@@ -33,17 +37,14 @@ class SubModuleCardGrid extends ModuleCardGrid {
   async connectedCallback() {
     if (this.initialized) return;
     this.initialized = true;
-    const params = new URLSearchParams(location.search);
-    const selected = params.get("module");
-    const response = await fetch("../../config/structure.json");
-    const nodes = JSON.parse(await response.text());
-    const moduleNode = nodes.find(node => node.name === selected && node.enabled);
-    const title = document.querySelector('[data-structure-id="Document Title Area"] document-title');
-    if (title) title.textContent = moduleNode ? moduleNode.name.replace(/ Module$/, "") : "Module";
-    const children = nodes
-      .filter(node => node.parent === selected && node.enabled)
-      .sort((a, b) => a.order - b.order);
-    this.innerHTML = this.gridMarkup(children, "submodule");
+    const selected = new URLSearchParams(location.search).get("module");
+    const response = await fetch("../../config/modules.json");
+    const data = await response.json();
+    const module = data.modules.find(item => item.name === selected);
+    const title = document.querySelector("module-title");
+    if (title) title.textContent = module ? module.name : "";
+    this.innerHTML = "";
+    if (module) this.append(this.gridMarkup(module.sub_modules, "submodule"));
   }
 }
 
