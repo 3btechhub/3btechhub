@@ -18,11 +18,15 @@ class ModuleCardGrid extends HTMLElement {
 
     for (const item of items) {
       const name = mode === "module" ? item.name : item;
-      const card = document.createElement("a");
+      const card = document.createElement("button");
+      card.type = "button";
       card.className = "module-card";
-      card.href = mode === "module"
-        ? `layouts/module/?module=${encodeURIComponent(name)}`
-        : `../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`;
+      card.addEventListener("click", () => {
+        const destination = mode === "module"
+          ? `layouts/module/?module=${encodeURIComponent(name)}`
+          : `../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`;
+        window.location.assign(destination);
+      });
 
       const title = document.createElement(mode === "module" ? "module-title-display" : "sub-module-title-display");
       title.className = "module-card-title";
