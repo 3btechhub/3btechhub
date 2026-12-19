@@ -15,9 +15,6 @@ IGNORE_DIRS = {".git", ".github", "_site", "scripts"}
 COMPONENTS = {
     "Document Title": ("document-title", "components/document-title.js"),
     "Navigation": ("site-navigation", "components/navigation.js"),
-    "Module Grid": ("module-card-grid", "components/module-cards.js"),
-    "Sub Module Grid": ("sub-module-card-grid", "components/module-cards.js"),
-    "Module Title Display": ("module-title-display", "components/module-cards.js"),
 }
 
 
@@ -65,9 +62,7 @@ def validate_structure(nodes, registry_names):
 def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
     """Validate every page's mandatory Navigation and Main Area foundations."""
     standard_pages = {"Root", "Sign In", "Sign Up", "Profile"}
-    special_pages = {
-        "Maintenance": ("Module Title Area", ("Document Title Area", "Module Title Area", "Sub Module Area")),
-    }
+    special_pages = {}
     for page_title, (source, relative) in page_by_title.items():
         direct = [node for node in structure_nodes if node.get("parent") == page_title]
         nav = [node for node in direct if node.get("registry_item") == "Navigation"]
