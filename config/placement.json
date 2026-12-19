@@ -134,15 +134,8 @@
       "condition": ""
     },
     {
-      "name": "Module Document Title",
-      "structure_position": "Module Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sub Module Document Title",
-      "structure_position": "Sub Module Document Title Area",
+      "name": "Maintenance Document Title",
+      "structure_position": "Maintenance Document Title Area",
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
@@ -155,23 +148,16 @@
       "condition": ""
     },
     {
-      "name": "Module Title Display",
-      "structure_position": "Module Inner Title Area",
+      "name": "Maintenance Module Title Display",
+      "structure_position": "Maintenance Inner Title Area",
       "registry_item": "Module Title Display",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Module Sub Module Grid",
-      "structure_position": "Module Sub Module Area",
+      "name": "Maintenance Sub Module Grid",
+      "structure_position": "Maintenance Sub Module Area",
       "registry_item": "Sub Module Grid",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sub Module Title Display",
-      "structure_position": "Sub Module Inner Title Area",
-      "registry_item": "Sub Module Title Display",
       "enabled": true,
       "condition": ""
     }
