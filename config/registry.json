@@ -7,27 +7,9 @@
       ]
     },
     {
-      "name": "Profile",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
       "name": "Deploy Pages",
       "type": [
         "Workflow"
-      ]
-    },
-    {
-      "name": "Sign In",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Sign Up",
-      "type": [
-        "Layout"
       ]
     },
     {
@@ -184,12 +166,6 @@
       ]
     },
     {
-      "name": "Account",
-      "type": [
-        "Page"
-      ]
-    },
-    {
       "name": "Structure",
       "type": [
         "Page"
@@ -235,12 +211,6 @@
       "name": "Setting",
       "type": [
         "Page"
-      ]
-    },
-    {
-      "name": "Overview",
-      "type": [
-        "Layout"
       ]
     },
     {
@@ -425,6 +395,78 @@
     },
     {
       "name": "Activity",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Profile",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Structure",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Components",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Design",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Content",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Functionality",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Administration",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Preference",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Setting",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Login",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Create",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Forgot",
       "type": [
         "Layout"
       ]
