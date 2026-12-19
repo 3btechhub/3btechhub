@@ -58,7 +58,7 @@ The build process loads a page-scoped component only when a valid, enabled Place
 - `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
 - `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
 
-Document Title is loaded through the four explicit Placement records. Navigation is injected into the mandatory Navigation position on every Page Layout.
+Document Title is loaded through the six explicit Placement records. Navigation is injected into the mandatory Navigation position on every Page Layout.
 
 ## Shared style
 
