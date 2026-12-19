@@ -41,8 +41,9 @@
     {
       "name": "Navigation",
       "type": [
+        "Layout",
         "Component",
-        "Layout"
+        "Area"
       ]
     },
     {
@@ -55,24 +56,6 @@
       "name": "root-control",
       "type": [
         "Edge Function"
-      ]
-    },
-    {
-      "name": "Sign In Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
-      "name": "Input Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
-      "name": "Button Area",
-      "type": [
-        "Area"
       ]
     },
     {
@@ -97,18 +80,6 @@
       "name": "Sign In Button",
       "type": [
         "Component"
-      ]
-    },
-    {
-      "name": "Profile Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
-      "name": "Display Area",
-      "type": [
-        "Area"
       ]
     },
     {
@@ -148,12 +119,6 @@
       ]
     },
     {
-      "name": "Sign Up Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Main Area",
       "type": [
         "Area"
@@ -174,7 +139,7 @@
     {
       "name": "Components",
       "type": [
-        "Page"
+        "Layout"
       ]
     },
     {
@@ -240,37 +205,38 @@
     {
       "name": "Button",
       "type": [
-        "Layout"
+        "Component"
       ]
     },
     {
       "name": "Input",
       "type": [
-        "Layout"
+        "Component"
       ]
     },
     {
       "name": "Form",
       "type": [
-        "Layout"
+        "Component"
       ]
     },
     {
       "name": "Image",
       "type": [
-        "Layout"
+        "Component"
       ]
     },
     {
       "name": "Text",
       "type": [
-        "Layout"
+        "Layout",
+        "Component"
       ]
     },
     {
       "name": "Notification",
       "type": [
-        "Layout"
+        "Component"
       ]
     },
     {

@@ -59,79 +59,99 @@ def validate_structure(nodes, registry_names):
     return by_name
 
 
+
 def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
-    """Validate Main Area with Navigation and Document Title Area as its mandatory children."""
-    for page_title, (source, relative) in page_by_title.items():
-        direct = [node for node in structure_nodes if node.get("parent") == page_title]
-        main = [node for node in direct if node.get("registry_item") == "Main Area"]
+    """Every catalog document has its own mandatory structural mounts."""
+    expected = {n["name"] for n in structure_nodes if n.get("document")}
+    if set(page_by_title) != expected:
+        raise ValueError(f"HTML/catalog mismatch; missing={sorted(expected-set(page_by_title))}, extra={sorted(set(page_by_title)-expected)}")
+    for title, (source, relative) in page_by_title.items():
+        direct = [n for n in structure_nodes if n.get("parent") == title]
+        main = [n for n in direct if n.get("registry_item") == "Main Area"]
         if len(main) != 1 or not main[0].get("enabled"):
-            raise ValueError(f"Page {page_title!r} must have exactly one enabled direct-child Main Area")
-
-        children = [node for node in structure_nodes if node.get("parent") == main[0]["name"]]
-        nav = [node for node in children if node.get("registry_item") == "Navigation"]
-        if len(nav) != 1 or not nav[0].get("enabled") or nav[0].get("order") != 1:
-            raise ValueError(f"Page {page_title!r} requires Navigation as the first enabled child of Main Area")
-        title = [node for node in children if node.get("registry_item") == "Document Title Area"]
-        if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
-            raise ValueError(f"Page {page_title!r} requires Document Title Area as the second enabled child of Main Area")
-
-        required = [main[0]["name"], nav[0]["name"], title[0]["name"]]
-        html = source.read_text(encoding="utf-8")
-        for position in required:
-            pattern = re.compile(
-                r"<[a-z][\w:-]*\b(?=[^>]*data-structure-id=[\"']"
-                + re.escape(position) + r"[\"'])[^>]*>",
-                re.IGNORECASE,
-            )
-            if not pattern.search(html):
-                raise ValueError(f"Page {page_title!r} is missing structural mount {position!r}")
-        if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
-            raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
-
-def validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name):
-    """Validate independent Page/Layout documents, hierarchy, and declared Areas."""
-    def check_frame(entity_name, registry_name, expected_type):
-        entity = structure_by_name.get(entity_name)
-        if entity is None or entity.get("registry_item") != registry_name:
-            raise ValueError(f"Catalog entity {entity_name!r} is missing from Structure")
-        if expected_type not in registry_by_name[registry_name].get("type", []):
-            raise ValueError(f"Catalog entity {entity_name!r} has the wrong Registry type")
-        main = [n for n in structure_nodes if n.get("parent") == entity_name and n.get("registry_item") == "Main Area"]
-        if len(main) != 1 or not main[0].get("enabled"):
-            raise ValueError(f"{entity_name!r} must have exactly one enabled Main Area")
+            raise ValueError(f"{title!r} must have one enabled Main Area")
         children = [n for n in structure_nodes if n.get("parent") == main[0]["name"]]
         nav = [n for n in children if n.get("registry_item") == "Navigation"]
-        title = [n for n in children if n.get("registry_item") == "Document Title Area"]
+        doc_title = [n for n in children if n.get("registry_item") == "Document Title Area"]
         if len(nav) != 1 or not nav[0].get("enabled") or nav[0].get("order") != 1:
-            raise ValueError(f"{entity_name!r} requires Navigation as Main Area child 1")
+            raise ValueError(f"{title!r} requires Navigation as Main Area child 1")
+        if len(doc_title) != 1 or not doc_title[0].get("enabled") or doc_title[0].get("order") != 2:
+            raise ValueError(f"{title!r} requires Document Title Area as Main Area child 2")
+        html = source.read_text(encoding="utf-8")
+        for position in (main[0]["name"], nav[0]["name"], doc_title[0]["name"]):
+            if f'data-structure-id="{position}"' not in html:
+                raise ValueError(f"{title!r} is missing structural mount {position!r}")
+        if re.search(r"<\\s*a(?:\\s|>)", html, re.IGNORECASE):
+            raise ValueError(f"{title!r} contains a forbidden anchor element")
+        main_start, main_end = html.find("<main"), html.find("</main>")
+        nav_pos = html.find(f'data-structure-id="{nav[0]["name"]}"')
+        if main_start < 0 or main_end < 0 or not (main_start < nav_pos < main_end):
+            raise ValueError(f"{title!r} Navigation placeholder must remain inside Main Area")
+
+
+def validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name):
+    """Enforce the exact Page/Layout hierarchy and declared Areas."""
+    expected_docs, expected_areas = set(), {}
+
+    def check_frame(entity, registry_name, kind):
+        n = structure_by_name.get(entity)
+        if n is None or n.get("registry_item") != registry_name or not n.get("document"):
+            raise ValueError(f"Catalog document {entity!r} is missing from Structure")
+        if kind not in registry_by_name[registry_name].get("type", []):
+            raise ValueError(f"{entity!r} has the wrong Registry type")
+        main = [x for x in structure_nodes if x.get("parent") == entity and x.get("registry_item") == "Main Area"]
+        if len(main) != 1 or not main[0].get("enabled"):
+            raise ValueError(f"{entity!r} must have one enabled Main Area")
+        children = [x for x in structure_nodes if x.get("parent") == main[0]["name"]]
+        nav = [x for x in children if x.get("registry_item") == "Navigation"]
+        title = [x for x in children if x.get("registry_item") == "Document Title Area"]
+        if len(nav) != 1 or not nav[0].get("enabled") or nav[0].get("order") != 1:
+            raise ValueError(f"{entity!r} requires Navigation at order 1")
         if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
-            raise ValueError(f"{entity_name!r} requires Document Title Area as Main Area child 2")
+            raise ValueError(f"{entity!r} requires Document Title Area at order 2")
         return main[0]["name"]
 
     def check_areas(owner, main_name, areas):
         for area in areas or []:
-            item_name, position = area["name"], area["structure"]
-            item = registry_by_name.get(item_name)
-            if item is None or "Area" not in item.get("type", []):
-                raise ValueError(f"Area {item_name!r} is missing from Registry as an Area")
-            node = structure_by_name.get(position)
-            if node is None or node.get("registry_item") != item_name or node.get("parent") != main_name:
-                raise ValueError(f"Area {position!r} is not placed directly inside {owner!r} Main Area")
+            item, position = area["name"], area["structure"]
+            if item not in registry_by_name or "Area" not in registry_by_name[item].get("type", []):
+                raise ValueError(f"Area {item!r} is missing from Registry")
+            n = structure_by_name.get(position)
+            if n is None or n.get("registry_item") != item or n.get("parent") != main_name:
+                raise ValueError(f"Area {position!r} is not a child of {owner!r} Main Area")
+            if position in expected_areas:
+                raise ValueError(f"Duplicate Area position {position!r}")
+            expected_areas[position] = item
 
     for entry in page_layouts:
         page = entry["page"]
-        page_node = structure_by_name.get(page)
-        if page_node is None or page_node.get("registry_item") != page:
+        expected_docs.add(page)
+        p = structure_by_name.get(page)
+        if p is None or p.get("registry_item") != page or not p.get("document"):
             raise ValueError(f"Page {page!r} is missing from Structure")
-        parent_page = entry.get("parent_page")
-        if parent_page and page_node.get("parent") != parent_page:
-            raise ValueError(f"Page {page!r} must be nested under {parent_page!r}")
-        page_main = check_frame(page, page, "Page")
-        check_areas(page, page_main, entry.get("areas", []))
+        if page == "Root":
+            if p.get("parent") is not None or entry.get("layouts"):
+                raise ValueError("Root must be the only top-level Page and have no Layouts")
+        elif p.get("parent") != "Root":
+            raise ValueError(f"Page {page!r} must be a child of Root")
+        main = check_frame(page, page, "Page")
+        check_areas(page, main, entry.get("areas", []))
         for layout in entry.get("layouts", []):
-            entity = f"{page} / {layout}"
-            layout_main = check_frame(entity, layout, "Layout")
-            check_areas(entity, layout_main, entry.get("layout_areas", {}).get(layout, []))
+            name = f"{page} / {layout}"
+            expected_docs.add(name)
+            ln = structure_by_name.get(name)
+            if ln is None or ln.get("registry_item") != layout or ln.get("parent") != page or not ln.get("document"):
+                raise ValueError(f"Layout {name!r} must be a document under {page!r}")
+            lm = check_frame(name, layout, "Layout")
+            check_areas(name, lm, entry.get("layout_areas", {}).get(layout, []))
+
+    actual_docs = {n["name"] for n in structure_nodes if n.get("document")}
+    if actual_docs != expected_docs:
+        raise ValueError(f"Extra/missing Page/Layout docs: extra={sorted(actual_docs-expected_docs)}, missing={sorted(expected_docs-actual_docs)}")
+    mandatory = {"Main Area", "Navigation", "Document Title Area"}
+    actual_areas = {n["name"] for n in structure_nodes if "Area" in registry_by_name[n["registry_item"]].get("type", []) and n["registry_item"] not in mandatory}
+    if actual_areas != set(expected_areas):
+        raise ValueError(f"Extra/missing Areas: extra={sorted(actual_areas-set(expected_areas))}, missing={sorted(set(expected_areas)-actual_areas)}")
 
 def main():
     registry = read_json("registry.json")
@@ -178,6 +198,10 @@ def main():
     structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
     validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name)
     placements = placement.get("placements", [])
+    title_positions = {n["name"] for n in structure_nodes if n.get("registry_item") == "Document Title Area"}
+    title_placements = {p.get("structure_position") for p in placements if p.get("enabled") and p.get("registry_item") == "Document Title"}
+    if title_positions != title_placements:
+        raise ValueError("Every Document Title Area must have an enabled Document Title placement")
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -330,26 +354,14 @@ def main():
                     updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
                     content = content[:mount.start()] + updated_mount + content[mount.end():]
 
-        # Navigation is rendered inside each page Main Area structural mount.
-        main_node = next(
-            node for node in structure_nodes
-            if node.get("parent") == title and node.get("registry_item") == "Main Area"
-        )
-        navigation_node = next(
-            node for node in structure_nodes
-            if node.get("parent") == main_node["name"] and node.get("registry_item") == "Navigation"
-        )
+        # Keep the Navigation structural placeholder inside Main Area, but render the global overlay outside it.
         navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
-        navigation_mount = re.compile(
-            rf"(<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(navigation_node['name'])}[\"'])[^>]*>)(.*?)(</\2>)",
-            re.IGNORECASE | re.DOTALL,
-        ).search(content)
-        if not navigation_mount:
-            raise ValueError(f"Navigation mount is missing on page {title!r}")
-        if "<site-navigation" not in navigation_mount.group(0):
-            injection = f'\n  <script src="{navigation_script}" defer></script>\n  <site-navigation></site-navigation>\n'
-            updated_mount = navigation_mount.group(1) + navigation_mount.group(3) + injection + navigation_mount.group(4)
-            content = content[:navigation_mount.start()] + updated_mount + content[navigation_mount.end():]
+        if "<site-navigation" not in content:
+            injection = f'\\n  <script src="{navigation_script}" defer></script>\\n  <site-navigation></site-navigation>\\n'
+            if re.search(r"</body\\s*>", content, re.IGNORECASE):
+                content = re.sub(r"</body\\s*>", injection + "</body>", content, count=1, flags=re.IGNORECASE)
+            else:
+                content += injection
 
         html_file.write_text(content, encoding="utf-8")
 

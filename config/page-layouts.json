@@ -56,15 +56,7 @@
         "name": "Layout Card",
         "structure": "Structure Layout Card"
       }
-    ],
-    "layout_areas": {
-      "Layout": [
-        {
-          "name": "Layout Card",
-          "structure": "Structure / Layout Layout Card"
-        }
-      ]
-    }
+    ]
   },
   {
     "page": "Design",
@@ -146,32 +138,16 @@
     "layouts": [
       "Brand",
       "Feature",
-      "Activity"
+      "Activity",
+      "Components"
     ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Setting Layout Card"
-      }
-    ]
-  },
-  {
-    "page": "Components",
-    "parent_page": "Setting",
-    "layouts": [
-      "Button",
-      "Input",
-      "Form",
-      "Image",
-      "Text",
-      "Notification",
-      "Navigation"
-    ],
-    "areas": [
-      {
-        "name": "Layout Card",
-        "structure": "Components Layout Card"
-      }
-    ]
+    "layout_areas": {
+      "Components": [
+        {
+          "name": "Layout Card",
+          "structure": "Setting / Components Layout Card"
+        }
+      ]
+    }
   }
 ]

@@ -9,6 +9,78 @@
     "document": true
   },
   {
+    "name": "Profile",
+    "registry_item": "Profile",
+    "parent": "Root",
+    "order": 1,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Structure",
+    "registry_item": "Structure",
+    "parent": "Root",
+    "order": 2,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Design",
+    "registry_item": "Design",
+    "parent": "Root",
+    "order": 3,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Content",
+    "registry_item": "Content",
+    "parent": "Root",
+    "order": 4,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Functionality",
+    "registry_item": "Functionality",
+    "parent": "Root",
+    "order": 5,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Administration",
+    "registry_item": "Administration",
+    "parent": "Root",
+    "order": 6,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Preference",
+    "registry_item": "Preference",
+    "parent": "Root",
+    "order": 7,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Setting",
+    "registry_item": "Setting",
+    "parent": "Root",
+    "order": 8,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
     "name": "Root Main Area",
     "registry_item": "Main Area",
     "parent": "Root",
@@ -33,13 +105,12 @@
     "rendered": true
   },
   {
-    "name": "Profile",
-    "registry_item": "Profile",
-    "parent": "Root",
-    "order": 2,
+    "name": "Root Page Card",
+    "registry_item": "Page Card",
+    "parent": "Root Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Profile Main Area",
@@ -66,13 +137,12 @@
     "rendered": true
   },
   {
-    "name": "Profile / Login",
-    "registry_item": "Login",
-    "parent": "Profile",
-    "order": 1,
+    "name": "Profile Display",
+    "registry_item": "Profile Display",
+    "parent": "Profile Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Profile / Login Main Area",
@@ -99,10 +169,18 @@
     "rendered": true
   },
   {
-    "name": "Profile / Create",
-    "registry_item": "Create",
+    "name": "Profile / Login Login Form",
+    "registry_item": "Login Form",
+    "parent": "Profile / Login Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Login",
+    "registry_item": "Login",
     "parent": "Profile",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -132,10 +210,18 @@
     "rendered": true
   },
   {
-    "name": "Profile / Forgot",
-    "registry_item": "Forgot",
-    "parent": "Profile",
+    "name": "Profile / Create Create Form",
+    "registry_item": "Create Form",
+    "parent": "Profile / Create Main Area",
     "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Create",
+    "registry_item": "Create",
+    "parent": "Profile",
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -165,9 +251,17 @@
     "rendered": true
   },
   {
-    "name": "Structure",
-    "registry_item": "Structure",
-    "parent": "Root",
+    "name": "Profile / Forgot Forgot Form",
+    "registry_item": "Forgot Form",
+    "parent": "Profile / Forgot Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Forgot",
+    "registry_item": "Forgot",
+    "parent": "Profile",
     "order": 3,
     "enabled": true,
     "rendered": true,
@@ -198,13 +292,12 @@
     "rendered": true
   },
   {
-    "name": "Structure / Page",
-    "registry_item": "Page",
-    "parent": "Structure",
-    "order": 1,
+    "name": "Structure Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Structure Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Structure / Page Main Area",
@@ -231,10 +324,10 @@
     "rendered": true
   },
   {
-    "name": "Structure / Layout",
-    "registry_item": "Layout",
+    "name": "Structure / Page",
+    "registry_item": "Page",
     "parent": "Structure",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -264,10 +357,10 @@
     "rendered": true
   },
   {
-    "name": "Structure / Section",
-    "registry_item": "Section",
+    "name": "Structure / Layout",
+    "registry_item": "Layout",
     "parent": "Structure",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -297,10 +390,10 @@
     "rendered": true
   },
   {
-    "name": "Structure / Area",
-    "registry_item": "Area",
+    "name": "Structure / Section",
+    "registry_item": "Section",
     "parent": "Structure",
-    "order": 4,
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -330,273 +423,9 @@
     "rendered": true
   },
   {
-    "name": "Components",
-    "registry_item": "Components",
-    "parent": "Setting",
-    "order": 4,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Button",
-    "registry_item": "Button",
-    "parent": "Components",
-    "order": 1,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Button Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Button",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Button Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Button Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Button Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Button Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Input",
-    "registry_item": "Input",
-    "parent": "Components",
-    "order": 2,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Input Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Input",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Input Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Input Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Input Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Input Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Form",
-    "registry_item": "Form",
-    "parent": "Components",
-    "order": 3,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Form Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Form",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Form Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Form Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Form Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Form Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Image",
-    "registry_item": "Image",
-    "parent": "Components",
-    "order": 4,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Image Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Image",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Image Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Image Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Image Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Image Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Text",
-    "registry_item": "Text",
-    "parent": "Components",
-    "order": 5,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Text Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Text",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Text Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Text Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Text Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Text Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Notification",
-    "registry_item": "Notification",
-    "parent": "Components",
-    "order": 6,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Notification Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Notification",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Notification Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Notification Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Notification Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Notification Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components",
-    "order": 7,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
-    "name": "Components / Navigation Main Area",
-    "registry_item": "Main Area",
-    "parent": "Components / Navigation",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Navigation Navigation",
-    "registry_item": "Navigation",
-    "parent": "Components / Navigation Main Area",
-    "order": 1,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components / Navigation Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Components / Navigation Main Area",
-    "order": 2,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Design",
-    "registry_item": "Design",
-    "parent": "Root",
+    "name": "Structure / Area",
+    "registry_item": "Area",
+    "parent": "Structure",
     "order": 4,
     "enabled": true,
     "rendered": true,
@@ -627,13 +456,12 @@
     "rendered": true
   },
   {
-    "name": "Design / Color",
-    "registry_item": "Color",
-    "parent": "Design",
-    "order": 1,
+    "name": "Design Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Design Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Design / Color Main Area",
@@ -660,10 +488,10 @@
     "rendered": true
   },
   {
-    "name": "Design / Typography",
-    "registry_item": "Typography",
+    "name": "Design / Color",
+    "registry_item": "Color",
     "parent": "Design",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -693,10 +521,10 @@
     "rendered": true
   },
   {
-    "name": "Design / Size",
-    "registry_item": "Size",
+    "name": "Design / Typography",
+    "registry_item": "Typography",
     "parent": "Design",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -726,10 +554,10 @@
     "rendered": true
   },
   {
-    "name": "Design / Spacing",
-    "registry_item": "Spacing",
+    "name": "Design / Size",
+    "registry_item": "Size",
     "parent": "Design",
-    "order": 4,
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -759,10 +587,10 @@
     "rendered": true
   },
   {
-    "name": "Design / Position",
-    "registry_item": "Position",
+    "name": "Design / Spacing",
+    "registry_item": "Spacing",
     "parent": "Design",
-    "order": 5,
+    "order": 4,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -792,10 +620,10 @@
     "rendered": true
   },
   {
-    "name": "Design / Responsive Design",
-    "registry_item": "Responsive Design",
+    "name": "Design / Position",
+    "registry_item": "Position",
     "parent": "Design",
-    "order": 6,
+    "order": 5,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -825,10 +653,10 @@
     "rendered": true
   },
   {
-    "name": "Content",
-    "registry_item": "Content",
-    "parent": "Root",
-    "order": 5,
+    "name": "Design / Responsive Design",
+    "registry_item": "Responsive Design",
+    "parent": "Design",
+    "order": 6,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -858,13 +686,12 @@
     "rendered": true
   },
   {
-    "name": "Content / Text",
-    "registry_item": "Text",
-    "parent": "Content",
-    "order": 1,
+    "name": "Content Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Content Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Content / Text Main Area",
@@ -891,10 +718,10 @@
     "rendered": true
   },
   {
-    "name": "Content / Images",
-    "registry_item": "Images",
+    "name": "Content / Text",
+    "registry_item": "Text",
     "parent": "Content",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -924,10 +751,10 @@
     "rendered": true
   },
   {
-    "name": "Content / Videos",
-    "registry_item": "Videos",
+    "name": "Content / Images",
+    "registry_item": "Images",
     "parent": "Content",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -957,10 +784,10 @@
     "rendered": true
   },
   {
-    "name": "Content / Files",
-    "registry_item": "Files",
+    "name": "Content / Videos",
+    "registry_item": "Videos",
     "parent": "Content",
-    "order": 4,
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -990,10 +817,10 @@
     "rendered": true
   },
   {
-    "name": "Functionality",
-    "registry_item": "Functionality",
-    "parent": "Root",
-    "order": 6,
+    "name": "Content / Files",
+    "registry_item": "Files",
+    "parent": "Content",
+    "order": 4,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1023,13 +850,12 @@
     "rendered": true
   },
   {
-    "name": "Functionality / Conditions",
-    "registry_item": "Conditions",
-    "parent": "Functionality",
-    "order": 1,
+    "name": "Functionality Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Functionality Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Functionality / Conditions Main Area",
@@ -1056,10 +882,10 @@
     "rendered": true
   },
   {
-    "name": "Functionality / Validation",
-    "registry_item": "Validation",
+    "name": "Functionality / Conditions",
+    "registry_item": "Conditions",
     "parent": "Functionality",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1089,10 +915,10 @@
     "rendered": true
   },
   {
-    "name": "Functionality / Navigation",
-    "registry_item": "Navigation",
+    "name": "Functionality / Validation",
+    "registry_item": "Validation",
     "parent": "Functionality",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1122,10 +948,10 @@
     "rendered": true
   },
   {
-    "name": "Administration",
-    "registry_item": "Administration",
-    "parent": "Root",
-    "order": 7,
+    "name": "Functionality / Navigation",
+    "registry_item": "Navigation",
+    "parent": "Functionality",
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1155,13 +981,12 @@
     "rendered": true
   },
   {
-    "name": "Administration / User",
-    "registry_item": "User",
-    "parent": "Administration",
-    "order": 1,
+    "name": "Administration Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Administration Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Administration / User Main Area",
@@ -1188,10 +1013,10 @@
     "rendered": true
   },
   {
-    "name": "Administration / Role",
-    "registry_item": "Role",
+    "name": "Administration / User",
+    "registry_item": "User",
     "parent": "Administration",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1221,10 +1046,10 @@
     "rendered": true
   },
   {
-    "name": "Administration / Permission",
-    "registry_item": "Permission",
+    "name": "Administration / Role",
+    "registry_item": "Role",
     "parent": "Administration",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1254,10 +1079,10 @@
     "rendered": true
   },
   {
-    "name": "Preference",
-    "registry_item": "Preference",
-    "parent": "Root",
-    "order": 8,
+    "name": "Administration / Permission",
+    "registry_item": "Permission",
+    "parent": "Administration",
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1287,13 +1112,12 @@
     "rendered": true
   },
   {
-    "name": "Preference / Region",
-    "registry_item": "Region",
-    "parent": "Preference",
-    "order": 1,
+    "name": "Preference Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Preference Main Area",
+    "order": 3,
     "enabled": true,
-    "rendered": true,
-    "document": true
+    "rendered": true
   },
   {
     "name": "Preference / Region Main Area",
@@ -1320,10 +1144,10 @@
     "rendered": true
   },
   {
-    "name": "Preference / Theme",
-    "registry_item": "Theme",
+    "name": "Preference / Region",
+    "registry_item": "Region",
     "parent": "Preference",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1353,10 +1177,10 @@
     "rendered": true
   },
   {
-    "name": "Preference / Language",
-    "registry_item": "Language",
+    "name": "Preference / Theme",
+    "registry_item": "Theme",
     "parent": "Preference",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1386,10 +1210,10 @@
     "rendered": true
   },
   {
-    "name": "Preference / Direction",
-    "registry_item": "Direction",
+    "name": "Preference / Language",
+    "registry_item": "Language",
     "parent": "Preference",
-    "order": 4,
+    "order": 3,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1419,10 +1243,10 @@
     "rendered": true
   },
   {
-    "name": "Setting",
-    "registry_item": "Setting",
-    "parent": "Root",
-    "order": 9,
+    "name": "Preference / Direction",
+    "registry_item": "Direction",
+    "parent": "Preference",
+    "order": 4,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1452,15 +1276,6 @@
     "rendered": true
   },
   {
-    "name": "Setting / Brand",
-    "registry_item": "Brand",
-    "parent": "Setting",
-    "order": 1,
-    "enabled": true,
-    "rendered": true,
-    "document": true
-  },
-  {
     "name": "Setting / Brand Main Area",
     "registry_item": "Main Area",
     "parent": "Setting / Brand",
@@ -1485,10 +1300,10 @@
     "rendered": true
   },
   {
-    "name": "Setting / Feature",
-    "registry_item": "Feature",
+    "name": "Setting / Brand",
+    "registry_item": "Brand",
     "parent": "Setting",
-    "order": 2,
+    "order": 1,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1518,10 +1333,10 @@
     "rendered": true
   },
   {
-    "name": "Setting / Activity",
-    "registry_item": "Activity",
+    "name": "Setting / Feature",
+    "registry_item": "Feature",
     "parent": "Setting",
-    "order": 3,
+    "order": 2,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1551,115 +1366,53 @@
     "rendered": true
   },
   {
-    "name": "Root Page Card",
-    "registry_item": "Page Card",
-    "parent": "Root Main Area",
+    "name": "Setting / Activity",
+    "registry_item": "Activity",
+    "parent": "Setting",
     "order": 3,
+    "enabled": true,
+    "rendered": true,
+    "document": true
+  },
+  {
+    "name": "Setting / Components Main Area",
+    "registry_item": "Main Area",
+    "parent": "Setting / Components",
+    "order": 1,
     "enabled": true,
     "rendered": true
   },
   {
-    "name": "Profile Display",
-    "registry_item": "Profile Display",
-    "parent": "Profile Main Area",
-    "order": 3,
+    "name": "Setting / Components Navigation",
+    "registry_item": "Navigation",
+    "parent": "Setting / Components Main Area",
+    "order": 1,
     "enabled": true,
     "rendered": true
   },
   {
-    "name": "Profile / Login Login Form",
-    "registry_item": "Login Form",
-    "parent": "Profile / Login Main Area",
-    "order": 3,
+    "name": "Setting / Components Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Setting / Components Main Area",
+    "order": 2,
     "enabled": true,
     "rendered": true
   },
   {
-    "name": "Profile / Create Create Form",
-    "registry_item": "Create Form",
-    "parent": "Profile / Create Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Profile / Forgot Forgot Form",
-    "registry_item": "Forgot Form",
-    "parent": "Profile / Forgot Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Structure Layout Card",
+    "name": "Setting / Components Layout Card",
     "registry_item": "Layout Card",
-    "parent": "Structure Main Area",
+    "parent": "Setting / Components Main Area",
     "order": 3,
     "enabled": true,
     "rendered": true
   },
   {
-    "name": "Structure / Layout Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Structure / Layout Main Area",
-    "order": 3,
+    "name": "Setting / Components",
+    "registry_item": "Components",
+    "parent": "Setting",
+    "order": 4,
     "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Design Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Design Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Content Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Content Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Functionality Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Functionality Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Administration Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Administration Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Preference Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Preference Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Setting Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Setting Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
-  },
-  {
-    "name": "Components Layout Card",
-    "registry_item": "Layout Card",
-    "parent": "Components Main Area",
-    "order": 3,
-    "enabled": true,
-    "rendered": true
+    "rendered": true,
+    "document": true
   }
 ]

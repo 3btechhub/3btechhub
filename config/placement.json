@@ -71,62 +71,6 @@
       "condition": ""
     },
     {
-      "name": "Components Document Title",
-      "structure_position": "Components Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Button Document Title",
-      "structure_position": "Components / Button Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Input Document Title",
-      "structure_position": "Components / Input Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Form Document Title",
-      "structure_position": "Components / Form Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Image Document Title",
-      "structure_position": "Components / Image Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Text Document Title",
-      "structure_position": "Components / Text Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Notification Document Title",
-      "structure_position": "Components / Notification Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Components / Navigation Document Title",
-      "structure_position": "Components / Navigation Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
       "name": "Design Document Title",
       "structure_position": "Design Document Title Area",
       "registry_item": "Document Title",
@@ -325,6 +269,13 @@
     {
       "name": "Setting / Activity Document Title",
       "structure_position": "Setting / Activity Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Setting / Components Document Title",
+      "structure_position": "Setting / Components Document Title Area",
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
