@@ -7,101 +7,52 @@
     "enabled": true
   },
   {
-    "name": "Root Main Area",
-    "registry_item": "Main Area",
-    "parent": "Root",
-    "order": 1,
-    "enabled": true
-  },
-  {
     "name": "Sign In",
     "registry_item": "Sign In",
-    "parent": "Root",
+    "parent": "Root Navigation",
     "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Sign In Main Area",
-    "registry_item": "Main Area",
-    "parent": "Sign In",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Sign In Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Sign In Main Area",
-    "order": 1,
     "enabled": true
   },
   {
     "name": "Sign In Area",
     "registry_item": "Sign In Area",
-    "parent": "Sign In Main Area",
+    "parent": "Sign In Navigation",
     "order": 2,
     "enabled": true
   },
   {
     "name": "Sign Up",
     "registry_item": "Sign Up",
-    "parent": "Root",
+    "parent": "Root Navigation",
     "order": 3,
-    "enabled": true
-  },
-  {
-    "name": "Sign Up Main Area",
-    "registry_item": "Main Area",
-    "parent": "Sign Up",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Sign Up Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Sign Up Main Area",
-    "order": 1,
     "enabled": true
   },
   {
     "name": "Sign Up Area",
     "registry_item": "Sign Up Area",
-    "parent": "Sign Up Main Area",
+    "parent": "Sign Up Navigation",
     "order": 2,
     "enabled": true
   },
   {
     "name": "Profile",
     "registry_item": "Profile",
-    "parent": "Root",
+    "parent": "Root Navigation",
     "order": 4,
-    "enabled": true
-  },
-  {
-    "name": "Profile Main Area",
-    "registry_item": "Main Area",
-    "parent": "Profile",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Profile Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Profile Main Area",
-    "order": 1,
     "enabled": true
   },
   {
     "name": "Profile Area",
     "registry_item": "Profile Area",
-    "parent": "Profile Main Area",
+    "parent": "Profile Navigation",
     "order": 2,
     "enabled": true
   },
   {
     "name": "Module Area",
     "registry_item": "Module Area",
-    "parent": "Root Main Area",
-    "order": 2,
+    "parent": "Root Navigation",
+    "order": 1,
     "enabled": true
   },
   {
@@ -135,22 +86,15 @@
   {
     "name": "Module Layout",
     "registry_item": "Module Layout",
-    "parent": "Root",
+    "parent": "Root Navigation",
     "order": 5,
-    "enabled": true
-  },
-  {
-    "name": "Module Layout Main Area",
-    "registry_item": "Main Area",
-    "parent": "Module Layout",
-    "order": 1,
     "enabled": true
   },
   {
     "name": "Sub Module Area",
     "registry_item": "Sub Module Area",
-    "parent": "Module Layout Main Area",
-    "order": 3,
+    "parent": "Module Layout Navigation",
+    "order": 2,
     "enabled": true
   },
   {
@@ -198,50 +142,64 @@
   {
     "name": "Sub Module Layout",
     "registry_item": "Sub Module Layout",
-    "parent": "Root",
+    "parent": "Root Navigation",
     "order": 6,
     "enabled": true
   },
   {
     "name": "Sub Module Title Area",
     "registry_item": "Sub Module Title Area",
-    "parent": "Sub Module Layout Main Area",
-    "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Root Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Root Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Module Layout Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Module Layout Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Sub Module Layout Main Area",
-    "registry_item": "Main Area",
-    "parent": "Sub Module Layout",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Sub Module Layout Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Sub Module Layout Main Area",
+    "parent": "Sub Module Layout Navigation",
     "order": 1,
     "enabled": true
   },
   {
     "name": "Module Layout Module Title Area",
     "registry_item": "Module Title Area",
-    "parent": "Module Layout Main Area",
-    "order": 2,
+    "parent": "Module Layout Navigation",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Root Navigation",
+    "registry_item": "Navigation",
+    "parent": "Root",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sign In Navigation",
+    "registry_item": "Navigation",
+    "parent": "Sign In",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sign Up Navigation",
+    "registry_item": "Navigation",
+    "parent": "Sign Up",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Profile Navigation",
+    "registry_item": "Navigation",
+    "parent": "Profile",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Module Layout Navigation",
+    "registry_item": "Navigation",
+    "parent": "Module Layout",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Layout Navigation",
+    "registry_item": "Navigation",
+    "parent": "Sub Module Layout",
+    "order": 1,
     "enabled": true
   }
 ]
