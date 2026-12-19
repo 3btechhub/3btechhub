@@ -425,3 +425,14 @@ document-title {
   overflow-wrap: anywhere;
   text-align: center;
 }
+
+/* Responsive Page Card columns grow only in even steps. */
+@media (max-width: 359px) {
+  .component-card-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 768px) {
+  .component-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .component-card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
