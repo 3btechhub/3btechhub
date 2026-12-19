@@ -39,8 +39,7 @@
     {
       "name": "Document Title",
       "type": [
-        "Component",
-        "Module"
+        "Component"
       ]
     },
     {
@@ -59,8 +58,7 @@
     {
       "name": "Navigation",
       "type": [
-        "Component",
-        "Module"
+        "Component"
       ]
     },
     {
@@ -172,66 +170,6 @@
       ]
     },
     {
-      "name": "Structure",
-      "type": [
-        "Module"
-      ]
-    },
-    {
-      "name": "Interface",
-      "type": [
-        "Module"
-      ]
-    },
-    {
-      "name": "Module Card",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Maintenance",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Sub Module Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
-      "name": "Sub Module Card",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Module Grid",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Sub Module Grid",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Module Title Display",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Module Title Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Main Area",
       "type": [
         "Area"
@@ -239,12 +177,6 @@
     },
     {
       "name": "Document Title Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
-      "name": "Module Grid Area",
       "type": [
         "Area"
       ]
