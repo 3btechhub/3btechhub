@@ -214,12 +214,6 @@
       ]
     },
     {
-      "name": "Module Title Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Sub Module Area",
       "type": [
         "Area"
@@ -238,19 +232,7 @@
       ]
     },
     {
-      "name": "Module Title",
-      "type": [
-        "Component"
-      ]
-    },
-    {
       "name": "Sub Module Grid",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Sub Module Title",
       "type": [
         "Component"
       ]
@@ -265,6 +247,18 @@
       "name": "Sub Module Title Area",
       "type": [
         "Area"
+      ]
+    },
+    {
+      "name": "Module Title Display",
+      "type": [
+        "Component"
+      ]
+    },
+    {
+      "name": "Sub Module Title Display",
+      "type": [
+        "Component"
       ]
     }
   ]
