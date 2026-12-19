@@ -167,11 +167,11 @@ def main():
         if node is None:
             raise ValueError(f"HTML page {title!r} is missing from Structure")
         node_type = registry_by_name[node["registry_item"]].get("type", [])
-        if not any(kind in node_type for kind in ("Shell", "Entry", "Layout")):
+        if not (any(kind in node_type for kind in ("Shell", "Entry")) or ("Layout" in node_type and "Component" not in node_type)):
             raise ValueError(f"HTML page {title!r} must map to a page-level Shell, Entry, or Layout item")
     for node_name, node in structure_by_name.items():
         node_type = registry_by_name[node["registry_item"]].get("type", [])
-        if any(kind in node_type for kind in ("Shell", "Entry", "Layout")) and node_name not in page_by_title:
+        if (any(kind in node_type for kind in ("Shell", "Entry")) or ("Layout" in node_type and "Component" not in node_type)) and node_name not in page_by_title:
             raise ValueError(f"Structure page {node_name!r} has no matching HTML document")
 
     pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
