@@ -235,6 +235,8 @@ sub-module-title-display {
   width: 100%;
 }
 
+.module-card.is-static { cursor: default; }
+
 module-card-grid .module-card-title,
 sub-module-card-grid .module-card-title {
   margin: 0;
