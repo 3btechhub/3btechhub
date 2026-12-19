@@ -111,13 +111,13 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
         html = source.read_text(encoding="utf-8")
         for position in required:
             pattern = re.compile(
-                r"<[a-z][\\w:-]*\\b(?=[^>]*data-structure-id=[\\"']"
-                + re.escape(position) + r"[\\"'])[^>]*>",
+                r"<[a-z][\w:-]*\b(?=[^>]*data-structure-id=[\"']"
+                + re.escape(position) + r"[\"'])[^>]*>",
                 re.IGNORECASE,
             )
             if not pattern.search(html):
                 raise ValueError(f"Page {page_title!r} is missing structural mount {position!r}")
-        if re.search(r"<\\s*a(?:\\s|>)", html, re.IGNORECASE):
+        if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
             raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
 def main():
     registry = read_json("registry.json")
