@@ -61,61 +61,37 @@ def validate_structure(nodes, registry_names):
     return by_name
 
 
-def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
-    """Enforce the permanent Main Area -> Document Title Area foundation."""
+def validate_page_navigation(structure_nodes, structure_by_name, registry_by_name, page_by_title):
+    """Enforce one permanent Navigation root for every published Page Layout."""
     page_kinds = {"Shell", "Entry", "Layout"}
-    for page_title in page_by_title:
+    for page_title, (source, relative) in page_by_title.items():
         page_node = structure_by_name[page_title]
         kinds = set(registry_by_name[page_node["registry_item"]].get("type", []))
         if not kinds.intersection(page_kinds):
             continue
 
         direct_children = [node for node in structure_nodes if node.get("parent") == page_title]
-        main_areas = [
+        navigation_nodes = [
             node for node in direct_children
-            if node.get("registry_item") == "Main Area"
+            if node.get("registry_item") == "Navigation"
         ]
-        if len(main_areas) != 1 or not main_areas[0].get("enabled"):
+        if len(direct_children) != 1 or len(navigation_nodes) != 1:
             raise ValueError(
-                f"Page {page_title!r} must have exactly one enabled direct-child Main Area"
+                f"Page {page_title!r} must have exactly one direct-child Navigation root"
             )
-        main_area = main_areas[0]
+        navigation = navigation_nodes[0]
+        navigation_types = set(registry_by_name["Navigation"].get("type", []))
+        if not navigation.get("enabled") or "Component" not in navigation_types:
+            raise ValueError(f"Page {page_title!r} must keep Navigation enabled and permanent")
 
-        title_areas = [
-            node for node in structure_nodes
-            if node.get("parent") == main_area["name"]
-            and node.get("registry_item") == "Document Title Area"
-        ]
-        if len(title_areas) != 1 or not title_areas[0].get("enabled") or title_areas[0].get("order") != 1:
-            raise ValueError(
-                f"Page {page_title!r} must have one enabled Document Title Area "
-                "as the first direct child of Main Area"
-            )
-
-        for child in direct_children:
-            if child is main_area:
-                continue
-            child_kinds = set(registry_by_name[child["registry_item"]].get("type", []))
-            if not child_kinds.intersection(page_kinds):
-                raise ValueError(
-                    f"Page-specific structure {child['name']!r} must be inside "
-                    f"{main_area['name']!r}, not beside Main Area"
-                )
-
-        html = page_by_title[page_title][0].read_text(encoding="utf-8")
-        main_pattern = re.compile(
-            rf"""<main\b(?=[^>]*data-structure-id=["']{re.escape(main_area['name'])}["'])[^>]*>(.*?)</main>""",
-            re.IGNORECASE | re.DOTALL,
-        )
-        main_mount = main_pattern.search(html)
-        title_pattern = re.compile(
-            rf"""<[a-z][\w:-]*\b(?=[^>]*data-structure-id=["']{re.escape(title_areas[0]['name'])}["'])[^>]*>""",
+        html = source.read_text(encoding="utf-8")
+        mount_pattern = re.compile(
+            rf"""<[a-z][\w:-]*\b(?=[^>]*data-structure-id=["']{re.escape(navigation['name'])}["'])[^>]*>""",
             re.IGNORECASE,
         )
-        if not main_mount or not title_pattern.search(main_mount.group(1)):
+        if not mount_pattern.search(html):
             raise ValueError(
-                f"Page {page_title!r} must render its Document Title Area mount "
-                "inside its Main Area"
+                f"Page {page_title!r} must render its permanent Navigation structural mount"
             )
 
 def main():
@@ -166,7 +142,7 @@ def main():
         route = "" if relative == "index.html" else relative.removesuffix("index.html")
         pages.append({"title": title, "path": route})
 
-    validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title)
+    validate_page_navigation(structure_nodes, structure_by_name, registry_by_name, page_by_title)
 
     # Published pages map only to page-level Shell/Layout/Entry nodes.
     # Child Areas are structural mounts inside those pages, not separate HTML pages.
@@ -293,17 +269,22 @@ def main():
                     updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
                     content = content[:mount.start()] + updated_mount + content[mount.end():]
 
-        # Navigation is a global overlay, outside every page's main Structure.
-        if "<site-navigation" not in content:
-            navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
-            global_navigation = (
-                f'\n  <script src="{navigation_script}" defer></script>\n'
-                '  <site-navigation></site-navigation>\n'
-            )
-            if re.search(r"</body>", content, re.IGNORECASE):
-                content = re.sub(r"</body>", lambda match: global_navigation + match.group(0), content, count=1, flags=re.IGNORECASE)
-            else:
-                content += global_navigation
+        # Navigation is rendered inside the permanent root structural mount.
+        navigation_node = next(
+            node for node in structure_nodes
+            if node.get("parent") == title and node.get("registry_item") == "Navigation"
+        )
+        navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
+        navigation_mount = re.compile(
+            rf"(<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(navigation_node['name'])}[\"'])[^>]*>)(.*?)(</\2>)",
+            re.IGNORECASE | re.DOTALL,
+        ).search(content)
+        if not navigation_mount:
+            raise ValueError(f"Navigation mount is missing on page {title!r}")
+        if "<site-navigation" not in navigation_mount.group(0):
+            injection = f'\n  <script src="{navigation_script}" defer></script>\n  <site-navigation></site-navigation>\n'
+            updated_mount = navigation_mount.group(1) + navigation_mount.group(3) + injection + navigation_mount.group(4)
+            content = content[:navigation_mount.start()] + updated_mount + content[navigation_mount.end():]
 
         html_file.write_text(content, encoding="utf-8")
 
