@@ -1,22 +1,20 @@
 {
-  "source": "Notion: 3B TECH HUB v1 / Page and Layout + Element & Component",
+  "source": "Notion: 3B TECH HUB / Page & Layout",
+  "generatedAt": "2026-12-19",
   "generatedFromLiveNotion": true,
   "pageAndLayouts": [
     {
-      "name": "Profile",
+      "notionPageId": "43b6156ae4b3819e9658f37403ae9a5a",
+      "name": "Activity",
       "type": "Layout",
       "parent": [
-        "Account"
+        "Setting"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -26,20 +24,337 @@
       ]
     },
     {
+      "notionPageId": "43b6156ae4b3814bb8d6c0c114a2fc0e",
+      "name": "Brand",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38146adfcd48a7c6ee4b8",
+      "name": "Color",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381dc89d9ff3e6c0b89b3",
+      "name": "Direction",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b3817fab39c5ae2ff66a0d",
+      "name": "Feature",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381c987d5fa008cebc73a",
+      "name": "File",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381b287a9cffd4db04d21",
+      "name": "Icon",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38194b3bfddfffc9bb2b3",
+      "name": "Image",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381f1bc94ce07fa651633",
+      "name": "Language",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381ddb067ce2ae3e9a9e6",
+      "name": "Layout",
+      "type": "Layout",
+      "parent": [
+        "Structure"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b3812d93e1d686aeff5063",
+      "name": "Navigation",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38154b44deb70bfcc2e3c",
+      "name": "Notification",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b3813089a3f50f3c342990",
+      "name": "Page",
+      "type": "Layout",
+      "parent": [
+        "Structure"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b3815487eedd306cfe3b19",
+      "name": "Permission",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b380dcb3c0d46a8c6949f7",
+      "name": "Profile",
+      "type": "Layout",
+      "parent": [
+        "Account"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38158a47de9759ea6169e",
+      "name": "Region",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381ef9e27cd58174a5e0d",
+      "name": "Relation",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b380dfa9e8fc326e2243af",
       "name": "Reset Password",
       "type": "Layout",
       "parent": [
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -47,6 +362,7 @@
           ]
         },
         {
+          "notionPageId": "43b6156ae4b380af8178cb4bdee5aa06",
           "name": "Reset Password Form",
           "type": "Component",
           "parts": [
@@ -60,55 +376,37 @@
       ]
     },
     {
-      "name": "Sign Up",
+      "notionPageId": "43b6156ae4b381ad85c9c18e577857b2",
+      "name": "Role",
       "type": "Layout",
       "parent": [
-        "Account"
+        "Administration"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
             "Title Display"
           ]
-        },
-        {
-          "name": "Sign Up Form",
-          "type": "Component",
-          "parts": [
-            "Name Input",
-            "Email Input",
-            "Password Input",
-            "Reset Password Button",
-            "Sign In Button",
-            "Sign Up Button"
-          ]
         }
       ]
     },
     {
+      "notionPageId": "43b6156ae4b3805dbbeee157f81651fb",
       "name": "Sign In",
       "type": "Layout",
       "parent": [
         "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -116,6 +414,7 @@
           ]
         },
         {
+          "notionPageId": "43b6156ae4b380dcad02f25ca1f5fdd9",
           "name": "Sign In Form",
           "type": "Component",
           "parts": [
@@ -130,142 +429,17 @@
       ]
     },
     {
-      "name": "Account",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Sign In",
-        "Sign Up",
-        "Reset Password",
-        "Profile"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Video",
+      "notionPageId": "43b6156ae4b380c7834dc1a4c1c76758",
+      "name": "Sign Up",
       "type": "Layout",
       "parent": [
-        "Content"
+        "Account"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "User",
-      "type": "Layout",
-      "parent": [
-        "Administration"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Navigation",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Page",
-      "type": "Layout",
-      "parent": [
-        "Structure"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Preference",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Region",
-        "Language",
-        "Theme",
-        "Color",
-        "Direction"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -273,487 +447,32 @@
           ]
         },
         {
-          "name": "Card Grid",
+          "notionPageId": "43b6156ae4b380828bcfce6a03bb72b8",
+          "name": "Sign Up Form",
           "type": "Component",
           "parts": [
-            "Title Display"
+            "Name Input",
+            "Email Input",
+            "Password Input",
+            "Reset Password Button",
+            "Sign In Button",
+            "Sign Up Button"
           ]
         }
       ]
     },
     {
-      "name": "Color",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Brand",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Permission",
-      "type": "Layout",
-      "parent": [
-        "Administration"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Content",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Image",
-        "Icon",
-        "Video",
-        "Relation",
-        "File"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Notification",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Region",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Root",
-      "type": "Page",
-      "parent": [],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Feature",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Image",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Activity",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Setting",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Navigation",
-        "Notification",
-        "Activity",
-        "Feature",
-        "Brand"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Role",
-      "type": "Layout",
-      "parent": [
-        "Administration"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Icon",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Administration",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "User",
-        "Role",
-        "Permission"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "File",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Structure",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Page",
-        "Layout"
-      ],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Direction",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Layout",
-      "type": "Layout",
-      "parent": [
-        "Structure"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    },
-    {
+      "notionPageId": "43b6156ae4b381e1b726e0b2335a61e6",
       "name": "Theme",
       "type": "Layout",
       "parent": [
         "Preference"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -763,20 +482,37 @@
       ]
     },
     {
-      "name": "Relation",
+      "notionPageId": "43b6156ae4b38111985ec1bfcb9e5d97",
+      "name": "User",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b3810f9147ea8ca88eb5e6",
+      "name": "Video",
       "type": "Layout",
       "parent": [
         "Content"
       ],
       "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
+      "permissions": [],
+      "components": [
         {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
           "name": "Document Title",
           "type": "Component",
           "parts": [
@@ -786,215 +522,215 @@
       ]
     },
     {
-      "name": "Language",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "permissions": [
-        "Owner",
-        "Admin",
-        "Member",
-        "Visitor"
-      ],
-      "elementsAndComponents": [
-        {
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
-      ]
-    }
-  ],
-  "elementAndComponent": [
-    {
-      "name": "Send Request Button",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Reset Password Form"
-      ]
-    },
-    {
-      "name": "Reset Password Form",
-      "type": "Component",
-      "pageAndLayouts": [
-        "Reset Password"
-      ],
-      "parts": [
-        "Send Request Button",
-        "Name Input",
-        "Email Input",
-        "Password Input",
-        "Sign In Button"
-      ],
-      "related": []
-    },
-    {
-      "name": "Sign In Form",
-      "type": "Component",
-      "pageAndLayouts": [
-        "Sign In"
-      ],
-      "parts": [
-        "Email Input",
-        "Password Input",
-        "Sign In Button",
-        "Sign Up Button",
-        "Reset Password Button",
-        "Name Input"
-      ],
-      "related": []
-    },
-    {
-      "name": "Name Input",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form",
-        "Reset Password Form"
-      ]
-    },
-    {
-      "name": "Reset Password Button",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form"
-      ]
-    },
-    {
-      "name": "Sign Up Button",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form"
-      ]
-    },
-    {
-      "name": "Sign In Button",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form",
-        "Reset Password Form"
-      ]
-    },
-    {
-      "name": "Password Input",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form",
-        "Reset Password Form"
-      ]
-    },
-    {
-      "name": "Email Input",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Sign Up Form",
-        "Sign In Form",
-        "Reset Password Form"
-      ]
-    },
-    {
-      "name": "Title Display",
-      "type": "Element",
-      "pageAndLayouts": [],
-      "parts": [],
-      "related": [
-        "Card Grid",
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Document Title",
-      "type": "Component",
-      "pageAndLayouts": [
-        "Sign Up",
+      "notionPageId": "43b6156ae4b3809da132c6a990631932",
+      "name": "Account",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Profile",
+        "Reset Password",
         "Sign In",
+        "Sign Up"
+      ],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b381b98aafc2843b32abaa",
+      "name": "Administration",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Permission",
+        "Role",
+        "User"
+      ],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38154a072daf6a2ab8d67",
+      "name": "Content",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "File",
+        "Icon",
+        "Image",
+        "Relation",
+        "Video"
+      ],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38141b75fcb522128beb6",
+      "name": "Preference",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Color",
+        "Direction",
+        "Language",
+        "Region",
+        "Theme"
+      ],
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "notionPageId": "43b6156ae4b38158b9efe0ede29be577",
+      "name": "Root",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Account",
         "Administration",
         "Content",
         "Preference",
         "Setting",
-        "Root",
-        "Color",
-        "Icon",
-        "Image",
-        "Account",
-        "Activity",
-        "Brand",
-        "Direction",
-        "Feature",
-        "File",
-        "Language",
-        "Layout",
-        "Navigation",
-        "Notification",
-        "Page",
-        "Permission",
-        "Profile",
-        "Region",
-        "Relation",
-        "Reset Password",
-        "Role",
-        "Theme",
-        "User",
-        "Video",
         "Structure"
       ],
-      "parts": [
-        "Title Display"
-      ],
-      "related": []
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
     },
     {
-      "name": "Sign Up Form",
-      "type": "Component",
-      "pageAndLayouts": [
-        "Sign Up"
+      "notionPageId": "43b6156ae4b381acb28bf663419cef99",
+      "name": "Setting",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Activity",
+        "Brand",
+        "Feature",
+        "Navigation",
+        "Notification"
       ],
-      "parts": [
-        "Name Input",
-        "Email Input",
-        "Password Input",
-        "Reset Password Button",
-        "Sign In Button",
-        "Sign Up Button"
-      ],
-      "related": []
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
     },
     {
-      "name": "Card Grid",
-      "type": "Component",
-      "pageAndLayouts": [
-        "Structure",
-        "Setting",
-        "Root",
-        "Preference",
-        "Content",
-        "Administration"
+      "notionPageId": "43b6156ae4b381d8b4b5ca2687dd77e7",
+      "name": "Structure",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Layout",
+        "Page"
       ],
-      "parts": [
-        "Title Display"
-      ],
-      "related": []
+      "permissions": [],
+      "components": [
+        {
+          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
     }
   ]
 }
