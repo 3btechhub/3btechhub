@@ -211,6 +211,12 @@ sub-module-card-grid .module-card {
   color: var(--style-color-text);
   text-align: center;
 }
+module-title-display,
+sub-module-title-display {
+  display: block;
+  width: 100%;
+}
+
 module-card-grid .module-card-title,
 sub-module-card-grid .module-card-title {
   margin: 0;
