@@ -1,160 +1,7 @@
 {
-  "source": "Notion: Page and Layout + Element & Component",
-  "items": [
-    {
-      "name": "Activity",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Brand",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Color",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Direction",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Feature",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "File",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Icon",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Image",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Language",
-      "type": "Layout",
-      "parent": [
-        "Preference"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Layout",
-      "type": "Layout",
-      "parent": [
-        "Structure"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Navigation",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Notification",
-      "type": "Layout",
-      "parent": [
-        "Setting"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Page",
-      "type": "Layout",
-      "parent": [
-        "Structure"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Permission",
-      "type": "Layout",
-      "parent": [
-        "Administration"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
+  "source": "Notion: 3B TECH HUB v1 / Page and Layout + Element & Component",
+  "generatedFromLiveNotion": true,
+  "pageAndLayouts": [
     {
       "name": "Profile",
       "type": "Layout",
@@ -162,30 +9,20 @@
         "Account"
       ],
       "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Region",
-      "type": "Layout",
-      "parent": [
-        "Preference"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
       ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Relation",
-      "type": "Layout",
-      "parent": [
-        "Content"
-      ],
-      "children": [],
-      "components": [
-        "Document Title"
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -195,32 +32,31 @@
         "Account"
       ],
       "children": [],
-      "components": [
-        "Reset Password Form",
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Role",
-      "type": "Layout",
-      "parent": [
-        "Administration"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
       ],
-      "children": [],
-      "components": [
-        "Document Title"
-      ]
-    },
-    {
-      "name": "Sign In",
-      "type": "Layout",
-      "parent": [
-        "Account"
-      ],
-      "children": [],
-      "components": [
-        "Sign In Form",
-        "Document Title"
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Reset Password Form",
+          "type": "Component",
+          "parts": [
+            "Send Request Button",
+            "Name Input",
+            "Email Input",
+            "Password Input",
+            "Sign In Button"
+          ]
+        }
       ]
     },
     {
@@ -230,31 +66,93 @@
         "Account"
       ],
       "children": [],
-      "components": [
-        "Sign Up Form",
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Sign Up Form",
+          "type": "Component",
+          "parts": [
+            "Name Input",
+            "Email Input",
+            "Password Input",
+            "Reset Password Button",
+            "Sign In Button",
+            "Sign Up Button"
+          ]
+        }
       ]
     },
     {
-      "name": "Theme",
+      "name": "Sign In",
       "type": "Layout",
       "parent": [
-        "Preference"
+        "Account"
       ],
       "children": [],
-      "components": [
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Sign In Form",
+          "type": "Component",
+          "parts": [
+            "Email Input",
+            "Password Input",
+            "Sign In Button",
+            "Sign Up Button",
+            "Reset Password Button",
+            "Name Input"
+          ]
+        }
       ]
     },
     {
-      "name": "User",
-      "type": "Layout",
-      "parent": [
-        "Administration"
+      "name": "Account",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Sign In",
+        "Sign Up",
+        "Reset Password",
+        "Profile"
       ],
-      "children": [],
-      "components": [
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -264,52 +162,89 @@
         "Content"
       ],
       "children": [],
-      "components": [
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
-      "name": "Account",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Profile",
-        "Reset Password",
-        "Sign In",
-        "Sign Up"
+      "name": "User",
+      "type": "Layout",
+      "parent": [
+        "Administration"
       ],
-      "components": [
-        "Document Title"
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
-      "name": "Administration",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "Permission",
-        "Role",
-        "User"
+      "name": "Navigation",
+      "type": "Layout",
+      "parent": [
+        "Setting"
       ],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
-      "name": "Content",
-      "type": "Page",
-      "parent": [],
-      "children": [
-        "File",
-        "Icon",
-        "Image",
-        "Relation",
-        "Video"
+      "name": "Page",
+      "type": "Layout",
+      "parent": [
+        "Structure"
       ],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -317,15 +252,182 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Color",
-        "Direction",
-        "Language",
         "Region",
-        "Theme"
+        "Language",
+        "Theme",
+        "Color",
+        "Direction"
       ],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Color",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brand",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Permission",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "Image",
+        "Icon",
+        "Video",
+        "Relation",
+        "File"
+      ],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Region",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -333,9 +435,96 @@
       "type": "Page",
       "parent": [],
       "children": [],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activity",
+      "type": "Layout",
+      "parent": [
+        "Setting"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -343,15 +532,134 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Activity",
-        "Brand",
-        "Feature",
         "Navigation",
-        "Notification"
+        "Notification",
+        "Activity",
+        "Feature",
+        "Brand"
       ],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Role",
+      "type": "Layout",
+      "parent": [
+        "Administration"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Icon",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "type": "Page",
+      "parent": [],
+      "children": [
+        "User",
+        "Role",
+        "Permission"
+      ],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "File",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     },
     {
@@ -359,19 +667,178 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Layout",
-        "Page"
+        "Page",
+        "Layout"
       ],
-      "components": [
-        "Card Grid",
-        "Document Title"
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        },
+        {
+          "name": "Card Grid",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Direction",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "type": "Layout",
+      "parent": [
+        "Structure"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Theme",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Relation",
+      "type": "Layout",
+      "parent": [
+        "Content"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Language",
+      "type": "Layout",
+      "parent": [
+        "Preference"
+      ],
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
+      "elementsAndComponents": [
+        {
+          "name": "Document Title",
+          "type": "Component",
+          "parts": [
+            "Title Display"
+          ]
+        }
       ]
     }
   ],
-  "components": [
+  "elementAndComponent": [
+    {
+      "name": "Send Request Button",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Reset Password Form"
+      ]
+    },
+    {
+      "name": "Reset Password Form",
+      "type": "Component",
+      "pageAndLayouts": [
+        "Reset Password"
+      ],
+      "parts": [
+        "Send Request Button",
+        "Name Input",
+        "Email Input",
+        "Password Input",
+        "Sign In Button"
+      ],
+      "related": []
+    },
     {
       "name": "Sign In Form",
       "type": "Component",
+      "pageAndLayouts": [
+        "Sign In"
+      ],
       "parts": [
         "Email Input",
         "Password Input",
@@ -379,11 +846,130 @@
         "Sign Up Button",
         "Reset Password Button",
         "Name Input"
+      ],
+      "related": []
+    },
+    {
+      "name": "Name Input",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form",
+        "Reset Password Form"
       ]
+    },
+    {
+      "name": "Reset Password Button",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form"
+      ]
+    },
+    {
+      "name": "Sign Up Button",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form"
+      ]
+    },
+    {
+      "name": "Sign In Button",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form",
+        "Reset Password Form"
+      ]
+    },
+    {
+      "name": "Password Input",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form",
+        "Reset Password Form"
+      ]
+    },
+    {
+      "name": "Email Input",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Sign Up Form",
+        "Sign In Form",
+        "Reset Password Form"
+      ]
+    },
+    {
+      "name": "Title Display",
+      "type": "Element",
+      "pageAndLayouts": [],
+      "parts": [],
+      "related": [
+        "Card Grid",
+        "Document Title"
+      ]
+    },
+    {
+      "name": "Document Title",
+      "type": "Component",
+      "pageAndLayouts": [
+        "Sign Up",
+        "Sign In",
+        "Administration",
+        "Content",
+        "Preference",
+        "Setting",
+        "Root",
+        "Color",
+        "Icon",
+        "Image",
+        "Account",
+        "Activity",
+        "Brand",
+        "Direction",
+        "Feature",
+        "File",
+        "Language",
+        "Layout",
+        "Navigation",
+        "Notification",
+        "Page",
+        "Permission",
+        "Profile",
+        "Region",
+        "Relation",
+        "Reset Password",
+        "Role",
+        "Theme",
+        "User",
+        "Video",
+        "Structure"
+      ],
+      "parts": [
+        "Title Display"
+      ],
+      "related": []
     },
     {
       "name": "Sign Up Form",
       "type": "Component",
+      "pageAndLayouts": [
+        "Sign Up"
+      ],
       "parts": [
         "Name Input",
         "Email Input",
@@ -391,32 +977,24 @@
         "Reset Password Button",
         "Sign In Button",
         "Sign Up Button"
-      ]
-    },
-    {
-      "name": "Reset Password Form",
-      "type": "Component",
-      "parts": [
-        "Send Request Button",
-        "Name Input",
-        "Email Input",
-        "Password Input",
-        "Sign In Button"
-      ]
+      ],
+      "related": []
     },
     {
       "name": "Card Grid",
       "type": "Component",
+      "pageAndLayouts": [
+        "Structure",
+        "Setting",
+        "Root",
+        "Preference",
+        "Content",
+        "Administration"
+      ],
       "parts": [
         "Title Display"
-      ]
-    },
-    {
-      "name": "Document Title",
-      "type": "Component",
-      "parts": [
-        "Title Display"
-      ]
+      ],
+      "related": []
     }
   ]
 }
