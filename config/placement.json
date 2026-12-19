@@ -1,34 +1,6 @@
 {
   "placements": [
     {
-      "name": "Root Document Title",
-      "structure_position": "Root Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
-      "name": "Sign In Document Title",
-      "structure_position": "Sign In Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Document Title",
-      "structure_position": "Sign Up Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
-      "name": "Profile Document Title",
-      "structure_position": "Profile Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
       "name": "Sign In Email Input",
       "structure_position": "Sign In Area",
       "registry_item": "Email Input",
@@ -159,27 +131,6 @@
       "structure_position": "Sub Module Card",
       "registry_item": "Sub Module Title Display",
       "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Module Layout Document Title",
-      "structure_position": "Module Layout Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
-      "name": "Sub Module Layout Document Title",
-      "structure_position": "Sub Module Layout Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
-      "condition": ""
-    },
-    {
-      "name": "Module Title",
-      "structure_position": "Module Layout Module Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
       "condition": ""
     }
   ]
