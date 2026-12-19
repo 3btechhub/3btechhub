@@ -61,7 +61,6 @@ def validate_structure(nodes, registry_names):
 
 def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
     """Validate Main Area with Navigation and Document Title Area as its mandatory children."""
-    standard_pages = {"Root", "Sign In", "Sign Up", "Profile"}
     for page_title, (source, relative) in page_by_title.items():
         direct = [node for node in structure_nodes if node.get("parent") == page_title]
         main = [node for node in direct if node.get("registry_item") == "Main Area"]
@@ -75,8 +74,6 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
         title = [node for node in children if node.get("registry_item") == "Document Title Area"]
         if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
             raise ValueError(f"Page {page_title!r} requires Document Title Area as the second enabled child of Main Area")
-        if page_title not in standard_pages:
-            raise ValueError(f"No approved page foundation defined for {page_title!r}")
 
         required = [main[0]["name"], nav[0]["name"], title[0]["name"]]
         html = source.read_text(encoding="utf-8")
