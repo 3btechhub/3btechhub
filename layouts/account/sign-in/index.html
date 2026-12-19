@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="../../../styles/standard.css">
   <script defer src="../../../components/document-title.js"></script>
   <script type="module" src="../../../components/auth.js"></script>
+  <script type="module" src="../../../components/layout-tab.js"></script>
 </head>
 <body>
   <main data-page-layout="Sign In" data-type="Layout">
+  <layout-tab data-component="Layout Tab" data-page-name="Account"></layout-tab>
     <document-title data-component="Document Title"><span data-element="Title Display">Sign In</span></document-title>
     <form id="sign-in-form" class="component-form" data-component="Sign In Form">
 <label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input" required></label>
