@@ -134,15 +134,15 @@
       "condition": ""
     },
     {
-      "name": "Module Layout Document Title",
-      "structure_position": "Module Layout Document Title Area",
+      "name": "Module Document Title",
+      "structure_position": "Module Document Title Area",
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Sub Module Layout Document Title",
-      "structure_position": "Sub Module Layout Document Title Area",
+      "name": "Sub Module Document Title",
+      "structure_position": "Sub Module Document Title Area",
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
@@ -155,22 +155,22 @@
       "condition": ""
     },
     {
-      "name": "Module Layout Module Title Display",
-      "structure_position": "Module Layout Module Title Area",
+      "name": "Module Title Display",
+      "structure_position": "Module Inner Title Area",
       "registry_item": "Module Title Display",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Module Layout Sub Module Grid",
-      "structure_position": "Module Layout Sub Module Area",
+      "name": "Module Sub Module Grid",
+      "structure_position": "Module Sub Module Area",
       "registry_item": "Sub Module Grid",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Sub Module Layout Sub Module Title Display",
-      "structure_position": "Sub Module Title Area",
+      "name": "Sub Module Title Display",
+      "structure_position": "Sub Module Inner Title Area",
       "registry_item": "Sub Module Title Display",
       "enabled": true,
       "condition": ""
