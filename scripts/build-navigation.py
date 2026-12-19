@@ -6,7 +6,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-SOURCE_DIRS = ("components", "layouts", "pages", "styles")
+SOURCE_DIRS = ("components", "config", "layouts", "pages", "styles")
 
 
 def inject_navigation(html_file: Path) -> None:
