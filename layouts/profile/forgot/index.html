@@ -20,7 +20,7 @@
   <main data-page-id="Forgot" data-structure-id="Profile / Forgot Main Area">
     <div data-structure-id="Profile / Forgot Navigation"></div>
     <section data-structure-id="Profile / Forgot Document Title Area"></section>
-    <section data-auth-panel><form id="forgot-form"><input name="email" type="email" placeholder="Email" autocomplete="email" required><button type="submit">Reset Password</button><button type="button" onclick="window.location.assign('../login/index.html')">Login</button></form></section>
+    <section data-auth-panel><form id="forgot-form"><input name="email" type="email" placeholder="Email" autocomplete="email" required><button type="submit">Send Reset Email</button><button type="button" onclick="window.location.assign('../login/index.html')">Login</button></form><form id="reset-password-form" hidden><input name="password" type="password" placeholder="New Password" autocomplete="new-password" minlength="8" required><button type="submit">Update Password</button></form></section>
   </main>
   <script type="module" src="../../../components/auth.js"></script>
 </body>
