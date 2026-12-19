@@ -7,8 +7,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 const page = document.querySelector("[data-page-id]")?.dataset.pageId || "Root";
-const signInUrl = new URL("../layouts/sign-in/index.html", import.meta.url).href;
-const signUpUrl = new URL("../layouts/sign-up/index.html", import.meta.url).href;
+const loginUrl = new URL("../layouts/profile/login/index.html", import.meta.url).href;
+const createUrl = new URL("../layouts/profile/create/index.html", import.meta.url).href;
+const forgotUrl = new URL("../layouts/profile/forgot/index.html", import.meta.url).href;
 const profileUrl = new URL("../layouts/profile/index.html", import.meta.url).href;
 
 function showError(error) {
@@ -29,8 +30,8 @@ function revealPage(session) {
   window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
 }
 
-async function handleSignIn() {
-  const form = document.querySelector("#sign-in-form");
+async function handleLogin() {
+  const form = document.querySelector("#login-form");
   if (!form) return;
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -49,8 +50,8 @@ async function handleSignIn() {
   });
 }
 
-async function handleSignUp() {
-  const form = document.querySelector("#sign-up-form");
+async function handleCreate() {
+  const form = document.querySelector("#create-form");
   if (!form) return;
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -67,7 +68,28 @@ async function handleSignUp() {
       });
       if (error) throw error;
       if (data.session) window.location.replace(profileUrl);
-      else window.location.replace(signInUrl + "?status=confirm-email");
+      else window.location.replace(loginUrl + "?status=confirm-email");
+    } catch (error) {
+      showError(error);
+      setBusy(form, false);
+    }
+  });
+}
+
+
+async function handleForgot() {
+  const form = document.querySelector("#forgot-form");
+  if (!form) return;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const email = form.elements.email.value.trim();
+    setBusy(form, true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: loginUrl });
+      if (error) throw error;
+      window.alert("If an account exists for this email, a password reset message has been sent.");
+      window.location.replace(loginUrl);
     } catch (error) {
       showError(error);
       setBusy(form, false);
@@ -210,7 +232,7 @@ async function loadProfile(user) {
         signOutButton.disabled = false;
         return;
       }
-      window.location.replace(signInUrl);
+      window.location.replace(loginUrl);
     });
   }
 
@@ -226,29 +248,30 @@ async function initialize() {
     if (error) throw error;
     const session = data.session;
 
-    if ((page === "Sign In" || page === "Sign Up") && session) {
+    if ((page === "Login" || page === "Create" || page === "Forgot") && session) {
       window.location.replace(profileUrl);
       return;
     }
 
     if (page === "Profile") {
       if (!session) {
-        window.location.replace(signInUrl);
+        window.location.replace(loginUrl);
         return;
       }
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData.user) {
-        window.location.replace(signInUrl);
+        window.location.replace(loginUrl);
         return;
       }
       await loadProfile(userData.user);
     }
 
-    if (page === "Sign In") await handleSignIn();
-    if (page === "Sign Up") await handleSignUp();
+    if (page === "Login") await handleLogin();
+    if (page === "Create") await handleCreate();
+    if (page === "Forgot") await handleForgot();
     revealPage(session);
 
-    if (page === "Sign In" && new URLSearchParams(location.search).get("status") === "confirm-email") {
+    if (page === "Login" && new URLSearchParams(location.search).get("status") === "confirm-email") {
       window.alert("Account created. Confirm your email, then sign in.");
     }
     if (window.__3bProfileLoadError) {
@@ -257,7 +280,7 @@ async function initialize() {
 
     supabase.auth.onAuthStateChange((event, nextSession) => {
       if (event === "SIGNED_OUT" && page === "Profile") window.location.replace(signInUrl);
-      else if (event === "SIGNED_IN" && (page === "Sign In" || page === "Sign Up")) window.location.replace(profileUrl);
+      else if (event === "SIGNED_IN" && (page === "Login" || page === "Create" || page === "Forgot")) window.location.replace(profileUrl);
       window.__3bAuthState = { authenticated: Boolean(nextSession), page };
       window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
     });
