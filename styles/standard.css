@@ -314,6 +314,18 @@ document-title {
 }
 
 
+/* Display the Registry name inside each structural Area without adding a content component. */
+.structure-area::before {
+  content: attr(data-area-label);
+  display: block;
+  margin: 0 0 var(--style-space-3);
+  color: var(--style-color-text-muted);
+  font-size: var(--style-font-size-small);
+  font-weight: 600;
+  line-height: var(--style-line-height);
+  overflow-wrap: anywhere;
+}
+
 /* Independent structural areas retain a minimum frame when empty and grow with content. */
 .structure-area {
   display: block;
