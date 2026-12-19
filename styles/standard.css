@@ -210,6 +210,18 @@ sub-module-card-grid .module-card {
   box-shadow: var(--style-area-shadow);
   color: var(--style-color-text);
   text-align: center;
+  text-decoration: none;
+}
+module-card-grid .module-card:link,
+module-card-grid .module-card:visited,
+module-card-grid .module-card:hover,
+module-card-grid .module-card:active,
+sub-module-card-grid .module-card:link,
+sub-module-card-grid .module-card:visited,
+sub-module-card-grid .module-card:hover,
+sub-module-card-grid .module-card:active {
+  color: var(--style-color-text);
+  text-decoration: none;
 }
 module-title-display,
 sub-module-title-display {
