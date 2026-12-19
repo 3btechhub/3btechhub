@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="auth-pending">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,14 +7,15 @@
   <title>Sign Up</title>
   <link rel="stylesheet" href="../../../styles/standard.css">
   <script defer src="../../../components/document-title.js"></script>
+  <script type="module" src="../../../components/auth.js"></script>
 </head>
 <body>
   <main data-page-layout="Sign Up" data-type="Layout">
     <document-title data-component="Document Title"><span data-element="Title Display">Sign Up</span></document-title>
-    <form class="component-form" data-component="Sign Up Form" novalidate>
-<label class="component-field" data-element="Name Input"><span>Name Input</span><input type="text" name="name" autocomplete="name" aria-label="Name Input"></label>
-<label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input"></label>
-<label class="component-field" data-element="Password Input"><span>Password Input</span><input type="password" name="password" autocomplete="current-password" aria-label="Password Input"></label>
+    <form id="sign-up-form" class="component-form" data-component="Sign Up Form">
+<label class="component-field" data-element="Name Input"><span>Name Input</span><input type="text" name="name" autocomplete="name" aria-label="Name Input" required></label>
+<label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input" required></label>
+<label class="component-field" data-element="Password Input"><span>Password Input</span><input type="password" name="password" autocomplete="new-password" aria-label="Password Input" required minlength="8"></label>
 <button class="component-button" type="button" data-element="Reset Password Button">Reset Password</button>
 <button class="component-button" type="button" data-element="Sign In Button">Sign In</button>
 <button class="component-button" type="submit" data-element="Sign Up Button">Sign Up</button>
