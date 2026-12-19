@@ -1,34 +1,43 @@
 class SubModuleCard extends HTMLElement {
-  connectedCallback() {
+  async connectedCallback() {
     if (this.initialized) return;
     this.initialized = true;
 
-    const grid = document.createElement("div");
-    grid.className = "module-grid";
-    grid.setAttribute("aria-label", "Sub modules");
+    const selectedModule = new URLSearchParams(location.search).get("module");
+    if (!selectedModule) return;
 
-    let items = [];
     try {
-      items = JSON.parse(this.getAttribute("items") || "[]");
-    } catch {
-      items = [];
+      const response = await fetch("../../config/modules.json");
+      if (!response.ok) throw new Error("Unable to load module data");
+      const data = await response.json();
+      const module = data.modules.find(item => item.name === selectedModule);
+      if (!module) return;
+
+      document.title = module.name;
+
+      const grid = document.createElement("div");
+      grid.className = "module-grid";
+      grid.setAttribute("aria-label", "Sub Modules");
+
+      for (const name of module.sub_modules) {
+        if (typeof name !== "string" || !name.trim()) continue;
+
+        const card = document.createElement("a");
+        card.className = "module-card";
+        card.href = `../../layouts/sub-module/?submodule=${encodeURIComponent(name)}`;
+
+        const title = document.createElement("h2");
+        title.className = "module-card-title";
+        title.textContent = name;
+
+        card.append(title);
+        grid.append(card);
+      }
+
+      this.replaceChildren(grid);
+    } catch (error) {
+      console.error("Unable to render Sub Module cards:", error);
     }
-
-    for (const item of items) {
-      if (!item || typeof item.title !== "string" || !item.title.trim()) continue;
-
-      const card = document.createElement("article");
-      card.className = "module-card";
-
-      const title = document.createElement("h2");
-      title.className = "module-card-title";
-      title.textContent = item.title;
-
-      card.append(title);
-      grid.append(card);
-    }
-
-    this.replaceChildren(grid);
   }
 }
 
