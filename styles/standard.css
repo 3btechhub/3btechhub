@@ -340,7 +340,7 @@ document-title {
   padding: var(--style-space-3) 0 0;
   color: var(--style-color-text);
   font-family: var(--style-font-family);
-  font-size: clamp(1.125rem, 3.5vw, 1.5rem);
+  font-size: var(--font-size-2-xl);
   font-weight: var(--style-heading-font-weight);
   line-height: var(--style-heading-line-height);
   letter-spacing: var(--style-heading-letter-spacing);
