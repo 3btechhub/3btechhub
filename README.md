@@ -1,68 +1,45 @@
 # 3B TECH HUB
 
-## Source of truth
+The Notion Structure page is the source of truth for the Page, Layout, and Area catalog.
 
-The current Notion source is **3B TECH HUB v1**. Its two databases are authoritative for the application catalog:
+## Page and Layout hierarchy
 
-- **Page and Layout** — 31 records: Page/Layout identity, Parent/Child relations, Permission, and linked Element & Component records.
-- **Element & Component** — 13 records: Element/Component identity, page/layout associations, Parts, and reverse relations.
+- Pages: Root, Profile, Structure, Design, Content, Functionality, Administration, Preference, Setting.
+- Root is the only Page without Layouts; its Page Area is Page Card.
+- Profile contains Login, Create, and Forgot Layouts, plus the Profile Display Page Area.
+- Setting contains Brand, Feature, Activity, and Components Layouts.
+- Components is a Layout under Setting. Its nested Button, Input, Form, Image, Text, Notification, and Navigation identities are Components, not separate Page/Layout documents.
+- Other Layouts and Areas match the Notion Structure page.
+- Layout Card is one Registry Area identity reused at its declared target Pages and Components Layout.
 
-The synchronized machine-readable catalog is `config/page-layouts.json`. It preserves the Notion names, types, relations, permissions, and component-part relations. Do not infer missing areas, order values, routes, behaviors, or visual styling from blank Notion page bodies.
+## Mandatory document frame
 
-## Current Page and Layout catalog
+Every Page and Layout has its own Main Area:
 
-Pages:
-- Root
-- Account
-- Content
-- Preference
-- Setting
-- Administration
-- Structure
+```text
+Main Area
+├── Navigation
+└── Document Title Area
+```
 
-Layouts:
-- Profile
-- Reset Password
-- Sign Up
-- Sign In
-- Video
-- User
-- Navigation
-- Page
-- Color
-- Brand
-- Permission
-- Notification
-- Region
-- Feature
-- Activity
-- Icon
-- File
-- Direction
-- Role
-- Layout
-- Theme
-- Relation
-- Language
-- Image
+Navigation and Document Title Area are mandatory children. The Navigation structural placeholder stays inside Main Area. The global Navigation overlay is injected outside Main Area on every published document. Document Title is loaded only through its enabled Placement in Document Title Area.
 
-The Parent/Child relations in Notion define hierarchy. The database does not currently provide an explicit ordering property.
+## Areas
 
-## Element & Component
+Only Areas declared in the Notion source are created. Each Page/Layout Area is a separate Structure position. Empty Areas keep a minimum frame and grow with content.
 
-The catalog distinguishes Element and Component records and retains their Parts and Page and Layout relations. Current composite components include:
-- Document Title → Title Display
-- Card Grid → Title Display
-- Sign In Form → its linked parts
-- Sign Up Form → its linked parts
-- Reset Password Form → its linked parts
+## Profile authentication
 
-The exact complete relationships are stored in `config/page-layouts.json`; use that file rather than duplicating a partial list here.
+Profile is the Page. Login, Create, and Forgot are its Layouts and follow the authentication routes. Existing authentication behavior is preserved.
 
-## Synchronization policy
+## Configuration
 
-- Treat the current Notion databases as the source of truth for Page, Layout, Element, and Component catalog data.
-- Do not add records or implementation details that are not represented in Notion.
-- Preserve existing application/runtime files unless the Notion source explicitly specifies a change.
-- Do not invent page order, areas, routes, actions, or component behavior where the source is silent.
-- In-app navigation must use non-anchor controls and explicit route changes; do not use HTML anchor navigation.
+- `config/registry.json`: unique Page, Layout, Area, Component, and platform identities.
+- `config/structure.json`: independent Page/Layout documents and parent-child positions.
+- `config/placement.json`: enabled Document Title placements.
+- `config/page-layouts.json`: exact Page, Layout, Page Area, and Layout Area catalog.
+- `scripts/build-navigation.py`: validates the exact catalog, mandatory frame, Area positions, placements, and routes.
+
+## Navigation policy
+
+In-app navigation uses buttons and explicit route changes. HTML anchor navigation is not used.
