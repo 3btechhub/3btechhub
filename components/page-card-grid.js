@@ -44,8 +44,8 @@ class PageCardGrid extends HTMLElement {
         card.append(title);
 
         card.addEventListener("click", () => {
-          const base = new URL(".", import.meta.url);
-          window.location.assign(new URL("../../" + page.route.replace(/^\//, ""), base).href);
+          const appBase = new URL("../", import.meta.url);
+          window.location.assign(new URL(page.route.replace(/^\//, ""), appBase).href);
         });
         this.append(card);
       }
