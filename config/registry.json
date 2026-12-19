@@ -46,7 +46,8 @@
       "name": "Root",
       "type": [
         "Shell",
-        "Entry"
+        "Entry",
+        "Page"
       ]
     },
     {
@@ -58,7 +59,8 @@
     {
       "name": "Navigation",
       "type": [
-        "Component"
+        "Component",
+        "Layout"
       ]
     },
     {
@@ -179,6 +181,252 @@
       "name": "Document Title Area",
       "type": [
         "Area"
+      ]
+    },
+    {
+      "name": "Account",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Structure",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Components",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Design",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Content",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Functionality",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Administration",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Preference",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Setting",
+      "type": [
+        "Page"
+      ]
+    },
+    {
+      "name": "Overview",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Page",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Layout",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Section",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Area",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Button",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Input",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Form",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Image",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Text",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Notification",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Color",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Typography",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Size",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Spacing",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Position",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Responsive Design",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Images",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Videos",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Files",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Conditions",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Validation",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "User",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Role",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Permission",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Region",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Theme",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Language",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Direction",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Brand",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Feature",
+      "type": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "Activity",
+      "type": [
+        "Layout"
       ]
     }
   ]
