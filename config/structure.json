@@ -212,7 +212,7 @@
   {
     "name": "Sub Module Title Area",
     "registry_item": "Sub Module Title Area",
-    "parent": "Sub Module Layout Main Area",
+    "parent": "Sub Module",
     "order": 2,
     "enabled": true
   }
