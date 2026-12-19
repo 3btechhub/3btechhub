@@ -91,6 +91,34 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
         if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
             raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
 
+def validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name):
+    """Every catalog Page and each Page/Layout occurrence must own the same mandatory frame."""
+    def check_entity(entity_name, registry_name, expected_type):
+        entity = structure_by_name.get(entity_name)
+        if entity is None or entity.get("registry_item") != registry_name:
+            raise ValueError(f"Catalog entity {entity_name!r} is missing from Structure")
+        registry_type = registry_by_name[registry_name].get("type", [])
+        if expected_type not in registry_type:
+            raise ValueError(f"Catalog entity {entity_name!r} has the wrong Registry type")
+        main = [n for n in structure_nodes if n.get("parent") == entity_name and n.get("registry_item") == "Main Area"]
+        if len(main) != 1 or not main[0].get("enabled"):
+            raise ValueError(f"{entity_name!r} must have exactly one enabled Main Area")
+        children = [n for n in structure_nodes if n.get("parent") == main[0]["name"]]
+        nav = [n for n in children if n.get("registry_item") == "Navigation"]
+        title = [n for n in children if n.get("registry_item") == "Document Title Area"]
+        if len(nav) != 1 or not nav[0].get("enabled") or nav[0].get("order") != 1:
+            raise ValueError(f"{entity_name!r} requires Navigation as Main Area child 1")
+        if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
+            raise ValueError(f"{entity_name!r} requires Document Title Area as Main Area child 2")
+
+    for entry in page_layouts:
+        page = entry["page"]
+        check_entity(page, page, "Page")
+        for layout in entry.get("layouts", []):
+            entity_name = layout if layout in {"Sign In", "Sign Up", "Profile"} else f"{page} / {layout}"
+            check_entity(entity_name, layout, "Layout")
+
+
 def main():
     registry = read_json("registry.json")
     structure = read_json("structure.json")
@@ -134,6 +162,7 @@ def main():
     if not isinstance(structure_nodes, list):
         raise ValueError("Structure nodes must be a JSON array")
     structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
+    validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name)
     placements = placement.get("placements", [])
 
     if OUT.exists():
@@ -167,12 +196,14 @@ def main():
         if node is None:
             raise ValueError(f"HTML page {title!r} is missing from Structure")
         node_type = registry_by_name[node["registry_item"]].get("type", [])
-        if not (any(kind in node_type for kind in ("Shell", "Entry")) or ("Layout" in node_type and "Component" not in node_type)):
-            raise ValueError(f"HTML page {title!r} must map to a page-level Shell, Entry, or Layout item")
+        if not (any(kind in node_type for kind in ("Shell", "Entry")) or ("Page" in node_type) or ("Layout" in node_type and "Component" not in node_type)):
+            raise ValueError(f"HTML page {title!r} must map to a Page, Shell, Entry, or Layout item")
     for node_name, node in structure_by_name.items():
+        if not node.get("rendered", True):
+            continue
         node_type = registry_by_name[node["registry_item"]].get("type", [])
-        if (any(kind in node_type for kind in ("Shell", "Entry")) or ("Layout" in node_type and "Component" not in node_type)) and node_name not in page_by_title:
-            raise ValueError(f"Structure page {node_name!r} has no matching HTML document")
+        if (any(kind in node_type for kind in ("Shell", "Entry", "Page")) or ("Layout" in node_type and "Component" not in node_type)) and node_name not in page_by_title:
+            raise ValueError(f"Rendered Structure page {node_name!r} has no matching HTML document")
 
     pages.sort(key=lambda page: (page["path"] != "", page["path"].casefold()))
     (OUT / "navigation.json").write_text(
