@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="auth-pending">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,15 +7,16 @@
   <title>Reset Password</title>
   <link rel="stylesheet" href="../../../styles/standard.css">
   <script defer src="../../../components/document-title.js"></script>
+  <script type="module" src="../../../components/auth.js"></script>
 </head>
 <body>
   <main data-page-layout="Reset Password" data-type="Layout">
     <document-title data-component="Document Title"><span data-element="Title Display">Reset Password</span></document-title>
-    <form class="component-form" data-component="Reset Password Form" novalidate>
+    <form id="reset-password-form" class="component-form" data-component="Reset Password Form">
 <button class="component-button" type="submit" data-element="Send Request Button">Send Request</button>
 <label class="component-field" data-element="Name Input"><span>Name Input</span><input type="text" name="name" autocomplete="name" aria-label="Name Input"></label>
-<label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input"></label>
-<label class="component-field" data-element="Password Input"><span>Password Input</span><input type="password" name="password" autocomplete="current-password" aria-label="Password Input"></label>
+<label class="component-field" data-element="Email Input"><span>Email Input</span><input type="email" name="email" autocomplete="email" aria-label="Email Input" type="email"></label>
+<label class="component-field" data-element="Password Input"><span>Password Input</span><input type="password" name="password" autocomplete="new-password" aria-label="Password Input" minlength="8"></label>
 <button class="component-button" type="button" data-element="Sign In Button">Sign In</button>
 </form>
   </main>
