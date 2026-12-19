@@ -298,6 +298,10 @@ class SiteNavigation extends HTMLElement {
     const siteBase = scriptUrl.pathname.slice(0, -"components/navigation.js".length);
     const colorItem = this.menu.querySelector(".navigation-color-item");
     this.menu.querySelector(".navigation-status")?.remove();
+    const normalizePath = value => {
+      const withoutIndex = value.endsWith("index.html") ? value.slice(0, -10) : value;
+      return withoutIndex.endsWith("/") ? withoutIndex.slice(0, -1) : withoutIndex;
+    };
 
     for (const page of PAGE_ROUTES) {
       const item = document.createElement("li");
@@ -310,9 +314,9 @@ class SiteNavigation extends HTMLElement {
         window.location.assign(target);
       });
 
-      const currentPath = location.pathname.replace(/index\\.html$/, "").replace(/\\/$/, "");
-      const targetPath = new URL(target, location.origin).pathname.replace(/index\\.html$/, "").replace(/\\/$/, "");
-      if (currentPath === targetPath) control.setAttribute("aria-current", "page");
+      if (normalizePath(location.pathname) === normalizePath(new URL(target, location.origin).pathname)) {
+        control.setAttribute("aria-current", "page");
+      }
 
       item.append(control);
       this.menu.insertBefore(item, colorItem || null);
