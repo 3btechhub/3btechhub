@@ -160,6 +160,20 @@
       "registry_item": "Sub Module Title Display",
       "enabled": true,
       "condition": ""
+    },
+    {
+      "name": "Module Layout Document Title",
+      "structure_position": "Module Layout Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": false,
+      "condition": ""
+    },
+    {
+      "name": "Sub Module Layout Document Title",
+      "structure_position": "Sub Module Layout Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": false,
+      "condition": ""
     }
   ]
 }
