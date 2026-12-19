@@ -83,7 +83,7 @@ class SiteNavigation extends HTMLElement {
           cursor: pointer;
         }
         site-navigation .navigation-trigger:focus-visible,
-        site-navigation a:focus-visible {
+        site-navigation .navigation-menu button:focus-visible {
           outline: 2px solid var(--style-color-focus, currentColor);
           outline-offset: 3px;
         }
@@ -134,16 +134,21 @@ class SiteNavigation extends HTMLElement {
           visibility: visible;
           pointer-events: auto;
         }
-        site-navigation .navigation-menu a {
+        site-navigation .navigation-menu button {
           display: block;
+          width: 100%;
           padding: 11px 12px;
           border-radius: var(--style-radius-small, 9px);
+          border: 0;
+          background: transparent;
           color: inherit;
-          text-decoration: none;
+          text-align: left;
+          font: inherit;
           font-size: var(--style-font-size-control, 14px);
+          cursor: pointer;
         }
-        site-navigation .navigation-menu a:hover,
-        site-navigation .navigation-menu a[aria-current="page"],
+        site-navigation .navigation-menu button:hover,
+        site-navigation .navigation-menu button[aria-current="page"],
         site-navigation .navigation-color-toggle:hover {
           background: var(--style-color-hover, rgba(0,0,0,.07));
         }
@@ -291,7 +296,6 @@ class SiteNavigation extends HTMLElement {
         const currentPath = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
         const targetPath = new URL(target, location.origin).pathname.replace(/\/$/, "");
         if (currentPath === targetPath) link.setAttribute("aria-current", "page");
-        link.addEventListener("click", () => this.closeMenu());
         item.append(link);
         this.menu.append(item);
       });
