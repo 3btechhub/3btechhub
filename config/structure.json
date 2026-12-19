@@ -9,7 +9,7 @@
   {
     "name": "Root Navigation",
     "registry_item": "Navigation",
-    "parent": "Root",
+    "parent": "Root Main Area",
     "order": 1,
     "enabled": true
   },
@@ -17,14 +17,14 @@
     "name": "Root Main Area",
     "registry_item": "Main Area",
     "parent": "Root",
-    "order": 2,
+    "order": 1,
     "enabled": true
   },
   {
     "name": "Root Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Root Main Area",
-    "order": 1,
+    "order": 2,
     "enabled": true
   },
   {
@@ -37,7 +37,7 @@
   {
     "name": "Sign In Navigation",
     "registry_item": "Navigation",
-    "parent": "Sign In",
+    "parent": "Sign In Main Area",
     "order": 1,
     "enabled": true
   },
@@ -45,21 +45,21 @@
     "name": "Sign In Main Area",
     "registry_item": "Main Area",
     "parent": "Sign In",
-    "order": 2,
+    "order": 1,
     "enabled": true
   },
   {
     "name": "Sign In Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Sign In Main Area",
-    "order": 1,
+    "order": 2,
     "enabled": true
   },
   {
     "name": "Sign In Area",
     "registry_item": "Sign In Area",
     "parent": "Sign In Main Area",
-    "order": 2,
+    "order": 3,
     "enabled": true
   },
   {
@@ -72,7 +72,7 @@
   {
     "name": "Sign Up Navigation",
     "registry_item": "Navigation",
-    "parent": "Sign Up",
+    "parent": "Sign Up Main Area",
     "order": 1,
     "enabled": true
   },
@@ -80,21 +80,21 @@
     "name": "Sign Up Main Area",
     "registry_item": "Main Area",
     "parent": "Sign Up",
-    "order": 2,
+    "order": 1,
     "enabled": true
   },
   {
     "name": "Sign Up Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Sign Up Main Area",
-    "order": 1,
+    "order": 2,
     "enabled": true
   },
   {
     "name": "Sign Up Area",
     "registry_item": "Sign Up Area",
     "parent": "Sign Up Main Area",
-    "order": 2,
+    "order": 3,
     "enabled": true
   },
   {
@@ -107,7 +107,7 @@
   {
     "name": "Profile Navigation",
     "registry_item": "Navigation",
-    "parent": "Profile",
+    "parent": "Profile Main Area",
     "order": 1,
     "enabled": true
   },
@@ -115,21 +115,21 @@
     "name": "Profile Main Area",
     "registry_item": "Main Area",
     "parent": "Profile",
-    "order": 2,
+    "order": 1,
     "enabled": true
   },
   {
     "name": "Profile Document Title Area",
     "registry_item": "Document Title Area",
     "parent": "Profile Main Area",
-    "order": 1,
+    "order": 2,
     "enabled": true
   },
   {
     "name": "Profile Area",
     "registry_item": "Profile Area",
     "parent": "Profile Main Area",
-    "order": 2,
+    "order": 3,
     "enabled": true
   }
 ]
