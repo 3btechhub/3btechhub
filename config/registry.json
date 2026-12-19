@@ -260,6 +260,12 @@
       "type": [
         "Component"
       ]
+    },
+    {
+      "name": "Module Title Area",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }
