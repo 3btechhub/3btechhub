@@ -1,97 +1,6 @@
 {
   "placements": [
     {
-      "name": "Sign In Email Input",
-      "structure_position": "Sign In Area",
-      "registry_item": "Email Input",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign In Password Input",
-      "structure_position": "Sign In Area",
-      "registry_item": "Password Input",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign In Sign Up Button",
-      "structure_position": "Sign In Area",
-      "registry_item": "Sign Up Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign In Submit Button",
-      "structure_position": "Sign In Area",
-      "registry_item": "Sign In Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Name Input",
-      "structure_position": "Sign Up Area",
-      "registry_item": "Name Input",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Email Input",
-      "structure_position": "Sign Up Area",
-      "registry_item": "Email Input",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Password Input",
-      "structure_position": "Sign Up Area",
-      "registry_item": "Password Input",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Submit Button",
-      "structure_position": "Sign Up Area",
-      "registry_item": "Sign Up Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Sign In Button",
-      "structure_position": "Sign Up Area",
-      "registry_item": "Sign In Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Profile Name Display",
-      "structure_position": "Profile Area",
-      "registry_item": "Name Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Profile Avatar Display",
-      "structure_position": "Profile Area",
-      "registry_item": "Avatar Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Profile Email Display",
-      "structure_position": "Profile Area",
-      "registry_item": "Email Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Profile Role Display",
-      "structure_position": "Profile Area",
-      "registry_item": "Role Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
       "name": "Root Document Title",
       "structure_position": "Root Document Title Area",
       "registry_item": "Document Title",
@@ -99,22 +8,323 @@
       "condition": ""
     },
     {
-      "name": "Sign In Document Title",
-      "structure_position": "Sign In Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Sign Up Document Title",
-      "structure_position": "Sign Up Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
       "name": "Profile Document Title",
       "structure_position": "Profile Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile / Login Document Title",
+      "structure_position": "Profile / Login Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile / Create Document Title",
+      "structure_position": "Profile / Create Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile / Forgot Document Title",
+      "structure_position": "Profile / Forgot Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Structure Document Title",
+      "structure_position": "Structure Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Structure / Page Document Title",
+      "structure_position": "Structure / Page Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Structure / Layout Document Title",
+      "structure_position": "Structure / Layout Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Structure / Section Document Title",
+      "structure_position": "Structure / Section Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Structure / Area Document Title",
+      "structure_position": "Structure / Area Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components Document Title",
+      "structure_position": "Components Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Button Document Title",
+      "structure_position": "Components / Button Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Input Document Title",
+      "structure_position": "Components / Input Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Form Document Title",
+      "structure_position": "Components / Form Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Image Document Title",
+      "structure_position": "Components / Image Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Text Document Title",
+      "structure_position": "Components / Text Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Notification Document Title",
+      "structure_position": "Components / Notification Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Components / Navigation Document Title",
+      "structure_position": "Components / Navigation Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design Document Title",
+      "structure_position": "Design Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Color Document Title",
+      "structure_position": "Design / Color Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Typography Document Title",
+      "structure_position": "Design / Typography Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Size Document Title",
+      "structure_position": "Design / Size Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Spacing Document Title",
+      "structure_position": "Design / Spacing Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Position Document Title",
+      "structure_position": "Design / Position Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Design / Responsive Design Document Title",
+      "structure_position": "Design / Responsive Design Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Content Document Title",
+      "structure_position": "Content Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Content / Text Document Title",
+      "structure_position": "Content / Text Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Content / Images Document Title",
+      "structure_position": "Content / Images Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Content / Videos Document Title",
+      "structure_position": "Content / Videos Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Content / Files Document Title",
+      "structure_position": "Content / Files Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Functionality Document Title",
+      "structure_position": "Functionality Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Functionality / Conditions Document Title",
+      "structure_position": "Functionality / Conditions Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Functionality / Validation Document Title",
+      "structure_position": "Functionality / Validation Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Functionality / Navigation Document Title",
+      "structure_position": "Functionality / Navigation Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Administration Document Title",
+      "structure_position": "Administration Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Administration / User Document Title",
+      "structure_position": "Administration / User Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Administration / Role Document Title",
+      "structure_position": "Administration / Role Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Administration / Permission Document Title",
+      "structure_position": "Administration / Permission Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Preference Document Title",
+      "structure_position": "Preference Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Preference / Region Document Title",
+      "structure_position": "Preference / Region Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Preference / Theme Document Title",
+      "structure_position": "Preference / Theme Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Preference / Language Document Title",
+      "structure_position": "Preference / Language Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Preference / Direction Document Title",
+      "structure_position": "Preference / Direction Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Setting Document Title",
+      "structure_position": "Setting Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Setting / Brand Document Title",
+      "structure_position": "Setting / Brand Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Setting / Feature Document Title",
+      "structure_position": "Setting / Feature Document Title Area",
+      "registry_item": "Document Title",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Setting / Activity Document Title",
+      "structure_position": "Setting / Activity Document Title Area",
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
