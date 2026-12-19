@@ -193,7 +193,7 @@ def main():
         if node is None:
             raise ValueError(f"HTML page {title!r} is missing from Structure")
         node_type = registry_by_name[node["registry_item"]].get("type", [])
-        if not (any(kind in node_type for kind in ("Shell", "Entry")) or ("Page" in node_type) or ("Layout" in node_type and "Component" not in node_type)):
+        if not (any(kind in node_type for kind in ("Shell", "Entry")) or ("Page" in node_type) or "Layout" in node_type):
             raise ValueError(f"HTML page {title!r} must map to a Page, Shell, Entry, or Layout item")
     for node_name, node in structure_by_name.items():
         if not node.get("rendered", True):
