@@ -1,5 +1,5 @@
 :root {
-  /* Generated from the current Notion Standard Stylesheet database. */
+  /* Generated directly from the current Notion Standard Stylesheet database. */
   --accent-color: #F59E0B;
   --animation-duration-fast: 150ms;
   --animation-duration-normal: 250ms;
@@ -16,7 +16,7 @@
   --border-radius-xs: 2px;
   --border-style: solid;
   --border-width: 1px;
-  --breakpoint-2xl: 1536px;
+  --breakpoint-2-xl: 1536px;
   --breakpoint-lg: 1024px;
   --breakpoint-md: 768px;
   --breakpoint-sm: 640px;
@@ -32,7 +32,7 @@
   --content-width: 960px;
   --error-color: #DC2626;
   --font-family: Inter, sans-serif;
-  --font-size-2xl: clamp(1.75rem, 4vw, 2.5rem);
+  --font-size-2-xl: clamp(1.75rem, 4vw, 2.5rem);
   --font-size-lg: 18px;
   --font-size-md: 16px;
   --font-size-sm: 14px;
@@ -91,49 +91,6 @@
   --z-index-overlay: 300;
   --z-index-sticky: 200;
   --z-index-tooltip: 500;
-
-  /* Compatibility aliases consumed by the existing application styles. */
-  --style-font-family: Inter, sans-serif;
-  --style-font-size: 16px;
-  --style-font-size-small: 14px;
-  --style-font-size-control: 14px;
-  --style-font-weight: 400;
-  --style-line-height: 1.5;
-  --style-heading-font-size: clamp(1.75rem, 4vw, 2.5rem);
-  --style-heading-font-weight: 600;
-  --style-heading-letter-spacing: 0px;
-  --style-color-text: #0F172A;
-  --style-color-text-muted: #64748B;
-  --style-color-background: #FFFFFF;
-  --style-color-surface: #F8FAFC;
-  --style-color-border: #E2E8F0;
-  --style-color-border-subtle: #E2E8F0;
-  --style-color-focus: #2563EB;
-  --style-border-width: 1px;
-  --style-radius-small: 4px;
-  --style-radius-medium: 8px;
-  --style-radius-pill: 9999px;
-  --style-space-1: 4px;
-  --style-space-2: 8px;
-  --style-space-3: 12px;
-  --style-space-4: 16px;
-  --style-space-5: 24px;
-  --style-space-6: 32px;
-  --style-control-height: 40px;
-  --style-content-max-width: 960px;
-  --style-page-gutter: clamp(16px, 4vw, 48px);
-  --style-page-gutter-background: #FFFFFF;
-  --style-area-background: #F8FAFC;
-  --style-area-padding: clamp(16px, 2vw, 24px);
-  --style-motion-fast: 150ms;
-  --style-motion-easing: ease-in-out;
-  --style-heading-line-height: 1.2;
-  --style-structure-min-height: 120px;
-  --style-structure-max-height: 100svh;
-  --style-area-border: var(--border-width) var(--border-style) var(--border-color);
-  --style-area-radius: var(--border-radius-md);
-  --style-area-shadow: var(--shadow-xs);
-  --style-area-padding: var(--main-area-padding);
 }
 
 /* System is the default. An explicit user choice overrides the OS preference. */
@@ -245,7 +202,7 @@ main[data-structure-id$="Main Area"] {
   min-height: 100svh;
   max-height: none;
   margin: 0;
-  padding: var(--style-page-gutter);
+  padding: var(--gutter);
   overflow: visible;
   background: var(--style-page-gutter-background);
 }
