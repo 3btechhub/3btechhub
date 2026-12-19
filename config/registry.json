@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "Module",
+      "name": "Maintenance",
       "type": [
         "Layout"
       ]
@@ -220,25 +220,7 @@
       ]
     },
     {
-      "name": "Sub Module",
-      "type": [
-        "Layout"
-      ]
-    },
-    {
-      "name": "Sub Module Title Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Module Title Display",
-      "type": [
-        "Component"
-      ]
-    },
-    {
-      "name": "Sub Module Title Display",
       "type": [
         "Component"
       ]
