@@ -14,13 +14,6 @@
     "enabled": true
   },
   {
-    "name": "Root Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Root Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
     "name": "Sign In",
     "registry_item": "Sign In",
     "parent": "Root",
@@ -154,13 +147,6 @@
     "enabled": true
   },
   {
-    "name": "Module Title Area",
-    "registry_item": "Module Title Area",
-    "parent": "Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
     "name": "Sub Module Area",
     "registry_item": "Sub Module Area",
     "parent": "Main Area",
@@ -182,8 +168,8 @@
     "enabled": true
   },
   {
-    "name": "Root Module Title",
-    "registry_item": "Module Title",
+    "name": "Root Module Title Display",
+    "registry_item": "Module Title Display",
     "parent": "Root Module Card",
     "order": 1,
     "enabled": true
@@ -203,8 +189,8 @@
     "enabled": true
   },
   {
-    "name": "Sub Module Title",
-    "registry_item": "Sub Module Title",
+    "name": "Sub Module Title Display",
+    "registry_item": "Sub Module Title Display",
     "parent": "Sub Module Card",
     "order": 1,
     "enabled": true
