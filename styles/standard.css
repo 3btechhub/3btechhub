@@ -436,3 +436,57 @@ document-title {
 @media (min-width: 1280px) {
   .component-card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+
+/* Layout Tabs: one horizontal row with touch/trackpad scrolling and no visible scrollbar. */
+layout-tab.component-layout-tab {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 var(--spacing-16);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+layout-tab.component-layout-tab::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.component-layout-tab-button {
+  flex: 0 0 auto;
+  min-height: var(--button-height);
+  padding: var(--button-padding);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: var(--button-border-radius);
+  color: var(--text-color);
+  background: var(--surface-color);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.component-layout-tab-button:hover {
+  border-color: var(--primary-color);
+}
+.component-layout-tab-button.is-active,
+.component-layout-tab-button[aria-selected="true"] {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--background-color);
+  font-weight: var(--font-weight-semibold);
+}
+.component-layout-tab-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+layout-tab[hidden] {
+  display: none !important;
+}
