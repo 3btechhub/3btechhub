@@ -1,0 +1,90 @@
+[
+  {
+    "page": "Root",
+    "layouts": [
+      "Overview"
+    ]
+  },
+  {
+    "page": "Account",
+    "layouts": [
+      "Sign In",
+      "Sign Up",
+      "Profile"
+    ]
+  },
+  {
+    "page": "Structure",
+    "layouts": [
+      "Page",
+      "Layout",
+      "Section",
+      "Area"
+    ]
+  },
+  {
+    "page": "Components",
+    "layouts": [
+      "Button",
+      "Input",
+      "Form",
+      "Image",
+      "Text",
+      "Notification",
+      "Navigation"
+    ]
+  },
+  {
+    "page": "Design",
+    "layouts": [
+      "Color",
+      "Typography",
+      "Size",
+      "Spacing",
+      "Position",
+      "Responsive Design"
+    ]
+  },
+  {
+    "page": "Content",
+    "layouts": [
+      "Text",
+      "Images",
+      "Videos",
+      "Files"
+    ]
+  },
+  {
+    "page": "Functionality",
+    "layouts": [
+      "Conditions",
+      "Validation",
+      "Navigation"
+    ]
+  },
+  {
+    "page": "Administration",
+    "layouts": [
+      "User",
+      "Role",
+      "Permission"
+    ]
+  },
+  {
+    "page": "Preference",
+    "layouts": [
+      "Region",
+      "Theme",
+      "Language",
+      "Direction"
+    ]
+  },
+  {
+    "page": "Setting",
+    "layouts": [
+      "Brand",
+      "Feature",
+      "Activity"
+    ]
+  }
+]
