@@ -1342,5 +1342,221 @@
     "order": 2,
     "enabled": true,
     "rendered": false
+  },
+  {
+    "name": "Account Main Area",
+    "registry_item": "Main Area",
+    "parent": "Account",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Account Navigation",
+    "registry_item": "Navigation",
+    "parent": "Account Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Account Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Account Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Structure Main Area",
+    "registry_item": "Main Area",
+    "parent": "Structure",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Structure Navigation",
+    "registry_item": "Navigation",
+    "parent": "Structure Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Structure Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Structure Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Components Main Area",
+    "registry_item": "Main Area",
+    "parent": "Components",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Components Navigation",
+    "registry_item": "Navigation",
+    "parent": "Components Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Components Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Components Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Design Main Area",
+    "registry_item": "Main Area",
+    "parent": "Design",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Design Navigation",
+    "registry_item": "Navigation",
+    "parent": "Design Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Design Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Design Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Content Main Area",
+    "registry_item": "Main Area",
+    "parent": "Content",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Content Navigation",
+    "registry_item": "Navigation",
+    "parent": "Content Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Content Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Content Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Functionality Main Area",
+    "registry_item": "Main Area",
+    "parent": "Functionality",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Functionality Navigation",
+    "registry_item": "Navigation",
+    "parent": "Functionality Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Functionality Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Functionality Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Administration Main Area",
+    "registry_item": "Main Area",
+    "parent": "Administration",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Administration Navigation",
+    "registry_item": "Navigation",
+    "parent": "Administration Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Administration Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Administration Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Preference Main Area",
+    "registry_item": "Main Area",
+    "parent": "Preference",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Preference Navigation",
+    "registry_item": "Navigation",
+    "parent": "Preference Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Preference Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Preference Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Setting Main Area",
+    "registry_item": "Main Area",
+    "parent": "Setting",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Setting Navigation",
+    "registry_item": "Navigation",
+    "parent": "Setting Main Area",
+    "order": 1,
+    "enabled": true,
+    "rendered": false
+  },
+  {
+    "name": "Setting Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Setting Main Area",
+    "order": 2,
+    "enabled": true,
+    "rendered": false
   }
 ]
