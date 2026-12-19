@@ -42,7 +42,7 @@ Navigation, Main Area, and Document Title Area are permanent. The build rejects 
 
 ## Placement
 
-There are four enabled placements. Each assigns the Document Title component to the corresponding Document Title Area on Root, Sign In, Sign Up, and Profile.
+Document Title is assigned to the Document Title Area on all six Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display, Sub Module Grid, and Sub Module Title Display are assigned to their corresponding Areas on Module Layout and Sub Module Layout.
 
 The build process loads a page-scoped component only when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
 
@@ -54,7 +54,7 @@ The build process loads a page-scoped component only when a valid, enabled Place
 
 ## Components
 
-- `components/document-title.js` — optional Document Title component.
+- `components/document-title.js` — Document Title component placed in each mandatory Document Title Area.
 - `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
 - `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
 
