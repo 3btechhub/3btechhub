@@ -76,12 +76,6 @@
       ]
     },
     {
-      "name": "Document Title Area",
-      "type": [
-        "Area"
-      ]
-    },
-    {
       "name": "Sign In Area",
       "type": [
         "Area"
@@ -169,12 +163,6 @@
       "name": "Name Input",
       "type": [
         "Component"
-      ]
-    },
-    {
-      "name": "Main Area",
-      "type": [
-        "Area"
       ]
     },
     {
