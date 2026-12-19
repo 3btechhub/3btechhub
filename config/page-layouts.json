@@ -1,16 +1,14 @@
 [
   {
     "page": "Root",
-    "layouts": [
-      "Overview"
-    ]
+    "layouts": []
   },
   {
-    "page": "Account",
+    "page": "Profile",
     "layouts": [
-      "Sign In",
-      "Sign Up",
-      "Profile"
+      "Login",
+      "Create",
+      "Forgot"
     ]
   },
   {
