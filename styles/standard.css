@@ -194,7 +194,7 @@ canvas {
 main[data-structure-id$="Main Area"] {
   display: flex;
   flex-direction: column;
-  gap: var(--style-space-4);
+  gap: var(--spacing-16);
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -209,17 +209,17 @@ main[data-structure-id$="Main Area"] {
    remaining below Layout Tab; on short screens it naturally stacks from the top. */
 .main-area-content {
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   flex-direction: column;
   justify-content: center;
-  gap: var(--style-space-4);
+  gap: var(--spacing-16);
   width: 100%;
   min-width: 0;
   max-width: 100%;
 }
 
 /* Content Area is a visible structural frame and keeps its contents centered. */
-.main-area-content > [data-structure-id$="Content Area"] {
+main[data-structure-id$="Main Area"] .main-area-content > [data-structure-id$="Content Area"] {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -258,7 +258,7 @@ module-card-grid .module-grid,
 sub-module-card-grid .module-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--style-space-4);
+  gap: var(--spacing-16);
   width: 100%;
 }
 module-card-grid .module-card,
@@ -404,7 +404,7 @@ document-title {
 .component-form { display: grid; gap: var(--style-space-3); width: min(100%, var(--style-content-max-width)); margin-inline: auto; }
 .component-field { display: grid; gap: var(--style-space-1); min-width: 0; color: var(--style-color-text); font-size: var(--style-font-size-small); }
 .component-field input { width: 100%; min-height: var(--style-control-height); padding: 0 var(--style-space-3); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); }
-.component-button { min-height: var(--style-control-height); padding: var(--style-space-2) var(--style-space-4); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); cursor: pointer; }
+.component-button { min-height: var(--style-control-height); padding: var(--style-space-2) var(--spacing-16); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); cursor: pointer; }
 .component-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
