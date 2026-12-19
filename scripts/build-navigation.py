@@ -81,7 +81,7 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
         for position in (main[0]["name"], nav[0]["name"], doc_title[0]["name"]):
             if f'data-structure-id="{position}"' not in html:
                 raise ValueError(f"{title!r} is missing structural mount {position!r}")
-        if re.search(r"<\\s*a(?:\\s|>)", html, re.IGNORECASE):
+        if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
             raise ValueError(f"{title!r} contains a forbidden anchor element")
         main_start, main_end = html.find("<main"), html.find("</main>")
         nav_pos = html.find(f'data-structure-id="{nav[0]["name"]}"')
@@ -357,9 +357,9 @@ def main():
         # Keep the Navigation structural placeholder inside Main Area, but render the global overlay outside it.
         navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
         if "<site-navigation" not in content:
-            injection = f'\\n  <script src="{navigation_script}" defer></script>\\n  <site-navigation></site-navigation>\\n'
-            if re.search(r"</body\\s*>", content, re.IGNORECASE):
-                content = re.sub(r"</body\\s*>", injection + "</body>", content, count=1, flags=re.IGNORECASE)
+            injection = f'\n  <script src="{navigation_script}" defer></script>\n  <site-navigation></site-navigation>\n'
+            if re.search(r"</body\s*>", content, re.IGNORECASE):
+                content = re.sub(r"</body\s*>", injection + "</body>", content, count=1, flags=re.IGNORECASE)
             else:
                 content += injection
 
