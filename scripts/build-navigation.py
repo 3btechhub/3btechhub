@@ -94,7 +94,7 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
             pattern = re.compile("<[a-z][\\w:-]*\\b(?=[^>]*data-structure-id=" + chr(34) + re.escape(required) + chr(34) + ")[^>]*>", re.IGNORECASE)
             if not pattern.search(html):
                 raise ValueError(f"Page {page_title!r} is missing required structural mount {required!r}")
-        if re.search(r"<\\s*a(?:\\s|>)", html, re.IGNORECASE):
+        if re.search(r"<\s*a(?:\s|>)", html, re.IGNORECASE):
             raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
 
 def main():
