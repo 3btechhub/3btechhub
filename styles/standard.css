@@ -384,6 +384,44 @@ document-title {
 .component-field { display: grid; gap: var(--style-space-1); min-width: 0; color: var(--style-color-text); font-size: var(--style-font-size-small); }
 .component-field input { width: 100%; min-height: var(--style-control-height); padding: 0 var(--style-space-3); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); }
 .component-button { min-height: var(--style-control-height); padding: var(--style-space-2) var(--style-space-4); border: var(--style-border-width) solid var(--style-color-border); border-radius: var(--style-radius-small); color: var(--style-color-text); background: var(--style-color-surface); cursor: pointer; }
-.component-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--style-space-4); width: 100%; }
-.component-card { display: grid; place-items: center; min-height: var(--style-structure-min-height); min-width: 0; padding: var(--style-space-4); border: var(--style-area-border); border-radius: var(--style-area-radius); color: var(--style-color-text); background: var(--style-area-background); cursor: pointer; }
-.component-card [data-element="Title Display"] { overflow-wrap: anywhere; text-align: center; }
+.component-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-16);
+  width: 100%;
+  align-items: stretch;
+}
+.component-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 112px;
+  padding: var(--spacing-24);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: var(--border-radius-xl);
+  color: var(--text-color);
+  background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--animation-duration-fast) var(--animation-easing), box-shadow var(--animation-duration-fast) var(--animation-easing), border-color var(--animation-duration-fast) var(--animation-easing), background-color var(--animation-duration-fast) var(--animation-easing);
+}
+.component-card:hover {
+  border-color: var(--primary-color);
+  background: var(--background-color);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.component-card:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+.component-card [data-element="Title Display"] {
+  color: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
