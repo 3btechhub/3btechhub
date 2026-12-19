@@ -92,20 +92,6 @@
       "condition": ""
     },
     {
-      "name": "Profile Edit Name Button",
-      "structure_position": "Profile Area",
-      "registry_item": "Edit Name Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Profile Sign Out Button",
-      "structure_position": "Profile Area",
-      "registry_item": "Sign Out Button",
-      "enabled": true,
-      "condition": ""
-    },
-    {
       "name": "Root Document Title",
       "structure_position": "Root Document Title Area",
       "registry_item": "Document Title",
@@ -130,34 +116,6 @@
       "name": "Profile Document Title",
       "structure_position": "Profile Document Title Area",
       "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Maintenance Document Title",
-      "structure_position": "Maintenance Document Title Area",
-      "registry_item": "Document Title",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Root Module Grid",
-      "structure_position": "Root Module Grid Area",
-      "registry_item": "Module Grid",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Maintenance Module Title Display",
-      "structure_position": "Maintenance Inner Title Area",
-      "registry_item": "Module Title Display",
-      "enabled": true,
-      "condition": ""
-    },
-    {
-      "name": "Maintenance Sub Module Grid",
-      "structure_position": "Maintenance Sub Module Area",
-      "registry_item": "Sub Module Grid",
       "enabled": true,
       "condition": ""
     }
