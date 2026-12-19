@@ -210,7 +210,11 @@ sub-module-card-grid .module-card {
   box-shadow: var(--style-area-shadow);
   color: var(--style-color-text);
   text-align: center;
-  text-decoration: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
 }
 module-card-grid .module-card:link,
 module-card-grid .module-card:visited,
