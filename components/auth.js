@@ -279,7 +279,7 @@ async function initialize() {
     }
 
     supabase.auth.onAuthStateChange((event, nextSession) => {
-      if (event === "SIGNED_OUT" && page === "Profile") window.location.replace(signInUrl);
+      if (event === "SIGNED_OUT" && page === "Profile") window.location.replace(loginUrl);
       else if (event === "SIGNED_IN" && (page === "Login" || page === "Create" || page === "Forgot")) window.location.replace(profileUrl);
       window.__3bAuthState = { authenticated: Boolean(nextSession), page };
       window.dispatchEvent(new CustomEvent("3b:auth-ready", { detail: window.__3bAuthState }));
