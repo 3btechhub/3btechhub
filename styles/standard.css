@@ -188,7 +188,7 @@ canvas {
 }
 
 /* Navigation is a mandatory page-level sibling of Main Area. */
-[data-structure-id$="Navigation"] { display: contents; }
+[data-structure-id$="Navigation"] { display: block; }
 
 /* Main Area is the page-level content container. */
 main[data-structure-id$="Main Area"] {
