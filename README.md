@@ -1,97 +1,74 @@
 # 3B TECH HUB
 
-A blank website foundation with separate Registry, Structure, and Placement configuration.
+A page-and-layout based website foundation.
 
 ## Source of truth
 
-Notion is the authoritative source for application identity and configuration. The JSON files in `config/` are deployment copies of the approved Notion data:
+The Notion **Page Layout** page is the approved taxonomy. Its headings are Pages and its bullets are Layouts. `config/page-layouts.json` is the deployment copy of that catalog.
 
-- `registry.json` — item names and types.
-- `structure.json` — structural hierarchy, order, and each position's independent enabled state.
-- `placement.json` — component assignments and each assignment's independent enabled state.
+The catalog contains:
+- Root: Overview
+- Account: Sign In, Sign Up, Profile
+- Structure: Page, Layout, Section, Area
+- Components: Button, Input, Form, Image, Text, Notification, Navigation
+- Design: Color, Typography, Size, Spacing, Position, Responsive Design
+- Content: Text, Images, Videos, Files
+- Functionality: Conditions, Validation, Navigation
+- Administration: User, Role, Permission
+- Preference: Region, Theme, Language, Direction
+- Setting: Brand, Feature, Activity
 
-Do not add an item to GitHub configuration unless it exists in the approved Notion source.
+Repeated Layout labels such as Text and Navigation belong to their respective parent Pages; they are not duplicate Pages.
 
-## Independent activation controls
+## Runtime structure
 
-Structure and Placement use separate switches:
+Every implemented Page and Layout uses the same mandatory foundation:
 
-- `structure.nodes[].enabled` controls the structural position (Area).
-- `placement.placements[].enabled` controls the assigned component.
-- Area ON + Component ON: render the component in the area when the placement is valid.
-- Area ON + Component OFF: retain the area and leave it empty.
-- Area OFF + Component ON: retain the component's enabled configuration but do not render it in the disabled area.
-- Area OFF + Component OFF: hide the area and keep the component inactive.
+```text
+Page / Layout
+└── Main Area
+    ├── Navigation
+    └── Document Title Area
+```
 
-Neither switch changes or deletes the other configuration. Disabling a structural position hides only its own structural mount; the parent and unrelated positions remain intact. A component is never moved to another position automatically.
+The current authenticated runtime keeps Root, Sign In, Sign Up, and Profile. Sign In, Sign Up, and Profile remain Account layouts. Authentication, profile data, and role protections are retained.
 
-## Current Page Layout structure
+## Registry, Structure, and Placement
 
-The published Page Layouts are Root, Sign In, Sign Up, Profile, and Maintenance. Every page has mandatory Navigation and Main Area. Document Title Area is mandatory on every page.
+- `config/registry.json` — implementation item identities and types.
+- `config/structure.json` — current runtime page hierarchy and mandatory structural areas.
+- `config/placement.json` — component assignments to exact structural areas.
+- `config/page-layouts.json` — approved Page-to-Layout catalog.
 
-| Page Layout | Required structure |
-|---|---|
-| Root | Navigation; Main Area → Document Title Area, Module Grid Area |
-| Sign In | Navigation; Main Area → Document Title Area, Sign In Area |
-| Sign Up | Navigation; Main Area → Document Title Area, Sign Up Area |
-| Profile | Navigation; Main Area → Document Title Area, Profile Area |
-| Maintenance | Navigation; Main Area → Module Title Area → Document Title Area, Module Title Area, Sub Module Area |
+Structure and Placement are independent. Disabling an area does not delete its placements; disabling a placement does not alter its area.
 
-Maintenance replaces the former Module Layout. The separate Sub Module Layout has been removed. Sub Module cards are displayed as static title cards inside Maintenance; they do not navigate to a deleted detail page.
+## Removed legacy system
 
-The contents assigned to each Area remain independently defined. Empty or disabled Areas do not remove their parent page structure.
-## Placement
+The former Module and Sub Module system has been removed from the runtime and deployment configuration. This includes the old Root Module Grid, Module Area, Maintenance detail layout, module-card renderer, and the old `config/modules.json` catalog. Account authentication and profile functionality are not removed.
 
-Document Title is assigned to the Document Title Area on all five Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display and Sub Module Grid are assigned to their corresponding Areas on Maintenance.
-
-The build process loads a page-scoped component only when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
-
-- Empty placements leave the structural mount unchanged.
-- Disabled placements are ignored without changing Structure.
-- Placements targeting a disabled Structure position are not rendered.
-- A missing component file or mount is skipped without removing its parent structure.
-- Unsupported non-empty conditions are skipped safely; arbitrary code is never evaluated as a condition.
 ## Components
 
-- `components/document-title.js` — Document Title component placed in each mandatory Document Title Area.
-- `components/navigation.js` — global Navigation overlay, loaded on every published page.
-- `components/module-cards.js` — Root Module Grid, Maintenance Module Title Display, and Maintenance Sub Module Grid.
-- `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
+- `components/document-title.js` — Document Title component.
+- `components/navigation.js` — global Navigation component.
+- `components/auth.js` — Supabase email/password authentication and protected Profile behavior.
 
-Module cards use button-based navigation to Maintenance. Sub Module cards are non-interactive title displays. No HTML anchor elements are used for application navigation.
-## Shared style
-
-`styles/standard.css` contains the shared Inter typography and design tokens. The stylesheet is attached as a global document default; it does not define page structure or place UI components.
+Application navigation uses non-anchor controls. HTML anchor elements are not used for application navigation.
 
 ## Build and deployment
 
-`scripts/build-navigation.py` validates Registry, Structure, and Placement separately, maps HTML documents to page-level Shell/Layout nodes, keeps child Area mounts inside their pages, applies each Structure enabled state independently, applies valid enabled placements to their exact Area mounts, and injects the global Navigation overlay outside each page's main Structure.
+Build script: `scripts/build-navigation.py`
 
 GitHub Actions workflow: `.github/workflows/deploy-pages.yml`
 
 - Deploys on pushes to `main`.
 - Can also be started manually with `workflow_dispatch`.
-- Publishes `_site/` to GitHub Pages.
 
 Published site: https://3btechhub.github.io/3btechhub/
 
-## Current implementation boundary
+## Authentication
 
-The Sign In and Sign Up layouts use Supabase Auth email/password flows. Sign Up creates accounts with a server-assigned Member role. Profile requires a verified authenticated session and displays the current user in this order: Name | Profile Picture/Fallback Avatar; Email | Role. The profiles table uses Row Level Security and prevents users from changing their own role.
-
-### Authentication routing
-
-| Current route | Session state | Result |
-|---|---|---|
-| Root (/) | Signed out | Replace route with Sign In |
-| Root (/) | Signed in | Replace route with Profile |
-| Sign In | Signed out | Show Sign In form |
-| Sign In | Signed in | Replace route with Profile |
-| Sign Up | Signed out | Show Sign Up form |
-| Sign Up | Signed in | Replace route with Profile |
-| Sign Up submitted | Email confirmation required | Redirect to Sign In with confirmation notice |
-| Email confirmation callback | Session established | Replace route with Profile |
-| Profile | Signed out or invalid session | Replace route with Sign In |
-| Profile | Signed in | Verify user, load own profile, then reveal page |
-
-The auth-pending document state hides the body before first paint. The shared auth module resolves the persisted session and any required profile data before revealing the page, preventing unauthenticated content flashes and placeholder-to-user-data flashes. Route transitions use location.replace so Back does not reopen a protected or inappropriate auth route.
+- Root redirects signed-out users to Sign In and signed-in users to Profile.
+- Sign Up assigns the Member role server-side.
+- Profile requires a verified authenticated session and loads the current user's own profile.
+- Row Level Security prevents users from changing their own role.
+- Sign Out ends the session.
