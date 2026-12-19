@@ -332,7 +332,7 @@
   {
     "name": "Components",
     "registry_item": "Components",
-    "parent": "Root",
+    "parent": "Setting",
     "order": 4,
     "enabled": true,
     "rendered": true,
@@ -597,7 +597,7 @@
     "name": "Design",
     "registry_item": "Design",
     "parent": "Root",
-    "order": 5,
+    "order": 4,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -828,7 +828,7 @@
     "name": "Content",
     "registry_item": "Content",
     "parent": "Root",
-    "order": 6,
+    "order": 5,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -993,7 +993,7 @@
     "name": "Functionality",
     "registry_item": "Functionality",
     "parent": "Root",
-    "order": 7,
+    "order": 6,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1125,7 +1125,7 @@
     "name": "Administration",
     "registry_item": "Administration",
     "parent": "Root",
-    "order": 8,
+    "order": 7,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1257,7 +1257,7 @@
     "name": "Preference",
     "registry_item": "Preference",
     "parent": "Root",
-    "order": 9,
+    "order": 8,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1422,7 +1422,7 @@
     "name": "Setting",
     "registry_item": "Setting",
     "parent": "Root",
-    "order": 10,
+    "order": 9,
     "enabled": true,
     "rendered": true,
     "document": true
@@ -1547,6 +1547,118 @@
     "registry_item": "Document Title Area",
     "parent": "Setting / Activity Main Area",
     "order": 2,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Root Page Card",
+    "registry_item": "Page Card",
+    "parent": "Root Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile Display",
+    "registry_item": "Profile Display",
+    "parent": "Profile Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Login Login Form",
+    "registry_item": "Login Form",
+    "parent": "Profile / Login Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Create Create Form",
+    "registry_item": "Create Form",
+    "parent": "Profile / Create Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Profile / Forgot Forgot Form",
+    "registry_item": "Forgot Form",
+    "parent": "Profile / Forgot Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Structure Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Structure Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Structure / Layout Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Structure / Layout Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Design Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Design Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Content Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Content Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Functionality Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Functionality Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Administration Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Administration Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Preference Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Preference Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Setting Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Setting Main Area",
+    "order": 3,
+    "enabled": true,
+    "rendered": true
+  },
+  {
+    "name": "Components Layout Card",
+    "registry_item": "Layout Card",
+    "parent": "Components Main Area",
+    "order": 3,
     "enabled": true,
     "rendered": true
   }

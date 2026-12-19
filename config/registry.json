@@ -422,6 +422,42 @@
       "type": [
         "Layout"
       ]
+    },
+    {
+      "name": "Page Card",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Profile Display",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Login Form",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Create Form",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Forgot Form",
+      "type": [
+        "Area"
+      ]
+    },
+    {
+      "name": "Layout Card",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }

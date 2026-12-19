@@ -1,7 +1,13 @@
 [
   {
     "page": "Root",
-    "layouts": []
+    "layouts": [],
+    "areas": [
+      {
+        "name": "Page Card",
+        "structure": "Root Page Card"
+      }
+    ]
   },
   {
     "page": "Profile",
@@ -9,7 +15,33 @@
       "Login",
       "Create",
       "Forgot"
-    ]
+    ],
+    "areas": [
+      {
+        "name": "Profile Display",
+        "structure": "Profile Display"
+      }
+    ],
+    "layout_areas": {
+      "Login": [
+        {
+          "name": "Login Form",
+          "structure": "Profile / Login Login Form"
+        }
+      ],
+      "Create": [
+        {
+          "name": "Create Form",
+          "structure": "Profile / Create Create Form"
+        }
+      ],
+      "Forgot": [
+        {
+          "name": "Forgot Form",
+          "structure": "Profile / Forgot Forgot Form"
+        }
+      ]
+    }
   },
   {
     "page": "Structure",
@@ -18,19 +50,21 @@
       "Layout",
       "Section",
       "Area"
-    ]
-  },
-  {
-    "page": "Components",
-    "layouts": [
-      "Button",
-      "Input",
-      "Form",
-      "Image",
-      "Text",
-      "Notification",
-      "Navigation"
-    ]
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Structure Layout Card"
+      }
+    ],
+    "layout_areas": {
+      "Layout": [
+        {
+          "name": "Layout Card",
+          "structure": "Structure / Layout Layout Card"
+        }
+      ]
+    }
   },
   {
     "page": "Design",
@@ -41,6 +75,12 @@
       "Spacing",
       "Position",
       "Responsive Design"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Design Layout Card"
+      }
     ]
   },
   {
@@ -50,6 +90,12 @@
       "Images",
       "Videos",
       "Files"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Content Layout Card"
+      }
     ]
   },
   {
@@ -58,6 +104,12 @@
       "Conditions",
       "Validation",
       "Navigation"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Functionality Layout Card"
+      }
     ]
   },
   {
@@ -66,6 +118,12 @@
       "User",
       "Role",
       "Permission"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Administration Layout Card"
+      }
     ]
   },
   {
@@ -75,6 +133,12 @@
       "Theme",
       "Language",
       "Direction"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Preference Layout Card"
+      }
     ]
   },
   {
@@ -83,6 +147,31 @@
       "Brand",
       "Feature",
       "Activity"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Setting Layout Card"
+      }
+    ]
+  },
+  {
+    "page": "Components",
+    "parent_page": "Setting",
+    "layouts": [
+      "Button",
+      "Input",
+      "Form",
+      "Image",
+      "Text",
+      "Notification",
+      "Navigation"
+    ],
+    "areas": [
+      {
+        "name": "Layout Card",
+        "structure": "Components Layout Card"
+      }
     ]
   }
 ]
