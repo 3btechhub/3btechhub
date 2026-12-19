@@ -104,12 +104,12 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
 
         html = page_by_title[page_title][0].read_text(encoding="utf-8")
         main_pattern = re.compile(
-            rf"<main\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(main_area['name'])}[\\\"'])[^>]*>(.*?)</main>",
+            rf"""<main\b(?=[^>]*data-structure-id=["']{re.escape(main_area['name'])}["'])[^>]*>(.*?)</main>""",
             re.IGNORECASE | re.DOTALL,
         )
         main_mount = main_pattern.search(html)
         title_pattern = re.compile(
-            rf"<[a-z][\\w:-]*\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(title_areas[0]['name'])}[\\\"'])[^>]*>",
+            rf"""<[a-z][\w:-]*\b(?=[^>]*data-structure-id=["']{re.escape(title_areas[0]['name'])}["'])[^>]*>""",
             re.IGNORECASE,
         )
         if not main_mount or not title_pattern.search(main_mount.group(1)):
@@ -117,7 +117,6 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
                 f"Page {page_title!r} must render its Document Title Area mount "
                 "inside its Main Area"
             )
-
 
 def main():
     registry = read_json("registry.json")
@@ -143,7 +142,6 @@ def main():
     if not isinstance(structure_nodes, list):
         raise ValueError("Structure nodes must be a JSON array")
     structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
-    validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title)
     placements = placement.get("placements", [])
 
     if OUT.exists():
@@ -167,6 +165,8 @@ def main():
         page_by_title[title] = (source, relative)
         route = "" if relative == "index.html" else relative.removesuffix("index.html")
         pages.append({"title": title, "path": route})
+
+    validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title)
 
     # Published pages map only to page-level Shell/Layout/Entry nodes.
     # Child Areas are structural mounts inside those pages, not separate HTML pages.
