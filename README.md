@@ -16,7 +16,8 @@ Generated configuration files in `config/` mirror these three sources. They do n
 - Every Page and Layout uses the mandatory **Main Area**, **Document Title Area**, and **Navigation** structure.
 - The shared **Gutter** token is the only horizontal page/layout gutter value; both Page and Layout use `var(--gutter)`.
 - Each assigned Document Title component renders the current document title.
-- Page navigation is generated from Page & Layout parent/child relationships and contains Page routes only.
+- Root Page Card reads the Supabase `page_catalog` and displays every non-Root record whose type is `Page`; Layout records are excluded. Each card is a button showing the Page name and navigates to that Page route.
+- `page_catalog` mirrors the seven current Main Page records from Notion, including Root as the application entry Page.
 - Component composition follows the Element & Component Parts relationships.
 - Shared CSS custom properties are generated from Standard Stylesheet.
 - In-app navigation uses buttons and explicit route changes. HTML anchor navigation is not used.
