@@ -19,7 +19,7 @@ class DocumentTitle extends HTMLElement {
     this.style.textAlign="center";
     this.style.margin="0 0 var(--style-space-4)";
     this.style.padding="var(--style-space-3) var(--style-space-4) 0";
-    this.style.fontSize="var(--font-size-2xl)";
+    this.style.fontSize="var(--font-size-2-xl)";
     this.style.fontWeight="var(--font-weight-semibold)";
     this.style.letterSpacing="var(--letter-spacing)";
     this.style.lineHeight="var(--line-height)";
