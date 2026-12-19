@@ -190,7 +190,7 @@ canvas {
 /* Navigation is a mandatory page-level sibling of Main Area. */
 [data-structure-id$="Navigation"] { display: block; }
 
-/* Main Area is the page-level content container. */
+/* Main Area contains Navigation at page level and stacks Layout Tab above its centered content group. */
 main[data-structure-id$="Main Area"] {
   display: flex;
   flex-direction: column;
@@ -200,11 +200,32 @@ main[data-structure-id$="Main Area"] {
   max-width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  max-height: none;
   margin: 0;
   padding: var(--gutter);
   overflow: visible;
-  background: var(--style-page-gutter-background);
+}
+
+/* Document Title stays above Content Area. The group is centered in the space
+   remaining below Layout Tab; on short screens it naturally stacks from the top. */
+.main-area-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--style-space-4);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Content Area is a visible structural frame and keeps its contents centered. */
+.main-area-content > [data-structure-id$="Content Area"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Every enabled structural Area keeps a standard empty-state size.
@@ -329,15 +350,15 @@ output,
   overscroll-behavior: contain;
 }
 
-/* One global Document Title stays at the top of the shared Main Area. */
+/* Document Title is always positioned before Content Area by the Main Area structure. */
 document-title {
   display: block;
   flex: 0 0 auto;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin: 0 0 var(--style-space-4);
-  padding: var(--style-space-3) 0 0;
+  margin: 0;
+  padding: 0;
   color: var(--style-color-text);
   font-family: var(--style-font-family);
   font-size: var(--font-size-2-xl);
@@ -446,7 +467,7 @@ layout-tab.component-layout-tab {
   gap: var(--spacing-8);
   width: 100%;
   min-width: 0;
-  margin: 0 0 var(--spacing-16);
+  margin: 0;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
