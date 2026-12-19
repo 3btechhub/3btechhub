@@ -315,15 +315,15 @@ def main():
             area_id = area_node["name"]
             label = html_module.escape(area_node["registry_item"], quote=True)
             mount_pattern = re.compile(
-                rf"<([a-z][\\w:-]*)\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(area_id)}[\\\"'])[^>]*>",
+                rf"<([a-z][\w:-]*)\b(?=[^>]*data-structure-id=[\"']{re.escape(area_id)}[\"'])[^>]*>",
                 re.IGNORECASE,
             )
             mount = mount_pattern.search(content)
             if mount:
                 opening = mount.group(0)
-                if not re.search(r"\\bclass=[\\\"'][^\\\"']*\\bstructure-area\\b", opening):
-                    if re.search(r"\\bclass=[\\\"']", opening):
-                        opening = re.sub(r"(\\bclass=[\\\"'])([^\\\"']*)", r"\\1\\2 structure-area", opening, count=1)
+                if not re.search(r"\bclass=[\"'][^\"']*\bstructure-area\b", opening):
+                    if re.search(r"\bclass=[\"']", opening):
+                        opening = re.sub(r"(\bclass=[\"'])([^\"']*)", r"\1\2 structure-area", opening, count=1)
                     else:
                         opening = opening[:-1] + ' class="structure-area">'
                 if "data-area-label=" not in opening:
@@ -332,7 +332,7 @@ def main():
             else:
                 generated = (
                     f'<section class="structure-area" data-structure-id="{html_module.escape(area_id, quote=True)}" '
-                    f'data-area-label="{label}"></section>\\n'
+                    f'data-area-label="{label}"></section>\n'
                 )
                 main_close = content.lower().find("</main>")
                 if main_close < 0:
