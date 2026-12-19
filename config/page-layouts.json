@@ -11,16 +11,14 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -31,16 +29,14 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -51,16 +47,14 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -71,16 +65,14 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -91,16 +83,14 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -111,16 +101,14 @@
         "Content"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -131,16 +119,14 @@
         "Content"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -151,16 +137,14 @@
         "Content"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -171,16 +155,14 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -191,16 +173,14 @@
         "Structure"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -211,16 +191,14 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -231,16 +209,14 @@
         "Setting"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -251,16 +227,14 @@
         "Structure"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -271,16 +245,14 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -291,16 +263,14 @@
         "Account"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -311,16 +281,14 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -331,16 +299,14 @@
         "Content"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -351,28 +317,15 @@
         "Account"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380af8178cb4bdee5aa06",
-          "name": "Reset Password Form",
-          "type": "Component",
-          "parts": [
-            "Send Request Button",
-            "Name Input",
-            "Email Input",
-            "Password Input",
-            "Sign In Button"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380af8178cb4bdee5aa06"
       ]
     },
     {
@@ -383,16 +336,14 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -403,29 +354,15 @@
         "Account"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380dcad02f25ca1f5fdd9",
-          "name": "Sign In Form",
-          "type": "Component",
-          "parts": [
-            "Email Input",
-            "Password Input",
-            "Sign In Button",
-            "Sign Up Button",
-            "Reset Password Button",
-            "Name Input"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380dcad02f25ca1f5fdd9"
       ]
     },
     {
@@ -436,29 +373,15 @@
         "Account"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380828bcfce6a03bb72b8",
-          "name": "Sign Up Form",
-          "type": "Component",
-          "parts": [
-            "Name Input",
-            "Email Input",
-            "Password Input",
-            "Reset Password Button",
-            "Sign In Button",
-            "Sign Up Button"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380828bcfce6a03bb72b8"
       ]
     },
     {
@@ -469,16 +392,14 @@
         "Preference"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -489,16 +410,14 @@
         "Administration"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -509,16 +428,14 @@
         "Content"
       ],
       "children": [],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -527,21 +444,19 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Profile",
-        "Reset Password",
         "Sign In",
-        "Sign Up"
+        "Sign Up",
+        "Reset Password",
+        "Profile"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98"
       ]
     },
     {
@@ -550,28 +465,19 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Permission",
+        "User",
         "Role",
-        "User"
+        "Permission"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     },
     {
@@ -580,30 +486,21 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "File",
-        "Icon",
         "Image",
+        "Icon",
+        "Video",
         "Relation",
-        "Video"
+        "File"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     },
     {
@@ -612,30 +509,21 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Color",
-        "Direction",
-        "Language",
         "Region",
-        "Theme"
+        "Language",
+        "Theme",
+        "Color",
+        "Direction"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     },
     {
@@ -643,32 +531,16 @@
       "name": "Root",
       "type": "Page",
       "parent": [],
-      "children": [
-        "Account",
-        "Administration",
-        "Content",
-        "Preference",
-        "Setting",
-        "Structure"
+      "children": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
       ],
-      "permissions": [],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     },
     {
@@ -677,30 +549,21 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Activity",
-        "Brand",
-        "Feature",
         "Navigation",
-        "Notification"
+        "Notification",
+        "Activity",
+        "Feature",
+        "Brand"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     },
     {
@@ -709,27 +572,18 @@
       "type": "Page",
       "parent": [],
       "children": [
-        "Layout",
-        "Page"
+        "Page",
+        "Layout"
       ],
-      "permissions": [],
+      "permissions": [
+        "Owner",
+        "Admin",
+        "Member",
+        "Visitor"
+      ],
       "components": [
-        {
-          "notionPageId": "43b6156ae4b38042a76bfc5f182a3f98",
-          "name": "Document Title",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        },
-        {
-          "notionPageId": "43b6156ae4b380d99c3fe571fa4cd2ff",
-          "name": "Card Grid",
-          "type": "Component",
-          "parts": [
-            "Title Display"
-          ]
-        }
+        "43b6156ae4b38042a76bfc5f182a3f98",
+        "43b6156ae4b380d99c3fe571fa4cd2ff"
       ]
     }
   ]
