@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "Module Layout",
+      "name": "Module",
       "type": [
         "Layout"
       ]
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "Sub Module Layout",
+      "name": "Sub Module",
       "type": [
         "Layout"
       ]
