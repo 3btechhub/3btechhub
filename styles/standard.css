@@ -208,14 +208,23 @@ main[data-structure-id$="Main Area"] {
 /* Document Title stays above Content Area. The group is centered in the space
    remaining below Layout Tab; on short screens it naturally stacks from the top. */
 .main-area-content {
-  display: flex;
+  display: grid;
   flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: center;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: var(--spacing-16);
   width: 100%;
   min-width: 0;
   max-width: 100%;
+}
+
+.main-area-content > document-title {
+  grid-row: 1;
+  align-self: center;
+}
+
+main[data-structure-id$="Main Area"] .main-area-content > [data-structure-id$="Content Area"] {
+  grid-row: 2;
+  align-self: center;
 }
 
 /* Content Area is a visible structural frame and keeps its contents centered. */
