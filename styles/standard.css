@@ -145,8 +145,11 @@ canvas {
   height: auto;
 }
 
-/* Each page uses its permanent Navigation root as the page-level container. */
-main[data-structure-id$="Navigation"] {
+/* Navigation is a mandatory page-level sibling of Main Area. */
+[data-structure-id$="Navigation"] { display: contents; }
+
+/* Main Area is the page-level content container. */
+main[data-structure-id$="Main Area"] {
   display: flex;
   flex-direction: column;
   gap: var(--style-space-4);
