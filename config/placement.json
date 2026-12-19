@@ -135,22 +135,29 @@
     },
     {
       "name": "Root Module Cards",
-      "structure_position": "Module Area",
+      "structure_position": "Root Module Grid",
       "registry_item": "Module Card",
       "enabled": true,
       "condition": ""
     },
     {
-      "name": "Module Title",
-      "structure_position": "Module Title Area",
-      "registry_item": "Document Title",
-      "enabled": false,
+      "name": "Sub Module Card",
+      "structure_position": "Sub Module Grid",
+      "registry_item": "Sub Module Card",
+      "enabled": true,
       "condition": ""
     },
     {
-      "name": "Sub Module Card",
-      "structure_position": "Sub Module Area",
-      "registry_item": "Sub Module Card",
+      "name": "Root Module Title Display",
+      "structure_position": "Root Module Card",
+      "registry_item": "Module Title Display",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Sub Module Title Display",
+      "structure_position": "Sub Module Card",
+      "registry_item": "Sub Module Title Display",
       "enabled": true,
       "condition": ""
     }
