@@ -279,6 +279,97 @@
       "registry_item": "Document Title",
       "enabled": true,
       "condition": ""
+    },
+    {
+      "name": "Login Submit Button",
+      "structure_position": "Profile / Login Login Form",
+      "registry_item": "Sign In Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Login Email Input",
+      "structure_position": "Profile / Login Login Form",
+      "registry_item": "Email Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Login Password Input",
+      "structure_position": "Profile / Login Login Form",
+      "registry_item": "Password Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Login Create Button",
+      "structure_position": "Profile / Login Login Form",
+      "registry_item": "Sign Up Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Create Login Button",
+      "structure_position": "Profile / Create Create Form",
+      "registry_item": "Sign In Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Create Email Input",
+      "structure_position": "Profile / Create Create Form",
+      "registry_item": "Email Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Create Name Input",
+      "structure_position": "Profile / Create Create Form",
+      "registry_item": "Name Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Create Password Input",
+      "structure_position": "Profile / Create Create Form",
+      "registry_item": "Password Input",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Create Submit Button",
+      "structure_position": "Profile / Create Create Form",
+      "registry_item": "Sign Up Button",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Name Display",
+      "structure_position": "Profile Display",
+      "registry_item": "Name Display",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Email Display",
+      "structure_position": "Profile Display",
+      "registry_item": "Email Display",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Avatar Display",
+      "structure_position": "Profile Display",
+      "registry_item": "Avatar Display",
+      "enabled": true,
+      "condition": ""
+    },
+    {
+      "name": "Profile Role Display",
+      "structure_position": "Profile Display",
+      "registry_item": "Role Display",
+      "enabled": true,
+      "condition": ""
     }
   ]
 }

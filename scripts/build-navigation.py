@@ -257,35 +257,41 @@ def main():
         elif source.is_file():
             shutil.copy2(source, destination)
 
-    # Placement is applied only after the complete Structure has been validated.
+    # Validate all Placement records; render registered components or bind authored controls.
     active_by_position = {}
+    authored_by_page = {}
+    placement_names = set()
+
+    def owner_document(position):
+        current = structure_by_name[position]
+        while current and not current.get("document"):
+            current = structure_by_name.get(current.get("parent"))
+        if current is None:
+            raise ValueError(f"Placement position {position!r} is not inside a Page or Layout document")
+        return current["name"]
+
     for item in placements:
-        try:
-            if not isinstance(item.get("enabled"), bool):
-                raise ValueError("enabled must be true or false")
-            if not item["enabled"]:
-                continue
-
-            position = item.get("structure_position")
-            registry_name = item.get("registry_item")
-            if position not in structure_by_name:
-                raise ValueError(f"unknown Structure position {position!r}")
-            if not structure_by_name[position]["enabled"]:
-                raise ValueError(f"Structure position {position!r} is disabled")
-            if registry_name not in registry_by_name:
-                raise ValueError(f"unknown Registry item {registry_name!r}")
-            if item.get("condition", "").strip():
-                raise ValueError("non-empty conditions are not enabled until a condition language is specified")
-
-            registry_type = registry_by_name[registry_name].get("type", [])
-            if "Component" not in registry_type:
-                raise ValueError(f"Registry item {registry_name!r} is not a Component")
-            if registry_name not in COMPONENTS:
-                raise ValueError(f"no component renderer is registered for {registry_name!r}")
-
-            active_by_position.setdefault(position, []).append(registry_name)
-        except Exception as error:
-            print(f"Skipped placement {item.get('name', '<unnamed>')!r}: {error}")
+        if not isinstance(item.get("enabled"), bool):
+            raise ValueError("Placement enabled must be true or false")
+        placement_name = item.get("name")
+        if not placement_name or placement_name in placement_names:
+            raise ValueError(f"Placement has a missing or duplicate name: {placement_name!r}")
+        placement_names.add(placement_name)
+        position = item.get("structure_position")
+        registry_name = item.get("registry_item")
+        if position not in structure_by_name:
+            raise ValueError(f"Placement {placement_name!r} references unknown Structure position {position!r}")
+        if registry_name not in registry_by_name:
+            raise ValueError(f"Placement {placement_name!r} references unknown Registry item {registry_name!r}")
+        if item.get("condition", "").strip():
+            raise ValueError(f"Placement {placement_name!r} uses an unsupported condition")
+        if "Component" not in registry_by_name[registry_name].get("type", []):
+            raise ValueError(f"Placement {placement_name!r} references a non-Component Registry item")
+        if registry_name in COMPONENTS:
+            if item["enabled"] and structure_by_name[position]["enabled"]:
+                active_by_position.setdefault(position, []).append(registry_name)
+        else:
+            authored_by_page.setdefault(owner_document(position), []).append(item)
 
     for title, (source, relative) in page_by_title.items():
         html_file = OUT / relative
@@ -353,6 +359,22 @@ def main():
                 if f"<{tag}" not in updated_mount:
                     updated_mount = mount.group(1) + mount.group(3) + injection + mount.group(4)
                     content = content[:mount.start()] + updated_mount + content[mount.end():]
+
+        # Authored controls are mapped by Placement name and can be independently enabled/disabled.
+        for item in authored_by_page.get(title, []):
+            needle = f'data-placement-id="{item["name"]}"'
+            position = content.find(needle)
+            if position < 0:
+                raise ValueError(f"Authored Placement {item['name']!r} has no matching data-placement-id on {title!r}")
+            if not item["enabled"]:
+                tag_start = content.rfind("<", 0, position)
+                tag_end = content.find(">", position)
+                if tag_start < 0 or tag_end < 0:
+                    raise ValueError(f"Could not locate the element for Placement {item['name']!r}")
+                opening = content[tag_start:tag_end + 1]
+                if " hidden" not in opening:
+                    updated = opening[:-1] + ' hidden aria-hidden="true">'
+                    content = content[:tag_start] + updated + content[tag_end + 1:]
 
         # Keep the Navigation structural placeholder inside Main Area, but render the global overlay outside it.
         navigation_script = Path(os.path.relpath(OUT / "components" / "navigation.js", html_file.parent)).as_posix()
