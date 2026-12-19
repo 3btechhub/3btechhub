@@ -27,8 +27,6 @@
     {
       "name": "Root",
       "type": [
-        "Shell",
-        "Entry",
         "Page"
       ]
     },
