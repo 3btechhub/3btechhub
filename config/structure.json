@@ -140,72 +140,72 @@
     "enabled": true
   },
   {
-    "name": "Module Layout",
-    "registry_item": "Module Layout",
+    "name": "Module",
+    "registry_item": "Module",
     "parent": "Root",
     "order": 5,
     "enabled": true
   },
   {
-    "name": "Module Layout Navigation",
+    "name": "Module Navigation",
     "registry_item": "Navigation",
-    "parent": "Module Layout",
+    "parent": "Module",
     "order": 1,
     "enabled": true
   },
   {
-    "name": "Module Layout Main Area",
-    "registry_item": "Main Area",
-    "parent": "Module Layout",
-    "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Module Layout Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Module Layout Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Module Layout Module Title Area",
+    "name": "Module Title Area",
     "registry_item": "Module Title Area",
-    "parent": "Module Layout Main Area",
+    "parent": "Module",
     "order": 2,
     "enabled": true
   },
   {
-    "name": "Module Layout Sub Module Area",
+    "name": "Module Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Module Title Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Module Inner Title Area",
+    "registry_item": "Module Title Area",
+    "parent": "Module Title Area",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "name": "Module Sub Module Area",
     "registry_item": "Sub Module Area",
-    "parent": "Module Layout Main Area",
+    "parent": "Module Title Area",
     "order": 3,
     "enabled": true
   },
   {
-    "name": "Sub Module Layout",
-    "registry_item": "Sub Module Layout",
+    "name": "Sub Module",
+    "registry_item": "Sub Module",
     "parent": "Root",
     "order": 6,
     "enabled": true
   },
   {
-    "name": "Sub Module Layout Navigation",
+    "name": "Sub Module Navigation",
     "registry_item": "Navigation",
-    "parent": "Sub Module Layout",
+    "parent": "Sub Module",
     "order": 1,
     "enabled": true
   },
   {
-    "name": "Sub Module Layout Main Area",
-    "registry_item": "Main Area",
-    "parent": "Sub Module Layout",
+    "name": "Sub Module Inner Title Area",
+    "registry_item": "Sub Module Title Area",
+    "parent": "Sub Module Title Area",
     "order": 2,
     "enabled": true
   },
   {
-    "name": "Sub Module Layout Document Title Area",
+    "name": "Sub Module Document Title Area",
     "registry_item": "Document Title Area",
-    "parent": "Sub Module Layout Main Area",
+    "parent": "Sub Module Title Area",
     "order": 1,
     "enabled": true
   },
