@@ -61,6 +61,64 @@ def validate_structure(nodes, registry_names):
     return by_name
 
 
+def validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title):
+    """Enforce the permanent Main Area -> Document Title Area foundation."""
+    page_kinds = {"Shell", "Entry", "Layout"}
+    for page_title in page_by_title:
+        page_node = structure_by_name[page_title]
+        kinds = set(registry_by_name[page_node["registry_item"]].get("type", []))
+        if not kinds.intersection(page_kinds):
+            continue
+
+        direct_children = [node for node in structure_nodes if node.get("parent") == page_title]
+        main_areas = [
+            node for node in direct_children
+            if node.get("registry_item") == "Main Area"
+        ]
+        if len(main_areas) != 1 or not main_areas[0].get("enabled"):
+            raise ValueError(
+                f"Page {page_title!r} must have exactly one enabled direct-child Main Area"
+            )
+        main_area = main_areas[0]
+
+        title_areas = [
+            node for node in structure_nodes
+            if node.get("parent") == main_area["name"]
+            and node.get("registry_item") == "Document Title Area"
+        ]
+        if len(title_areas) != 1 or not title_areas[0].get("enabled") or title_areas[0].get("order") != 1:
+            raise ValueError(
+                f"Page {page_title!r} must have one enabled Document Title Area "
+                "as the first direct child of Main Area"
+            )
+
+        for child in direct_children:
+            if child is main_area:
+                continue
+            child_kinds = set(registry_by_name[child["registry_item"]].get("type", []))
+            if not child_kinds.intersection(page_kinds):
+                raise ValueError(
+                    f"Page-specific structure {child['name']!r} must be inside "
+                    f"{main_area['name']!r}, not beside Main Area"
+                )
+
+        html = page_by_title[page_title][0].read_text(encoding="utf-8")
+        main_pattern = re.compile(
+            rf"<main\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(main_area['name'])}[\\\"'])[^>]*>(.*?)</main>",
+            re.IGNORECASE | re.DOTALL,
+        )
+        main_mount = main_pattern.search(html)
+        title_pattern = re.compile(
+            rf"<[a-z][\\w:-]*\\b(?=[^>]*data-structure-id=[\\\"']{re.escape(title_areas[0]['name'])}[\\\"'])[^>]*>",
+            re.IGNORECASE,
+        )
+        if not main_mount or not title_pattern.search(main_mount.group(1)):
+            raise ValueError(
+                f"Page {page_title!r} must render its Document Title Area mount "
+                "inside its Main Area"
+            )
+
+
 def main():
     registry = read_json("registry.json")
     structure = read_json("structure.json")
@@ -85,6 +143,7 @@ def main():
     if not isinstance(structure_nodes, list):
         raise ValueError("Structure nodes must be a JSON array")
     structure_by_name = validate_structure(structure_nodes, set(registry_by_name))
+    validate_page_foundations(structure_nodes, structure_by_name, registry_by_name, page_by_title)
     placements = placement.get("placements", [])
 
     if OUT.exists():
