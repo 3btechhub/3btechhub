@@ -27,7 +27,7 @@ Neither switch changes or deletes the other configuration. Disabling a structura
 
 ## Current Page Layout structure
 
-Root, Sign In, Sign Up, and Profile each have mandatory Navigation and Main Area; Document Title Area is the first child of Main Area. Module has mandatory Navigation and Module Title Area; inside Module Title Area are Document Title Area, Module Title Area, and Sub Module Area. Sub Module has mandatory Navigation and Sub Module Title Area; inside it are Document Title Area and Sub Module Title Area.
+The published Page Layouts are Root, Sign In, Sign Up, Profile, and Maintenance. Every page has mandatory Navigation and Main Area. Document Title Area is mandatory on every page.
 
 | Page Layout | Required structure |
 |---|---|
@@ -35,14 +35,14 @@ Root, Sign In, Sign Up, and Profile each have mandatory Navigation and Main Area
 | Sign In | Navigation; Main Area → Document Title Area, Sign In Area |
 | Sign Up | Navigation; Main Area → Document Title Area, Sign Up Area |
 | Profile | Navigation; Main Area → Document Title Area, Profile Area |
-| Module | Navigation; Module Title Area → Document Title Area, Module Title Area, Sub Module Area |
-| Sub Module | Navigation; Sub Module Title Area → Document Title Area, Sub Module Title Area |
+| Maintenance | Navigation; Main Area → Module Title Area → Document Title Area, Module Title Area, Sub Module Area |
 
-Navigation and each page's designated mandatory Area are permanent. Document Title Area is nested inside the mandatory Area for each page. The build rejects missing, duplicated, disabled, or incorrectly nested required foundations. The contents of each Area remain independently defined.
+Maintenance replaces the former Module Layout. The separate Sub Module Layout has been removed. Sub Module cards are displayed as static title cards inside Maintenance; they do not navigate to a deleted detail page.
 
+The contents assigned to each Area remain independently defined. Empty or disabled Areas do not remove their parent page structure.
 ## Placement
 
-Document Title is assigned to the Document Title Area on all six Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display, Sub Module Grid, and Sub Module Title Display are assigned to their corresponding Areas on Module and Sub Module.
+Document Title is assigned to the Document Title Area on all five Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display and Sub Module Grid are assigned to their corresponding Areas on Maintenance.
 
 The build process loads a page-scoped component only when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
 
@@ -51,15 +51,14 @@ The build process loads a page-scoped component only when a valid, enabled Place
 - Placements targeting a disabled Structure position are not rendered.
 - A missing component file or mount is skipped without removing its parent structure.
 - Unsupported non-empty conditions are skipped safely; arbitrary code is never evaluated as a condition.
-
 ## Components
 
 - `components/document-title.js` — Document Title component placed in each mandatory Document Title Area.
-- `components/navigation.js` — global floating Navigation overlay, loaded on every published page outside the page's main structural mount.
+- `components/navigation.js` — global Navigation overlay, loaded on every published page.
+- `components/module-cards.js` — Root Module Grid, Maintenance Module Title Display, and Maintenance Sub Module Grid.
 - `components/auth.js` — Supabase Auth client for email/password registration, sign-in, persistent sessions, and authenticated Profile data.
 
-Document Title is loaded through the six explicit Placement records. Navigation is injected into the mandatory Navigation position on every Page Layout.
-
+Module cards use button-based navigation to Maintenance. Sub Module cards are non-interactive title displays. No HTML anchor elements are used for application navigation.
 ## Shared style
 
 `styles/standard.css` contains the shared Inter typography and design tokens. The stylesheet is attached as a global document default; it does not define page structure or place UI components.
