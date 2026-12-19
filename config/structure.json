@@ -28,13 +28,6 @@
     "enabled": true
   },
   {
-    "name": "Root Module Grid Area",
-    "registry_item": "Module Grid Area",
-    "parent": "Root Main Area",
-    "order": 2,
-    "enabled": true
-  },
-  {
     "name": "Sign In",
     "registry_item": "Sign In",
     "parent": "Root",
@@ -137,55 +130,6 @@
     "registry_item": "Profile Area",
     "parent": "Profile Main Area",
     "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance",
-    "registry_item": "Maintenance",
-    "parent": "Root",
-    "order": 5,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Navigation",
-    "registry_item": "Navigation",
-    "parent": "Maintenance",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Main Area",
-    "registry_item": "Main Area",
-    "parent": "Maintenance",
-    "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Module Title Area",
-    "registry_item": "Module Title Area",
-    "parent": "Maintenance Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Maintenance Module Title Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Inner Title Area",
-    "registry_item": "Module Title Area",
-    "parent": "Maintenance Module Title Area",
-    "order": 2,
-    "enabled": true
-  },
-  {
-    "name": "Maintenance Sub Module Area",
-    "registry_item": "Sub Module Area",
-    "parent": "Maintenance Module Title Area",
-    "order": 3,
     "enabled": true
   }
 ]
