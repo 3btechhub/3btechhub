@@ -168,13 +168,6 @@
     "enabled": true
   },
   {
-    "name": "Document Title Area",
-    "registry_item": "Document Title Area",
-    "parent": "Main Area",
-    "order": 1,
-    "enabled": true
-  },
-  {
     "name": "Root Module Grid",
     "registry_item": "Module Grid",
     "parent": "Module Area",
@@ -224,7 +217,7 @@
     "enabled": true
   },
   {
-    "name": "Sub Module Layout Sub Module Title",
+    "name": "Sub Module Title Area",
     "registry_item": "Sub Module Title",
     "parent": "Sub Module Layout",
     "order": 1,

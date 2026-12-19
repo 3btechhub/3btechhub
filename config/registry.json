@@ -260,6 +260,12 @@
       "type": [
         "Layout"
       ]
+    },
+    {
+      "name": "Sub Module Title Area",
+      "type": [
+        "Area"
+      ]
     }
   ]
 }
