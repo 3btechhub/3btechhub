@@ -140,7 +140,7 @@
     "enabled": true
   },
   {
-    "name": "Main Area",
+    "name": "Module Layout Main Area",
     "registry_item": "Main Area",
     "parent": "Module Layout",
     "order": 1,
@@ -149,7 +149,7 @@
   {
     "name": "Sub Module Area",
     "registry_item": "Sub Module Area",
-    "parent": "Main Area",
+    "parent": "Module Layout Main Area",
     "order": 2,
     "enabled": true
   },
@@ -205,7 +205,35 @@
   {
     "name": "Sub Module Title Area",
     "registry_item": "Sub Module Title Area",
+    "parent": "Sub Module Layout Main Area",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "name": "Root Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Root Main Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Module Layout Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Module Layout Main Area",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Layout Main Area",
+    "registry_item": "Main Area",
     "parent": "Sub Module Layout",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "Sub Module Layout Document Title Area",
+    "registry_item": "Document Title Area",
+    "parent": "Sub Module Layout Main Area",
     "order": 1,
     "enabled": true
   }
