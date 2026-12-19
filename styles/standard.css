@@ -184,7 +184,7 @@ main[data-structure-id$="Main Area"] {
   box-shadow: var(--style-area-shadow);
 }
 
-/* Root Module Area presents its two approved modules as a two-column card grid. */
+/* Root Module Grid Area presents its modules as a two-column card grid. */
 module-card-grid,
 sub-module-card-grid {
   display: block;
