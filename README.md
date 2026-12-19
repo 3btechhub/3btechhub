@@ -27,7 +27,7 @@ Neither switch changes or deletes the other configuration. Disabling a structura
 
 ## Current Page Layout structure
 
-Every Page Layout has two mandatory direct children: Navigation and Main Area. Main Area has exactly one mandatory Document Title Area as its first child.
+Root, Sign In, Sign Up, and Profile each have mandatory Navigation and Main Area; Document Title Area is the first child of Main Area. Module has mandatory Navigation and Module Title Area; inside Module Title Area are Document Title Area, Module Title Area, and Sub Module Area. Sub Module has mandatory Navigation and Sub Module Title Area; inside it are Document Title Area and Sub Module Title Area.
 
 | Page Layout | Required structure |
 |---|---|
@@ -35,14 +35,14 @@ Every Page Layout has two mandatory direct children: Navigation and Main Area. M
 | Sign In | Navigation; Main Area → Document Title Area, Sign In Area |
 | Sign Up | Navigation; Main Area → Document Title Area, Sign Up Area |
 | Profile | Navigation; Main Area → Document Title Area, Profile Area |
-| Module Layout | Navigation; Main Area → Document Title Area, Module Title Area, Sub Module Area |
-| Sub Module Layout | Navigation; Main Area → Document Title Area, Sub Module Title Area |
+| Module | Navigation; Module Title Area → Document Title Area, Module Title Area, Sub Module Area |
+| Sub Module | Navigation; Sub Module Title Area → Document Title Area, Sub Module Title Area |
 
-Navigation, Main Area, and Document Title Area are permanent. The build rejects missing, duplicated, disabled, or incorrectly nested required foundations. Remaining page-specific Areas stay under their own Main Area.
+Navigation and each page's designated mandatory Area are permanent. Document Title Area is nested inside the mandatory Area for each page. The build rejects missing, duplicated, disabled, or incorrectly nested required foundations. The contents of each Area remain independently defined.
 
 ## Placement
 
-Document Title is assigned to the Document Title Area on all six Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display, Sub Module Grid, and Sub Module Title Display are assigned to their corresponding Areas on Module Layout and Sub Module Layout.
+Document Title is assigned to the Document Title Area on all six Page Layouts. Module Grid is assigned to Root Module Grid Area; Module Title Display, Sub Module Grid, and Sub Module Title Display are assigned to their corresponding Areas on Module and Sub Module.
 
 The build process loads a page-scoped component only when a valid, enabled Placement entry explicitly assigns a Registry Component to an enabled Structure position.
 
