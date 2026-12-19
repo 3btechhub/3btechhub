@@ -12,6 +12,9 @@ class SiteNavigation extends HTMLElement {
   connectedCallback() {
     if (this.initialized) return;
     this.initialized = true;
+    this.setAttribute("data-structure-id", "Navigation");
+    document.querySelector("main")?.setAttribute("data-structure-id", "Main Area");
+    document.querySelector("document-title")?.setAttribute("data-structure-id", "Document Title Area");
     this.applyGlobalInteractionRules();
     this.renderShell();
     this.loadPages();
