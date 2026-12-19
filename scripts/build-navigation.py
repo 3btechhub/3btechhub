@@ -95,6 +95,7 @@ def main():
     registry = read_json("registry.json")
     structure = read_json("structure.json")
     placement = read_json("placement.json")
+    page_layouts = read_json("page-layouts.json")
 
     registry_items = registry.get("items", [])
     registry_by_name = {}
@@ -103,6 +104,24 @@ def main():
         if not name or name in registry_by_name:
             raise ValueError(f"Registry has a missing or duplicate name: {name!r}")
         registry_by_name[name] = item
+
+    if not isinstance(page_layouts, list) or not page_layouts:
+        raise ValueError("Page/Layout catalog must be a non-empty array")
+    page_names = [entry.get("page") for entry in page_layouts]
+    if any(not name for name in page_names) or len(page_names) != len(set(page_names)):
+        raise ValueError("Page/Layout catalog contains a missing or duplicate Page name")
+    for entry in page_layouts:
+        page_name = entry["page"]
+        page_item = registry_by_name.get(page_name)
+        if page_item is None or "Page" not in page_item.get("type", []):
+            raise ValueError(f"Catalog Page {page_name!r} is missing from Registry as a Page")
+        layouts = entry.get("layouts")
+        if not isinstance(layouts, list) or len(layouts) != len(set(layouts)):
+            raise ValueError(f"Page {page_name!r} must have unique Layout names")
+        for layout_name in layouts:
+            layout_item = registry_by_name.get(layout_name)
+            if layout_item is None or "Layout" not in layout_item.get("type", []):
+                raise ValueError(f"Catalog Layout {layout_name!r} under Page {page_name!r} is missing from Registry as a Layout")
 
     # Structure is stored as a direct JSON array in the current configuration.
     # Also accept the older wrapped object format for backward compatibility.
