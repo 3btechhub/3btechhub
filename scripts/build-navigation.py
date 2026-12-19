@@ -89,13 +89,12 @@ def validate_page_foundations(structure_nodes, structure_by_name, registry_by_na
             raise ValueError(f"Page {page_title!r} contains a forbidden anchor element")
 
 def validate_catalog_foundations(page_layouts, structure_nodes, structure_by_name, registry_by_name):
-    """Every catalog Page and each Page/Layout occurrence must own the same mandatory frame."""
-    def check_entity(entity_name, registry_name, expected_type):
+    """Validate independent Page/Layout documents, hierarchy, and declared Areas."""
+    def check_frame(entity_name, registry_name, expected_type):
         entity = structure_by_name.get(entity_name)
         if entity is None or entity.get("registry_item") != registry_name:
             raise ValueError(f"Catalog entity {entity_name!r} is missing from Structure")
-        registry_type = registry_by_name[registry_name].get("type", [])
-        if expected_type not in registry_type:
+        if expected_type not in registry_by_name[registry_name].get("type", []):
             raise ValueError(f"Catalog entity {entity_name!r} has the wrong Registry type")
         main = [n for n in structure_nodes if n.get("parent") == entity_name and n.get("registry_item") == "Main Area"]
         if len(main) != 1 or not main[0].get("enabled"):
@@ -107,14 +106,32 @@ def validate_catalog_foundations(page_layouts, structure_nodes, structure_by_nam
             raise ValueError(f"{entity_name!r} requires Navigation as Main Area child 1")
         if len(title) != 1 or not title[0].get("enabled") or title[0].get("order") != 2:
             raise ValueError(f"{entity_name!r} requires Document Title Area as Main Area child 2")
+        return main[0]["name"]
+
+    def check_areas(owner, main_name, areas):
+        for area in areas or []:
+            item_name, position = area["name"], area["structure"]
+            item = registry_by_name.get(item_name)
+            if item is None or "Area" not in item.get("type", []):
+                raise ValueError(f"Area {item_name!r} is missing from Registry as an Area")
+            node = structure_by_name.get(position)
+            if node is None or node.get("registry_item") != item_name or node.get("parent") != main_name:
+                raise ValueError(f"Area {position!r} is not placed directly inside {owner!r} Main Area")
 
     for entry in page_layouts:
         page = entry["page"]
-        check_entity(page, page, "Page")
+        page_node = structure_by_name.get(page)
+        if page_node is None or page_node.get("registry_item") != page:
+            raise ValueError(f"Page {page!r} is missing from Structure")
+        parent_page = entry.get("parent_page")
+        if parent_page and page_node.get("parent") != parent_page:
+            raise ValueError(f"Page {page!r} must be nested under {parent_page!r}")
+        page_main = check_frame(page, page, "Page")
+        check_areas(page, page_main, entry.get("areas", []))
         for layout in entry.get("layouts", []):
-            entity_name = layout if layout in {"Sign In", "Sign Up", "Profile"} else f"{page} / {layout}"
-            check_entity(entity_name, layout, "Layout")
-
+            entity = f"{page} / {layout}"
+            layout_main = check_frame(entity, layout, "Layout")
+            check_areas(entity, layout_main, entry.get("layout_areas", {}).get(layout, []))
 
 def main():
     registry = read_json("registry.json")

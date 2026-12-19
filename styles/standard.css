@@ -312,3 +312,14 @@ document-title {
     --style-area-padding: var(--style-space-3);
   }
 }
+
+
+/* Independent structural areas retain a minimum frame when empty and grow with content. */
+.structure-area {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  height: auto;
+}

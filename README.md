@@ -1,19 +1,18 @@
 # 3B TECH HUB
 
-The Page/Layout source of truth is `config/page-layouts.json`.
+The Notion Structure page is the source of truth for the Page, Layout, and Area catalog.
 
-## Page and Layout model
+## Page hierarchy
 
-Each toggle in the Notion Page Layout source is a Page. Each bullet beneath a toggle is a Layout. Pages and Layouts are independent documents with individual routes.
+- Root is the only Page without Layouts. Its Page Areas are placed directly inside its Main Area.
+- Profile contains Login, Create, and Forgot Layouts, plus the Profile Display Page Area.
+- Structure, Design, Content, Functionality, Administration, Preference, and Setting follow the current Notion Page/Layout list.
+- Components is a Page nested under Setting.
+- Repeated Layout names reuse one Registry identity while each occurrence has its own independent document and route.
 
-- Pages: Root, Profile, Structure, Components, Design, Content, Functionality, Administration, Preference, Setting.
-- Profile Layouts: Login, Create, Forgot.
-- All other Layouts are listed under their owning Page in `config/page-layouts.json`.
-- Repeated names such as Text and Navigation retain one Registry identity but have independent document routes under their owning Page.
+## Mandatory document frame
 
-## Mandatory document structure
-
-Every Page and Layout document has this structure:
+Every Page and Layout has its own independent Main Area:
 
 ```text
 Main Area
@@ -21,19 +20,19 @@ Main Area
 └── Document Title Area
 ```
 
-The build validates that each document has exactly one enabled Main Area, with Navigation first and Document Title Area second.
+Navigation is first and Document Title Area is second. Areas declared by the Notion source are independent children of the relevant Main Area. Empty Areas retain a minimum frame and expand with content.
 
-## Authentication
+## Profile authentication
 
-Profile is a Page. Login, Create, and Forgot are its Layout documents and use the authentication routes. Successful authentication opens the Profile page. Unauthenticated access to Profile redirects to Login.
+Profile is the Page. Login, Create, and Forgot are its Layouts and follow the authentication routes. Successful authentication opens Profile; unauthenticated access to Profile is redirected to Login.
 
-## Source configuration
+## Configuration
 
-- `config/registry.json`: unique item identities and types.
-- `config/structure.json`: document hierarchy and mandatory areas.
-- `config/placement.json`: Document Title component placements.
-- `config/page-layouts.json`: authoritative Page-to-Layout catalog.
-- `scripts/build-navigation.py`: validates and builds the standalone documents and navigation data.
+- `config/registry.json`: unique Page, Layout, Area, component, and platform identities.
+- `config/structure.json`: Page/Layout parent-child hierarchy and structural positions.
+- `config/placement.json`: component placements.
+- `config/page-layouts.json`: Page, Layout, Page Area, and Layout Area catalog.
+- `scripts/build-navigation.py`: validates the catalog and builds all independent documents.
 
 ## Navigation policy
 
