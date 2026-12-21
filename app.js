@@ -55,6 +55,33 @@
     { slot: 3, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
+  // Layout Permission: permissions are copied from the current Notion records.
+  const layoutPermissions = {
+    "dashboard-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "overview-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "service-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "product-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "technician-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "workshop-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "image-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "video-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "sign-in-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "sign-up-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "profile-layout": ["Owner", "Admin", "Member"],
+    "navigation-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "activity-logs-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "brand-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "role-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "theme-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "icon-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "language-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "notification-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "color-mode-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "region-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "permission-layout": ["Owner", "Admin", "Member", "Visitor"],
+    "user-layout": ["Owner", "Admin", "Member", "Visitor"]
+  };
+
   // Content Area: only the five assignments currently present in Notion.
   const contentByLayout = {
     "dashboard-layout": ["page-title-card"],
@@ -105,13 +132,25 @@
     return { path: decodeURIComponent(path || "/"), params: new URLSearchParams(query) };
   }
 
+  function currentRole() {
+    if (!currentSession?.user) return "Visitor";
+    const role = currentSession.user.app_metadata?.role;
+    return ["Owner", "Admin", "Member", "Visitor"].includes(role) ? role : "Member";
+  }
+
+  function canAccessLayout(layout) {
+    return (layoutPermissions[layout] || []).includes(currentRole());
+  }
+
   function getActivePageAndLayout() {
     const locationState = getLocation();
     const page = pageByRoute.get(locationState.path) || pageById.get("root-shell-entry");
     const requestedLayout = locationState.params.get("layout");
-    const layout = requestedLayout && page.children.includes(requestedLayout)
+    const layout = requestedLayout && page.children.includes(requestedLayout) && canAccessLayout(requestedLayout)
       ? requestedLayout
-      : page.default;
+      : canAccessLayout(page.default)
+        ? page.default
+        : page.children.find(canAccessLayout) || "sign-in-layout";
     return { page, layout };
   }
 
@@ -280,11 +319,27 @@
     }
   }
 
+  function getEffectiveColorMode() {
+    const selected = document.documentElement.dataset.theme;
+    if (selected === "light" || selected === "dark") return selected;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
   function renderNavigationPanel() {
-    // Navigation contains only the main Pages recorded in Page & Layout.
-    return `<nav class="navigation-page-links" aria-label="Pages">${pageLayout.map(record =>
+    // Link Section contains only main Pages recorded in Page & Layout.
+    const links = pageLayout.map(record =>
       `<a class="navigation-page-link" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
-    ).join("")}</nav>`;
+    ).join("");
+    const nextMode = getEffectiveColorMode() === "dark" ? "Light" : "Dark";
+    return `<div class="navigation-section">
+        <h2>Link Section</h2>
+        <nav class="navigation-page-links" aria-label="Pages">${links}</nav>
+      </div>
+      <div class="navigation-section">
+        <h2>Preference Section</h2>
+        <button class="color-mode-toggle" id="color-mode-toggle" type="button"
+          aria-pressed="${getEffectiveColorMode() === "dark"}">Switch to ${nextMode} Mode</button>
+      </div>`;
   }
 
   function setFormMessage(formId, message) {
@@ -357,6 +412,14 @@
       toggle.setAttribute("aria-expanded", String(!open));
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
+    });
+
+    panel?.addEventListener("click", event => {
+      if (event.target?.id !== "color-mode-toggle") return;
+      const nextMode = getEffectiveColorMode() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextMode;
+      event.target.textContent = `Switch to ${nextMode === "dark" ? "Light" : "Dark"} Mode`;
+      event.target.setAttribute("aria-pressed", String(nextMode === "dark"));
     });
 
     ["sign-in-form", "sign-up-form"].forEach(id => {
