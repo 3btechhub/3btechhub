@@ -835,3 +835,79 @@ input {
   text-align: center;
   overflow-wrap: anywhere;
 }
+
+
+/* Floating panels stay compact and visibly originate from their own trigger */
+.floating-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  z-index: 60;
+}
+
+.notification-anchor {
+  margin-inline-start: auto;
+}
+
+.navigation-anchor {
+  margin-inline-start: 0;
+}
+
+.navigation-panel,
+.notification-panel {
+  position: absolute;
+  width: max-content;
+  min-width: min(12rem, calc(100vw - 24px));
+  max-width: min(22rem, calc(100vw - 24px));
+  max-height: min(70dvh, 32rem);
+  padding: var(--space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  z-index: 70;
+}
+
+.notification-panel {
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 10px);
+}
+
+.navigation-panel {
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 10px);
+}
+
+.notification-panel::before,
+.navigation-panel::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  width: 8px;
+  height: 8px;
+  background: var(--background);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.notification-panel::before {
+  inset-block-start: -5px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.navigation-panel::before {
+  inset-block-end: -5px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 599px) {
+  .navigation-panel,
+  .notification-panel {
+    max-width: calc(100vw - 16px);
+    min-width: min(11rem, calc(100vw - 16px));
+    max-height: calc(100dvh - 72px);
+  }
+}
