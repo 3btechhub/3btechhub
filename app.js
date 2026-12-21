@@ -452,12 +452,14 @@
     app.innerHTML = `<div class="app-shell">
       <main class="main-area">
         ${renderHeader()}
-        <section class="document-title-area" aria-label="Document Title Area">
-          ${renderDocumentTitleDisplay(active.layout)}
-        </section>
-        <section class="content-area" aria-label="Content Area">
-          ${components.map(renderComponent).join("")}
-        </section>
+        <div class="middle-area" aria-label="Document and Content">
+          <section class="document-title-area" aria-label="Document Title Area">
+            ${renderDocumentTitleDisplay(active.layout)}
+          </section>
+          <section class="content-area" aria-label="Content Area">
+            ${components.map(renderComponent).join("")}
+          </section>
+        </div>
         ${renderFooter(active)}
       </main>
     </div>`;
