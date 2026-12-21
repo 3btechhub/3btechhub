@@ -172,7 +172,7 @@
       case "brand-title-display":
         return '<a class="brand-title" href="#/">3B TECH HUB</a>';
       case "notification-icon":
-        return '<button class="icon-button" type="button" aria-label="Notifications" title="Notifications">•</button>';
+        return '<button class="icon-button" type="button" id="notification-toggle" aria-label="Notifications" title="Notifications" aria-expanded="false">•</button>';
       default:
         return "";
     }
@@ -189,6 +189,7 @@
         <div class="slot-group">${start}</div>
         <div class="slot-group">${end}</div>
       </div>
+      <div id="notification-panel" class="notification-panel" hidden></div>
     </header>`;
   }
 
@@ -342,6 +343,10 @@
       </div>`;
   }
 
+  function renderNotificationPanel() {
+    return `<div class="navigation-section"><h2>Notifications</h2><p class="form-message">No notifications.</p></div>`;
+  }
+
   function setFormMessage(formId, message) {
     const target = document.getElementById(formId + "-message");
     if (target) target.textContent = message || "";
@@ -407,9 +412,23 @@
   function bindInteractions() {
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
+    const notificationToggle = document.getElementById("notification-toggle");
+    const notificationPanel = document.getElementById("notification-panel");
+
+    notificationToggle?.addEventListener("click", () => {
+      const open = notificationToggle.getAttribute("aria-expanded") === "true";
+      notificationToggle.setAttribute("aria-expanded", String(!open));
+      notificationPanel.hidden = open;
+      notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
+    });
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
+      if (!open && notificationToggle && notificationPanel) {
+        notificationToggle.setAttribute("aria-expanded", "false");
+        notificationPanel.hidden = true;
+        notificationPanel.innerHTML = "";
+      }
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
     });
