@@ -1073,3 +1073,22 @@ input {
     padding-block: 0;
   }
 }
+
+
+/* Root Page Title Cards: responsive square cards */
+.page-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-card-min)), 1fr));
+  align-items: stretch;
+}
+
+.page-card {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
