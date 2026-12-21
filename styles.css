@@ -174,3 +174,20 @@ button { color: inherit; }
   padding: .75rem 0 1rem;
   border-top: 1px solid var(--line);
 }
+
+
+.footer-icon-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+.footer-icon-link:hover,
+.footer-icon-link[aria-current="page"] {
+  color: #171717;
+  border-color: var(--line);
+}
