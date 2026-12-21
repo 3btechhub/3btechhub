@@ -1021,11 +1021,11 @@ input {
 }
 
 
-/* Dynamic equal split: the middle viewport is divided 50/50 between title and content */
+/* Dynamic 1:2 split: one part for title, two parts for content */
 .middle-area {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
   align-content: stretch;
   align-items: stretch;
   justify-items: stretch;
@@ -1068,7 +1068,7 @@ input {
 
 @media (max-width: 599px) {
   .middle-area {
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
     gap: 0;
     padding-block: 0;
   }
