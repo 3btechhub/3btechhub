@@ -1092,3 +1092,36 @@ input {
   padding: var(--space-3);
   overflow-wrap: anywhere;
 }
+
+
+/* Keep Document Title protected; only Content Area scrolls within its 2/3 slot */
+.middle-area {
+  min-height: 0;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.document-title-area {
+  grid-row: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.content-area {
+  grid-row: 2;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.content-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
