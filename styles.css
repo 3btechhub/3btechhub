@@ -232,6 +232,7 @@ h4 { font-size: var(--heading-h4); }
 }
 .navigation-panel { right: 0; bottom: calc(100% + 8px); }
 .notification-panel { right: 0; top: calc(100% + 8px); }
+.notification-empty { min-height: 48px; }
 .navigation-section + .navigation-section { margin-top: var(--section-gap); }
 .navigation-section h2 {
   margin: 0 0 var(--compact-gap);
