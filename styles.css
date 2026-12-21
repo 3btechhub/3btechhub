@@ -50,3 +50,52 @@ button { color: inherit; }
   .brand-title { font-size: .9rem; }
   .footer-links { min-height: 3.75rem; }
 }
+
+
+/* Components referenced by the current Notion Content Area assignments. */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.form-actions button {
+  flex: 1;
+}
+.form-secondary-action {
+  min-height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  white-space: nowrap;
+}
+.profile-card {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.profile-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.profile-field span {
+  color: var(--muted);
+}
+.profile-field strong {
+  font-weight: 550;
+}
+.profile-sign-out {
+  padding: 1rem 1.1rem;
+  font-weight: 600;
+}
+.navigation-panel {
+  padding: .75rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
