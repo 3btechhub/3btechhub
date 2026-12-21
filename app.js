@@ -189,7 +189,7 @@
         <div class="slot-group">${start}</div>
         <div class="slot-group">${end}</div>
       </div>
-      <div id="notification-panel" class="notification-panel" hidden></div>
+      <div class="floating-anchor notification-anchor"><div id="notification-panel" class="notification-panel" hidden></div></div>
     </header>`;
   }
 
@@ -216,7 +216,7 @@
       <nav class="footer-links" aria-label="Footer">
         ${slots.map(item => renderFooterComponent(item.component, activePage)).join("")}
       </nav>
-      <div id="navigation-panel" class="navigation-panel" hidden></div>
+      <div class="floating-anchor navigation-anchor"><div id="navigation-panel" class="navigation-panel" hidden></div></div>
     </footer>`;
   }
 
