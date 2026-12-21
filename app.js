@@ -118,7 +118,8 @@
       case "home-page":
       case "account-page": {
         const page = pageById.get(component);
-        return `<a class="footer-link" href="${pageHref(component)}" ${activePage.id === component ? 'aria-current="page"' : ""}>${escapeHtml(page.label)}</a>`;
+        const icon = component === "home-page" ? "⌂" : "◉";
+        return `<a class="footer-icon-link" href="${pageHref(component)}" aria-label="${escapeHtml(page.label)}" title="${escapeHtml(page.label)}" ${activePage.id === component ? 'aria-current="page"' : ""}>${icon}</a>`;
       }
       case "navigation-icon":
         return '<button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" aria-expanded="false">☰</button>';
@@ -197,6 +198,10 @@
     </section>`;
   }
 
+  function renderDocumentTitleDisplay(layout) {
+    return `<h1>${escapeHtml(titleCaseIdentity(layout))}</h1>`;
+  }
+
   function renderComponent(component) {
     switch (component) {
       case "page-title-card":
@@ -243,7 +248,7 @@
       <main class="main-area">
         ${renderHeader()}
         <section class="document-title-area" aria-label="Document Title Area">
-          <h1>${escapeHtml(layoutTitle)}</h1>
+          ${renderDocumentTitleDisplay(layout)}
         </section>
         <section class="content-area" aria-label="Content Area">
           ${components.map(renderComponent).join("")}
