@@ -484,7 +484,7 @@ body {
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
-  --control-size: 36px;
+  --control-size: 40px;
   --chrome-size: clamp(44px, 11vw, 52px);
 }
 
@@ -615,7 +615,7 @@ body {
     --page-gutter: 8px;
     --mobile-gap: 6px;
     --chrome-size: 44px;
-    --control-size: 34px;
+    --control-size: 40px;
   }
 
   .main-area {
