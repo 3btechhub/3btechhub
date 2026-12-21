@@ -810,3 +810,28 @@ input {
     --layout-inline-gap: var(--space-3);
   }
 }
+
+
+/* Navigation is a vertical list, not a responsive grid */
+.navigation-page-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.navigation-page-link {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Notification empty state must remain visible when there are no items */
+.notification-empty {
+  display: block;
+  min-width: 0;
+  padding: var(--space-4) var(--space-3);
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
