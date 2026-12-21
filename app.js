@@ -239,7 +239,7 @@
     const field = definitions[component];
     if (!field) return "";
     return `<label class="form-field">${field.label}
-      <input name="${field.name}" type="${field.type}" autocomplete="${field.autocomplete}" required>
+      <input name="${field.name}" type="${field.type}" autocomplete="${field.autocomplete}">
     </label>`;
   }
 
@@ -265,7 +265,7 @@
       return "";
     }).join("");
     return `<div class="component-panel">
-      <form class="form-card" id="${formId}" novalidate>
+      <form class="form-card" id="${formId}">
         ${contents}
         <p class="form-message" id="${formId}-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p>
       </form>
@@ -344,7 +344,7 @@
   }
 
   function renderNotificationPanel() {
-    return `<div class="navigation-section"><h2>Notifications</h2><p class="form-message">No notifications.</p></div>`;
+    return '<div class="notification-empty" role="region" aria-label="Notifications"></div>';
   }
 
   function setFormMessage(formId, message) {
