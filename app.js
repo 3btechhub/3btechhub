@@ -1,38 +1,61 @@
 (() => {
   "use strict";
 
-  // Configuration is maintained directly in source code from the Notion databases.
-  // No JSON data files are used.
+  /*
+   * 3B TECH HUB
+   * Application structure and content below are transcribed from the current
+   * Notion Registry, Page & Layout, Header & Footer, and Content Area records.
+   * Keep configuration in source code; do not add JSON configuration files.
+   */
 
-  const pages = [
-    { id: "account-page", label: "Account", route: "/account", defaultLayout: "profile-layout", layouts: ["sign-in-layout", "sign-up-layout", "profile-layout"] },
-    { id: "administrator-page", label: "Administrator", route: "/administrator", defaultLayout: "user-layout", layouts: ["user-layout", "role-layout", "permission-layout"] },
-    { id: "content-page", label: "Content", route: "/content", defaultLayout: "service-layout", layouts: ["service-layout", "product-layout", "technician-layout", "workshop-layout"] },
-    { id: "home-page", label: "Home", route: "/home", defaultLayout: "overview-layout", layouts: ["overview-layout"] },
-    { id: "media-page", label: "Media", route: "/media", defaultLayout: "image-layout", layouts: ["image-layout", "video-layout", "icon-layout"] },
-    { id: "preference-page", label: "Preference", route: "/preference", defaultLayout: "region-layout", layouts: ["region-layout", "language-layout", "theme-layout", "color-mode-layout"] },
-    { id: "root-shell-entry", label: "Root", route: "/", defaultLayout: "dashboard-layout", layouts: ["dashboard-layout"] },
-    { id: "settings-page", label: "Settings", route: "/settings", defaultLayout: "brand-layout", layouts: ["brand-layout", "notification-layout", "navigation-layout", "activity-logs-layout"] }
-  ];
+  const registry = new Set([
+    "role-display", "email-display", "sign-in-button", "sign-out-button",
+    "sign-up-button", "page-title-card", "back-button", "brand-intro-display",
+    "brand-logo-display", "brand-title-display", "document-title-display",
+    "user-profile-display", "sign-in-form", "sign-up-form", "email-input",
+    "name-input", "password-input", "navigation-icon", "notification-icon",
+    "name-display", "content-page", "dashboard-layout", "root-shell-entry",
+    "footer-area", "header-area", "home-page", "icon-layout", "image-layout",
+    "language-layout", "main-area", "media-page", "navigation-layout",
+    "notification-layout", "overview-layout", "permission-layout",
+    "product-layout", "profile-layout", "region-layout", "role-layout",
+    "service-layout", "sign-in-layout", "sign-up-layout", "technician-layout",
+    "theme-layout", "user-layout", "video-layout", "workshop-layout",
+    "preference-page", "settings-page", "slot-area", "document-title-area",
+    "account-page", "activity-logs-layout", "administrator-page",
+    "brand-layout", "color-mode-layout", "content-area"
+  ]);
 
-  // Page & Layout database: Child Layout and Default Layout relations.
-  const pageLayoutRecords = pages;
+  // Page & Layout: each row is one main page with its allowed child layouts
+  // and its default child layout. Relation values are represented by Registry
+  // identities, not by a second independent page list.
+  const pageLayout = [
+    { page: "account-page", children: ["sign-in-layout", "sign-up-layout", "profile-layout"], default: "profile-layout" },
+    { page: "administrator-page", children: ["user-layout", "role-layout", "permission-layout"], default: "user-layout" },
+    { page: "content-page", children: ["service-layout", "product-layout", "technician-layout", "workshop-layout"], default: "service-layout" },
+    { page: "home-page", children: ["overview-layout"], default: "overview-layout" },
+    { page: "media-page", children: ["image-layout", "video-layout", "icon-layout"], default: "image-layout" },
+    { page: "preference-page", children: ["region-layout", "language-layout", "theme-layout", "color-mode-layout"], default: "region-layout" },
+    { page: "root-shell-entry", children: ["dashboard-layout"], default: "dashboard-layout" },
+    { page: "settings-page", children: ["brand-layout", "notification-layout", "navigation-layout", "activity-logs-layout"], default: "brand-layout" }
+  ].filter(record => registry.has(record.page));
 
-  // Header & Footer database: rows ordered by Slot Number.
-  // Only relation targets present in the active Registry are rendered.
+  // Header & Footer: relation targets that are not valid Registry records are
+  // intentionally omitted. Slot 3 has two unresolved Notion relations; only
+  // notification-icon is a valid Registry target.
   const headerSlots = [
-    { area: "header-area", slot: 1, component: "brand-logo-display", as: "Normal" },
-    { area: "header-area", slot: 2, component: "brand-title-display", as: "Normal" },
-    { area: "header-area", slot: 3, component: "notification-icon", as: "Clickable Icon" }
-  ];
+    { slot: 1, component: "brand-logo-display", as: "Normal" },
+    { slot: 2, component: "brand-title-display", as: "Normal" },
+    { slot: 3, component: "notification-icon", as: "Clickable Icon" }
+  ].filter(item => registry.has(item.component));
 
   const footerSlots = [
-    { area: "footer-area", slot: 1, component: "home-page", as: "Clickable Icon" },
-    { area: "footer-area", slot: 2, component: "account-page", as: "Clickable Icon" },
-    { area: "footer-area", slot: 3, component: "navigation-icon", as: "Clickable Icon" }
-  ];
+    { slot: 1, component: "home-page", as: "Clickable Icon" },
+    { slot: 2, component: "account-page", as: "Clickable Icon" },
+    { slot: 3, component: "navigation-icon", as: "Clickable Icon" }
+  ].filter(item => registry.has(item.component));
 
-  // Content Area database: Layout Name -> Contained Registry item.
+  // Content Area: only the five assignments currently present in Notion.
   const contentByLayout = {
     "dashboard-layout": ["page-title-card"],
     "overview-layout": ["brand-intro-display"],
@@ -41,7 +64,7 @@
     "profile-layout": ["user-profile-display"]
   };
 
-  // Explicit component membership from the 3B TECH HUB page instructions.
+  // Explicit form component membership from the 3B TECH HUB specification.
   const formComponents = {
     "sign-in-form": ["email-input", "password-input", "sign-up-button", "sign-in-button"],
     "sign-up-form": ["name-input", "email-input", "password-input", "sign-up-button", "sign-in-button"],
@@ -49,12 +72,32 @@
   };
 
   const app = document.getElementById("app");
-  const pageByRoute = new Map(pageLayoutRecords.map(page => [page.route, page]));
-  const pageById = new Map(pageLayoutRecords.map(page => [page.id, page]));
+  const pageById = new Map(pageLayout.map(record => [record.page, record]));
+  const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
+  let currentSession = null;
+  let authMessage = "";
 
-  const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[character]));
+  function routeFor(identity) {
+    if (identity === "root-shell-entry") return "/";
+    return "/" + identity.replace(/-page$/, "");
+  }
+
+  function pageLabel(identity) {
+    if (identity === "root-shell-entry") return "Root";
+    return identity.replace(/-page$/, "").split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+  }
+
+  function layoutLabel(identity) {
+    return identity.replace(/-layout$/, "").split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[character]));
+  }
 
   function getLocation() {
     const raw = location.hash.replace(/^#/, "") || "/";
@@ -63,29 +106,24 @@
   }
 
   function getActivePageAndLayout() {
-    const current = getLocation();
-    const page = pageByRoute.get(current.path) || pageById.get("root-shell-entry");
-    const requestedLayout = current.params.get("layout");
-    const layout = requestedLayout && page.layouts.includes(requestedLayout)
+    const locationState = getLocation();
+    const page = pageByRoute.get(locationState.path) || pageById.get("root-shell-entry");
+    const requestedLayout = locationState.params.get("layout");
+    const layout = requestedLayout && page.children.includes(requestedLayout)
       ? requestedLayout
-      : page.defaultLayout;
+      : page.default;
     return { page, layout };
   }
 
   function pageHref(pageId) {
     const page = pageById.get(pageId);
-    return page ? "#" + page.route : "#/";
+    return page ? "#" + routeFor(pageId) : "#/";
   }
 
   function layoutHref(pageId, layoutId) {
     const page = pageById.get(pageId);
-    if (!page || !page.layouts.includes(layoutId)) return pageHref(pageId);
-    return "#" + page.route + "?layout=" + encodeURIComponent(layoutId);
-  }
-
-  function titleCaseIdentity(identity) {
-    return identity.replace(/-layout$/, "").split("-")
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+    if (!page || !page.children.includes(layoutId)) return pageHref(pageId);
+    return "#" + routeFor(pageId) + "?layout=" + encodeURIComponent(layoutId);
   }
 
   function renderHeaderComponent(component) {
@@ -103,8 +141,10 @@
 
   function renderHeader() {
     const slots = headerSlots.slice().sort((a, b) => a.slot - b.slot);
-    const start = slots.filter(item => item.slot < 3).map(item => renderHeaderComponent(item.component)).join("");
-    const end = slots.filter(item => item.slot >= 3).map(item => renderHeaderComponent(item.component)).join("");
+    const start = slots.filter(item => item.slot < 3)
+      .map(item => renderHeaderComponent(item.component)).join("");
+    const end = slots.filter(item => item.slot >= 3)
+      .map(item => renderHeaderComponent(item.component)).join("");
     return `<header class="header-area">
       <div class="slot-row">
         <div class="slot-group">${start}</div>
@@ -119,7 +159,9 @@
       case "account-page": {
         const page = pageById.get(component);
         const icon = component === "home-page" ? "⌂" : "◉";
-        return `<a class="footer-icon-link" href="${pageHref(component)}" aria-label="${escapeHtml(page.label)}" title="${escapeHtml(page.label)}" ${activePage.id === component ? 'aria-current="page"' : ""}>${icon}</a>`;
+        return `<a class="footer-icon-link" href="${pageHref(component)}"
+          aria-label="${escapeHtml(pageLabel(component))}" title="${escapeHtml(pageLabel(component))}"
+          ${activePage.page === component ? 'aria-current="page"' : ""}>${icon}</a>`;
       }
       case "navigation-icon":
         return '<button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" aria-expanded="false">☰</button>';
@@ -131,23 +173,28 @@
   function renderFooter(activePage) {
     const slots = footerSlots.slice().sort((a, b) => a.slot - b.slot);
     return `<footer class="footer-area">
-      <nav class="footer-links" aria-label="Footer">${slots.map(item => renderFooterComponent(item.component, activePage)).join("")}</nav>
+      <nav class="footer-links" aria-label="Footer">
+        ${slots.map(item => renderFooterComponent(item.component, activePage)).join("")}
+      </nav>
       <div id="navigation-panel" class="navigation-panel" hidden></div>
     </footer>`;
   }
 
   function renderPageTitleCard() {
-    // Root is also a Page in Notion, so every Page record is represented.
-    return `<div class="page-card-grid">${pages.map(page =>
-      `<a class="page-card" href="${pageHref(page.id)}">${escapeHtml(page.label)}</a>`
+    // Every Page record is shown once; Layout records are never included.
+    return `<div class="page-card-grid">${pageLayout.map(record =>
+      `<a class="page-card" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
     ).join("")}</div>`;
   }
 
-  function renderInput(component) {
+  function renderInput(component, formId) {
     const definitions = {
       "name-input": { label: "Name", name: "name", type: "text", autocomplete: "name" },
       "email-input": { label: "Email", name: "email", type: "email", autocomplete: "email" },
-      "password-input": { label: "Password", name: "password", type: "password", autocomplete: "current-password" }
+      "password-input": {
+        label: "Password", name: "password", type: "password",
+        autocomplete: formId === "sign-up-form" ? "new-password" : "current-password"
+      }
     };
     const field = definitions[component];
     if (!field) return "";
@@ -171,57 +218,135 @@
   }
 
   function renderForm(component) {
-    const components = formComponents[component] || [];
     const formId = component;
-    const contents = components.map(item => {
-      if (item.endsWith("-input")) return renderInput(item);
+    const contents = (formComponents[component] || []).map(item => {
+      if (item.endsWith("-input")) return renderInput(item, formId);
       if (item.endsWith("-button")) return renderFormButton(item, formId);
       return "";
     }).join("");
     return `<div class="component-panel">
-      <form class="form-card" id="${formId}">${contents}</form>
+      <form class="form-card" id="${formId}" novalidate>
+        ${contents}
+        <p class="form-message" id="${formId}-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p>
+      </form>
     </div>`;
   }
 
-  function renderUserProfile() {
-    const components = formComponents["user-profile-display"];
-    const fields = {
-      "name-display": ["Name", "—"],
-      "role-display": ["Role", "—"],
-      "email-display": ["Email", "—"]
+  function getUserDisplay() {
+    const user = currentSession?.user;
+    const metadata = user?.user_metadata || {};
+    const appMetadata = user?.app_metadata || {};
+    return {
+      name: metadata.full_name || metadata.name || user?.email || "—",
+      email: user?.email || "—",
+      // Role is read from trusted app_metadata. User-editable user_metadata
+      // is never treated as an authorization source.
+      role: appMetadata.role || "Member"
     };
+  }
+
+  function renderUserProfile() {
+    const fields = {
+      "name-display": ["Name", getUserDisplay().name],
+      "role-display": ["Role", getUserDisplay().role],
+      "email-display": ["Email", getUserDisplay().email]
+    };
+    const members = (formComponents["user-profile-display"] || []).filter(item => fields[item]);
+    const rows = members.map(item =>
+      `<div class="profile-field"><span>${fields[item][0]}</span><strong>${escapeHtml(fields[item][1])}</strong></div>`
+    ).join("");
+    const signOut = registry.has("sign-out-button")
+      ? '<button class="profile-sign-out" id="sign-out-button" type="button">Sign Out</button>' : "";
     return `<section class="component-panel profile-card" aria-label="User Profile">
-      ${components.filter(item => fields[item]).map(item =>
-        `<div class="profile-field"><span>${fields[item][0]}</span><strong>${fields[item][1]}</strong></div>`
-      ).join("")}
-      <a class="profile-sign-out" href="${layoutHref("account-page", "sign-in-layout")}">Sign Out</a>
+      ${rows}${signOut}
+      <p class="form-message" id="profile-message" role="status" aria-live="polite"></p>
     </section>`;
   }
 
   function renderDocumentTitleDisplay(layout) {
-    return `<h1>${escapeHtml(titleCaseIdentity(layout))}</h1>`;
+    return `<h1>${escapeHtml(layoutLabel(layout))}</h1>`;
   }
 
   function renderComponent(component) {
+    if (!registry.has(component)) return "";
     switch (component) {
-      case "page-title-card":
-        return renderPageTitleCard();
+      case "page-title-card": return renderPageTitleCard();
       case "brand-intro-display":
         return '<section class="brand-intro"><h2>3B TECH HUB</h2></section>';
       case "sign-in-form":
-      case "sign-up-form":
-        return renderForm(component);
-      case "user-profile-display":
-        return renderUserProfile();
-      default:
-        return "";
+      case "sign-up-form": return renderForm(component);
+      case "user-profile-display": return renderUserProfile();
+      default: return "";
     }
   }
 
   function renderNavigationPanel() {
-    return `<div class="page-card-grid">${pages.map(page =>
-      `<a class="page-card" href="${pageHref(page.id)}">${escapeHtml(page.label)}</a>`
-    ).join("")}</div>`;
+    // Navigation contains only the main Pages recorded in Page & Layout.
+    return `<nav class="navigation-page-links" aria-label="Pages">${pageLayout.map(record =>
+      `<a class="navigation-page-link" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
+    ).join("")}</nav>`;
+  }
+
+  function setFormMessage(formId, message) {
+    const target = document.getElementById(formId + "-message");
+    if (target) target.textContent = message || "";
+  }
+
+  function getAuthClient() {
+    // The host may provide an initialized Supabase client. No keys or secrets
+    // are embedded in this static repository.
+    return window.supabaseClient || null;
+  }
+
+  async function handleAuthSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const client = getAuthClient();
+    if (!client?.auth) {
+      setFormMessage(form.id, "Authentication is not connected. Configure the Supabase client before using account actions.");
+      return;
+    }
+
+    const values = Object.fromEntries(new FormData(form).entries());
+    setFormMessage(form.id, "Please wait…");
+    try {
+      if (form.id === "sign-in-form") {
+        const { error } = await client.auth.signInWithPassword({
+          email: values.email,
+          password: values.password
+        });
+        if (error) throw error;
+        authMessage = "";
+        location.hash = "#/account";
+      } else {
+        const { error } = await client.auth.signUp({
+          email: values.email,
+          password: values.password,
+          options: { data: { full_name: values.name } }
+        });
+        if (error) throw error;
+        setFormMessage(form.id, "Account request submitted. Complete any verification required by the authentication provider.");
+      }
+    } catch (error) {
+      setFormMessage(form.id, error.message || "Authentication failed.");
+    }
+  }
+
+  async function handleSignOut() {
+    const client = getAuthClient();
+    const message = document.getElementById("profile-message");
+    if (!client?.auth) {
+      if (message) message.textContent = "Authentication is not connected.";
+      return;
+    }
+    const { error } = await client.auth.signOut();
+    if (error) {
+      if (message) message.textContent = error.message;
+      return;
+    }
+    currentSession = null;
+    location.hash = "#/account?layout=sign-in-layout";
+    render();
   }
 
   function bindInteractions() {
@@ -235,33 +360,57 @@
     });
 
     ["sign-in-form", "sign-up-form"].forEach(id => {
-      document.getElementById(id)?.addEventListener("submit", event => event.preventDefault());
+      document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
+    document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
   }
 
   function render() {
-    const { page, layout } = getActivePageAndLayout();
-    const layoutTitle = titleCaseIdentity(layout);
-    const components = contentByLayout[layout] || [];
+    const active = getActivePageAndLayout();
+    const components = contentByLayout[active.layout] || [];
+    const documentTitle = layoutLabel(active.layout);
 
     app.innerHTML = `<div class="app-shell">
       <main class="main-area">
         ${renderHeader()}
         <section class="document-title-area" aria-label="Document Title Area">
-          ${renderDocumentTitleDisplay(layout)}
+          ${renderDocumentTitleDisplay(active.layout)}
         </section>
         <section class="content-area" aria-label="Content Area">
           ${components.map(renderComponent).join("")}
         </section>
-        ${renderFooter(page)}
+        ${renderFooter(active)}
       </main>
     </div>`;
 
     bindInteractions();
-    document.title = layoutTitle + " | 3B TECH HUB";
+    document.title = documentTitle + " | 3B TECH HUB";
+  }
+
+  async function initializeAuth() {
+    const client = getAuthClient();
+    if (!client?.auth) return;
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      currentSession = data.session;
+      client.auth.onAuthStateChange((_event, session) => {
+        currentSession = session;
+        if (getActivePageAndLayout().layout === "profile-layout") render();
+      });
+      if (getActivePageAndLayout().layout === "profile-layout" && !currentSession) {
+        location.hash = "#/account?layout=sign-in-layout";
+      } else {
+        render();
+      }
+    } catch (error) {
+      authMessage = error.message || "Unable to read the authentication session.";
+      render();
+    }
   }
 
   window.addEventListener("hashchange", render);
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
   render();
+  initializeAuth();
 })();
