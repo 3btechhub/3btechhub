@@ -353,8 +353,6 @@
   }
 
   function getAuthClient() {
-    // The host may provide an initialized Supabase client. No keys or secrets
-    // are embedded in this static repository.
     return window.supabaseClient || null;
   }
 
@@ -471,14 +469,23 @@
 
   async function initializeAuth() {
     const client = getAuthClient();
-    if (!client?.auth) return;
+    if (!client?.auth) {
+      authMessage = window.supabaseClientError || "Supabase authentication is not available.";
+      render();
+      return;
+    }
     try {
       const { data, error } = await client.auth.getSession();
       if (error) throw error;
       currentSession = data.session;
       client.auth.onAuthStateChange((_event, session) => {
         currentSession = session;
-        if (getActivePageAndLayout().layout === "profile-layout") render();
+        const active = getActivePageAndLayout();
+        if (active.layout === "profile-layout" && !currentSession) {
+          location.hash = "#/account?layout=sign-in-layout";
+          return;
+        }
+        render();
       });
       if (getActivePageAndLayout().layout === "profile-layout" && !currentSession) {
         location.hash = "#/account?layout=sign-in-layout";
@@ -486,7 +493,7 @@
         render();
       }
     } catch (error) {
-      authMessage = error.message || "Unable to read the authentication session.";
+      authMessage = error.message || "Unable to connect to Supabase Auth.";
       render();
     }
   }
