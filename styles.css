@@ -1019,3 +1019,57 @@ input {
     padding-block: var(--space-2);
   }
 }
+
+
+/* Dynamic equal split: the middle viewport is divided 50/50 between title and content */
+.middle-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0;
+  padding-block: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.document-title-area,
+.content-area {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.document-title-area {
+  grid-row: 1;
+  text-align: center;
+}
+
+.content-area {
+  grid-row: 2;
+  overflow: visible;
+}
+
+.content-area > * {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 599px) {
+  .middle-area {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding-block: 0;
+  }
+}
