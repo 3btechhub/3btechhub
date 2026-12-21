@@ -99,3 +99,78 @@ button { color: inherit; }
   padding: .75rem 0 1rem;
   border-top: 1px solid var(--line);
 }
+
+
+/* Notion-defined Document Title, form controls and component displays. */
+.document-title-area {
+  display: block;
+  padding-top: var(--standard-gap);
+}
+.document-title-area h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.content-area {
+  padding-top: var(--standard-gap);
+}
+.form-field {
+  display: grid;
+  gap: .45rem;
+  font-size: .9rem;
+}
+.form-field input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .7rem .8rem;
+  border: 1px solid #d4d4d4;
+  border-radius: .65rem;
+  background: #fff;
+}
+.primary-action {
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: .65rem;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+}
+.secondary-action {
+  min-height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  white-space: nowrap;
+}
+.profile-card {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.profile-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.profile-field span {
+  color: var(--muted);
+}
+.profile-field strong {
+  font-weight: 550;
+}
+.profile-sign-out {
+  padding: 1rem 1.1rem;
+  font-weight: 600;
+}
+.navigation-panel {
+  padding: .75rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
