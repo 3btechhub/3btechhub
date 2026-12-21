@@ -476,3 +476,219 @@ body {
   width: 0;
   height: 0;
 }
+
+/* Consistent, content-led spacing: reserve only the space each element needs */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --control-size: 36px;
+  --chrome-size: clamp(44px, 11vw, 52px);
+}
+
+.slot-row {
+  min-height: var(--chrome-size);
+  height: auto;
+  padding-block: var(--space-1);
+  gap: var(--space-2);
+}
+
+.slot-group,
+.brand,
+.footer-links {
+  gap: var(--space-2);
+}
+
+.brand-mark,
+.icon-button,
+.footer-icon-link {
+  width: var(--control-size);
+  height: var(--control-size);
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+}
+
+.document-title-area {
+  padding: var(--space-2) 0 0;
+}
+
+.document-title-area h1 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.content-area {
+  padding-block: var(--space-2);
+}
+
+.page-card-grid {
+  gap: var(--space-2);
+}
+
+.page-card {
+  min-height: 48px;
+  padding: var(--space-3);
+}
+
+.footer-links {
+  min-height: var(--chrome-size);
+  height: auto;
+  padding-block: var(--space-1);
+}
+
+.form-card {
+  gap: var(--space-3);
+  padding: clamp(12px, 3vw, 20px);
+}
+
+.form-field {
+  gap: var(--space-1);
+}
+
+.form-field input {
+  min-height: 40px;
+  padding: var(--space-2);
+}
+
+.form-actions {
+  gap: var(--space-2);
+}
+
+.primary-action,
+.secondary-action {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.profile-field {
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+}
+
+.profile-sign-out {
+  margin: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.brand-intro {
+  padding: var(--space-4) var(--space-2);
+}
+
+.brand-intro h2 {
+  margin: 0;
+}
+
+.navigation-panel,
+.notification-panel {
+  padding: var(--space-3);
+}
+
+.notification-empty {
+  min-height: 0;
+}
+
+.navigation-section + .navigation-section {
+  margin-top: var(--space-4);
+}
+
+.navigation-section h2 {
+  margin-bottom: var(--space-2);
+}
+
+.navigation-page-links {
+  gap: var(--space-1);
+}
+
+.navigation-page-link {
+  padding: var(--space-2);
+}
+
+.color-mode-toggle {
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page-gutter: 8px;
+    --mobile-gap: 6px;
+    --chrome-size: 44px;
+    --control-size: 34px;
+  }
+
+  .main-area {
+    padding-inline: var(--page-gutter);
+  }
+
+  .document-title-area {
+    padding-top: var(--space-1);
+  }
+
+  .document-title-area h1 {
+    font-size: clamp(18px, 5.5vw, 24px);
+  }
+
+  .content-area {
+    padding-block: var(--space-1);
+  }
+
+  .page-card {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .footer-links {
+    min-height: var(--chrome-size);
+  }
+
+  .form-card {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .profile-field {
+    padding: var(--space-2);
+  }
+
+  .brand-intro {
+    padding: var(--space-3) var(--space-2);
+  }
+}
+
+/* Prevent empty wrappers and default element margins from reserving space */
+[hidden] {
+  display: none !important;
+}
+
+.content-area > :empty,
+.component-panel:empty,
+.slot-group:empty {
+  display: none;
+}
+
+.content-area :is(h1, h2, h3, h4, p, ul, ol) {
+  margin-block-start: 0;
+}
+
+.content-area :is(p, ul, ol) {
+  margin-block-end: var(--space-3);
+}
+
+.content-area :last-child {
+  margin-block-end: 0;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input {
+  min-width: 0;
+}
