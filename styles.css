@@ -8,6 +8,10 @@
   --border: #E5E7EB;
   --muted: #6B7280;
   --radius: 8px;
+  --heading-h1: 32px;
+  --heading-h2: 24px;
+  --heading-h3: 20px;
+  --heading-h4: 18px;
   --standard-gap: 16px;
   --compact-gap: 8px;
   --section-gap: 24px;
@@ -96,9 +100,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   cursor: pointer;
 }
 .document-title-area { display: block; padding-top: var(--standard-gap); }
+h1 { font-size: var(--heading-h1); }
+h2 { font-size: var(--heading-h2); }
+h3 { font-size: var(--heading-h3); }
+h4 { font-size: var(--heading-h4); }
 .document-title-area h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: var(--heading-h1);
   line-height: 1.2;
   font-weight: 650;
 }
@@ -208,7 +216,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   cursor: pointer;
 }
 .brand-intro { text-align: center; padding: var(--large-section-gap) var(--standard-gap); }
-.brand-intro h2 { margin: 0; font-size: 24px; }
+.brand-intro h2 { margin: 0; font-size: var(--heading-h2); }
 .navigation-panel {
   padding: var(--standard-gap) 0;
   border-top: 1px solid var(--border);
