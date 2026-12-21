@@ -1,4 +1,4 @@
-name: Deploy blank site to GitHub Pages
+name: Deploy 3B TECH HUB to GitHub Pages
 
 on:
   push:
