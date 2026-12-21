@@ -332,12 +332,11 @@
       `<a class="navigation-page-link" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
     ).join("");
     const nextMode = getEffectiveColorMode() === "dark" ? "Light" : "Dark";
-    return `<div class="navigation-section">
-        <h2>Link Section</h2>
+    return `<div class="navigation-section navigation-links-section">
         <nav class="navigation-page-links" aria-label="Pages">${links}</nav>
       </div>
-      <div class="navigation-section">
-        <h2>Preference Section</h2>
+      <div class="navigation-separator" role="separator" aria-orientation="horizontal"></div>
+      <div class="navigation-section navigation-preferences-section">
         <button class="color-mode-toggle" id="color-mode-toggle" type="button"
           aria-pressed="${getEffectiveColorMode() === "dark"}">Switch to ${nextMode} Mode</button>
       </div>`;
