@@ -50,8 +50,8 @@
 
   const footerSlots = [
     { slot: 1, span: 1, component: "home-page", as: "Clickable Icon" },
-    { slot: 2, span: 1, component: "account-page", as: "Clickable Icon" },
-    { slot: 3, span: 1, component: "navigation-icon", as: "Clickable Icon" }
+    { slot: 3, span: 1, component: "account-page", as: "Clickable Icon" },
+    { slot: 5, span: 1, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   function renderFixedSlotGrid(slots, renderComponent) {
