@@ -1,1 +1,1 @@
-export const page = Object.freeze({"page":"root-shell-entry","children":["dashboard-layout"],"default":"dashboard-layout"});
+export const page = Object.freeze({page:"root-shell-entry",default:"dashboard-layout"});
