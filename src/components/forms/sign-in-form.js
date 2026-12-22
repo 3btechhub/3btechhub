@@ -1,6 +1,10 @@
-import { renderRelation } from "../../relations/composition.js";
-export function renderSignInForm({escapeHtml,authMessage,layoutHref,renderModule}) {
- const fields=["email-input","password-input"].map(id=>renderRelation("sign-in-form",id,renderModule,{formId:"sign-in-form",escapeHtml})).join("");
- const actions=renderRelation("sign-in-form","form-actions",renderModule,{formId:"sign-in-form",layoutHref});
- return `<div class="component-panel"><form class="form-card" id="sign-in-form">${fields}${actions}<p class="form-message" id="sign-in-form-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p></form></div>`;
+import { renderParent } from "../../relations/composition.js";
+export function renderSignInForm(props) {
+ return renderParent("sign-in-form",({children}) =>
+  `<div class="component-panel"><form class="form-card" id="sign-in-form">${children["email-input"]||""}${children["password-input"]||""}${children["form-actions"]||""}<p class="form-message" id="sign-in-form-message" role="status" aria-live="polite">${props.escapeHtml(props.authMessage||"")}</p></form></div>`,
+  props.renderModule,props,{
+   "email-input":()=>({formId:"sign-in-form",escapeHtml:props.escapeHtml}),
+   "password-input":()=>({formId:"sign-in-form",escapeHtml:props.escapeHtml}),
+   "form-actions":()=>({formId:"sign-in-form",layoutHref:props.layoutHref,renderModule:props.renderModule})
+  });
 }
