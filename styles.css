@@ -497,8 +497,7 @@ body {
 }
 
 .slot-group,
-.brand,
-.footer-links {
+.brand,.footer-links {
   gap: var(--space-2);
 }
 
@@ -997,8 +996,7 @@ input {
 
 .notification-empty {
   min-width: 0;
-  min-height: 44px;
-  display: grid;
+  min-height: 44px;  display: grid;
   place-items: center;
   padding: var(--space-3);
   text-align: center;
@@ -1497,8 +1495,7 @@ input {
 .slot-item[data-slot="9"], .slot-empty[data-slot="9"] { grid-column: 9; }
 .slot-item[data-slot="10"], .slot-empty[data-slot="10"] { grid-column: 10; }
 
-.slot-item[data-slot="2"][data-span="3"] {
-  grid-column: 2 / span 3;
+.slot-item[data-slot="2"][data-span="3"] {  grid-column: 2 / span 3;
 }
 
 @media (min-width: 600px) and (max-width: 1023px) {
@@ -1997,8 +1994,7 @@ button:disabled {
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
 }
 
-.page-card::before {
-  content: "";
+.page-card::before {  content: "";
   position: absolute;
   z-index: -1;
   width: 76%;
@@ -2516,4 +2512,30 @@ button:disabled {
   .footer-area {
     scroll-behavior: auto;
   }
+}
+
+/* Floating panels must escape the wet-glass chrome clipping boundary. */
+.header-area,
+.footer-area {
+  overflow: visible !important;
+  z-index: 200 !important;
+}
+
+.header-area .floating-anchor,
+.footer-area .floating-anchor {
+  position: relative;
+  z-index: 201;
+}
+
+.header-area .navigation-panel,
+.header-area .notification-panel,
+.footer-area .navigation-panel,
+.footer-area .notification-panel {
+  position: fixed !important;
+  z-index: 1000 !important;
+}
+
+.middle-area {
+  position: relative;
+  z-index: 0;
 }
