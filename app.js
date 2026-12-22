@@ -1,9 +1,3 @@
-import { createRouter } from "./src/core/router.js";
-import { escapeHtml } from "./src/core/html.js";
-import { createColorModeManager } from "./src/features/theme/color-mode.js";
-import { createAuthActions } from "./src/features/auth/auth-actions.js";
-import { createSessionInitializer } from "./src/features/auth/session.js";
-import { setupScrollInteractions } from "./src/features/interactions/scroll-controller.js";
 import { registry } from "./src/registry.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
@@ -50,307 +44,70 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
   let currentSession = null;
   let authMessage = "";
+  let middleResizeObserver = null;
+  let middleResizeHandler = null;
 
-  const router = createRouter({ pageLayout, layoutPermissions, getCurrentRole: currentRole });
-  const { pageById, pageByRoute, routeFor, pageLabel, layoutLabel, getLocation, canAccessLayout, getActivePageAndLayout, pageHref, layoutHref } = router;
-
-  function renderHeader() {
-    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function routeFor(identity) {
+    if (identity === "root-shell-entry") return "/";
+    return "/" + identity.replace(/-page$/, "");
   }
 
-
-  function renderFooter(activePage) {
-    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function pageLabel(identity) {
+    if (identity === "root-shell-entry") return "Root";
+    return identity.replace(/-page$/, "").split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
   }
 
-
-  function renderPageTitleCard() {
-    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function layoutLabel(identity) {
+    return identity.replace(/-layout$/, "").split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
   }
 
-
-
-  function renderForm(component) {
-    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[character]));
   }
 
-
-  function renderUserProfile() {
-    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function getLocation() {
+    const raw = location.hash.replace(/^#/, "") || "/";
+    const [path, query = ""] = raw.split("?");
+    return { path: decodeURIComponent(path || "/"), params: new URLSearchParams(query) };
   }
 
-  function renderDocumentTitleDisplay(layout) {
-    return renderDocumentTitleDisplayModule(layout, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function currentRole() {
+    if (!currentSession?.user) return "Visitor";
+    const role = currentSession.user.app_metadata?.role;
+    return ["Owner", "Admin", "Member", "Visitor"].includes(role) ? role : "Member";
   }
 
-  function renderLayoutPillButton(active) {
-    return renderLayoutPillButtonModule(active, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function canAccessLayout(layout) {
+    return (layoutPermissions[layout] || []).includes(currentRole());
   }
 
-  function renderComponent(component) {
-    if (!registry.has(component)) return "";
-    switch (component) {
-      case "page-title-card": return renderPageTitleCard();
-      case "brand-intro-display": return renderBrandIntroDisplay();
-      case "sign-in-form":
-      case "sign-up-form": return renderForm(component);
-      case "user-profile-display": return renderUserProfile();
-      default: return "";
-    }
+  function getActivePageAndLayout() {
+    const locationState = getLocation();
+    const page = pageByRoute.get(locationState.path) || pageById.get("root-shell-entry");
+    const requestedLayout = locationState.params.get("layout");
+    const layout = requestedLayout && page.children.includes(requestedLayout) && canAccessLayout(requestedLayout)
+      ? requestedLayout
+      : canAccessLayout(page.default)
+        ? page.default
+        : page.children.find(canAccessLayout) || "sign-in-layout";
+    return { page, layout };
   }
 
-  const colorMode = createColorModeManager();
-  const { getSelectedColorMode, getEffectiveColorMode, applyColorMode } = colorMode;
-  applyColorMode(getSelectedColorMode());
-
-  function renderNavigationPanel() {
-    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  function pageHref(pageId) {
+    const page = pageById.get(pageId);
+    return page ? "#" + routeFor(pageId) : "#/";
   }
 
-  function renderNotificationPanel() {
-    return renderNotificationPanelModule();
+  function layoutHref(pageId, layoutId) {
+    const page = pageById.get(pageId);
+    if (!page || !page.children.includes(layoutId)) return pageHref(pageId);
+    return "#" + routeFor(pageId) + "?layout=" + encodeURIComponent(layoutId);
   }
 
-  function getAuthClient() { return window.supabaseClient || null; }
-  const authActions = createAuthActions({
-    getAuthClient, getSession: () => currentSession,
-    setSession: value => { currentSession = value; },
-    setAuthMessage: value => { authMessage = value; },
-    getAuthMessage: () => authMessage,
-    render
-  });
-  const { handleAuthSubmit, handleSignOut, setFormMessage } = authActions;
-
-  function bindInteractions() {
-    const toggle = document.getElementById("navigation-toggle");
-    const panel = document.getElementById("navigation-panel");
-    const notificationToggle = document.getElementById("notification-toggle");
-    const notificationPanel = document.getElementById("notification-panel");
-
-    const positionFloatingPanel = (target, trigger, direction) => {
-      if (!target || !trigger) return;
-      const viewportPadding = 8;
-      const triggerGap = 10;
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = window.visualViewport?.height || window.innerHeight;
-      const triggerRect = trigger.getBoundingClientRect();
-
-      // Portal the panel to body so Header/Footer backdrop-filter and
-      // stacking contexts cannot place it underneath the scrolling content.
-      if (target.parentElement !== document.body) document.body.appendChild(target);
-      target.style.position = "fixed";
-      target.style.zIndex = "2147483000";
-      target.style.inset = "auto";
-      target.style.maxWidth = Math.max(0, viewportWidth - viewportPadding * 2) + "px";
-      target.style.maxHeight = Math.max(0, viewportHeight - viewportPadding * 2) + "px";
-      target.style.overflowY = "auto";
-
-      const panelRect = target.getBoundingClientRect();
-      const panelWidth = Math.min(panelRect.width, viewportWidth - viewportPadding * 2);
-      const centeredLeft = triggerRect.left + triggerRect.width / 2 - panelWidth / 2;
-      const left = Math.max(viewportPadding, Math.min(centeredLeft, viewportWidth - panelWidth - viewportPadding));
-      target.style.left = left + "px";
-
-      const roomBelow = viewportHeight - triggerRect.bottom - triggerGap - viewportPadding;
-      const roomAbove = triggerRect.top - triggerGap - viewportPadding;
-      const openBelow = direction === "below"
-        ? roomBelow >= Math.min(panelRect.height, 180) || roomBelow >= roomAbove
-        : roomAbove < Math.min(panelRect.height, 180) && roomBelow > roomAbove;
-      const availableHeight = Math.max(96, openBelow ? roomBelow : roomAbove);
-      target.style.maxHeight = availableHeight + "px";
-      if (openBelow) {
-        target.style.top = Math.min(viewportHeight - availableHeight - viewportPadding, triggerRect.bottom + triggerGap) + "px";
-      } else {
-        target.style.bottom = Math.max(viewportHeight - triggerRect.top + triggerGap, viewportPadding) + "px";
-      }
-
-      const tail = Math.max(12, Math.min(panelWidth - 12, triggerRect.left + triggerRect.width / 2 - left));
-      target.style.setProperty("--tail-offset", tail + "px");
-    };
-
-    const restoreFloatingPanel = (target, trigger) => {
-      if (!target || !trigger) return;
-      target.hidden = true;
-      target.style.cssText = "";
-      const anchor = trigger.closest(".floating-anchor");
-      if (anchor && target.parentElement !== anchor) anchor.appendChild(target);
-    };
-
-    notificationToggle?.setAttribute("aria-controls", "notification-panel");
-    toggle?.setAttribute("aria-controls", "navigation-panel");
-
-    const activateFloatingArea = (anchor) => {
-      const header = document.querySelector(".header-area");
-      const footer = document.querySelector(".footer-area");
-      const parent = anchor?.closest(".header-area, .footer-area");
-      if (!parent) return;
-      if (header) header.style.zIndex = parent === header ? "100" : "30";
-      if (footer) footer.style.zIndex = parent === footer ? "100" : "30";
-      document.querySelectorAll(".floating-anchor").forEach(item => {
-        item.style.zIndex = item === anchor ? "1000" : "60";
-      });
-    };
-
-    notificationToggle?.addEventListener("click", () => {
-      const open = notificationToggle.getAttribute("aria-expanded") === "true";
-      if (!open) {
-        activateFloatingArea(notificationToggle.closest(".floating-anchor"));
-        if (toggle && panel) {
-          toggle.setAttribute("aria-expanded", "false");
-          panel.hidden = true;
-          panel.innerHTML = "";
-        }
-      }
-      notificationToggle.setAttribute("aria-expanded", String(!open));
-      notificationPanel.hidden = open;
-      notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
-      if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
-      else restoreFloatingPanel(notificationPanel, notificationToggle);
-    });
-    toggle?.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      if (!open) {
-        activateFloatingArea(toggle.closest(".floating-anchor"));
-        if (notificationToggle && notificationPanel) {
-          notificationToggle.setAttribute("aria-expanded", "false");
-          notificationPanel.hidden = true;
-          notificationPanel.innerHTML = "";
-        }
-      }
-      toggle.setAttribute("aria-expanded", String(!open));
-      panel.hidden = open;
-      panel.innerHTML = open ? "" : renderNavigationPanel();
-      if (!open) positionFloatingPanel(panel, toggle, "above");
-      else restoreFloatingPanel(panel, toggle);
-    });
-
-    panel?.addEventListener("pointerdown", () => activateFloatingArea(toggle?.closest(".floating-anchor")));
-    notificationPanel?.addEventListener("pointerdown", () => activateFloatingArea(notificationToggle?.closest(".floating-anchor")));
-
-    panel?.addEventListener("click", event => {
-      if (event.target?.id !== "color-mode-toggle") return;
-      const modes = ["system", "light", "dark"];
-      const next = modes[(modes.indexOf(getSelectedColorMode()) + 1) % modes.length];
-      applyColorMode(next);
-      event.target.textContent = "Color: " + next.charAt(0).toUpperCase() + next.slice(1);
-      event.target.setAttribute("aria-label", "Color mode: " + next + ". Activate to change mode");
-    });
-
-    ["sign-in-form", "sign-up-form"].forEach(id => {
-      document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
-    });
-
-    app.addEventListener("keydown", event => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      const group = event.target.closest(".layout-pill-group");
-      if (!group) return;
-      const buttons = Array.from(group.querySelectorAll(".layout-pill-item"));
-      const currentIndex = buttons.indexOf(document.activeElement);
-      if (currentIndex < 0 || buttons.length < 2) return;
-      event.preventDefault();
-      const direction = event.key === "ArrowRight" ? 1 : -1;
-      const next = buttons[(currentIndex + direction + buttons.length) % buttons.length];
-      next.focus();
-      next.scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
-
-    app.addEventListener("click", event => {
-      const layoutButton = event.target.closest("[data-layout]");
-      if (layoutButton && !layoutButton.disabled) {
-        const active = getActivePageAndLayout();
-        const layout = layoutButton.getAttribute("data-layout");
-        if (layout && active.page.children.includes(layout) && canAccessLayout(layout)) {
-          location.hash = layoutHref(active.page.page, layout);
-        }
-        return;
-      }
-      const routeButton = event.target.closest("[data-route]");
-      if (routeButton && !routeButton.disabled) {
-        const route = routeButton.getAttribute("data-route");
-        if (route) location.hash = route;
-      }
-    });
-
-    setupScrollInteractions();
-  }
-
-  function render() {
-    const active = getActivePageAndLayout();
-    const components = contentByLayout[active.layout] || [];
-    const documentTitle = layoutLabel(active.layout);
-
-    app.innerHTML = `<div class="app-shell">
-      <main class="main-area">
-        ${renderHeader()}
-        <div class="middle-area" aria-label="Document and Content">
-          <section class="document-title-area" aria-label="Document Title Area">
-            ${renderDocumentTitleDisplay(active.layout)}
-          </section>
-          ${renderLayoutPillButton(active)}
-          ${renderContentAreaModule(components, renderComponent)}
-        </div>
-        ${renderFooter(active)}
-      </main>
-    </div>`;
-
-    bindInteractions();
-    document.title = documentTitle + " | 3B TECH HUB";
-    // Reveal the app only after its first complete, stable render.
-    document.documentElement.classList.add("app-ready");
-  }
-
-  const initializeAuth = createSessionInitializer({
-    getAuthClient, getSession: () => currentSession,
-    setSession: value => { currentSession = value; },
-    setAuthMessage: value => { authMessage = value; },
-    getActivePageAndLayout, render
-  });
-
-  function closeFloatingPanels(returnFocus = false) {
-    const nav = document.getElementById("navigation-panel");
-    const navButton = document.getElementById("navigation-toggle");
-    const notice = document.getElementById("notification-panel");
-    const noticeButton = document.getElementById("notification-toggle");
-    const header = document.querySelector(".header-area");
-    const footer = document.querySelector(".footer-area");
-    if (header) header.style.zIndex = "";
-    if (footer) footer.style.zIndex = "";
-    document.querySelectorAll(".floating-anchor").forEach(item => { item.style.zIndex = ""; });
-    if (nav && !nav.hidden) {
-      nav.hidden = true; nav.innerHTML = "";
-      navButton?.setAttribute("aria-expanded", "false");
-      if (navButton) restoreFloatingPanel(nav, navButton);
-      if (returnFocus) navButton?.focus();
-    }
-    if (notice && !notice.hidden) {
-      notice.hidden = true; notice.innerHTML = "";
-      noticeButton?.setAttribute("aria-expanded", "false");
-      if (noticeButton) restoreFloatingPanel(notice, noticeButton);
-      if (returnFocus) noticeButton?.focus();
-    }
-  }
-
-  document.addEventListener("click", event => {
-    if (!event.target.closest(".floating-anchor, .navigation-panel, .notification-panel")) closeFloatingPanels(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeFloatingPanels(true);
-  });
-  window.addEventListener("resize", () => closeFloatingPanels(false));
-  window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => {
-    if (getSelectedColorMode() === "system") applyColorMode("system");
-  });
-
-  window.addEventListener("hashchange", () => {
-    closeFloatingPanels(false);
-    render();
-  });
-  if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
-  // Render only after the initial auth state is known. Avoid rendering a
-  // visitor view first and replacing the entire application immediately after.
-  initializeAuth();
-})()  const router = createRouter({ pageLayout, layoutPermissions, getCurrentRole: currentRole });
-  const { pageById, pageByRoute, routeFor, pageLabel, layoutLabel, getLocation, canAccessLayout, getActivePageAndLayout, pageHref, layoutHref } = router;
 
   function renderHeader() {
     return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
@@ -506,6 +263,14 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   }
 
   function bindInteractions() {
+    if (middleResizeObserver) {
+      middleResizeObserver.disconnect();
+      middleResizeObserver = null;
+    }
+    if (middleResizeHandler) {
+      window.removeEventListener("resize", middleResizeHandler);
+      middleResizeHandler = null;
+    }
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
     const notificationToggle = document.getElementById("notification-toggle");
@@ -655,7 +420,155 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
       }
     });
 
-    setupScrollInteractions();
+    // Scroll stages: the title/content ratio is calculated from the Middle Area
+    // height remaining after the Layout Pill Button, so the component does not
+    // distort the established 2:3 title-to-content allocation.
+    const middle = document.querySelector(".middle-area");
+    const title = document.querySelector(".document-title-area");
+    const content = document.querySelector(".content-area");
+    const layoutPill = document.querySelector(".layout-pill-wrap");
+    if (middle && title && content) {
+      const availableHeight = () => Math.max(0, middle.clientHeight - (layoutPill?.offsetHeight || 0));
+      let expandedHeight = availableHeight() * 2 / 5;
+      let minimumHeight = availableHeight() / 10;
+      let titleHeight = expandedHeight;
+      let lastTouchY = null;
+      let touchVelocity = 0;
+      let touchFrame = null;
+      let wheelRemainder = 0;
+      let wheelFrame = null;
+
+      const applyTitleHeight = value => {
+        titleHeight = Math.max(minimumHeight, Math.min(expandedHeight, value));
+        title.style.flex = "0 0 " + titleHeight + "px";
+        title.style.height = titleHeight + "px";
+      };
+
+      const resizeMiddle = () => {
+        const previousExpanded = expandedHeight;
+        const wasExpanded = titleHeight >= previousExpanded - 1;
+        expandedHeight = availableHeight() * 2 / 5;
+        minimumHeight = availableHeight() / 10;
+        const resizedHeight = wasExpanded || previousExpanded <= 0
+          ? expandedHeight
+          : titleHeight / previousExpanded * expandedHeight;
+        applyTitleHeight(resizedHeight);
+      };
+      if (typeof ResizeObserver !== "undefined") {
+        middleResizeObserver = new ResizeObserver(resizeMiddle);
+        middleResizeObserver.observe(middle);
+      } else {
+        middleResizeHandler = resizeMiddle;
+        window.addEventListener("resize", middleResizeHandler);
+      }
+
+      const handleScrollIntent = delta => {
+        let remaining = delta;
+
+        if (remaining < 0 && titleHeight > minimumHeight) {
+          const amount = Math.min(titleHeight - minimumHeight, -remaining);
+          applyTitleHeight(titleHeight - amount);
+          remaining += amount;
+        } else if (remaining > 0 && middle.scrollTop > 0) {
+          const amount = Math.min(middle.scrollTop, remaining);
+          middle.scrollTop -= amount;
+          remaining -= amount;
+        }
+
+        if (remaining < 0 && titleHeight <= minimumHeight) {
+          middle.scrollTop += -remaining;
+        } else if (remaining > 0 && middle.scrollTop <= 0 && titleHeight < expandedHeight) {
+          applyTitleHeight(titleHeight + remaining);
+        }
+      };
+
+      const animateWheel = () => {
+        const step = wheelRemainder * 0.38;
+        if (Math.abs(wheelRemainder) < 0.45) {
+          handleScrollIntent(wheelRemainder);
+          wheelRemainder = 0;
+          wheelFrame = null;
+          return;
+        }
+        handleScrollIntent(step);
+        wheelRemainder -= step;
+        wheelFrame = requestAnimationFrame(animateWheel);
+      };
+
+      applyTitleHeight(expandedHeight);
+
+      middle.addEventListener("wheel", event => {
+        event.preventDefault();
+        stopTouchMomentum();
+        const unit = event.deltaMode === 1 ? 16
+          : event.deltaMode === 2 ? middle.clientHeight : 1;
+        // Wheel/trackpad remains supported as a secondary input.
+        wheelRemainder += -event.deltaY * unit * 1.0;
+        wheelRemainder = Math.max(-middle.clientHeight * 2,
+          Math.min(middle.clientHeight * 2, wheelRemainder));
+        if (wheelFrame === null) wheelFrame = requestAnimationFrame(animateWheel);
+      }, { passive: false });
+
+      // Mobile touch is the primary scroll input: direct finger tracking
+      // plus short momentum after release for a natural swipe experience.
+      const stopTouchMomentum = () => {
+        if (touchFrame !== null) cancelAnimationFrame(touchFrame);
+        touchFrame = null;
+        touchVelocity = 0;
+      };
+
+      const animateTouchMomentum = () => {
+        if (Math.abs(touchVelocity) < 0.35) {
+          stopTouchMomentum();
+          return;
+        }
+        handleScrollIntent(touchVelocity);
+        touchVelocity *= 0.92;
+        touchFrame = requestAnimationFrame(animateTouchMomentum);
+      };
+
+      middle.addEventListener("touchstart", event => {
+        stopTouchMomentum();
+        if (wheelFrame !== null) cancelAnimationFrame(wheelFrame);
+        wheelFrame = null;
+        wheelRemainder = 0;
+        lastTouchY = event.touches[0]?.clientY ?? null;
+      }, { passive: true });
+
+      middle.addEventListener("touchmove", event => {
+        const currentY = event.touches[0]?.clientY;
+        if (lastTouchY === null || currentY === undefined) return;
+        const fingerDelta = currentY - lastTouchY;
+
+        // At the fully expanded title and top of the middle scroller,
+        // leave downward pull gestures to the browser for native pull-to-refresh.
+        if (fingerDelta > 0 && middle.scrollTop <= 0 &&
+            titleHeight >= expandedHeight - 1) {
+          lastTouchY = currentY;
+          touchVelocity = 0;
+          return;
+        }
+
+        event.preventDefault();
+        const scrollDelta = fingerDelta * 1.25;
+        handleScrollIntent(scrollDelta);
+        touchVelocity = scrollDelta;
+        lastTouchY = currentY;
+      }, { passive: false });
+
+      middle.addEventListener("touchend", () => {
+        lastTouchY = null;
+        if (Math.abs(touchVelocity) >= 0.35 && touchFrame === null) {
+          touchFrame = requestAnimationFrame(animateTouchMomentum);
+        }
+      }, { passive: true });
+
+      middle.addEventListener("touchcancel", () => {
+        lastTouchY = null;
+        stopTouchMomentum();
+      }, { passive: true });
+    }
+    document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
   }
 
   function render() {
