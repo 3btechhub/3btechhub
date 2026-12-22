@@ -1,3 +1,10 @@
+import { registry } from "./src/registry.js";
+import { pageLayout } from "./src/pages/index.js";
+import { layoutPermissions } from "./src/layouts/index.js";
+import { contentByLayout, formComponents } from "./src/components/assignments.js";
+import { renderFixedSlotGrid as renderFixedSlotGridModule, renderHeader as renderHeaderModule, renderFooter as renderFooterModule, renderDocumentTitleDisplay as renderDocumentTitleDisplayModule, renderLayoutPillButton as renderLayoutPillButtonModule, renderContentArea as renderContentAreaModule, renderNavigationPanel as renderNavigationPanelModule, renderNotificationPanel as renderNotificationPanelModule } from "./src/areas/index.js";
+import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDisplay, renderForm as renderFormModule, renderUserProfile as renderUserProfileModule } from "./src/components/index.js";
+
 (() => {
   "use strict";
 
@@ -8,38 +15,9 @@
    * Keep configuration in source code; do not add JSON configuration files.
    */
 
-  const registry = new Set([
-    "role-display", "email-display", "sign-in-button", "sign-out-button",
-    "sign-up-button", "page-title-card", "back-button", "brand-intro-display",
-    "brand-logo-display", "brand-title-display", "document-title-display",
-    "user-profile-display", "user-avatar", "sign-in-form", "sign-up-form", "email-input",
-    "name-input", "password-input", "navigation-icon", "notification-icon",
-    "name-display", "content-page", "dashboard-layout", "root-shell-entry",
-    "footer-area", "header-area", "home-page", "icon-layout", "image-layout",
-    "language-layout", "main-area", "media-page", "navigation-layout",
-    "notification-layout", "overview-layout", "permission-layout",
-    "product-layout", "profile-layout", "region-layout", "role-layout",
-    "service-layout", "sign-in-layout", "sign-up-layout", "technician-layout",
-    "theme-layout", "user-layout", "video-layout", "workshop-layout",
-    "preference-page", "settings-page", "slot-area", "document-title-area",
-    "account-page", "activity-logs-layout", "administrator-page",
-    "brand-layout", "color-mode-layout", "content-area", "layout-pill-button"
-  ]);
-
   // Page & Layout: each row is one main page with its allowed child layouts
   // and its default child layout. Relation values are represented by Registry
   // identities, not by a second independent page list.
-  const pageLayout = [
-    { page: "account-page", children: ["sign-in-layout", "sign-up-layout", "profile-layout"], default: "profile-layout" },
-    { page: "administrator-page", children: ["user-layout", "role-layout", "permission-layout"], default: "user-layout" },
-    { page: "content-page", children: ["service-layout", "product-layout", "technician-layout", "workshop-layout"], default: "service-layout" },
-    { page: "home-page", children: ["overview-layout"], default: "overview-layout" },
-    { page: "media-page", children: ["image-layout", "video-layout", "icon-layout"], default: "image-layout" },
-    { page: "preference-page", children: ["region-layout", "language-layout", "theme-layout", "color-mode-layout"], default: "region-layout" },
-    { page: "root-shell-entry", children: ["dashboard-layout"], default: "dashboard-layout" },
-    { page: "settings-page", children: ["brand-layout", "notification-layout", "navigation-layout", "activity-logs-layout"], default: "brand-layout" }
-  ].filter(record => registry.has(record.page));
-
   // Header & Footer: fixed 10-slot grids. Slot 2 spans positions 2–4.
   // Empty positions remain present; components never auto-flow into other slots.
   const headerSlots = [
@@ -54,74 +32,13 @@
     { slot: 5, span: 1, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
-  function renderFixedSlotGrid(slots, renderComponent) {
-    const occupied = new Set();
-    const placements = slots.map(item => {
-      const span = item.span || 1;
-      for (let position = item.slot; position < item.slot + span; position += 1) {
-        occupied.add(position);
-      }
-      return {
-        slot: item.slot,
-        markup: `<div class="slot-item" data-slot="${item.slot}" data-span="${span}">${renderComponent(item)}</div>`
-      };
-    });
-
-    for (let position = 1; position <= 10; position += 1) {
-      if (!occupied.has(position)) {
-        placements.push({
-          slot: position,
-          markup: `<span class="slot-empty" data-slot="${position}" aria-hidden="true"></span>`
-        });
-      }
-    }
-
-    return placements.sort((a, b) => a.slot - b.slot).map(item => item.markup).join("");
+  function renderFixedSlotGrid(slots, renderer) {
+    return renderFixedSlotGridModule(slots, renderer);
   }
 
   // Layout Permission: permissions are copied from the current Notion records.
-  const layoutPermissions = {
-    "dashboard-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "overview-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "service-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "product-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "technician-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "workshop-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "image-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "video-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "sign-in-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "sign-up-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "profile-layout": ["Owner", "Admin", "Member"],
-    "navigation-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "activity-logs-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "brand-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "role-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "theme-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "icon-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "language-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "notification-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "color-mode-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "region-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "permission-layout": ["Owner", "Admin", "Member", "Visitor"],
-    "user-layout": ["Owner", "Admin", "Member", "Visitor"]
-  };
-
   // Content Area: only the five assignments currently present in Notion.
-  const contentByLayout = {
-    "dashboard-layout": ["page-title-card"],
-    "overview-layout": ["brand-intro-display"],
-    "sign-in-layout": ["sign-in-form"],
-    "sign-up-layout": ["sign-up-form"],
-    "profile-layout": ["user-profile-display"]
-  };
-
   // Explicit form component membership from the 3B TECH HUB specification.
-  const formComponents = {
-    "sign-in-form": ["email-input", "password-input", "sign-in-button"],
-    "sign-up-form": ["name-input", "email-input", "password-input", "sign-up-button"],
-    "user-profile-display": ["user-avatar", "name-display", "role-display", "email-display", "sign-out-button"]
-  };
-
   const app = document.getElementById("app");
   const pageById = new Map(pageLayout.map(record => [record.page, record]));
   const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
@@ -205,11 +122,7 @@
   }
 
   function renderHeader() {
-    return `<header class="header-area">
-      <div class="slot-row slot-grid" aria-label="Header slots">
-        ${renderFixedSlotGrid(headerSlots, renderHeaderComponent)}
-      </div>
-    </header>`;
+    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderFooterComponent(item, activePage) {
@@ -232,11 +145,7 @@
   }
 
   function renderFooter(activePage) {
-    return `<footer class="footer-area">
-      <nav class="footer-links slot-grid" aria-label="Footer slots">
-        ${renderFixedSlotGrid(footerSlots, item => renderFooterComponent(item, activePage))}
-      </nav>
-    </footer>`;
+    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function pageIconSvg(identity) {
@@ -255,13 +164,7 @@
   }
 
   function renderPageTitleCard() {
-    // Every Page record is shown once; Layout records are never included.
-    return `<div class="page-card-grid">${pageLayout.map(record =>
-      `<button class="page-card" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>
-        ${pageIconSvg(record.page)}
-        <span class="page-card-label">${escapeHtml(pageLabel(record.page))}</span>
-      </button>`
-    ).join("")}</div>`;
+    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderInput(component, formId) {
@@ -297,18 +200,7 @@
   }
 
   function renderForm(component) {
-    const formId = component;
-    const contents = (formComponents[component] || []).map(item => {
-      if (item.endsWith("-input")) return renderInput(item, formId);
-      if (item.endsWith("-button")) return renderFormButton(item, formId);
-      return "";
-    }).join("");
-    return `<div class="component-panel">
-      <form class="form-card" id="${formId}">
-        ${contents}
-        <p class="form-message" id="${formId}-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p>
-      </form>
-    </div>`;
+    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function getUserDisplay() {
@@ -325,56 +217,22 @@
   }
 
   function renderUserProfile() {
-    const user = currentSession?.user;
-    const metadata = user?.user_metadata || {};
-    const appMetadata = user?.app_metadata || {};
-    const display = getUserDisplay();
-    const avatarSource = metadata.avatar_url || metadata.picture || appMetadata.avatar_url || "";
-    const safeAvatarSource = /^https?:\/\//i.test(avatarSource) ? avatarSource : "";
-    const initials = display.name.split(/\s+/).filter(Boolean).slice(0, 2)
-      .map(part => part.charAt(0).toUpperCase()).join("") || "U";
-    const avatar = registry.has("user-avatar")
-      ? `<div class="profile-avatar" role="img" aria-label="User Avatar">${safeAvatarSource
-          ? `<img src="${escapeHtml(safeAvatarSource)}" alt="" referrerpolicy="no-referrer">`
-          : `<span aria-hidden="true">${escapeHtml(initials)}</span>`}</div>`
-      : "";
-    const fields = {
-      "name-display": ["Name", display.name],
-      "role-display": ["Role", display.role],
-      "email-display": ["Email", display.email]
-    };
-    const members = (formComponents["user-profile-display"] || []).filter(item => fields[item]);
-    const rows = members.map(item =>
-      `<div class="profile-field"><span>${fields[item][0]}</span><strong>${escapeHtml(fields[item][1])}</strong></div>`
-    ).join("");
-    const signOut = registry.has("sign-out-button")
-      ? '<button class="profile-sign-out" id="sign-out-button" type="button">Sign Out</button>' : "";
-    return `<section class="component-panel profile-card" aria-label="User Profile">
-      ${avatar}${rows}${signOut}
-      <p class="form-message" id="profile-message" role="status" aria-live="polite"></p>
-    </section>`;
+    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderDocumentTitleDisplay(layout) {
-    return `<h1>${escapeHtml(layoutLabel(layout))}</h1>`;
+    return renderDocumentTitleDisplayModule(layout, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderLayoutPillButton(active) {
-    const items = active.page.children.filter(canAccessLayout);
-    if (items.length < 2 || !registry.has("layout-pill-button")) return "";
-    return `<nav class="layout-pill-wrap" aria-label="${escapeHtml(pageLabel(active.page.page))} layouts">
-      <div class="layout-pill-group" role="group" aria-label="Choose layout">
-        ${items.map(layout => `<button class="layout-pill-item" type="button" data-layout="${escapeHtml(layout)}" aria-current="${active.layout === layout ? "page" : "false"}" ${active.layout === layout ? "aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${escapeHtml(layoutLabel(layout))}</button>`).join("")}
-      </div>
-    </nav>`;
+    return renderLayoutPillButtonModule(active, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderComponent(component) {
     if (!registry.has(component)) return "";
     switch (component) {
       case "page-title-card": return renderPageTitleCard();
-      case "brand-intro-display":
-        return '<section class="brand-intro"><h2>3B TECH HUB</h2></section>';
+      case "brand-intro-display": return renderBrandIntroDisplay();
       case "sign-in-form":
       case "sign-up-form": return renderForm(component);
       case "user-profile-display": return renderUserProfile();
@@ -407,24 +265,11 @@
   applyColorMode(getSelectedColorMode());
 
   function renderNavigationPanel() {
-    // Link Section contains only main Pages recorded in Page & Layout.
-    const links = pageLayout.map(record =>
-      `<button class="navigation-page-link" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>${escapeHtml(pageLabel(record.page))}</button>`
-    ).join("");
-    const selectedMode = getSelectedColorMode();
-    const modeLabel = selectedMode.charAt(0).toUpperCase() + selectedMode.slice(1);
-    return `<div class="navigation-section navigation-links-section">
-        <nav class="navigation-page-links" aria-label="Pages">${links}</nav>
-      </div>
-      <div class="navigation-separator" role="separator" aria-orientation="horizontal"></div>
-      <div class="navigation-section navigation-preferences-section">
-        <button class="color-mode-toggle" id="color-mode-toggle" type="button"
-          aria-label="Color mode: ${modeLabel}. Activate to change mode">Color: ${modeLabel}</button>
-      </div>`;
+    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderNotificationPanel() {
-    return '<div class="notification-empty" role="status" aria-live="polite">No notifications.</div>';
+    return renderNotificationPanelModule();
   }
 
   function setFormMessage(formId, message) {
@@ -826,7 +671,7 @@
           </section>
           ${renderLayoutPillButton(active)}
           <section class="content-area" aria-label="Content Area">
-            ${components.map(renderComponent).join("")}
+            ${renderContentAreaModule(components, renderComponent)}
           </section>
         </div>
         ${renderFooter(active)}
