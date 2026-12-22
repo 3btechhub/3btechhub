@@ -1,1 +1,4 @@
-export function renderNotificationPanel(){return '<div class="notification-empty" role="status" aria-live="polite">No notifications.</div>';}
+import { renderRelation } from "../relations/composition.js";
+export function renderNotificationPanel(context={}) {
+ return renderRelation("notification-panel","notification-empty",context.renderModule,{});
+}
