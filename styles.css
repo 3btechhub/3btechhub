@@ -1742,3 +1742,14 @@ button:disabled {
   border-right: 8px solid transparent;
   border-top: 8px solid var(--background);
 }
+
+
+/* Keep overlay tails centered on their actual trigger after viewport placement */
+.notification-panel::before,
+.notification-panel::after,
+.navigation-panel::before,
+.navigation-panel::after {
+  left: var(--tail-offset, 50%);
+  right: auto;
+  transform: translateX(-50%);
+}
