@@ -50,8 +50,8 @@
 
   const footerSlots = [
     { slot: 1, span: 1, component: "home-page", as: "Clickable Icon" },
-    { slot: 3, span: 1, component: "account-page", as: "Clickable Icon" },
-    { slot: 5, span: 1, component: "navigation-icon", as: "Clickable Icon" }
+    { slot: 2, span: 1, component: "account-page", as: "Clickable Icon" },
+    { slot: 3, span: 1, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   function renderFixedSlotGrid(slots, renderComponent) {
@@ -127,6 +127,8 @@
   const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
   let currentSession = null;
   let authMessage = "";
+  let middleResizeObserver = null;
+  let middleResizeHandler = null;
 
   function routeFor(identity) {
     if (identity === "root-shell-entry") return "/";
@@ -223,7 +225,7 @@
           ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</a>`;
       }
       case "navigation-icon":
-        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
+        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
       default:
         return "";
     }
@@ -424,6 +426,14 @@
   }
 
   function bindInteractions() {
+    if (middleResizeObserver) {
+      middleResizeObserver.disconnect();
+      middleResizeObserver = null;
+    }
+    if (middleResizeHandler) {
+      window.removeEventListener("resize", middleResizeHandler);
+      middleResizeHandler = null;
+    }
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
     const notificationToggle = document.getElementById("notification-toggle");
@@ -465,8 +475,8 @@
     const title = document.querySelector(".document-title-area");
     const content = document.querySelector(".content-area");
     if (middle && title && content) {
-      const expandedHeight = middle.clientHeight * 2 / 5;
-      const minimumHeight = middle.clientHeight / 10;
+      let expandedHeight = middle.clientHeight * 2 / 5;
+      let minimumHeight = middle.clientHeight / 10;
       let titleHeight = expandedHeight;
       let lastTouchY = null;
       let touchVelocity = 0;
@@ -479,6 +489,24 @@
         title.style.flex = "0 0 " + titleHeight + "px";
         title.style.height = titleHeight + "px";
       };
+
+      const resizeMiddle = () => {
+        const previousExpanded = expandedHeight;
+        const wasExpanded = titleHeight >= previousExpanded - 1;
+        expandedHeight = middle.clientHeight * 2 / 5;
+        minimumHeight = middle.clientHeight / 10;
+        const resizedHeight = wasExpanded || previousExpanded <= 0
+          ? expandedHeight
+          : titleHeight / previousExpanded * expandedHeight;
+        applyTitleHeight(resizedHeight);
+      };
+      if (typeof ResizeObserver !== "undefined") {
+        middleResizeObserver = new ResizeObserver(resizeMiddle);
+        middleResizeObserver.observe(middle);
+      } else {
+        middleResizeHandler = resizeMiddle;
+        window.addEventListener("resize", middleResizeHandler);
+      }
 
       const handleScrollIntent = delta => {
         let remaining = delta;
@@ -517,6 +545,7 @@
 
       middle.addEventListener("wheel", event => {
         event.preventDefault();
+        stopTouchMomentum();
         const unit = event.deltaMode === 1 ? 16
           : event.deltaMode === 2 ? middle.clientHeight : 1;
         // Wheel/trackpad remains supported as a secondary input.
@@ -546,6 +575,9 @@
 
       middle.addEventListener("touchstart", event => {
         stopTouchMomentum();
+        if (wheelFrame !== null) cancelAnimationFrame(wheelFrame);
+        wheelFrame = null;
+        wheelRemainder = 0;
         lastTouchY = event.touches[0]?.clientY ?? null;
       }, { passive: true });
 
