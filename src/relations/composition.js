@@ -18,6 +18,7 @@ export const relations = Object.freeze({
  "administration-page": Object.freeze(["user-layout","role-layout","permission-layout"]),
  "settings-page": Object.freeze(["brand-layout","notification-layout","navigation-layout","activity-logs-layout"]),
  "root-shell-entry": Object.freeze(["dashboard-layout"]),
+ "app-shell": Object.freeze(["main-area"]),
  "main-area": Object.freeze(["header-area","middle-area","footer-area"]),
  "middle-area": Object.freeze(["document-title-area","layout-pill-button","content-area"]),
  "content-area": Object.freeze(["page-content"]),
