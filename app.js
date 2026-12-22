@@ -30,13 +30,13 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const headerSlots = [
     { slot: 1, span: 1, component: "brand-logo-display", as: "Normal" },
     { slot: 2, span: 3, component: "brand-title-display", as: "Normal" },
-    { slot: 5, span: 1, component: "notification-icon", as: "Clickable Icon" }
+    { slot: 5, span: 1, component: "notification-component", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   const footerSlots = [
     { slot: 1, span: 1, component: "home-page", as: "Clickable Icon" },
     { slot: 3, span: 1, component: "account-page", as: "Clickable Icon" },
-    { slot: 5, span: 1, component: "navigation-icon", as: "Clickable Icon" }
+    { slot: 5, span: 1, component: "navigation-component", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   function renderFixedSlotGrid(slots, renderer) {
