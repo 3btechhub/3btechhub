@@ -6,6 +6,7 @@ import { createSessionInitializer } from "./src/features/auth/session.js";
 import { createInteractionBinder } from "./src/features/interactions/interaction-binder.js";
 import { createFloatingPanelController } from "./src/features/interactions/floating-panel-controller.js";
 import { registry } from "./src/registry.js";
+import { hasRelation } from "./src/relations/composition.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
 import { contentByLayout, formComponents } from "./src/components/assignments.js";
@@ -114,8 +115,8 @@ import { renderAccountIcon } from "./src/components/account-icon.js";
 
 
 
-  function renderForm(component) {
-    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, layoutHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
+  function renderForm(component, parentId) {
+    return renderFormModule(component, parentId, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, layoutHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
 
@@ -131,13 +132,13 @@ import { renderAccountIcon } from "./src/components/account-icon.js";
     return renderLayoutPillButtonModule(active, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
-  function renderComponent(component) {
-    if (!registry.has(component)) return "";
+  function renderComponent(component, parentId) {
+    if (!registry.has(component) || !hasRelation(parentId, component)) return "";
     switch (component) {
       case "page-title-card": return renderPageTitleCard();
       case "brand-intro-display": return renderBrandIntroDisplay();
       case "sign-in-form":
-      case "sign-up-form": return renderForm(component);
+      case "sign-up-form": return renderForm(component, parentId);
       case "user-profile-display": return renderUserProfile();
       default: return registry.has(component) ? `<div class="registry-component" data-registry-component="${escapeHtml(component)}" aria-label="${escapeHtml(component)}"></div>` : "";
     }
@@ -230,7 +231,7 @@ import { renderAccountIcon } from "./src/components/account-icon.js";
       contentArea.innerHTML = template;
       const componentTarget = contentArea.querySelector("[data-page-components]");
       if (componentTarget) {
-        componentTarget.innerHTML = renderContentAreaModule(components, renderComponent);
+        componentTarget.innerHTML = renderContentAreaModule(components, component => renderComponent(component, active.layout));
       }
       bindInteractions();
       document.documentElement.classList.add("app-ready");
