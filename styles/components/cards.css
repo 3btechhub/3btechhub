@@ -383,3 +383,15 @@
     --page-card-max: 12.5rem;
   }
 }
+
+
+/* Standard card-grid rhythm: identical horizontal and vertical spacing. */
+.page-card-grid {
+  column-gap: var(--standard-gap) !important;
+  row-gap: var(--standard-gap) !important;
+  align-content: start;
+}
+
+.page-card-grid > .page-card {
+  align-self: start;
+}
