@@ -7,14 +7,17 @@ export function createFloatingPanelController(){
       const viewportHeight = window.visualViewport?.height || window.innerHeight;
       const triggerRect = trigger.getBoundingClientRect();
 
-      // Portal the panel to body so Header/Footer backdrop-filter and
-      // stacking contexts cannot place it underneath the scrolling content.
+      // Portal the panel to body so chrome backdrop filters cannot clip it.
       if (target.parentElement !== document.body) document.body.appendChild(target);
       target.style.position = "fixed";
       target.style.zIndex = "2147483000";
       target.style.inset = "auto";
-      target.style.maxWidth = Math.max(0, viewportWidth - viewportPadding * 2) + "px";
-      target.style.maxHeight = Math.max(0, viewportHeight - viewportPadding * 2) + "px";
+      target.style.boxSizing = "border-box";
+      target.style.width = "max-content";
+      target.style.minWidth = "0";
+      target.style.maxWidth = Math.max(0, Math.min(320, viewportWidth - viewportPadding * 2)) + "px";
+      target.style.height = "auto";
+      target.style.overflowX = "hidden";
       target.style.overflowY = "auto";
 
       const panelRect = target.getBoundingClientRect();
@@ -23,15 +26,23 @@ export function createFloatingPanelController(){
       const left = Math.max(viewportPadding, Math.min(centeredLeft, viewportWidth - panelWidth - viewportPadding));
       target.style.left = left + "px";
 
-      const roomBelow = viewportHeight - triggerRect.bottom - triggerGap - viewportPadding;
-      const roomAbove = triggerRect.top - triggerGap - viewportPadding;
-      const openBelow = direction === "below"
-        ? roomBelow >= Math.min(panelRect.height, 180) || roomBelow >= roomAbove
-        : roomAbove < Math.min(panelRect.height, 180) && roomBelow > roomAbove;
-      const availableHeight = Math.max(96, openBelow ? roomBelow : roomAbove);
+      const roomBelow = Math.max(0, viewportHeight - triggerRect.bottom - triggerGap - viewportPadding);
+      const roomAbove = Math.max(0, triggerRect.top - triggerGap - viewportPadding);
+      const preferredRoom = direction === "below" ? roomBelow : roomAbove;
+      const alternateRoom = direction === "below" ? roomAbove : roomBelow;
+      const minimumUsefulHeight = Math.min(panelRect.height, 180);
+      const openBelow = preferredRoom >= minimumUsefulHeight
+        ? direction === "below"
+        : alternateRoom > preferredRoom
+          ? direction !== "below"
+          : direction === "below";
+      const availableRoom = openBelow ? roomBelow : roomAbove;
+      const maximumPanelHeight = Math.min(viewportHeight * 0.7, 512);
+      const availableHeight = Math.max(0, Math.min(maximumPanelHeight, availableRoom));
       target.style.maxHeight = availableHeight + "px";
+
       if (openBelow) {
-        target.style.top = Math.min(viewportHeight - availableHeight - viewportPadding, triggerRect.bottom + triggerGap) + "px";
+        target.style.top = Math.min(viewportHeight - viewportPadding - availableHeight, triggerRect.bottom + triggerGap) + "px";
       } else {
         target.style.bottom = Math.max(viewportHeight - triggerRect.top + triggerGap, viewportPadding) + "px";
       }
