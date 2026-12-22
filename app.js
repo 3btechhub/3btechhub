@@ -452,6 +452,8 @@
       const minimumHeight = middle.clientHeight / 10;
       let titleHeight = expandedHeight;
       let lastTouchY = null;
+      let wheelRemainder = 0;
+      let wheelFrame = null;
 
       const applyTitleHeight = value => {
         titleHeight = Math.max(minimumHeight, Math.min(expandedHeight, value));
@@ -479,11 +481,29 @@
         }
       };
 
+      const animateWheel = () => {
+        const step = wheelRemainder * 0.38;
+        if (Math.abs(wheelRemainder) < 0.45) {
+          handleScrollIntent(wheelRemainder);
+          wheelRemainder = 0;
+          wheelFrame = null;
+          return;
+        }
+        handleScrollIntent(step);
+        wheelRemainder -= step;
+        wheelFrame = requestAnimationFrame(animateWheel);
+      };
+
       applyTitleHeight(expandedHeight);
 
       middle.addEventListener("wheel", event => {
         event.preventDefault();
-        handleScrollIntent(-event.deltaY);
+        const unit = event.deltaMode === 1 ? 16
+          : event.deltaMode === 2 ? middle.clientHeight : 1;
+        wheelRemainder += -event.deltaY * unit * 1.35;
+        wheelRemainder = Math.max(-middle.clientHeight * 2,
+          Math.min(middle.clientHeight * 2, wheelRemainder));
+        if (wheelFrame === null) wheelFrame = requestAnimationFrame(animateWheel);
       }, { passive: false });
 
       middle.addEventListener("touchstart", event => {
@@ -494,7 +514,7 @@
         const currentY = event.touches[0]?.clientY;
         if (lastTouchY === null || currentY === undefined) return;
         event.preventDefault();
-        handleScrollIntent(currentY - lastTouchY);
+        handleScrollIntent((currentY - lastTouchY) * 1.15);
         lastTouchY = currentY;
       }, { passive: false });
 
