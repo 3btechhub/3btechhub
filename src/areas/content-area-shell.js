@@ -1,5 +1,6 @@
-import { renderRelation } from "../relations/composition.js";
-export function renderContentAreaShell({renderModule}) {
- const pageContent=renderRelation("content-area","page-content",renderModule,{});
- return '<section class="content-area" aria-label="Content Area">'+pageContent+'</section>';
+import { renderParent } from "../relations/composition.js";
+export function renderContentAreaShell(props) {
+ return renderParent("content-area",({children}) =>
+  '<section class="content-area" aria-label="Content Area">'+(children["page-content"]||"")+'</section>',
+  props.renderModule,props);
 }
