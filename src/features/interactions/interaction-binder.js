@@ -1,7 +1,8 @@
 import { bindPageCardReordering } from "./page-card-reorder.js";
 import { setupScrollInteractions } from "./scroll-controller.js";
 export function createInteractionBinder(context) {
- const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit } = context;
+ const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit, render } = context;
+ const navigateToRoute = route => { if (!route) return; if (location.hash !== route) location.hash = route; render(); };
  const {positionFloatingPanel,restoreFloatingPanel,activateFloatingArea}=context.floatingPanelController;
  let brandLogoTimer = null;
  const logoTransitions = ["flip","rotate","slide","fade","bounce"];
@@ -77,7 +78,7 @@ export function createInteractionBinder(context) {
       const routeButton = event.target.closest("[data-route]");
       if (routeButton && !routeButton.disabled) {
         const route = routeButton.getAttribute("data-route");
-        if (route) location.hash = route;
+        if (route) navigateToRoute(route);
         return;
       }
       if (event.target?.id !== "color-mode-toggle") return;
@@ -113,7 +114,7 @@ export function createInteractionBinder(context) {
         const footerLink = event.target.closest(".footer-icon-link[data-route]");
         if (!footerLink || footerLink.disabled) return;
         const route = footerLink.getAttribute("data-route");
-        if (route) location.hash = route;
+        if (route) navigateToRoute(route);
       });
     }
 
@@ -124,7 +125,7 @@ export function createInteractionBinder(context) {
         if (!pageCard || pageCard.disabled) return;
         if (pageCard.closest(".page-card-manager")?.classList.contains("is-editing")) return;
         const route = pageCard.getAttribute("data-route");
-        if (route) location.hash = route;
+        if (route) navigateToRoute(route);
       });
     }
 
@@ -134,7 +135,7 @@ export function createInteractionBinder(context) {
         const active = getActivePageAndLayout();
         const layout = layoutButton.getAttribute("data-layout");
         if (layout && active.page.children.includes(layout) && canAccessLayout(layout)) {
-          location.hash = layoutHref(active.page.page, layout);
+          navigateToRoute(layoutHref(active.page.page, layout));
         }
       }
     });
