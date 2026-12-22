@@ -7,6 +7,8 @@
  */
 export const relations = Object.freeze({
  "header-area": Object.freeze(["brand-logo-display","brand-title-display","notification-component"]),
+ "notification-component": Object.freeze(["notification-panel"]),
+ "navigation-component": Object.freeze(["navigation-panel"]),
  "footer-area": Object.freeze(["home-icon","account-icon","navigation-component"]),
  "user-profile-display": Object.freeze(["user-avatar","name-display","role-display","email-display","sign-out-button"]),
  "sign-in-form": Object.freeze(["email-input","password-input","form-actions"]),
