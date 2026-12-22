@@ -1,3 +1,9 @@
+import { createRouter } from "./src/core/router.js";
+import { escapeHtml } from "./src/core/html.js";
+import { createColorModeManager } from "./src/features/theme/color-mode.js";
+import { createAuthActions } from "./src/features/auth/auth-actions.js";
+import { createSessionInitializer } from "./src/features/auth/session.js";
+import { setupScrollInteractions } from "./src/features/interactions/scroll-controller.js";
 import { registry } from "./src/registry.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
@@ -44,36 +50,6 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
   let currentSession = null;
   let authMessage = "";
-  let middleResizeObserver = null;
-  let middleResizeHandler = null;
-
-  function routeFor(identity) {
-    if (identity === "root-shell-entry") return "/";
-    return "/" + identity.replace(/-page$/, "");
-  }
-
-  function pageLabel(identity) {
-    if (identity === "root-shell-entry") return "Root";
-    return identity.replace(/-page$/, "").split("-")
-      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
-  }
-
-  function layoutLabel(identity) {
-    return identity.replace(/-layout$/, "").split("-")
-      .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
-  }
-
-  function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[character]));
-  }
-
-  function getLocation() {
-    const raw = location.hash.replace(/^#/, "") || "/";
-    const [path, query = ""] = raw.split("?");
-    return { path: decodeURIComponent(path || "/"), params: new URLSearchParams(query) };
-  }
 
   function currentRole() {
     if (!currentSession?.user) return "Visitor";
@@ -81,33 +57,8 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     return ["Owner", "Admin", "Member", "Visitor"].includes(role) ? role : "Member";
   }
 
-  function canAccessLayout(layout) {
-    return (layoutPermissions[layout] || []).includes(currentRole());
-  }
-
-  function getActivePageAndLayout() {
-    const locationState = getLocation();
-    const page = pageByRoute.get(locationState.path) || pageById.get("root-shell-entry");
-    const requestedLayout = locationState.params.get("layout");
-    const layout = requestedLayout && page.children.includes(requestedLayout) && canAccessLayout(requestedLayout)
-      ? requestedLayout
-      : canAccessLayout(page.default)
-        ? page.default
-        : page.children.find(canAccessLayout) || "sign-in-layout";
-    return { page, layout };
-  }
-
-  function pageHref(pageId) {
-    const page = pageById.get(pageId);
-    return page ? "#" + routeFor(pageId) : "#/";
-  }
-
-  function layoutHref(pageId, layoutId) {
-    const page = pageById.get(pageId);
-    if (!page || !page.children.includes(layoutId)) return pageHref(pageId);
-    return "#" + routeFor(pageId) + "?layout=" + encodeURIComponent(layoutId);
-  }
-
+  const router = createRouter({ pageLayout, layoutPermissions, getCurrentRole: currentRole });
+  const { pageById, pageByRoute, routeFor, pageLabel, layoutLabel, getLocation, canAccessLayout, getActivePageAndLayout, pageHref, layoutHref } = router;
 
   function renderHeader() {
     return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
@@ -154,28 +105,8 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     }
   }
 
-  function getSelectedColorMode() {
-    try {
-      const saved = localStorage.getItem("3btechhub-color-mode");
-      return ["system", "light", "dark"].includes(saved) ? saved : "system";
-    } catch (_) { return "system"; }
-  }
-
-  function getEffectiveColorMode() {
-    const selected = getSelectedColorMode();
-    if (selected === "light" || selected === "dark") return selected;
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function applyColorMode(mode) {
-    const selected = ["system", "light", "dark"].includes(mode) ? mode : "system";
-    try { localStorage.setItem("3btechhub-color-mode", selected); } catch (_) {}
-    if (selected === "system") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = selected;
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = getEffectiveColorMode() === "dark" ? "#000000" : "#ffffff";
-  }
-
+  const colorMode = createColorModeManager();
+  const { getSelectedColorMode, getEffectiveColorMode, applyColorMode } = colorMode;
   applyColorMode(getSelectedColorMode());
 
   function renderNavigationPanel() {
@@ -186,91 +117,16 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     return renderNotificationPanelModule();
   }
 
-  function setFormMessage(formId, message) {
-    const target = document.getElementById(formId + "-message");
-    if (target) target.textContent = message || "";
-  }
-
-  function getAuthClient() {
-    return window.supabaseClient || null;
-  }
-
-  async function handleAuthSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const client = getAuthClient();
-    if (!client?.auth) {
-      setFormMessage(form.id, "Authentication is not connected. Configure the Supabase client before using account actions.");
-      return;
-    }
-
-    if (!form.reportValidity()) return;
-    const values = Object.fromEntries(new FormData(form).entries());
-    const submitButton = form.querySelector('button[type="submit"]');
-    if (submitButton) { submitButton.disabled = true; submitButton.setAttribute("aria-busy", "true"); }
-    setFormMessage(form.id, "Please wait…");
-    try {
-      if (form.id === "sign-in-form") {
-        const { error } = await client.auth.signInWithPassword({
-          email: values.email,
-          password: values.password
-        });
-        if (error) throw error;
-        authMessage = "";
-        location.hash = "#/account";
-      } else {
-        const { data, error } = await client.auth.signUp({
-          email: values.email,
-          password: values.password,
-          options: { data: { full_name: values.name } }
-        });
-        if (error) throw error;
-        if (data?.session) {
-          currentSession = data.session;
-          authMessage = "";
-          location.hash = "#/account";
-        } else {
-          setFormMessage(form.id, "Registration submitted. Check your email and complete verification before signing in.");
-          form.reset();
-        }
-      }
-    } catch (error) {
-      setFormMessage(form.id, error.message || "Authentication failed.");
-    } finally {
-      if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute("aria-busy"); }
-    }
-  }
-
-  async function handleSignOut() {
-    const client = getAuthClient();
-    const message = document.getElementById("profile-message");
-    if (!client?.auth) {
-      if (message) message.textContent = "Authentication is not connected.";
-      return;
-    }
-    const button = document.getElementById("sign-out-button");
-    if (button) { button.disabled = true; button.setAttribute("aria-busy", "true"); }
-    try {
-      const { error } = await client.auth.signOut();
-      if (error) throw error;
-      currentSession = null;
-      location.hash = "#/account?layout=sign-in-layout";
-      render();
-    } catch (error) {
-      if (message) message.textContent = error.message || "Unable to sign out. Try again.";
-      if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
-    }
-  }
+  function getAuthClient() { return window.supabaseClient || null; }
+  const authActions = createAuthActions({
+    getAuthClient, getSession: () => currentSession,
+    setSession: value => { currentSession = value; },
+    setAuthMessage: value => { authMessage = value; },
+    render
+  });
+  const { handleAuthSubmit, handleSignOut, setFormMessage } = authActions;
 
   function bindInteractions() {
-    if (middleResizeObserver) {
-      middleResizeObserver.disconnect();
-      middleResizeObserver = null;
-    }
-    if (middleResizeHandler) {
-      window.removeEventListener("resize", middleResizeHandler);
-      middleResizeHandler = null;
-    }
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
     const notificationToggle = document.getElementById("notification-toggle");
@@ -420,155 +276,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
       }
     });
 
-    // Scroll stages: the title/content ratio is calculated from the Middle Area
-    // height remaining after the Layout Pill Button, so the component does not
-    // distort the established 2:3 title-to-content allocation.
-    const middle = document.querySelector(".middle-area");
-    const title = document.querySelector(".document-title-area");
-    const content = document.querySelector(".content-area");
-    const layoutPill = document.querySelector(".layout-pill-wrap");
-    if (middle && title && content) {
-      const availableHeight = () => Math.max(0, middle.clientHeight - (layoutPill?.offsetHeight || 0));
-      let expandedHeight = availableHeight() * 2 / 5;
-      let minimumHeight = availableHeight() / 10;
-      let titleHeight = expandedHeight;
-      let lastTouchY = null;
-      let touchVelocity = 0;
-      let touchFrame = null;
-      let wheelRemainder = 0;
-      let wheelFrame = null;
-
-      const applyTitleHeight = value => {
-        titleHeight = Math.max(minimumHeight, Math.min(expandedHeight, value));
-        title.style.flex = "0 0 " + titleHeight + "px";
-        title.style.height = titleHeight + "px";
-      };
-
-      const resizeMiddle = () => {
-        const previousExpanded = expandedHeight;
-        const wasExpanded = titleHeight >= previousExpanded - 1;
-        expandedHeight = availableHeight() * 2 / 5;
-        minimumHeight = availableHeight() / 10;
-        const resizedHeight = wasExpanded || previousExpanded <= 0
-          ? expandedHeight
-          : titleHeight / previousExpanded * expandedHeight;
-        applyTitleHeight(resizedHeight);
-      };
-      if (typeof ResizeObserver !== "undefined") {
-        middleResizeObserver = new ResizeObserver(resizeMiddle);
-        middleResizeObserver.observe(middle);
-      } else {
-        middleResizeHandler = resizeMiddle;
-        window.addEventListener("resize", middleResizeHandler);
-      }
-
-      const handleScrollIntent = delta => {
-        let remaining = delta;
-
-        if (remaining < 0 && titleHeight > minimumHeight) {
-          const amount = Math.min(titleHeight - minimumHeight, -remaining);
-          applyTitleHeight(titleHeight - amount);
-          remaining += amount;
-        } else if (remaining > 0 && middle.scrollTop > 0) {
-          const amount = Math.min(middle.scrollTop, remaining);
-          middle.scrollTop -= amount;
-          remaining -= amount;
-        }
-
-        if (remaining < 0 && titleHeight <= minimumHeight) {
-          middle.scrollTop += -remaining;
-        } else if (remaining > 0 && middle.scrollTop <= 0 && titleHeight < expandedHeight) {
-          applyTitleHeight(titleHeight + remaining);
-        }
-      };
-
-      const animateWheel = () => {
-        const step = wheelRemainder * 0.38;
-        if (Math.abs(wheelRemainder) < 0.45) {
-          handleScrollIntent(wheelRemainder);
-          wheelRemainder = 0;
-          wheelFrame = null;
-          return;
-        }
-        handleScrollIntent(step);
-        wheelRemainder -= step;
-        wheelFrame = requestAnimationFrame(animateWheel);
-      };
-
-      applyTitleHeight(expandedHeight);
-
-      middle.addEventListener("wheel", event => {
-        event.preventDefault();
-        stopTouchMomentum();
-        const unit = event.deltaMode === 1 ? 16
-          : event.deltaMode === 2 ? middle.clientHeight : 1;
-        // Wheel/trackpad remains supported as a secondary input.
-        wheelRemainder += -event.deltaY * unit * 1.0;
-        wheelRemainder = Math.max(-middle.clientHeight * 2,
-          Math.min(middle.clientHeight * 2, wheelRemainder));
-        if (wheelFrame === null) wheelFrame = requestAnimationFrame(animateWheel);
-      }, { passive: false });
-
-      // Mobile touch is the primary scroll input: direct finger tracking
-      // plus short momentum after release for a natural swipe experience.
-      const stopTouchMomentum = () => {
-        if (touchFrame !== null) cancelAnimationFrame(touchFrame);
-        touchFrame = null;
-        touchVelocity = 0;
-      };
-
-      const animateTouchMomentum = () => {
-        if (Math.abs(touchVelocity) < 0.35) {
-          stopTouchMomentum();
-          return;
-        }
-        handleScrollIntent(touchVelocity);
-        touchVelocity *= 0.92;
-        touchFrame = requestAnimationFrame(animateTouchMomentum);
-      };
-
-      middle.addEventListener("touchstart", event => {
-        stopTouchMomentum();
-        if (wheelFrame !== null) cancelAnimationFrame(wheelFrame);
-        wheelFrame = null;
-        wheelRemainder = 0;
-        lastTouchY = event.touches[0]?.clientY ?? null;
-      }, { passive: true });
-
-      middle.addEventListener("touchmove", event => {
-        const currentY = event.touches[0]?.clientY;
-        if (lastTouchY === null || currentY === undefined) return;
-        const fingerDelta = currentY - lastTouchY;
-
-        // At the fully expanded title and top of the middle scroller,
-        // leave downward pull gestures to the browser for native pull-to-refresh.
-        if (fingerDelta > 0 && middle.scrollTop <= 0 &&
-            titleHeight >= expandedHeight - 1) {
-          lastTouchY = currentY;
-          touchVelocity = 0;
-          return;
-        }
-
-        event.preventDefault();
-        const scrollDelta = fingerDelta * 1.25;
-        handleScrollIntent(scrollDelta);
-        touchVelocity = scrollDelta;
-        lastTouchY = currentY;
-      }, { passive: false });
-
-      middle.addEventListener("touchend", () => {
-        lastTouchY = null;
-        if (Math.abs(touchVelocity) >= 0.35 && touchFrame === null) {
-          touchFrame = requestAnimationFrame(animateTouchMomentum);
-        }
-      }, { passive: true });
-
-      middle.addEventListener("touchcancel", () => {
-        lastTouchY = null;
-        stopTouchMomentum();
-      }, { passive: true });
-    }
-    document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
+    setupScrollInteractions();
   }
 
   function render() {
@@ -596,49 +304,12 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     document.documentElement.classList.add("app-ready");
   }
 
-  async function initializeAuth() {
-    const client = getAuthClient();
-    if (!client?.auth) {
-      authMessage = window.supabaseClientError || "Supabase authentication is not available.";
-      render();
-      return;
-    }
-    try {
-      const { data, error } = await client.auth.getSession();
-      if (error) throw error;
-      currentSession = data.session;
-      if (currentSession) {
-        const verified = await client.auth.getUser();
-        if (!verified.error && verified.data?.user) currentSession = { ...currentSession, user: verified.data.user };
-      }
-      client.auth.onAuthStateChange((_event, session) => {
-        // Token refreshes must not replace the application DOM. Re-render only
-        // when the authenticated identity or effective role actually changes.
-        const accessKey = value => value?.user
-          ? value.user.id + ":" + (value.user.app_metadata?.role || "Member")
-          : null;
-        const previousAccess = accessKey(currentSession);
-        const nextAccess = accessKey(session);
-        currentSession = session;
-        if (previousAccess === nextAccess) return;
-
-        const active = getActivePageAndLayout();
-        if (active.layout === "profile-layout" && !currentSession) {
-          location.hash = "#/account?layout=sign-in-layout";
-          return;
-        }
-        render();
-      });
-      if (getActivePageAndLayout().layout === "profile-layout" && !currentSession) {
-        location.hash = "#/account?layout=sign-in-layout";
-      } else {
-        render();
-      }
-    } catch (error) {
-      authMessage = error.message || "Unable to connect to Supabase Auth.";
-      render();
-    }
-  }
+  const initializeAuth = createSessionInitializer({
+    getAuthClient, getSession: () => currentSession,
+    setSession: value => { currentSession = value; },
+    setAuthMessage: value => { authMessage = value; },
+    getActivePageAndLayout, render
+  });
 
   function closeFloatingPanels(returnFocus = false) {
     const nav = document.getElementById("navigation-panel");
