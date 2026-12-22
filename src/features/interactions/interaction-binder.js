@@ -52,21 +52,34 @@ export function createInteractionBinder(context) {
       if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
       else restoreFloatingPanel(notificationPanel, notificationToggle);
     });
-    toggle?.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      if (!open) {
-        activateFloatingArea(toggle.closest(".floating-anchor"));
-        if (notificationToggle && notificationPanel) {
-          notificationToggle.setAttribute("aria-expanded", "false");
-          notificationPanel.hidden = true;
-          notificationPanel.innerHTML = "";
+    toggle?.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      // Use the panel's actual visibility as the source of truth so the
+      // same navigation icon reliably toggles an already-open panel closed.
+      const open = panel ? !panel.hidden : toggle.getAttribute("aria-expanded") === "true";
+      if (open) {
+        toggle.setAttribute("aria-expanded", "false");
+        if (panel) {
+          panel.hidden = true;
+          panel.innerHTML = "";
+          restoreFloatingPanel(panel, toggle);
         }
+        return;
       }
-      toggle.setAttribute("aria-expanded", String(!open));
-      panel.hidden = open;
-      panel.innerHTML = open ? "" : renderNavigationPanel();
-      if (!open) positionFloatingPanel(panel, toggle, "above");
-      else restoreFloatingPanel(panel, toggle);
+      activateFloatingArea(toggle.closest(".floating-anchor"));
+      if (notificationToggle && notificationPanel) {
+        notificationToggle.setAttribute("aria-expanded", "false");
+        notificationPanel.hidden = true;
+        notificationPanel.innerHTML = "";
+        restoreFloatingPanel(notificationPanel, notificationToggle);
+      }
+      toggle.setAttribute("aria-expanded", "true");
+      if (panel) {
+        panel.hidden = false;
+        panel.innerHTML = renderNavigationPanel();
+        positionFloatingPanel(panel, toggle, "above");
+      }
     });
 
     panel?.addEventListener("pointerdown", () => activateFloatingArea(toggle?.closest(".floating-anchor")));
