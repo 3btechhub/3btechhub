@@ -147,7 +147,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
             ${renderDocumentTitleDisplay(active.layout)}
           </section>
           ${renderLayoutPillButton(active)}
-          ${renderContentAreaModule(components, renderComponent)}
+          <section class="content-area" aria-label="Content Area">\n            ${renderContentAreaModule(components, renderComponent)}\n          </section>
         </div>
         ${renderFooter(active)}
       </main>
