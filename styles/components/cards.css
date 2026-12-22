@@ -299,3 +299,23 @@
   overflow-wrap: anywhere;
   font-size: clamp(.875rem, 1.3vw, 1.125rem);
 }
+
+
+/* Root page-card reordering feedback */
+.page-card-grid .page-card {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.page-card-grid .page-card.is-reordering {
+  position: relative;
+  z-index: 2;
+  opacity: .72;
+  transform: scale(.96);
+  outline: 2px dashed var(--font-color);
+  outline-offset: 3px;
+  cursor: grabbing;
+}
+.page-card-grid .page-card:not(.is-reordering) {
+  transition: transform .16s ease, opacity .16s ease, background .18s ease;
+}
