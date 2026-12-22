@@ -2290,3 +2290,33 @@ button:disabled {
   height: 100%;
   object-fit: cover;
 }
+
+
+/* Header/Footer utility icons: neutral default surface, matching other icons. */
+.header-area .icon-button,
+.footer-area .icon-button,
+.footer-area .footer-icon-link {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.header-area .icon-button:hover,
+.footer-area .icon-button:hover,
+.footer-area .footer-icon-link:hover {
+  background: var(--surface);
+}
+
+.header-area .icon-button[aria-expanded="false"],
+.footer-area .icon-button[aria-expanded="false"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.header-area .icon-button[aria-expanded="true"],
+.footer-area .icon-button[aria-expanded="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
