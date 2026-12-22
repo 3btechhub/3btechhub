@@ -801,3 +801,11 @@ button:disabled {
       transparent);
   }
 }
+
+
+/* Header and Footer remain borderless; glass depth comes from refraction and inset light. */
+.header-area,
+.footer-area {
+  border: 0 !important;
+  border-block: 0 !important;
+}
