@@ -6,7 +6,7 @@ import { createSessionInitializer } from "./src/features/auth/session.js";
 import { createInteractionBinder } from "./src/features/interactions/interaction-binder.js";
 import { createFloatingPanelController } from "./src/features/interactions/floating-panel-controller.js";
 import { registry } from "./src/registry.js";
-import { hasRelation, renderChild, renderRelation } from "./src/relations/composition.js";
+import { hasRelation, renderChild } from "./src/relations/composition.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
 import { contentByLayout, formComponents } from "./src/components/assignments.js";
