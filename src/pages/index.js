@@ -8,6 +8,6 @@ import { page as administration } from "./administration-page.js";
 import { page as settings } from "./settings-page.js";
 import { page as root } from "./root-shell-entry.js";
 
-// The first seven records are the authoritative Root card order from Notion.
+// Page order defines the Root card and Navigation Menu sequence.
 // Root remains routable as the application entry but is not shown as its own card.
 export const pageLayout = Object.freeze([home, account, content, media, preference, customization, administration, settings, root]);
