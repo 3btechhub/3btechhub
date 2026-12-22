@@ -1899,3 +1899,23 @@ button:disabled {
   width: max-content;
   max-width: min(20rem, calc(100vw - 16px));
 }
+
+
+/* Header Brand Title: automatically scale within its assigned Slots 2–4. */
+.header-area .slot-item[data-slot="2"][data-span="3"] {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.header-area .slot-item[data-slot="2"][data-span="3"] .brand-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: clamp(10px, 8cqi, 20px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  text-align: center;
+}
