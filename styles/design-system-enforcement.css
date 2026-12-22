@@ -3,6 +3,50 @@
    below define dimensions, spacing and typography consistently. */
 
 :root {
+  /* Every measurable UI category has Minimum / Standard / Maximum. */
+  --size-control-min: 40px;
+  --size-control-standard: 44px;
+  --size-control-max: 52px;
+  --size-icon-min: 20px;
+  --size-icon-standard: 24px;
+  --size-icon-max: 60px;
+  --size-slot-height-min: 44px;
+  --size-slot-height-standard: 52px;
+  --size-slot-height-max: 64px;
+  --size-page-card-min: 116px;
+  --size-page-card-standard: 136px;
+  --size-page-card-max: 200px;
+  --size-panel-width-min: 208px;
+  --size-panel-width-standard: 280px;
+  --size-panel-width-max: 320px;
+  --size-content-width-min: 280px;
+  --size-content-width-standard: 448px;
+  --size-content-width-max: 720px;
+  --size-avatar-min: 64px;
+  --size-avatar-standard: 80px;
+  --size-avatar-max: 104px;
+
+  --size-font-min: 12px;
+  --size-font-standard: 16px;
+  --size-font-max: 20px;
+  --size-heading-min: 24px;
+  --size-heading-standard: 32px;
+  --size-heading-max: 40px;
+
+  --size-gap-min: 8px;
+  --size-gap-standard: 16px;
+  --size-gap-max: 32px;
+  --size-padding-min: 8px;
+  --size-padding-standard: 16px;
+  --size-padding-max: 32px;
+  --size-margin-min: 4px;
+  --size-margin-standard: 16px;
+  --size-margin-max: 48px;
+
+  --size-page-width-min: 0px;
+  --size-page-width-standard: 100%;
+  --size-page-width-max: 1440px;
+
   /* One spacing scale */
   --space-1: 4px;
   --space-2: 8px;
@@ -11,33 +55,33 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --compact-gap: var(--space-2);
-  --standard-gap: var(--space-4);
-  --section-gap: var(--space-5);
-  --large-section-gap: var(--space-6);
+  --compact-gap: var(--size-gap-min);
+  --standard-gap: var(--size-gap-standard);
+  --section-gap: 24px;
+  --large-section-gap: var(--size-gap-max);
   --layout-inline-gap: var(--standard-gap);
 
   /* Shared size bounds */
-  --control-size: 44px;
-  --ui-control-min: 44px;
-  --ui-control-max: 52px;
-  --ui-icon-min: 24px;
-  --ui-icon-max: 60px;
-  --ui-panel-max: 320px;
-  --ui-content-max: 448px;
-  --chrome-size: clamp(44px, 5vw, 56px);
+  --control-size: var(--size-control-standard);
+  --ui-control-min: var(--size-control-min);
+  --ui-control-max: var(--size-control-max);
+  --ui-icon-min: var(--size-icon-standard);
+  --ui-icon-max: var(--size-icon-max);
+  --ui-panel-max: var(--size-panel-width-max);
+  --ui-content-max: var(--size-content-width-standard);
+  --chrome-size: var(--size-slot-height-standard);
   --page-gutter: clamp(var(--space-2), 3vw, var(--space-7));
-  --page-card-min: 116px;
-  --page-card-max: 136px;
+  --page-card-min: var(--size-page-card-min);
+  --page-card-max: var(--size-page-card-standard);
 
   /* One type scale */
   --font-size-xs: 12px;
   --font-size-sm: 14px;
-  --font-size-md: 16px;
+  --font-size-md: var(--size-font-standard);
   --font-size-lg: 20px;
   --font-size-xl: 24px;
-  --font-size-2xl: 32px;
-  --heading-h1: clamp(24px, 4vw, 32px);
+  --font-size-2xl: var(--size-heading-standard);
+  --heading-h1: clamp(var(--size-heading-min), 4vw, var(--size-heading-max));
   --heading-h2: var(--font-size-xl);
   --heading-h3: var(--font-size-lg);
   --heading-h4: var(--font-size-md);
@@ -148,8 +192,8 @@
   box-sizing: border-box;
 }
 .page-card-grid .page-card-icon {
-  width: clamp(48px, 5vw, 60px) !important;
-  height: clamp(48px, 5vw, 60px) !important;
+  width: clamp(var(--size-icon-standard), 5vw, var(--size-icon-max)) !important;
+  height: clamp(var(--size-icon-standard), 5vw, var(--size-icon-max)) !important;
   max-width: 100%;
   max-height: 60px;
   padding: var(--space-2) !important;
@@ -165,7 +209,7 @@
 .form-card,
 .profile-card {
   width: 100%;
-  max-width: var(--ui-content-max);
+  max-width: var(--size-content-width-standard);
   min-width: 0;
   box-sizing: border-box;
 }
@@ -215,8 +259,8 @@
 }
 .profile-sign-out { margin: var(--standard-gap) !important; }
 .profile-avatar {
-  width: clamp(72px, 12vw, 96px);
-  height: clamp(72px, 12vw, 96px);
+  width: clamp(var(--size-avatar-min), var(--size-avatar-standard), var(--size-avatar-max));
+  height: clamp(var(--size-avatar-min), var(--size-avatar-standard), var(--size-avatar-max));
   font-size: var(--font-size-xl);
 }
 .brand-intro { padding: var(--large-section-gap) var(--standard-gap) !important; }
@@ -239,7 +283,7 @@
   box-sizing: border-box;
   width: max-content;
   min-width: 0;
-  max-width: min(var(--ui-panel-max), calc(100vw - 2 * var(--space-2))) !important;
+  max-width: min(var(--size-panel-width-max), calc(100vw - 2 * var(--space-2))) !important;
   max-height: min(70dvh, 32rem);
   padding: var(--space-3) !important;
   gap: var(--space-2) !important;
