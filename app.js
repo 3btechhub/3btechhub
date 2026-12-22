@@ -556,13 +556,22 @@
 
     notificationToggle?.setAttribute("aria-controls", "notification-panel");
     toggle?.setAttribute("aria-controls", "navigation-panel");
+
+    const activateFloatingArea = (anchor) => {
+      const header = document.querySelector(".header-area");
+      const footer = document.querySelector(".footer-area");
+      const parent = anchor?.closest(".header-area, .footer-area");
+      if (!parent) return;
+      if (header) header.style.zIndex = parent === header ? "100" : "30";
+      if (footer) footer.style.zIndex = parent === footer ? "100" : "30";
+      document.querySelectorAll(".floating-anchor").forEach(item => {
+        item.style.zIndex = item === anchor ? "1000" : "60";
+      });
+    };
+
     notificationToggle?.addEventListener("click", () => {
       const open = notificationToggle.getAttribute("aria-expanded") === "true";
-      if (!open && toggle && panel) {
-        toggle.setAttribute("aria-expanded", "false");
-        panel.hidden = true;
-        panel.innerHTML = "";
-      }
+      if (!open) activateFloatingArea(notificationToggle.closest(".floating-anchor"));
       notificationToggle.setAttribute("aria-expanded", String(!open));
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
@@ -570,16 +579,15 @@
     });
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
+      if (!open) activateFloatingArea(toggle.closest(".floating-anchor"));
       toggle.setAttribute("aria-expanded", String(!open));
-      if (!open && notificationToggle && notificationPanel) {
-        notificationToggle.setAttribute("aria-expanded", "false");
-        notificationPanel.hidden = true;
-        notificationPanel.innerHTML = "";
-      }
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
       if (!open) positionFloatingPanel(panel, toggle, "above");
     });
+
+    panel?.addEventListener("pointerdown", () => activateFloatingArea(toggle?.closest(".floating-anchor")));
+    notificationPanel?.addEventListener("pointerdown", () => activateFloatingArea(notificationToggle?.closest(".floating-anchor")));
 
     panel?.addEventListener("click", event => {
       if (event.target?.id !== "color-mode-toggle") return;
@@ -852,6 +860,11 @@
     const navButton = document.getElementById("navigation-toggle");
     const notice = document.getElementById("notification-panel");
     const noticeButton = document.getElementById("notification-toggle");
+    const header = document.querySelector(".header-area");
+    const footer = document.querySelector(".footer-area");
+    if (header) header.style.zIndex = "";
+    if (footer) footer.style.zIndex = "";
+    document.querySelectorAll(".floating-anchor").forEach(item => { item.style.zIndex = ""; });
     if (nav && !nav.hidden) {
       nav.hidden = true; nav.innerHTML = ""; nav.style.cssText = "";
       navButton?.setAttribute("aria-expanded", "false");
