@@ -225,7 +225,7 @@
           ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</button>`;
       }
       case "navigation-icon":
-        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
+        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
       default:
         return "";
     }
