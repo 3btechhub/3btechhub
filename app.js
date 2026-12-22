@@ -670,9 +670,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
             ${renderDocumentTitleDisplay(active.layout)}
           </section>
           ${renderLayoutPillButton(active)}
-          <section class="content-area" aria-label="Content Area">
-            ${renderContentAreaModule(components, renderComponent)}
-          </section>
+          ${renderContentAreaModule(components, renderComponent)}
         </div>
         ${renderFooter(active)}
       </main>
