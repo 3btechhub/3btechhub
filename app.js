@@ -442,27 +442,55 @@
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
 
-    // Title starts fully expanded; upward scroll collapses it, downward scroll restores it.
+    // Scroll in two stages: collapse/expand the title first, then scroll content.
     const middle = document.querySelector(".middle-area");
     const title = document.querySelector(".document-title-area");
-    if (middle && title) {
-      const expandedHeight = title.getBoundingClientRect().height;
-      let lastScrollTop = middle.scrollTop;
-      const updateTitle = () => {
-        const currentScrollTop = Math.max(0, middle.scrollTop);
-        const delta = currentScrollTop - lastScrollTop;
-        if (delta !== 0) {
-          const currentHeight = title.getBoundingClientRect().height;
-          const nextHeight = Math.min(expandedHeight, Math.max(0, currentHeight - delta));
-          title.style.height = nextHeight + "px";
-          title.style.flex = "0 0 " + nextHeight + "px";
-          title.style.overflow = "hidden";
-        }
-        lastScrollTop = currentScrollTop;
+    const content = document.querySelector(".content-area");
+    if (middle && title && content) {
+      const expandedHeight = middle.clientHeight * 2 / 5;
+      const minimumHeight = 0;
+      let titleHeight = expandedHeight;
+      let lastTouchY = null;
+
+      const applyTitleHeight = value => {
+        titleHeight = Math.max(minimumHeight, Math.min(expandedHeight, value));
+        title.style.flex = "0 0 " + titleHeight + "px";
+        title.style.height = titleHeight + "px";
       };
-      middle.addEventListener("scroll", updateTitle, { passive: true });
-      title.style.height = expandedHeight + "px";
-      title.style.flex = "0 0 " + expandedHeight + "px";
+
+      const handleScrollIntent = delta => {
+        if (delta > 0 && titleHeight > minimumHeight) {
+          applyTitleHeight(titleHeight - delta);
+          return true;
+        }
+        if (delta < 0 && content.scrollTop <= 0 && titleHeight < expandedHeight) {
+          applyTitleHeight(titleHeight - delta);
+          return true;
+        }
+        return false;
+      };
+
+      applyTitleHeight(expandedHeight);
+
+      content.addEventListener("wheel", event => {
+        if (handleScrollIntent(event.deltaY)) event.preventDefault();
+      }, { passive: false });
+
+      content.addEventListener("touchstart", event => {
+        lastTouchY = event.touches[0]?.clientY ?? null;
+      }, { passive: true });
+
+      content.addEventListener("touchmove", event => {
+        const currentY = event.touches[0]?.clientY;
+        if (lastTouchY === null || currentY === undefined) return;
+        const delta = lastTouchY - currentY;
+        if (handleScrollIntent(delta)) event.preventDefault();
+        lastTouchY = currentY;
+      }, { passive: false });
+
+      content.addEventListener("touchend", () => {
+        lastTouchY = null;
+      }, { passive: true });
     }
     document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
   }
