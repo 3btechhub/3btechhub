@@ -155,6 +155,10 @@ export function bindPageCardReordering(app) {
     }
   }, true);
 
+  manager.addEventListener("touchmove", event => {
+    if (editMode) event.preventDefault();
+  }, { passive: false });
+
   manager.addEventListener("contextmenu", event => {
     if (editMode) event.preventDefault();
   });
