@@ -105,6 +105,18 @@ export function createInteractionBinder(context) {
       next.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
 
+    // Footer page shortcuts live inside #app and need their own delegated route handler.
+    // Without this, the Account footer icon renders correctly but does not navigate.
+    if (app.dataset.footerRouteBound !== "true") {
+      app.dataset.footerRouteBound = "true";
+      app.addEventListener("click", event => {
+        const footerLink = event.target.closest(".footer-icon-link[data-route]");
+        if (!footerLink || footerLink.disabled) return;
+        const route = footerLink.getAttribute("data-route");
+        if (route) location.hash = route;
+      });
+    }
+
     if (app.dataset.pageCardRouteBound !== "true") {
       app.dataset.pageCardRouteBound = "true";
       app.addEventListener("click", event => {
