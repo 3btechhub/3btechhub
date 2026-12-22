@@ -688,3 +688,38 @@ button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .brand-mark-letter.is-transitioning { animation: none !important; }
 }
+
+
+/* Header and Footer use exactly five logical slots at every viewport size. */
+.header-area .slot-grid,
+.footer-area .slot-grid,
+.footer-area .footer-links {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(var(--chrome-size), auto) !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 0 !important;
+}
+.header-area .slot-item[data-slot="2"][data-span="3"] {
+  grid-column: 2 / span 3 !important;
+}
+.header-area .slot-item[data-slot="1"],
+.header-area .slot-empty[data-slot="1"],
+.footer-area .slot-item[data-slot="1"],
+.footer-area .slot-empty[data-slot="1"] { grid-column: 1 !important; }
+.header-area .slot-item[data-slot="2"],
+.header-area .slot-empty[data-slot="2"],
+.footer-area .slot-item[data-slot="2"],
+.footer-area .slot-empty[data-slot="2"] { grid-column: 2 !important; }
+.header-area .slot-item[data-slot="3"],
+.header-area .slot-empty[data-slot="3"],
+.footer-area .slot-item[data-slot="3"],
+.footer-area .slot-empty[data-slot="3"] { grid-column: 3 !important; }
+.header-area .slot-item[data-slot="4"],
+.header-area .slot-empty[data-slot="4"],
+.footer-area .slot-item[data-slot="4"],
+.footer-area .slot-empty[data-slot="4"] { grid-column: 4 !important; }
+.header-area .slot-item[data-slot="5"],
+.header-area .slot-empty[data-slot="5"],
+.footer-area .slot-item[data-slot="5"],
+.footer-area .slot-empty[data-slot="5"] { grid-column: 5 !important; }
