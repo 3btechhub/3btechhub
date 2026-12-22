@@ -134,10 +134,36 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   });
 
 
+  const pageTemplateFiles = Object.freeze({
+    "home-page": "home.html",
+    "account-page": "account.html",
+    "content-page": "content.html",
+    "media-page": "media.html",
+    "preference-page": "preference.html",
+    "administration-page": "administration.html",
+    "settings-page": "settings.html",
+    "root-shell-entry": "root.html"
+  });
+  const pageTemplateCache = new Map();
+  let renderSequence = 0;
+
+  async function loadPageTemplate(pageId) {
+    if (!pageTemplateFiles[pageId]) throw new Error("No HTML template is registered for " + pageId);
+    if (!pageTemplateCache.has(pageId)) {
+      const url = new URL("./pages/" + pageTemplateFiles[pageId], import.meta.url);
+      pageTemplateCache.set(pageId, fetch(url).then(response => {
+        if (!response.ok) throw new Error("Unable to load page template: " + pageId);
+        return response.text();
+      }));
+    }
+    return pageTemplateCache.get(pageId);
+  }
+
   function render() {
     const active = getActivePageAndLayout();
     const components = contentByLayout[active.layout] || [];
     const documentTitle = layoutLabel(active.layout);
+    const currentRender = ++renderSequence;
 
     app.innerHTML = `<div class="app-shell">
       <main class="main-area">
@@ -147,16 +173,37 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
             ${renderDocumentTitleDisplay(active.layout)}
           </section>
           ${renderLayoutPillButton(active)}
-          <section class="content-area" aria-label="Content Area">\n            ${renderContentAreaModule(components, renderComponent)}\n          </section>
+          <section class="content-area" aria-label="Content Area">
+            <div class="page-template-loading" role="status" aria-live="polite">Loading page…</div>
+          </section>
         </div>
         ${renderFooter(active)}
       </main>
     </div>`;
 
-    bindInteractions();
     document.title = documentTitle + " | 3B TECH HUB";
-    // Reveal the app only after its first complete, stable render.
-    document.documentElement.classList.add("app-ready");
+
+    loadPageTemplate(active.page.page).then(template => {
+      if (currentRender !== renderSequence) return;
+      const contentArea = app.querySelector(".content-area");
+      if (!contentArea) return;
+      contentArea.innerHTML = template;
+      const componentTarget = contentArea.querySelector("[data-page-components]");
+      if (componentTarget) {
+        componentTarget.innerHTML = renderContentAreaModule(components, renderComponent);
+      }
+      bindInteractions();
+      document.documentElement.classList.add("app-ready");
+    }).catch(error => {
+      if (currentRender !== renderSequence) return;
+      const contentArea = app.querySelector(".content-area");
+      if (contentArea) {
+        contentArea.innerHTML = '<div class="page-template-error" role="alert">This page could not be loaded. Please refresh and try again.</div>';
+      }
+      console.error(error);
+      bindInteractions();
+      document.documentElement.classList.add("app-ready");
+    });
   }
 
   const initializeAuth = createSessionInitializer({
