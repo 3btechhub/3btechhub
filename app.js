@@ -242,7 +242,7 @@
   function renderPageTitleCard() {
     // Every Page record is shown once; Layout records are never included.
     return `<div class="page-card-grid">${pageLayout.map(record =>
-      `<button class="page-card" type="button" data-route="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</button>`
+      `<button class="page-card" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>${escapeHtml(pageLabel(record.page))}</button>`
     ).join("")}</div>`;
   }
 
@@ -476,6 +476,11 @@
     toggle?.setAttribute("aria-controls", "navigation-panel");
     notificationToggle?.addEventListener("click", () => {
       const open = notificationToggle.getAttribute("aria-expanded") === "true";
+      if (!open && toggle && panel) {
+        toggle.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+        panel.innerHTML = "";
+      }
       notificationToggle.setAttribute("aria-expanded", String(!open));
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
