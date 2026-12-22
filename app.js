@@ -571,22 +571,30 @@
 
     notificationToggle?.addEventListener("click", () => {
       const open = notificationToggle.getAttribute("aria-expanded") === "true";
-      if (!open) activateFloatingArea(notificationToggle.closest(".floating-anchor"));
-      notificationToggle.setAttribute("aria-expanded", String(!open));
-      if (open && toggle?.getAttribute("aria-expanded") === "true") {
-        activateFloatingArea(toggle.closest(".floating-anchor"));
+      if (!open) {
+        activateFloatingArea(notificationToggle.closest(".floating-anchor"));
+        if (toggle && panel) {
+          toggle.setAttribute("aria-expanded", "false");
+          panel.hidden = true;
+          panel.innerHTML = "";
+        }
       }
+      notificationToggle.setAttribute("aria-expanded", String(!open));
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
       if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
     });
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
-      if (!open) activateFloatingArea(toggle.closest(".floating-anchor"));
-      toggle.setAttribute("aria-expanded", String(!open));
-      if (open && notificationToggle?.getAttribute("aria-expanded") === "true") {
-        activateFloatingArea(notificationToggle.closest(".floating-anchor"));
+      if (!open) {
+        activateFloatingArea(toggle.closest(".floating-anchor"));
+        if (notificationToggle && notificationPanel) {
+          notificationToggle.setAttribute("aria-expanded", "false");
+          notificationPanel.hidden = true;
+          notificationPanel.innerHTML = "";
+        }
       }
+      toggle.setAttribute("aria-expanded", String(!open));
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
       if (!open) positionFloatingPanel(panel, toggle, "above");
