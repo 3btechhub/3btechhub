@@ -1,1 +1,1 @@
-export function renderBrandLogoDisplay(){return '<button class="brand-mark" type="button" data-route="#/" aria-label="3B TECH HUB"><span class="brand-mark-letter" data-mark="3">3</span><span class="brand-mark-letter" data-mark="B">B</span></button>';}
+export function renderBrandLogoDisplay(){return '<button class="brand-mark" type="button" data-route="#/" aria-label="3B TECH HUB"><span class="brand-mark-letter" data-mark="3">3</span><span class="brand-mark-letter" data-mark="B">B</span><span class="brand-mark-letter" data-mark="3B">3B</span></button>';}
