@@ -1,0 +1,1 @@
+export function renderEmailInput(escapeHtml){return `<div class="form-field"><input name="email" type="email" placeholder="${escapeHtml("Email")}" aria-label="Email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required></div>`;}

@@ -1,0 +1,1 @@
+export function renderSignUpButton(formId,layoutHref){return formId==="sign-up-form"?'<button type="submit" class="primary-action">Sign Up</button>':`<button type="button" class="secondary-action" data-route="${layoutHref("account-page","sign-up-layout")}">Sign Up</button>`;}
