@@ -1,129 +1,91 @@
-/* Global layered glass system
-   Main Area is the color-bearing base. Every surface above it uses a
-   progressively stronger translucent material without changing layout geometry. */
-
+/* Global translucent glass surfaces: every Area is individually frosted. */
 :root {
-  --layer-base-surface: var(--background);
-  --glass-layer-1-blur: 18px;
-  --glass-layer-2-blur: 26px;
-  --glass-layer-3-blur: 36px;
-  --glass-light-tint-1: rgb(255 255 255 / 58%);
-  --glass-light-tint-2: rgb(255 255 255 / 42%);
-  --glass-light-tint-3: rgb(255 255 255 / 30%);
-  --glass-dark-tint-1: rgb(15 23 42 / 48%);
-  --glass-dark-tint-2: rgb(15 23 42 / 58%);
-  --glass-dark-tint-3: rgb(15 23 42 / 68%);
-  --glass-edge-light: rgb(255 255 255 / 62%);
-  --glass-edge-dark: rgb(255 255 255 / 22%);
+  --glass-base-blur: 5px;
+  --glass-area-blur: 7px;
+  --glass-slot-blur: 9px;
+  --glass-overlay-blur: 15px;
+  --glass-base-light: rgb(255 255 255 / 18%);
+  --glass-area-light: rgb(255 255 255 / 34%);
+  --glass-slot-light: rgb(255 255 255 / 42%);
+  --glass-overlay-light: rgb(255 255 255 / 52%);
+  --glass-base-dark: rgb(10 15 25 / 18%);
+  --glass-area-dark: rgb(15 23 42 / 32%);
+  --glass-slot-dark: rgb(15 23 42 / 42%);
+  --glass-overlay-dark: rgb(15 23 42 / 56%);
+  --glass-edge-light: rgb(255 255 255 / 46%);
+  --glass-edge-dark: rgb(255 255 255 / 20%);
 }
-
-:root[data-theme="light"] {
+:root, :root[data-theme="light"] {
+  --glass-base-tint: var(--glass-base-light);
+  --glass-area-tint: var(--glass-area-light);
+  --glass-slot-tint: var(--glass-slot-light);
+  --glass-overlay-tint: var(--glass-overlay-light);
   --glass-edge: var(--glass-edge-light);
-  --glass-layer-1-tint: var(--glass-light-tint-1);
-  --glass-layer-2-tint: var(--glass-light-tint-2);
-  --glass-layer-3-tint: var(--glass-light-tint-3);
-  --glass-shadow: 0 8px 28px rgb(51 65 85 / 10%);
+  --glass-shadow: 0 6px 24px rgb(31 41 55 / 8%);
 }
-
 :root[data-theme="dark"] {
+  --glass-base-tint: var(--glass-base-dark);
+  --glass-area-tint: var(--glass-area-dark);
+  --glass-slot-tint: var(--glass-slot-dark);
+  --glass-overlay-tint: var(--glass-overlay-dark);
   --glass-edge: var(--glass-edge-dark);
-  --glass-layer-1-tint: var(--glass-dark-tint-1);
-  --glass-layer-2-tint: var(--glass-dark-tint-2);
-  --glass-layer-3-tint: var(--glass-dark-tint-3);
-  --glass-shadow: 0 10px 32px rgb(0 0 0 / 24%);
+  --glass-shadow: 0 8px 28px rgb(0 0 0 / 22%);
 }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --glass-edge: var(--glass-edge-light);
-    --glass-layer-1-tint: var(--glass-light-tint-1);
-    --glass-layer-2-tint: var(--glass-light-tint-2);
-    --glass-layer-3-tint: var(--glass-light-tint-3);
-    --glass-shadow: 0 8px 28px rgb(51 65 85 / 10%);
-  }
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --glass-base-tint: var(--glass-base-dark);
+    --glass-area-tint: var(--glass-area-dark);
+    --glass-slot-tint: var(--glass-slot-dark);
+    --glass-overlay-tint: var(--glass-overlay-dark);
     --glass-edge: var(--glass-edge-dark);
-    --glass-layer-1-tint: var(--glass-dark-tint-1);
-    --glass-layer-2-tint: var(--glass-dark-tint-2);
-    --glass-layer-3-tint: var(--glass-dark-tint-3);
-    --glass-shadow: 0 10px 32px rgb(0 0 0 / 24%);
+    --glass-shadow: 0 8px 28px rgb(0 0 0 / 22%);
   }
 }
-
-/* Layer 0 — Main Area owns the original page/background color. */
+/* Main Area remains translucent so the original body color shows through. */
+.main-area, .middle-area, .document-title-area, .content-area,
+.header-area, .footer-area, .header-area .slot-grid, .footer-area .slot-grid,
+.navigation-panel, .notification-panel {
+  background-color: var(--glass-area-tint) !important;
+  -webkit-backdrop-filter: blur(var(--glass-area-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-area-blur)) saturate(150%);
+}
 .main-area {
+  isolation: isolate;
+  background-color: var(--glass-base-tint) !important;
+  -webkit-backdrop-filter: blur(var(--glass-base-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-base-blur)) saturate(140%);
+}
+.header-area, .footer-area {
   position: relative;
   isolation: isolate;
-  background: var(--layer-base-surface);
-}
-
-/* Layer 1 — Header and Footer are translucent frosted-glass surfaces. */
-.header-area,
-.footer-area {
-  --glass-current-blur: var(--glass-layer-1-blur);
-  position: relative;
-  background: var(--glass-layer-1-tint) !important;
-  -webkit-backdrop-filter: blur(var(--glass-current-blur)) saturate(165%);
-  backdrop-filter: blur(var(--glass-current-blur)) saturate(165%);
+  border-color: var(--glass-edge) !important;
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
 }
-
-/* Layer 2 — the slot grid is a distinct glass sheet within the chrome.
-   Geometry, slot count, alignment and icon surfaces remain unchanged. */
-.header-area .slot-grid,
-.footer-area .slot-grid {
-  --glass-current-blur: var(--glass-layer-2-blur);
-  position: relative;
-  isolation: isolate;
-  background: var(--glass-layer-2-tint);
-  -webkit-backdrop-filter: blur(var(--glass-current-blur)) saturate(175%);
-  backdrop-filter: blur(var(--glass-current-blur)) saturate(175%);
+.header-area .slot-grid, .footer-area .slot-grid {
+  background-color: var(--glass-slot-tint) !important;
+  -webkit-backdrop-filter: blur(var(--glass-slot-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-slot-blur)) saturate(160%);
   box-shadow: inset 0 1px 0 var(--glass-edge);
 }
-
-/* Layer 3 — floating surfaces sit above the page chrome and use the
-   strongest frost so overlapping layers remain visually distinguishable. */
-.navigation-panel,
-.notification-panel {
-  --glass-current-blur: var(--glass-layer-3-blur);
-  position: fixed;
-  background: var(--glass-layer-3-tint) !important;
-  -webkit-backdrop-filter: blur(var(--glass-current-blur)) saturate(180%);
-  backdrop-filter: blur(var(--glass-current-blur)) saturate(180%);
-  border: 1px solid var(--glass-edge);
+.navigation-panel, .notification-panel {
+  background-color: var(--glass-overlay-tint) !important;
+  -webkit-backdrop-filter: blur(var(--glass-overlay-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-overlay-blur)) saturate(170%);
+  border: 1px solid var(--glass-edge) !important;
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
   color: var(--font-color);
 }
-
-/* Keep text and controls above each surface's material layer. */
-.header-area .slot-grid > *,
-.footer-area .slot-grid > *,
-.navigation-panel > *,
-.notification-panel > * {
-  position: relative;
-  z-index: 1;
+/* Backdrop filters affect what is behind each Area, never its foreground text. */
+.main-area > *, .middle-area > *, .header-area .slot-grid > *,
+.footer-area .slot-grid > *, .navigation-panel > *, .notification-panel > * {
+  opacity: 1;
 }
-
-/* The glass material must not reduce legibility or change hit targets. */
-.navigation-panel,
-.notification-panel,
-.header-area,
-.footer-area {
-  color: var(--font-color);
-}
-
 @media (prefers-reduced-transparency: reduce) {
-  .header-area,
-  .footer-area,
-  .header-area .slot-grid,
-  .footer-area .slot-grid,
-  .navigation-panel,
-  .notification-panel {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--surface) !important;
+  .main-area, .middle-area, .document-title-area, .content-area,
+  .header-area, .footer-area, .header-area .slot-grid, .footer-area .slot-grid,
+  .navigation-panel, .notification-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--surface) !important;
   }
 }
