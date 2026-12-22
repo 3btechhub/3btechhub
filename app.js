@@ -728,8 +728,18 @@
       middle.addEventListener("touchmove", event => {
         const currentY = event.touches[0]?.clientY;
         if (lastTouchY === null || currentY === undefined) return;
-        event.preventDefault();
         const fingerDelta = currentY - lastTouchY;
+
+        // At the fully expanded title and top of the middle scroller,
+        // leave downward pull gestures to the browser for native pull-to-refresh.
+        if (fingerDelta > 0 && middle.scrollTop <= 0 &&
+            titleHeight >= expandedHeight - 1) {
+          lastTouchY = currentY;
+          touchVelocity = 0;
+          return;
+        }
+
+        event.preventDefault();
         const scrollDelta = fingerDelta * 1.25;
         handleScrollIntent(scrollDelta);
         touchVelocity = scrollDelta;
