@@ -1492,3 +1492,8 @@ input {
     font-size: clamp(10px, 2.8vw, 13px);
   }
 }
+
+/* Prevent startup placeholder/content swap from flashing before auth settles. */
+html:not(.app-ready) #app {
+  visibility: hidden;
+}
