@@ -442,19 +442,27 @@
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
 
-    // Adaptive collapsing title: the shared middle area owns the only scroll.
+    // Title starts fully expanded; upward scroll collapses it, downward scroll restores it.
     const middle = document.querySelector(".middle-area");
     const title = document.querySelector(".document-title-area");
     if (middle && title) {
       const expandedHeight = title.getBoundingClientRect().height;
+      let lastScrollTop = middle.scrollTop;
       const updateTitle = () => {
-        const remaining = Math.max(0, expandedHeight - middle.scrollTop);
-        title.style.height = remaining + "px";
-        title.style.flexBasis = remaining + "px";
-        title.style.overflow = "hidden";
+        const currentScrollTop = Math.max(0, middle.scrollTop);
+        const delta = currentScrollTop - lastScrollTop;
+        if (delta !== 0) {
+          const currentHeight = title.getBoundingClientRect().height;
+          const nextHeight = Math.min(expandedHeight, Math.max(0, currentHeight - delta));
+          title.style.height = nextHeight + "px";
+          title.style.flex = "0 0 " + nextHeight + "px";
+          title.style.overflow = "hidden";
+        }
+        lastScrollTop = currentScrollTop;
       };
       middle.addEventListener("scroll", updateTitle, { passive: true });
-      updateTitle();
+      title.style.height = expandedHeight + "px";
+      title.style.flex = "0 0 " + expandedHeight + "px";
     }
     document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
   }
