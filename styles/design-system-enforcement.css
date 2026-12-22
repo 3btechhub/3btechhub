@@ -564,3 +564,13 @@
     max-height: var(--size-slot-height-standard) !important;
   }
 }
+
+/* Occupied Header/Footer slots must have a clearly visible glass edge.
+   Empty slots intentionally remain visually empty and borderless. */
+.header-area .slot-item,
+.footer-area .slot-item {
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1px color-mix(in srgb, var(--glass-edge) 28%, transparent) !important;
+}
