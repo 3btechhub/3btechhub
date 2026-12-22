@@ -105,6 +105,17 @@ export function createInteractionBinder(context) {
       next.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
 
+    if (app.dataset.pageCardRouteBound !== "true") {
+      app.dataset.pageCardRouteBound = "true";
+      app.addEventListener("click", event => {
+        const pageCard = event.target.closest(".page-card[data-route]");
+        if (!pageCard || pageCard.disabled) return;
+        if (pageCard.closest(".page-card-manager")?.classList.contains("is-editing")) return;
+        const route = pageCard.getAttribute("data-route");
+        if (route) location.hash = route;
+      });
+    }
+
     app.addEventListener("click", event => {
       const layoutButton = event.target.closest("[data-layout]");
       if (layoutButton && !layoutButton.disabled) {
