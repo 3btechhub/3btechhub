@@ -1125,3 +1125,46 @@ input {
   width: 0;
   height: 0;
 }
+
+
+/* Adaptive collapsing Document Title Area — shared vertical scroll */
+.main-area { grid-template-rows: auto minmax(0, 1fr) auto; }
+.middle-area {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+.document-title-area {
+  display: flex;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  will-change: height, flex-basis;
+}
+.content-area {
+  display: flex;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: visible;
+  align-items: stretch;
+  justify-content: flex-start;
+}
