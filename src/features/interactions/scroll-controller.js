@@ -66,7 +66,7 @@ if (middle && title && content) {
   };
 
   const animateWheel = () => {
-    const step = wheelRemainder * 0.38;
+    const step = wheelRemainder * 0.22;
     if (Math.abs(wheelRemainder) < 0.45) {
       handleScrollIntent(wheelRemainder);
       wheelRemainder = 0;
@@ -86,7 +86,7 @@ if (middle && title && content) {
     const unit = event.deltaMode === 1 ? 16
       : event.deltaMode === 2 ? middle.clientHeight : 1;
     // Wheel/trackpad remains supported as a secondary input.
-    wheelRemainder += -event.deltaY * unit * 1.0;
+    wheelRemainder += -event.deltaY * unit * 0.65;
     wheelRemainder = Math.max(-middle.clientHeight * 2,
       Math.min(middle.clientHeight * 2, wheelRemainder));
     if (wheelFrame === null) wheelFrame = requestAnimationFrame(animateWheel);
@@ -106,7 +106,7 @@ if (middle && title && content) {
       return;
     }
     handleScrollIntent(touchVelocity);
-    touchVelocity *= 0.92;
+    touchVelocity *= 0.86;
     touchFrame = requestAnimationFrame(animateTouchMomentum);
   };
 
@@ -133,7 +133,7 @@ if (middle && title && content) {
     }
 
     event.preventDefault();
-    const scrollDelta = fingerDelta * 1.25;
+    const scrollDelta = fingerDelta * 0.72;
     handleScrollIntent(scrollDelta);
     touchVelocity = scrollDelta;
     lastTouchY = currentY;
