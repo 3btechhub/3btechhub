@@ -23,7 +23,7 @@
     "theme-layout", "user-layout", "video-layout", "workshop-layout",
     "preference-page", "settings-page", "slot-area", "document-title-area",
     "account-page", "activity-logs-layout", "administrator-page",
-    "brand-layout", "color-mode-layout", "content-area"
+    "brand-layout", "color-mode-layout", "content-area", "layout-pill-button"
   ]);
 
   // Page & Layout: each row is one main page with its allowed child layouts
@@ -344,6 +344,16 @@
     return `<h1>${escapeHtml(layoutLabel(layout))}</h1>`;
   }
 
+  function renderLayoutPillButton(active) {
+    const items = active.page.children.filter(canAccessLayout);
+    if (items.length < 2 || !registry.has("layout-pill-button")) return "";
+    return `<nav class="layout-pill-wrap" aria-label="${escapeHtml(pageLabel(active.page.page))} layouts">
+      <div class="layout-pill-group" role="group" aria-label="Choose layout">
+        ${items.map(layout => `<button class="layout-pill-item" type="button" data-layout="${escapeHtml(layout)}" aria-current="${active.layout === layout ? "page" : "false"}" ${active.layout === layout ? "aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${escapeHtml(layoutLabel(layout))}</button>`).join("")}
+      </div>
+    </nav>`;
+  }
+
   function renderComponent(component) {
     if (!registry.has(component)) return "";
     switch (component) {
@@ -570,6 +580,15 @@
     });
 
     app.addEventListener("click", event => {
+      const layoutButton = event.target.closest("[data-layout]");
+      if (layoutButton && !layoutButton.disabled) {
+        const active = getActivePageAndLayout();
+        const layout = layoutButton.getAttribute("data-layout");
+        if (layout && active.page.children.includes(layout) && canAccessLayout(layout)) {
+          location.hash = layoutHref(active.page.page, layout);
+        }
+        return;
+      }
       const routeButton = event.target.closest("[data-route]");
       if (routeButton && !routeButton.disabled) {
         const route = routeButton.getAttribute("data-route");
@@ -577,14 +596,17 @@
       }
     });
 
-    // Scroll stages: resize the title first; at minimum, scroll the
-    // title and content together inside the shared middle viewport.
+    // Scroll stages: the title/content ratio is calculated from the Middle Area
+    // height remaining after the Layout Pill Button, so the component does not
+    // distort the established 2:3 title-to-content allocation.
     const middle = document.querySelector(".middle-area");
     const title = document.querySelector(".document-title-area");
     const content = document.querySelector(".content-area");
+    const layoutPill = document.querySelector(".layout-pill-wrap");
     if (middle && title && content) {
-      let expandedHeight = middle.clientHeight * 2 / 5;
-      let minimumHeight = middle.clientHeight / 10;
+      const availableHeight = () => Math.max(0, middle.clientHeight - (layoutPill?.offsetHeight || 0));
+      let expandedHeight = availableHeight() * 2 / 5;
+      let minimumHeight = availableHeight() / 10;
       let titleHeight = expandedHeight;
       let lastTouchY = null;
       let touchVelocity = 0;
@@ -601,8 +623,8 @@
       const resizeMiddle = () => {
         const previousExpanded = expandedHeight;
         const wasExpanded = titleHeight >= previousExpanded - 1;
-        expandedHeight = middle.clientHeight * 2 / 5;
-        minimumHeight = middle.clientHeight / 10;
+        expandedHeight = availableHeight() * 2 / 5;
+        minimumHeight = availableHeight() / 10;
         const resizedHeight = wasExpanded || previousExpanded <= 0
           ? expandedHeight
           : titleHeight / previousExpanded * expandedHeight;
@@ -727,6 +749,7 @@
           <section class="document-title-area" aria-label="Document Title Area">
             ${renderDocumentTitleDisplay(active.layout)}
           </section>
+          ${renderLayoutPillButton(active)}
           <section class="content-area" aria-label="Content Area">
             ${components.map(renderComponent).join("")}
           </section>
