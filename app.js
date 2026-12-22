@@ -184,7 +184,9 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     render();
   });
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
-  // Render only after the initial auth state is known. Avoid rendering a
-  // visitor view first and replacing the entire application immediately after.
+  // Render the route immediately. Authentication is an enhancement to the
+  // application state, not a prerequisite for displaying the page shell.
+  // The session initializer will render again when the verified auth state changes.
+  render();
   initializeAuth();
 })();
