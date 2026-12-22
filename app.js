@@ -609,6 +609,13 @@
       if (error) throw error;
       currentSession = data.session;
       client.auth.onAuthStateChange((_event, session) => {
+        // Supabase emits INITIAL_SESSION after subscription. Ignore it when
+        // getSession() has already supplied the same session; this prevents
+        // a second full DOM render during application startup.
+        const previousToken = currentSession?.access_token || null;
+        const nextToken = session?.access_token || null;
+        if (previousToken === nextToken) return;
+
         currentSession = session;
         const active = getActivePageAndLayout();
         if (active.layout === "profile-layout" && !currentSession) {
@@ -630,6 +637,7 @@
 
   window.addEventListener("hashchange", render);
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
-  render();
+  // Render only after the initial auth state is known. Avoid rendering a
+  // visitor view first and replacing the entire application immediately after.
   initializeAuth();
 })();
