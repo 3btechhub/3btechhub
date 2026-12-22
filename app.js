@@ -525,7 +525,11 @@
       const viewportHeight = window.visualViewport?.height || window.innerHeight;
       const triggerRect = trigger.getBoundingClientRect();
 
+      // Portal the panel to body so Header/Footer backdrop-filter and
+      // stacking contexts cannot place it underneath the scrolling content.
+      if (target.parentElement !== document.body) document.body.appendChild(target);
       target.style.position = "fixed";
+      target.style.zIndex = "2147483000";
       target.style.inset = "auto";
       target.style.maxWidth = Math.max(0, viewportWidth - viewportPadding * 2) + "px";
       target.style.maxHeight = Math.max(0, viewportHeight - viewportPadding * 2) + "px";
@@ -552,6 +556,14 @@
 
       const tail = Math.max(12, Math.min(panelWidth - 12, triggerRect.left + triggerRect.width / 2 - left));
       target.style.setProperty("--tail-offset", tail + "px");
+    };
+
+    const restoreFloatingPanel = (target, trigger) => {
+      if (!target || !trigger) return;
+      target.hidden = true;
+      target.style.cssText = "";
+      const anchor = trigger.closest(".floating-anchor");
+      if (anchor && target.parentElement !== anchor) anchor.appendChild(target);
     };
 
     notificationToggle?.setAttribute("aria-controls", "notification-panel");
@@ -583,6 +595,7 @@
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
       if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
+      else restoreFloatingPanel(notificationPanel, notificationToggle);
     });
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
@@ -598,6 +611,7 @@
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
       if (!open) positionFloatingPanel(panel, toggle, "above");
+      else restoreFloatingPanel(panel, toggle);
     });
 
     panel?.addEventListener("pointerdown", () => activateFloatingArea(toggle?.closest(".floating-anchor")));
@@ -880,19 +894,21 @@
     if (footer) footer.style.zIndex = "";
     document.querySelectorAll(".floating-anchor").forEach(item => { item.style.zIndex = ""; });
     if (nav && !nav.hidden) {
-      nav.hidden = true; nav.innerHTML = ""; nav.style.cssText = "";
+      nav.hidden = true; nav.innerHTML = "";
       navButton?.setAttribute("aria-expanded", "false");
+      if (navButton) restoreFloatingPanel(nav, navButton);
       if (returnFocus) navButton?.focus();
     }
     if (notice && !notice.hidden) {
-      notice.hidden = true; notice.innerHTML = ""; notice.style.cssText = "";
+      notice.hidden = true; notice.innerHTML = "";
       noticeButton?.setAttribute("aria-expanded", "false");
+      if (noticeButton) restoreFloatingPanel(notice, noticeButton);
       if (returnFocus) noticeButton?.focus();
     }
   }
 
   document.addEventListener("click", event => {
-    if (!event.target.closest(".floating-anchor")) closeFloatingPanels(false);
+    if (!event.target.closest(".floating-anchor, .navigation-panel, .notification-panel")) closeFloatingPanels(false);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeFloatingPanels(true);
