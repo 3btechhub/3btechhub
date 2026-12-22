@@ -1692,3 +1692,53 @@ button:disabled {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Trigger-aligned tails for floating Navigation and Notification panels */
+.notification-panel,
+.navigation-panel {
+  position: absolute;
+}
+
+.notification-panel::before,
+.notification-panel::after,
+.navigation-panel::before,
+.navigation-panel::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.notification-panel::before {
+  top: -9px;
+  right: 16px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 9px solid var(--border);
+}
+
+.notification-panel::after {
+  top: -8px;
+  right: 17px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid var(--background);
+}
+
+.navigation-panel::before {
+  bottom: -9px;
+  right: 16px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 9px solid var(--border);
+}
+
+.navigation-panel::after {
+  bottom: -8px;
+  right: 17px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--background);
+}
