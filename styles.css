@@ -1891,3 +1891,11 @@ button:disabled {
     grid-row: 2 !important;
   }
 }
+
+
+/* Final shared width cap for Navigation and Notification floating panels */
+.navigation-panel,
+.notification-panel {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+}
