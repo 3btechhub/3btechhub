@@ -108,113 +108,27 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     return "#" + routeFor(pageId) + "?layout=" + encodeURIComponent(layoutId);
   }
 
-  function renderHeaderComponent(item) {
-    switch (item.component) {
-      case "brand-logo-display":
-        return '<button class="brand-mark" type="button" data-route="#/" aria-label="3B TECH HUB">3B</button>';
-      case "brand-title-display":
-        return '<button class="brand-title" type="button" data-route="#/">3B TECH HUB</button>';
-      case "notification-icon":
-        return '<div class="floating-anchor notification-anchor"><button class="icon-button" type="button" id="notification-toggle" aria-label="Notifications" title="Notifications" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button><div id="notification-panel" class="notification-panel" hidden></div></div>';
-      default:
-        return "";
-    }
-  }
 
   function renderHeader() {
     return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
-  function renderFooterComponent(item, activePage) {
-    switch (item.component) {
-      case "home-page":
-      case "account-page": {
-        const page = pageById.get(item.component);
-        const icon = item.component === "home-page"
-          ? "⌂"
-          : '<svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg>';
-        return `<button class="footer-icon-link" type="button" data-route="${pageHref(item.component)}"
-          aria-label="${escapeHtml(pageLabel(item.component))}" title="${escapeHtml(pageLabel(item.component))}"
-          ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</button>`;
-      }
-      case "navigation-icon":
-        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
-      default:
-        return "";
-    }
-  }
 
   function renderFooter(activePage) {
     return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
-  function pageIconSvg(identity) {
-    const icons = {
-      "account-page": '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>',
-      "administrator-page": '<path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path>',
-      "content-page": '<rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect>',
-      "home-page": '<path d="m3 10 9-7 9 7"></path><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"></path>',
-      "media-page": '<rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path>',
-      "preference-page": '<path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle>',
-      "root-shell-entry": '<rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect>',
-      "settings-page": '<circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.6a8 8 0 0 1 1.7-1L12 7.2h3l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.5 2.6-1.4 1.1a7 7 0 0 1 0 1.9Z"></path>'
-    };
-    const paths = icons[identity] || '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M8 12h8"></path>';
-    return '<svg class="page-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + paths + '</svg>';
-  }
 
   function renderPageTitleCard() {
     return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
-  function renderInput(component, formId) {
-    const definitions = {
-      "name-input": { label: "Name", name: "name", type: "text", autocomplete: "name" },
-      "email-input": { label: "Email", name: "email", type: "email", autocomplete: "email" },
-      "password-input": {
-        label: "Password", name: "password", type: "password",
-        autocomplete: formId === "sign-up-form" ? "new-password" : "current-password"
-      }
-    };
-    const field = definitions[component];
-    if (!field) return "";
-    // The field label is shown only as the placeholder; aria-label preserves
-    // the accessible name without rendering a separate visible label.
-    return `<div class="form-field">
-      <input name="${field.name}" type="${field.type}" placeholder="${escapeHtml(field.label)}" aria-label="${escapeHtml(field.label)}" autocomplete="${field.autocomplete}" required ${field.name === "email" ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ""}>
-    </div>`;
-  }
 
-  function renderFormButton(component, formId) {
-    if (component === "sign-in-button") {
-      return formId === "sign-in-form"
-        ? '<button type="submit" class="primary-action">Sign In</button>'
-        : `<button type="button" class="secondary-action" data-route="${layoutHref("account-page", "sign-in-layout")}">Sign In</button>`;
-    }
-    if (component === "sign-up-button") {
-      return formId === "sign-up-form"
-        ? '<button type="submit" class="primary-action">Sign Up</button>'
-        : `<button type="button" class="secondary-action" data-route="${layoutHref("account-page", "sign-up-layout")}">Sign Up</button>`;
-    }
-    return "";
-  }
 
   function renderForm(component) {
     return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
-  function getUserDisplay() {
-    const user = currentSession?.user;
-    const metadata = user?.user_metadata || {};
-    const appMetadata = user?.app_metadata || {};
-    return {
-      name: metadata.full_name || metadata.name || user?.email || "—",
-      email: user?.email || "—",
-      // Role is read from trusted app_metadata. User-editable user_metadata
-      // is never treated as an authorization source.
-      role: appMetadata.role || "Member"
-    };
-  }
 
   function renderUserProfile() {
     return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
