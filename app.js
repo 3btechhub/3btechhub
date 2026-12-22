@@ -60,23 +60,23 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const { pageById, pageByRoute, routeFor, pageLabel, layoutLabel, getLocation, canAccessLayout, getActivePageAndLayout, pageHref, layoutHref } = router;
 
   function renderHeader() {
-    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
 
   function renderFooter(activePage) {
-    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
 
   function renderPageTitleCard() {
-    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
 
 
   function renderForm(component) {
-    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
 
@@ -129,7 +129,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const { closeFloatingPanels } = floatingPanelController;
   const bindInteractions = createInteractionBinder({
     app, getActivePageAndLayout, layoutHref, canAccessLayout,
-    getSelectedColorMode, applyColorMode, renderNotificationPanel,
+    getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel,
     renderNavigationPanel, handleAuthSubmit, handleSignOut, floatingPanelController
   });
 
@@ -167,7 +167,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   });
 
   document.addEventListener("click", event => {
-    if (!event.target.closest(".floating-anchor, .navigation-panel, .notification-panel")) closeFloatingPanels(false);
+    const insideOpenPanel = event.target.closest("#navigation-panel, #notification-panel");\n    const insidePanelTrigger = event.target.closest("#navigation-toggle, #notification-toggle");\n    if (!insideOpenPanel && !insidePanelTrigger) closeFloatingPanels(false);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeFloatingPanels(true);
