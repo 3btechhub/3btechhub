@@ -189,3 +189,10 @@
   min-width: 0;
   max-width: 100%;
 }
+
+
+/* Page-card views use the same standard spacing at the top and bottom
+   as the gap between cards, without adding a second layer of padding. */
+.content-area:has(.page-card-grid) {
+  padding-block: var(--standard-gap) !important;
+}
