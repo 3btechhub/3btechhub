@@ -1,3 +1,4 @@
+import { bindPageCardReordering } from "./page-card-reorder.js";
 import { setupScrollInteractions } from "./scroll-controller.js";
 export function createInteractionBinder(context) {
  const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit } = context;
@@ -5,6 +6,7 @@ export function createInteractionBinder(context) {
  let brandLogoTimer = null;
  const logoTransitions = ["flip","rotate","slide","fade","bounce"];
  function bindInteractions() {
+    bindPageCardReordering(app);
     if (!brandLogoTimer) {
       brandLogoTimer = window.setInterval(() => {
         document.querySelectorAll(".brand-mark-letter").forEach(letter => {
