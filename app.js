@@ -357,6 +357,8 @@
     try { localStorage.setItem("3btechhub-color-mode", selected); } catch (_) {}
     if (selected === "system") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = selected;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = getEffectiveColorMode() === "dark" ? "#000000" : "#ffffff";
   }
 
   applyColorMode(getSelectedColorMode());
@@ -750,7 +752,7 @@
     if (event.key === "Escape") closeFloatingPanels(true);
   });
   window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => {
-    if (getSelectedColorMode() === "system") delete document.documentElement.dataset.theme;
+    if (getSelectedColorMode() === "system") applyColorMode("system");
   });
 
   window.addEventListener("hashchange", () => {
