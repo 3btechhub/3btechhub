@@ -52,6 +52,20 @@ import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js
     return renderFixedSlotGridModule(slots, renderer);
   }
 
+  // The application is the composition root: modules are independent and
+  // become children only through declared relations.
+  const renderModule = Object.freeze({
+    "brand-logo-display": ({uploadedLogoUrl} = {}) => renderBrandLogoDisplay(uploadedLogoUrl),
+    "brand-title-display": () => renderBrandTitleDisplay(),
+    "notification-component": () => renderNotificationIcon(),
+    "navigation-component": () => renderNavigationIcon(),
+    "user-avatar": ({src,initials,escapeHtml}) => renderUserAvatar(src,initials,escapeHtml),
+    "name-display": ({value,escapeHtml}) => renderNameDisplay(value,escapeHtml),
+    "role-display": ({value,escapeHtml}) => renderRoleDisplay(value,escapeHtml),
+    "email-display": ({value,escapeHtml}) => renderEmailDisplay(value,escapeHtml),
+    "sign-out-button": () => renderSignOutButton()
+  });
+
   // Layout Permission: permissions are copied from the current Notion records.
   // Content Area: assignments are copied from the current Notion database.
   // Explicit form component membership from the 3B TECH HUB specification.
