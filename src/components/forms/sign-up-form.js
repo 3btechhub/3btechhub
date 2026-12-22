@@ -2,4 +2,8 @@ import {renderNameInput} from "../inputs/name-input.js";
 import {renderEmailInput} from "../inputs/email-input.js";
 import {renderPasswordInput} from "../inputs/password-input.js";
 import {renderSignUpButton} from "../buttons/sign-up-button.js";
-export function renderSignUpForm({escapeHtml,authMessage,layoutHref}){return `<div class="component-panel"><form class="form-card" id="sign-up-form">${renderNameInput(escapeHtml)}${renderEmailInput(escapeHtml)}${renderPasswordInput("sign-up-form",escapeHtml)}<div class="form-actions">${renderSignUpButton("sign-up-form",layoutHref)}</div><p class="form-message" id="sign-up-form-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p></form></div>`;}
+export function renderSignUpForm({escapeHtml,authMessage,layoutHref,formComponents}) {
+ const items=formComponents["sign-up-form"]||[];
+ const content=items.map(item=>item==="name-input"?renderNameInput(escapeHtml):item==="email-input"?renderEmailInput(escapeHtml):item==="password-input"?renderPasswordInput("sign-up-form",escapeHtml):item==="sign-up-button"?renderSignUpButton("sign-up-form",layoutHref):"").join("");
+ return `<div class="component-panel"><form class="form-card" id="sign-up-form">${content}<p class="form-message" id="sign-up-form-message" role="status" aria-live="polite">${escapeHtml(authMessage)}</p></form></div>`;
+}
