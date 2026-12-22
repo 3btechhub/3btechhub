@@ -132,3 +132,44 @@ button {
   border: 1px solid var(--ui-outline) !important;
   min-width: 0;
 }
+
+
+/* Hierarchy spacing: peer parts may share an edge; nested parts must remain
+   separated by the standard gap so parent and child borders never touch. */
+:root {
+  --hierarchy-gap: var(--standard-gap, 16px);
+}
+
+/* Bordered containers keep a standard inset between their border and
+   directly nested bordered modules. This does not add gaps between peers. */
+:root :where(
+  .page-template,
+  .page-template-content,
+  .component-panel,
+  .form-card,
+  .profile-card,
+  .navigation-panel,
+  .notification-panel
+) {
+  padding: var(--hierarchy-gap) !important;
+  box-sizing: border-box;
+}
+
+/* Areas and slot containers are parents too: their child module borders
+   start after the same standard inset rather than touching the parent edge. */
+:root :where(
+  .content-area,
+  .document-title-area,
+  .slot-item,
+  .slot-empty
+) {
+  padding: var(--hierarchy-gap) !important;
+  box-sizing: border-box;
+}
+
+/* Keep peer components aligned without introducing gaps between their
+   adjacent borders; standard spacing is applied only across hierarchy. */
+:root :where(.page-card-grid) {
+  column-gap: var(--hierarchy-gap) !important;
+  row-gap: var(--hierarchy-gap) !important;
+}
