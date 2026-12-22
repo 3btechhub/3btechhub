@@ -1,1 +1,1 @@
-export const page = Object.freeze({"page":"content-page","children":["service-layout","product-layout","technician-layout","workshop-layout"],"default":"service-layout"});
+export const page = Object.freeze({page:"content-page",default:"service-layout"});
