@@ -1179,3 +1179,41 @@ input {
   width: 0;
   height: 0;
 }
+
+
+/* Two-stage vertical interaction: title adjusts before content begins scrolling */
+.middle-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  overscroll-behavior: none;
+}
+
+.document-title-area {
+  flex: 0 0 40%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
