@@ -1,0 +1,271 @@
+
+.document-title-area { display: block; padding-top: var(--standard-gap); text-align: center; }
+
+.document-title-area h1 {
+  margin: 0;
+  font-size: var(--heading-h1);
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+
+.document-title-area {
+  min-width: 0;
+  max-width: 100%;
+  min-height: clamp(180px, 32dvh, 320px);
+  padding: var(--mobile-gap) 0 0;
+  text-align: center;
+}
+
+
+.document-title-area h1 {
+  max-width: 100%;
+  font-size: clamp(20px, 6vw, 32px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+
+.document-title-area {
+  padding: var(--space-2) 0 0;
+}
+
+
+.document-title-area h1 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+
+.middle-area {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe space-evenly;
+  gap: clamp(var(--space-3), 3vh, var(--space-5));
+  padding-block: clamp(var(--space-2), 2vh, var(--space-4));
+}
+
+
+.document-title-area {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+
+
+/* Dynamic 1:2 split: one part for title, two parts for content */
+
+.middle-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+  align-content: stretch;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0;
+  padding-block: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+
+.document-title-area,
+.content-area {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.document-title-area {
+  grid-row: 1;
+  text-align: center;
+}
+
+
+
+/* Keep Document Title protected; only Content Area scrolls within its 2/3 slot */
+
+.middle-area {
+  min-height: 0;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+
+.document-title-area {
+  grid-row: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.middle-area {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.document-title-area {
+  display: flex;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: clamp(180px, 32dvh, 320px);
+  max-height: none;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  will-change: height, flex-basis;
+}
+
+
+.middle-area {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.middle-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+
+/* Two-stage vertical interaction: title adjusts before content begins scrolling */
+
+.middle-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  overscroll-behavior: none;
+}
+
+
+.document-title-area {
+  flex: 0 0 40%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+}
+
+
+.middle-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+  gap: 0;
+  overscroll-behavior-y: auto;
+  scroll-behavior: auto;
+  touch-action: pan-y;
+}
+
+
+.document-title-area {
+  display: flex;
+  flex: 0 0 40%;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.middle-area,
+.middle-area * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+.middle-area::-webkit-scrollbar,
+.middle-area *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+.middle-area {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+
+.document-title-area {
+  flex-shrink: 0;
+}
+
+
+.document-title-area h1 {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+
+
+/* Document title — increased responsive type scale across all viewports. */
+
+.document-title-area h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem) !important;
+  line-height: 1.12;
+}
+
+
+.middle-area {
+  position: relative;
+  z-index: 0;
+}

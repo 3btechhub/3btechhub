@@ -1,0 +1,169 @@
+
+.content-area {
+  padding-top: var(--standard-gap);
+  padding-bottom: var(--standard-gap);
+  flex: 1;
+}
+
+
+.content-area {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: var(--mobile-gap) 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+
+.content-area {
+  padding-block: var(--space-2);
+}
+
+
+.content-area > :empty,
+.component-panel:empty,
+.slot-group:empty {
+  display: none;
+}
+
+
+.content-area :is(h1, h2, h3, h4, p, ul, ol) {
+  margin-block-start: 0;
+}
+
+
+.content-area :is(p, ul, ol) {
+  margin-block-end: var(--space-3);
+}
+
+
+.content-area :last-child {
+  margin-block-end: 0;
+}
+
+
+.main-area,
+.content-area,
+.component-panel,
+.form-card,
+.profile-card,
+.navigation-panel,
+.notification-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+.main-area > *,
+.content-area > *,
+.component-panel > *,
+.form-card > *,
+.profile-card > *,
+.navigation-panel > *,
+.notification-panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+.content-area {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+
+
+.content-area {
+  grid-row: 2;
+  overflow: visible;
+}
+
+
+.content-area > * {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+
+.content-area {
+  grid-row: 2;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+.content-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.content-area {
+  display: flex;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: visible;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+
+.content-area {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+
+.content-area {
+  display: flex;
+  flex: 1 0 60%;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  overflow: visible;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+
+.content-area > * {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+
+.content-area {
+  min-width: 0;
+  overflow: visible;
+}

@@ -1,0 +1,88 @@
+
+.profile-card {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.profile-field {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--standard-gap);
+  padding: var(--standard-gap);
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-field span { color: var(--muted); }
+
+.profile-field strong { font-weight: 550; overflow-wrap: anywhere; }
+
+.profile-sign-out {
+  margin: var(--standard-gap);
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+}
+
+
+.profile-field {
+  min-width: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+
+.profile-field {
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+}
+
+
+.profile-sign-out {
+  margin: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+
+.profile-field {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+
+.profile-field strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+
+
+/* Account Profile — User Avatar component */
+
+.profile-avatar {
+  width: clamp(4.5rem, 14vw, 6rem);
+  height: clamp(4.5rem, 14vw, 6rem);
+  margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--font-color);
+  border: 1px solid var(--border);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 650;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

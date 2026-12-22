@@ -1,0 +1,81 @@
+
+
+
+/* Layout Pill Button — responsive navigation between the title and content areas. */
+
+.layout-pill-wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 0 auto;
+  padding-block: clamp(.25rem, 1.2vw, .5rem);
+  overflow: hidden;
+}
+
+
+.layout-pill-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(.25rem, 1.2vw, .5rem);
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+
+.layout-pill-group::-webkit-scrollbar { display: none; }
+
+
+.layout-pill-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: max-content;
+  min-height: 44px;
+  max-width: min(70vw, 18rem);
+  padding: clamp(.55rem, 1.5vw, .75rem) clamp(.9rem, 2.2vw, 1.25rem);
+  border: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface) 78%, var(--font-color) 5%);
+  color: var(--font-color);
+  font: inherit;
+  font-size: clamp(.8125rem, 1.1vw, .9375rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+
+.layout-pill-item:hover {
+  background: color-mix(in srgb, var(--surface) 68%, var(--font-color) 12%);
+}
+
+
+.layout-pill-item[aria-current="page"] {
+  background: var(--font-color);
+  color: var(--background);
+  font-weight: 650;
+}
+
+
+.layout-pill-item:focus-visible {
+  outline: 2px solid var(--font-color);
+  outline-offset: 2px;
+}
+
+
+.layout-pill-item:active { transform: scale(.995); }

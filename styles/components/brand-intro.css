@@ -1,0 +1,14 @@
+
+.brand-intro { text-align: center; padding: var(--large-section-gap) var(--standard-gap); }
+
+.brand-intro h2 { margin: 0; font-size: var(--heading-h2); }
+
+
+.brand-intro {
+  padding: var(--space-4) var(--space-2);
+}
+
+
+.brand-intro h2 {
+  margin: 0;
+}
