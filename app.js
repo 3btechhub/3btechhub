@@ -1,3 +1,10 @@
+import { registry } from "./src/registry.js";
+import { pageLayout } from "./src/pages/index.js";
+import { layoutPermissions } from "./src/layouts/index.js";
+import { contentByLayout, formComponents } from "./src/components/assignments.js";
+import { renderFixedSlotGrid as renderFixedSlotGridModule, renderHeader as renderHeaderModule, renderFooter as renderFooterModule, renderDocumentTitleDisplay as renderDocumentTitleDisplayModule, renderLayoutPillButton as renderLayoutPillButtonModule, renderContentArea as renderContentAreaModule, renderNavigationPanel as renderNavigationPanelModule, renderNotificationPanel as renderNotificationPanelModule } from "./src/areas/index.js";
+import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDisplay, renderForm as renderFormModule, renderUserProfile as renderUserProfileModule } from "./src/components/index.js";
+
 (() => {
   "use strict";
 
@@ -25,7 +32,9 @@
     { slot: 5, span: 1, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
-  function renderFixedSlotGrid(slots, renderer) {\n    return renderFixedSlotGridModule(slots, renderer);\n  }
+  function renderFixedSlotGrid(slots, renderer) {
+    return renderFixedSlotGridModule(slots, renderer);
+  }
 
   // Layout Permission: permissions are copied from the current Notion records.
   // Content Area: only the five assignments currently present in Notion.
@@ -112,7 +121,9 @@
     }
   }
 
-  function renderHeader() {\n    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderHeader() {
+    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
   function renderFooterComponent(item, activePage) {
     switch (item.component) {
@@ -133,7 +144,9 @@
     }
   }
 
-  function renderFooter(activePage) {\n    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderFooter(activePage) {
+    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
   function pageIconSvg(identity) {
     const icons = {
@@ -150,7 +163,9 @@
     return '<svg class="page-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + paths + '</svg>';
   }
 
-  function renderPageTitleCard() {\n    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderPageTitleCard() {
+    return renderPageTitleCardModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
   function renderInput(component, formId) {
     const definitions = {
@@ -184,7 +199,9 @@
     return "";
   }
 
-  function renderForm(component) {\n    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderForm(component) {
+    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
   function getUserDisplay() {
     const user = currentSession?.user;
@@ -199,13 +216,20 @@
     };
   }
 
-  function renderUserProfile() {\n    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderUserProfile() {
+    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
-  function renderDocumentTitleDisplay(layout) {\n    return renderDocumentTitleDisplayModule(layout, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderDocumentTitleDisplay(layout) {
+    return renderDocumentTitleDisplayModule(layout, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
-  function renderLayoutPillButton(active) {\n    return renderLayoutPillButtonModule(active, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderLayoutPillButton(active) {
+    return renderLayoutPillButtonModule(active, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
-  function renderComponent(component) {\n    if (!registry.has(component)) return "";
+  function renderComponent(component) {
+    if (!registry.has(component)) return "";
     switch (component) {
       case "page-title-card": return renderPageTitleCard();
       case "brand-intro-display": return renderBrandIntroDisplay();
@@ -213,7 +237,8 @@
       case "sign-up-form": return renderForm(component);
       case "user-profile-display": return renderUserProfile();
       default: return "";
-    }\n  }
+    }
+  }
 
   function getSelectedColorMode() {
     try {
@@ -239,9 +264,13 @@
 
   applyColorMode(getSelectedColorMode());
 
-  function renderNavigationPanel() {\n    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });\n  }
+  function renderNavigationPanel() {
+    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+  }
 
-  function renderNotificationPanel() {\n    return renderNotificationPanelModule();\n  }
+  function renderNotificationPanel() {
+    return renderNotificationPanelModule();
+  }
 
   function setFormMessage(formId, message) {
     const target = document.getElementById(formId + "-message");
