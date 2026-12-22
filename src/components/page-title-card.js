@@ -6,7 +6,7 @@ const icons={
  "home-page":'<path d="m3 10 9-7 9 7"></path><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"></path>',
  "media-page":'<rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path>',
  "preference-page":'<path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle>',
- "settings-page":'<path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.8-2.8 2.2-2.6Z"></path><path d="m14 14 6 6"></path>'
+ "settings-page":'<path d="M12 2.75 13.7 4l2.1-.2 1 1.9 1.9 1-.2 2.1 1.25 1.7-1.25 1.7.2 2.1-1.9 1-1 1.9-2.1-.2L12 20.25 10.3 19l-2.1.2-1-1.9-1.9-1 .2-2.1L4.25 12.5 5.5 10.8l-.2-2.1 1.9-1 1-1.9 2.1.2L12 4.75Z"></path><circle cx="12" cy="11.5" r="3.1"></circle>'
 };
 export function renderPageTitleCard({pageLayout,pageHref,getActivePageAndLayout,pageLabel,escapeHtml}){
  const visiblePages=pageLayout.filter(record=>record.page!=="root-shell-entry");
