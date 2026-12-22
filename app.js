@@ -573,6 +573,9 @@
       const open = notificationToggle.getAttribute("aria-expanded") === "true";
       if (!open) activateFloatingArea(notificationToggle.closest(".floating-anchor"));
       notificationToggle.setAttribute("aria-expanded", String(!open));
+      if (open && toggle?.getAttribute("aria-expanded") === "true") {
+        activateFloatingArea(toggle.closest(".floating-anchor"));
+      }
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
       if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
@@ -581,6 +584,9 @@
       const open = toggle.getAttribute("aria-expanded") === "true";
       if (!open) activateFloatingArea(toggle.closest(".floating-anchor"));
       toggle.setAttribute("aria-expanded", String(!open));
+      if (open && notificationToggle?.getAttribute("aria-expanded") === "true") {
+        activateFloatingArea(notificationToggle.closest(".floating-anchor"));
+      }
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
       if (!open) positionFloatingPanel(panel, toggle, "above");
