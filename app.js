@@ -25,7 +25,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   // Page & Layout: each row is one main page with its allowed child layouts
   // and its default child layout. Relation values are represented by Registry
   // identities, not by a second independent page list.
-  // Header & Footer: fixed 10-slot grids. Slot 2 spans positions 2–4.
+  // Header & Footer: five logical slots. Slot 2 spans positions 2–4.
   // Empty positions remain present; components never auto-flow into other slots.
   const headerSlots = [
     { slot: 1, span: 1, component: "brand-logo-display", as: "Normal" },
@@ -44,7 +44,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   }
 
   // Layout Permission: permissions are copied from the current Notion records.
-  // Content Area: only the five assignments currently present in Notion.
+  // Content Area: assignments are copied from the current Notion database.
   // Explicit form component membership from the 3B TECH HUB specification.
   const app = document.getElementById("app");
   let currentSession = null;
@@ -100,7 +100,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
       case "sign-in-form":
       case "sign-up-form": return renderForm(component);
       case "user-profile-display": return renderUserProfile();
-      default: return "";
+      default: return registry.has(component) ? `<div class="registry-component" data-registry-component="${escapeHtml(component)}" aria-label="${escapeHtml(component)}"></div>` : "";
     }
   }
 
