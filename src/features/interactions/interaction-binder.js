@@ -2,7 +2,19 @@ import { setupScrollInteractions } from "./scroll-controller.js";
 export function createInteractionBinder(context) {
  const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit } = context;
  const {positionFloatingPanel,restoreFloatingPanel,activateFloatingArea}=context.floatingPanelController;
+ let brandLogoTimer = null;
+ const logoTransitions = ["flip","rotate","slide","fade","bounce"];
  function bindInteractions() {
+    if (!brandLogoTimer) {
+      brandLogoTimer = window.setInterval(() => {
+        document.querySelectorAll(".brand-mark-letter").forEach(letter => {
+          letter.classList.remove("is-transitioning");
+          void letter.offsetWidth;
+          letter.dataset.transition = logoTransitions[Math.floor(Math.random() * logoTransitions.length)];
+          letter.classList.add("is-transitioning");
+        });
+      }, 5000);
+    }
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
     const notificationToggle = document.getElementById("notification-toggle");
