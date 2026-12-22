@@ -40,12 +40,12 @@
     { page: "settings-page", children: ["brand-layout", "notification-layout", "navigation-layout", "activity-logs-layout"], default: "brand-layout" }
   ].filter(record => registry.has(record.page));
 
-  // Header & Footer: fixed 10-slot grids. Slot 2 spans positions 2–5.
+  // Header & Footer: fixed 10-slot grids. Slot 2 spans positions 2–4.
   // Empty positions remain present; components never auto-flow into other slots.
   const headerSlots = [
     { slot: 1, span: 1, component: "brand-logo-display", as: "Normal" },
-    { slot: 2, span: 4, component: "brand-title-display", as: "Normal" },
-    { slot: 6, span: 1, component: "notification-icon", as: "Clickable Icon" }
+    { slot: 2, span: 3, component: "brand-title-display", as: "Normal" },
+    { slot: 5, span: 1, component: "notification-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   const footerSlots = [
