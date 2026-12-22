@@ -474,6 +474,25 @@
     const notificationToggle = document.getElementById("notification-toggle");
     const notificationPanel = document.getElementById("notification-panel");
 
+    const positionFloatingPanel = (target, trigger, direction) => {
+      if (!target || !trigger) return;
+      target.style.position = "fixed";
+      target.style.right = "auto";
+      target.style.top = "auto";
+      target.style.bottom = "auto";
+      const triggerRect = trigger.getBoundingClientRect();
+      const panelWidth = target.getBoundingClientRect().width;
+      const left = Math.max(8, Math.min(
+        triggerRect.left + triggerRect.width / 2 - panelWidth / 2,
+        window.innerWidth - panelWidth - 8
+      ));
+      target.style.left = left + "px";
+      if (direction === "below") target.style.top = (triggerRect.bottom + 8) + "px";
+      else target.style.bottom = (window.innerHeight - triggerRect.top + 8) + "px";
+      const tail = Math.max(16, Math.min(panelWidth - 16, triggerRect.left + triggerRect.width / 2 - left));
+      target.style.setProperty("--tail-offset", tail + "px");
+    };
+
     notificationToggle?.setAttribute("aria-controls", "notification-panel");
     toggle?.setAttribute("aria-controls", "navigation-panel");
     notificationToggle?.addEventListener("click", () => {
@@ -486,6 +505,7 @@
       notificationToggle.setAttribute("aria-expanded", String(!open));
       notificationPanel.hidden = open;
       notificationPanel.innerHTML = open ? "" : renderNotificationPanel();
+      if (!open) positionFloatingPanel(notificationPanel, notificationToggle, "below");
     });
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
@@ -497,6 +517,7 @@
       }
       panel.hidden = open;
       panel.innerHTML = open ? "" : renderNavigationPanel();
+      if (!open) positionFloatingPanel(panel, toggle, "above");
     });
 
     panel?.addEventListener("click", event => {
@@ -734,12 +755,12 @@
     const notice = document.getElementById("notification-panel");
     const noticeButton = document.getElementById("notification-toggle");
     if (nav && !nav.hidden) {
-      nav.hidden = true; nav.innerHTML = "";
+      nav.hidden = true; nav.innerHTML = ""; nav.style.cssText = "";
       navButton?.setAttribute("aria-expanded", "false");
       if (returnFocus) navButton?.focus();
     }
     if (notice && !notice.hidden) {
-      notice.hidden = true; notice.innerHTML = "";
+      notice.hidden = true; notice.innerHTML = ""; notice.style.cssText = "";
       noticeButton?.setAttribute("aria-expanded", "false");
       if (returnFocus) noticeButton?.focus();
     }
@@ -751,6 +772,7 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeFloatingPanels(true);
   });
+  window.addEventListener("resize", () => closeFloatingPanels(false));
   window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => {
     if (getSelectedColorMode() === "system") applyColorMode("system");
   });
