@@ -1,8 +1,9 @@
-/* 3B TECH HUB — authoritative design-system enforcement.
-   Keep component rules semantic; use these shared tokens instead of local values. */
+/* 3B TECH HUB — canonical design system.
+   This file is loaded last. Component files define structure; shared tokens
+   below define dimensions, spacing and typography consistently. */
 
 :root {
-  /* Spacing scale */
+  /* One spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -10,14 +11,13 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-
   --compact-gap: var(--space-2);
   --standard-gap: var(--space-4);
   --section-gap: var(--space-5);
   --large-section-gap: var(--space-6);
   --layout-inline-gap: var(--standard-gap);
 
-  /* Shared bounded dimensions */
+  /* Shared size bounds */
   --control-size: 44px;
   --ui-control-min: 44px;
   --ui-control-max: 52px;
@@ -26,188 +26,253 @@
   --ui-panel-max: 320px;
   --ui-content-max: 448px;
   --chrome-size: clamp(44px, 5vw, 56px);
-
-  /* Responsive page-card dimensions; gap remains invariant */
+  --page-gutter: clamp(var(--space-2), 3vw, var(--space-7));
   --page-card-min: 116px;
   --page-card-max: 136px;
-  --page-card-gap-min: var(--standard-gap);
-  --page-card-gap-max: var(--standard-gap);
 
-  /* Shared type scale */
+  /* One type scale */
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 20px;
   --font-size-xl: 24px;
   --font-size-2xl: 32px;
+  --heading-h1: clamp(24px, 4vw, 32px);
+  --heading-h2: var(--font-size-xl);
+  --heading-h3: var(--font-size-lg);
+  --heading-h4: var(--font-size-md);
 }
 
-/* Responsive sizing changes bounds, never the spacing scale. */
 @media (min-width: 600px) {
-  :root {
-    --page-card-min: 120px;
-    --page-card-max: 160px;
-  }
+  :root { --page-card-min: 120px; --page-card-max: 160px; }
 }
-
 @media (min-width: 1024px) {
-  :root {
-    --page-card-min: 128px;
-    --page-card-max: 200px;
-  }
+  :root { --page-card-min: 128px; --page-card-max: 200px; }
 }
 
-/* Page cards: identical standard spacing around and between cards. */
-.content-area:has(.page-card-grid) {
-  padding-block: var(--standard-gap) !important;
-}
-
-.page-card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min)), var(--page-card-max)));
-  justify-content: center;
-  align-content: start;
-  align-items: start;
-  column-gap: var(--standard-gap) !important;
-  row-gap: var(--standard-gap) !important;
-  width: 100%;
+/* App frame and shared Area gutters */
+.main-area {
+  padding-inline: var(--page-gutter) !important;
   min-width: 0;
 }
-
-.page-card-grid > .page-card {
-  align-self: start;
-  width: 100%;
-  max-width: var(--page-card-max);
-  gap: var(--space-3);
-  padding: var(--space-3);
+.middle-area {
+  min-width: 0;
+  gap: 0 !important;
 }
-
-.page-card-grid .page-card-icon {
-  width: clamp(48px, 5vw, 60px);
-  height: clamp(48px, 5vw, 60px);
+.document-title-area,
+.content-area {
+  box-sizing: border-box;
+  min-width: 0;
   max-width: 100%;
-  max-height: 60px;
-  padding: var(--space-2);
+}
+.document-title-area {
+  padding: var(--space-4) !important;
+}
+.document-title-area h1 {
+  margin: 0;
+  font-size: var(--heading-h1) !important;
+  line-height: 1.2;
+}
+.content-area {
+  padding: var(--space-4) !important;
+  gap: var(--standard-gap);
+}
+.content-area:has(.page-card-grid) {
+  padding: var(--standard-gap) !important;
 }
 
-.page-card-grid .page-card-label {
-  font-size: clamp(var(--font-size-sm), 1.4vw, var(--font-size-md));
-  line-height: 1.25;
-}
-
-/* Header and footer slots share one responsive chrome height. */
+/* Header/Footer: same chrome height, five equal logical slots */
 .header-area .slot-grid,
 .header-area .slot-row,
 .footer-area .slot-grid,
 .footer-area .slot-row,
 .footer-area .footer-links {
-  min-height: var(--chrome-size);
+  height: var(--chrome-size);
+  min-height: var(--chrome-size) !important;
+  max-height: var(--chrome-size);
+  box-sizing: border-box;
 }
-
 .header-area .slot-grid,
 .header-area .slot-row,
 .footer-area .slot-grid,
-.footer-area .slot-row {
-  gap: var(--standard-gap);
+.footer-area .slot-row,
+.footer-area .footer-links {
+  gap: 0 !important;
+}
+.header-area .slot-item,
+.header-area .slot-empty,
+.footer-area .slot-item,
+.footer-area .slot-empty {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+.header-area .slot-item,
+.footer-area .slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark,
+.brand-title,
+.icon-button,
+.footer-icon-link {
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  box-sizing: border-box;
 }
 
-/* Consistent controls and form rhythm. */
+/* Page cards: consistent card size, icon, label and inter-card spacing */
+.page-card-grid {
+  --page-card-min: inherit;
+  --page-card-max: inherit;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min)), var(--page-card-max))) !important;
+  justify-content: center;
+  align-content: start;
+  align-items: stretch;
+  column-gap: var(--standard-gap) !important;
+  row-gap: var(--standard-gap) !important;
+  width: 100%;
+  min-width: 0;
+}
+.page-card-grid > .page-card {
+  width: 100%;
+  max-width: var(--page-card-max);
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: var(--space-3) !important;
+  gap: var(--space-3) !important;
+  box-sizing: border-box;
+}
+.page-card-grid .page-card-icon {
+  width: clamp(48px, 5vw, 60px) !important;
+  height: clamp(48px, 5vw, 60px) !important;
+  max-width: 100%;
+  max-height: 60px;
+  padding: var(--space-2) !important;
+  box-sizing: border-box;
+}
+.page-card-grid .page-card-label {
+  font-size: var(--font-size-md) !important;
+  line-height: 1.25;
+}
+
+/* Forms, fields and actions share the same control metrics */
+.component-panel,
+.form-card,
+.profile-card {
+  width: 100%;
+  max-width: var(--ui-content-max);
+  min-width: 0;
+  box-sizing: border-box;
+}
 .form-card {
-  gap: var(--standard-gap);
-  padding: var(--section-gap);
+  gap: var(--standard-gap) !important;
+  padding: var(--section-gap) !important;
 }
-
 .form-field {
-  gap: var(--space-1);
-  font-size: var(--font-size-sm);
+  gap: var(--space-1) !important;
+  font-size: var(--font-size-sm) !important;
 }
-
 .form-field input,
 .form-actions > button,
 .primary-action,
 .secondary-action,
 .profile-sign-out,
 .layout-pill-item,
-.page-card-actions button {
-  min-height: var(--control-size);
+.page-card-actions button,
+.color-mode-toggle,
+.navigation-page-link {
+  min-height: var(--control-size) !important;
   box-sizing: border-box;
+  font: inherit;
 }
-
 .form-field input {
-  padding: var(--space-2) var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3) !important;
+  font-size: var(--font-size-md);
 }
-
-.form-actions {
-  gap: var(--compact-gap);
-}
-
+.form-actions { gap: var(--compact-gap) !important; }
 .primary-action,
 .secondary-action,
-.profile-sign-out {
-  padding: var(--space-2) var(--space-3);
+.profile-sign-out,
+.color-mode-toggle,
+.navigation-page-link,
+.page-card-actions button {
+  padding: var(--space-2) var(--space-3) !important;
 }
+.form-message { font-size: var(--font-size-sm); }
 
-.form-message {
-  font-size: var(--font-size-sm);
-}
-
-/* Shared spacing for profile and brand content. */
+/* Profile and other content components */
+.profile-card { gap: 0; }
 .profile-field {
-  gap: var(--space-3);
-  padding: var(--space-3);
+  gap: var(--space-3) !important;
+  padding: var(--space-3) !important;
+  min-width: 0;
 }
-
-.profile-sign-out {
-  margin: var(--standard-gap);
+.profile-sign-out { margin: var(--standard-gap) !important; }
+.profile-avatar {
+  width: clamp(72px, 12vw, 96px);
+  height: clamp(72px, 12vw, 96px);
+  font-size: var(--font-size-xl);
 }
+.brand-intro { padding: var(--large-section-gap) var(--standard-gap) !important; }
+.brand-intro h2 { font-size: var(--heading-h2); }
 
-.profile-card {
-  padding-top: var(--standard-gap);
-}
-
-.brand-intro {
-  padding: var(--large-section-gap) var(--standard-gap);
-}
-
-/* Layout selector uses the same compact/standard spacing and control height. */
+/* Layout selector uses the same spacing and control height on every page */
 .layout-pill-wrap {
-  padding-block: var(--space-2);
+  width: 100%;
+  padding-block: var(--space-2) !important;
 }
-
-.layout-pill-group {
-  gap: var(--compact-gap);
-}
-
+.layout-pill-group { gap: var(--compact-gap) !important; }
 .layout-pill-item {
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-3) !important;
+  font-size: var(--font-size-sm) !important;
 }
 
-/* Floating panels use one shared size cap and spacing scale. */
+/* Navigation and Notification are peer floating panels */
 .navigation-panel,
 .notification-panel {
   box-sizing: border-box;
   width: max-content;
   min-width: 0;
-  max-width: min(var(--ui-panel-max), calc(100vw - 2 * var(--page-gutter)));
+  max-width: min(var(--ui-panel-max), calc(100vw - 2 * var(--space-2))) !important;
   max-height: min(70dvh, 32rem);
-  padding: var(--space-3);
+  padding: var(--space-3) !important;
+  gap: var(--space-2) !important;
 }
-
-/* Common icon controls use the same minimum target size. */
-.icon-button,
-.footer-icon-link {
-  min-width: var(--control-size);
+.navigation-page-links { gap: var(--compact-gap) !important; }
+.navigation-page-link,
+.color-mode-toggle {
+  width: 100%;
+  font-size: var(--font-size-sm);
+}
+.notification-empty {
   min-height: var(--control-size);
+  padding: var(--space-3) !important;
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-sm);
 }
 
-/* Responsive content gutters use the same bounded rule at every breakpoint. */
-.main-area {
-  padding-inline: clamp(var(--space-2), 3vw, var(--space-7));
+/* SVGs and icon-only controls share a bounded visual size */
+.icon-button svg,
+.footer-icon-link svg,
+.navigation-page-link svg {
+  width: var(--ui-icon-min);
+  height: var(--ui-icon-min);
+  max-width: 100%;
+  max-height: 100%;
 }
 
+/* Responsive changes affect only size bounds, not the spacing scale */
 @media (max-width: 599px) {
-  .main-area {
-    padding-inline: var(--space-2);
-  }
+  .main-area { padding-inline: var(--space-2) !important; }
+  .document-title-area { padding: var(--space-3) !important; }
+  .content-area { padding: var(--space-3) !important; }
+  .content-area:has(.page-card-grid) { padding: var(--standard-gap) !important; }
+  .form-card { padding: var(--space-4) !important; }
 }
