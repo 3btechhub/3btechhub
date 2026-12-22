@@ -2349,3 +2349,10 @@ button:disabled {
     background: rgb(0 0 0 / 78%);
   }
 }
+
+
+/* Document title — increased responsive type scale across all viewports. */
+.document-title-area h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem) !important;
+  line-height: 1.12;
+}
