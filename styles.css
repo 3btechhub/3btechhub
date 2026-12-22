@@ -2320,3 +2320,32 @@ button:disabled {
   border-color: transparent;
   box-shadow: none;
 }
+
+
+/* Glass chrome for Header and Footer; slot geometry and icon styling stay unchanged. */
+.header-area,
+.footer-area {
+  background: color-mix(in srgb, var(--background) 76%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+.header-area {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.footer-area {
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+@supports not (background: color-mix(in srgb, white 76%, transparent)) {
+  .header-area,
+  .footer-area {
+    background: rgb(255 255 255 / 82%);
+  }
+
+  :root[data-theme="dark"] .header-area,
+  :root[data-theme="dark"] .footer-area {
+    background: rgb(0 0 0 / 78%);
+  }
+}
