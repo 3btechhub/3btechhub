@@ -483,7 +483,7 @@
 
       middle.addEventListener("wheel", event => {
         event.preventDefault();
-        handleScrollIntent(event.deltaY);
+        handleScrollIntent(-event.deltaY);
       }, { passive: false });
 
       middle.addEventListener("touchstart", event => {
@@ -494,7 +494,7 @@
         const currentY = event.touches[0]?.clientY;
         if (lastTouchY === null || currentY === undefined) return;
         event.preventDefault();
-        handleScrollIntent(lastTouchY - currentY);
+        handleScrollIntent(currentY - lastTouchY);
         lastTouchY = currentY;
       }, { passive: false });
 
