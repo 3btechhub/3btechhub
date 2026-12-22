@@ -4,6 +4,7 @@ import { createColorModeManager } from "./src/features/theme/color-mode.js";
 import { createAuthActions } from "./src/features/auth/auth-actions.js";
 import { createSessionInitializer } from "./src/features/auth/session.js";
 import { createInteractionBinder } from "./src/features/interactions/interaction-binder.js";
+import { createFloatingPanelController } from "./src/features/interactions/floating-panel-controller.js";
 import { registry } from "./src/registry.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
@@ -124,10 +125,12 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   });
   const { handleAuthSubmit, handleSignOut, setFormMessage } = authActions;
 
+  const floatingPanelController = createFloatingPanelController();
+  const { closeFloatingPanels } = floatingPanelController;
   const bindInteractions = createInteractionBinder({
     app, getActivePageAndLayout, layoutHref, canAccessLayout,
     getSelectedColorMode, applyColorMode, renderNotificationPanel,
-    renderNavigationPanel, handleAuthSubmit, handleSignOut
+    renderNavigationPanel, handleAuthSubmit, handleSignOut, floatingPanelController
   });
 
 
@@ -162,30 +165,6 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     setAuthMessage: value => { authMessage = value; },
     getActivePageAndLayout, render
   });
-
-  function closeFloatingPanels(returnFocus = false) {
-    const nav = document.getElementById("navigation-panel");
-    const navButton = document.getElementById("navigation-toggle");
-    const notice = document.getElementById("notification-panel");
-    const noticeButton = document.getElementById("notification-toggle");
-    const header = document.querySelector(".header-area");
-    const footer = document.querySelector(".footer-area");
-    if (header) header.style.zIndex = "";
-    if (footer) footer.style.zIndex = "";
-    document.querySelectorAll(".floating-anchor").forEach(item => { item.style.zIndex = ""; });
-    if (nav && !nav.hidden) {
-      nav.hidden = true; nav.innerHTML = "";
-      navButton?.setAttribute("aria-expanded", "false");
-      if (navButton) restoreFloatingPanel(nav, navButton);
-      if (returnFocus) navButton?.focus();
-    }
-    if (notice && !notice.hidden) {
-      notice.hidden = true; notice.innerHTML = "";
-      noticeButton?.setAttribute("aria-expanded", "false");
-      if (noticeButton) restoreFloatingPanel(notice, noticeButton);
-      if (returnFocus) noticeButton?.focus();
-    }
-  }
 
   document.addEventListener("click", event => {
     if (!event.target.closest(".floating-anchor, .navigation-panel, .notification-panel")) closeFloatingPanels(false);
