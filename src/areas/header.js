@@ -5,7 +5,7 @@ export function renderHeader({headerSlots,registry,renderFixedSlotGrid}) {
  const renderItem=item=>{switch(item.component){
  case "brand-logo-display":return renderBrandLogoDisplay();
  case "brand-title-display":return renderBrandTitleDisplay();
- case "notification-icon":return renderNotificationIcon();
+ case "notification-component":return renderNotificationIcon();
  default:return "";}};
  return `<header class="header-area"><div class="slot-row slot-grid" aria-label="Header slots">${renderFixedSlotGrid(headerSlots.filter(x=>registry.has(x.component)),renderItem)}</div></header>`;
 }
