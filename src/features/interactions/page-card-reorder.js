@@ -122,6 +122,7 @@ export function bindPageCardReordering(app) {
       if (!activeCard || !currentGrid) return;
       snapshotOrder = getDomOrder(currentGrid);
       setEditMode(true);
+      dragging = true;
       activeCard.classList.add("is-reordering");
       suppressClick = true;
     }, 3000);
