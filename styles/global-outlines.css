@@ -118,3 +118,17 @@ button {
 :root .footer-area .footer-links {
   border: 0 !important;
 }
+
+
+/* Each logical slot is an independent bordered area. */
+:root .slot-grid > .slot-item,
+:root .slot-grid > .slot-empty,
+:root .slot-row > .slot-item,
+:root .slot-row > .slot-empty,
+:root .footer-links > .slot-item,
+:root .footer-links > .slot-empty,
+:root .slot-area {
+  box-sizing: border-box !important;
+  border: 1px solid var(--ui-outline) !important;
+  min-width: 0;
+}
