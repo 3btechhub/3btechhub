@@ -275,9 +275,11 @@
     };
     const field = definitions[component];
     if (!field) return "";
-    return `<label class="form-field">
+    // The field label is shown only as the placeholder; aria-label preserves
+    // the accessible name without rendering a separate visible label.
+    return `<div class="form-field">
       <input name="${field.name}" type="${field.type}" placeholder="${escapeHtml(field.label)}" aria-label="${escapeHtml(field.label)}" autocomplete="${field.autocomplete}" required ${field.name === "email" ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ""}>
-    </label>`;
+    </div>`;
   }
 
   function renderFormButton(component, formId) {
