@@ -192,8 +192,8 @@
   box-sizing: border-box;
 }
 .page-card-grid .page-card-icon {
-  width: clamp(var(--size-icon-standard), 5vw, var(--size-icon-max)) !important;
-  height: clamp(var(--size-icon-standard), 5vw, var(--size-icon-max)) !important;
+  width: var(--size-icon-max) !important;
+  height: var(--size-icon-max) !important;
   max-width: 100%;
   max-height: 60px;
   padding: var(--space-2) !important;
