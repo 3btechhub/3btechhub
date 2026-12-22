@@ -597,6 +597,8 @@
 
     bindInteractions();
     document.title = documentTitle + " | 3B TECH HUB";
+    // Reveal the app only after its first complete, stable render.
+    document.documentElement.classList.add("app-ready");
   }
 
   async function initializeAuth() {
@@ -611,14 +613,16 @@
       if (error) throw error;
       currentSession = data.session;
       client.auth.onAuthStateChange((_event, session) => {
-        // Supabase emits INITIAL_SESSION after subscription. Ignore it when
-        // getSession() has already supplied the same session; this prevents
-        // a second full DOM render during application startup.
-        const previousToken = currentSession?.access_token || null;
-        const nextToken = session?.access_token || null;
-        if (previousToken === nextToken) return;
-
+        // Token refreshes must not replace the application DOM. Re-render only
+        // when the authenticated identity or effective role actually changes.
+        const accessKey = value => value?.user
+          ? value.user.id + ":" + (value.user.app_metadata?.role || "Member")
+          : null;
+        const previousAccess = accessKey(currentSession);
+        const nextAccess = accessKey(session);
         currentSession = session;
+        if (previousAccess === nextAccess) return;
+
         const active = getActivePageAndLayout();
         if (active.layout === "profile-layout" && !currentSession) {
           location.hash = "#/account?layout=sign-in-layout";
