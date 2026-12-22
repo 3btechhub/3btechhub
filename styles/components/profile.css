@@ -86,3 +86,12 @@
   height: 100%;
   object-fit: cover;
 }
+
+
+/* Keep the avatar separated from the upper edge of the profile display. */
+.profile-card {
+  padding-top: var(--standard-gap);
+}
+.profile-card .profile-avatar {
+  margin-top: 0;
+}
