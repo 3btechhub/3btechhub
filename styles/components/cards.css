@@ -330,3 +330,56 @@
 .page-card-manager.is-editing .page-card { cursor: grab; touch-action: none; }
 .page-card-manager.is-editing .page-card:not(.is-reordering) { outline: 1px dashed color-mix(in srgb, var(--font-color) 30%, transparent); outline-offset: -4px; }
 .page-card-grid .page-card.is-reordering { z-index: 2; opacity: .78; transform: scale(.97); outline: 2px dashed var(--font-color); outline-offset: 3px; cursor: grabbing; }
+
+
+/* Root Page cards — smaller footprint, larger icon and label */
+.page-card-grid {
+  --page-card-min: 7.25rem;
+  --page-card-max: 8.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min)), var(--page-card-max)));
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(.5rem, 1.5vw, .75rem);
+}
+
+.page-card {
+  width: 100%;
+  max-width: var(--page-card-max);
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  gap: clamp(.375rem, 1vw, .625rem);
+  padding: clamp(.375rem, 1.2vw, .625rem);
+}
+
+.page-card-icon {
+  width: clamp(3.75rem, 6vw, 4.25rem);
+  height: clamp(3.75rem, 6vw, 4.25rem);
+  max-width: 100%;
+  max-height: 4.25rem;
+  flex: 0 0 auto;
+}
+
+.page-card-label {
+  width: 100%;
+  min-width: 0;
+  max-height: 2.6em;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  .page-card-grid {
+    --page-card-min: 7.5rem;
+    --page-card-max: 10rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-card-grid {
+    --page-card-min: 8rem;
+    --page-card-max: 12.5rem;
+  }
+}
