@@ -23,8 +23,6 @@ export const relations = Object.freeze({
  "content-area": Object.freeze(["page-content"]),
  "navigation-panel": Object.freeze(["navigation-links-section","navigation-preferences-section"]),
  "notification-panel": Object.freeze(["notification-empty"]),
- "dashboard-layout": Object.freeze(["page-title-card"]),
- "overview-layout": Object.freeze(["brand-intro-display"]),
  "sign-in-layout": Object.freeze(["sign-in-form"]),
  "sign-up-layout": Object.freeze(["sign-up-form"]),
  "profile-layout": Object.freeze(["user-profile-display"]),
