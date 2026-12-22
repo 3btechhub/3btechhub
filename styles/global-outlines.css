@@ -1,0 +1,64 @@
+/* Global visible-outline mode. Borders apply to UI surfaces and controls,
+   not decorative SVG paths or text-only elements. */
+:root {
+  --ui-outline: #8b95a5;
+}
+:root[data-theme="dark"] {
+  --ui-outline: #737f91;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --ui-outline: #737f91; }
+}
+
+/* Remove corner rounding from every element, including controls and pseudo-elements. */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* Every primary surface and interactive container has a complete visible border. */
+.app-shell,
+.main-area,
+.middle-area,
+.header-area,
+.footer-area,
+.document-title-area,
+.content-area,
+.slot-item,
+.brand-mark,
+.icon-button,
+.footer-icon-link,
+.page-card,
+.page-card-icon,
+.form-card,
+.form-field input,
+.primary-action,
+.secondary-action,
+.profile-card,
+.profile-avatar,
+.profile-sign-out,
+.navigation-panel,
+.notification-panel,
+.navigation-page-link,
+.color-mode-toggle,
+.layout-pill-item,
+.page-card-actions button,
+input,
+select,
+textarea,
+button {
+  border: 1px solid var(--ui-outline) !important;
+}
+
+/* Preserve clear internal separation in grouped content. */
+.profile-field,
+.navigation-section + .navigation-section,
+.navigation-separator,
+.form-field,
+.page-card-actions {
+  border-color: var(--ui-outline) !important;
+}
+
+/* Keep empty slot placeholders visually empty. */
+.slot-empty {
+  border: 0 !important;
+}
