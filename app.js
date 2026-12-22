@@ -40,20 +40,44 @@
     { page: "settings-page", children: ["brand-layout", "notification-layout", "navigation-layout", "activity-logs-layout"], default: "brand-layout" }
   ].filter(record => registry.has(record.page));
 
-  // Header & Footer: relation targets that are not valid Registry records are
-  // intentionally omitted. Slot 3 has two unresolved Notion relations; only
-  // notification-icon is a valid Registry target.
+  // Header & Footer: fixed 10-slot grids. Slot 2 spans positions 2–5.
+  // Empty positions remain present; components never auto-flow into other slots.
   const headerSlots = [
-    { slot: 1, component: "brand-logo-display", as: "Normal" },
-    { slot: 2, component: "brand-title-display", as: "Normal" },
-    { slot: 3, component: "notification-icon", as: "Clickable Icon" }
+    { slot: 1, span: 1, component: "brand-logo-display", as: "Normal" },
+    { slot: 2, span: 4, component: "brand-title-display", as: "Normal" },
+    { slot: 6, span: 1, component: "notification-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
 
   const footerSlots = [
-    { slot: 1, component: "home-page", as: "Clickable Icon" },
-    { slot: 2, component: "account-page", as: "Clickable Icon" },
-    { slot: 3, component: "navigation-icon", as: "Clickable Icon" }
+    { slot: 1, span: 1, component: "home-page", as: "Clickable Icon" },
+    { slot: 2, span: 1, component: "account-page", as: "Clickable Icon" },
+    { slot: 3, span: 1, component: "navigation-icon", as: "Clickable Icon" }
   ].filter(item => registry.has(item.component));
+
+  function renderFixedSlotGrid(slots, renderComponent) {
+    const occupied = new Set();
+    const placements = slots.map(item => {
+      const span = item.span || 1;
+      for (let position = item.slot; position < item.slot + span; position += 1) {
+        occupied.add(position);
+      }
+      return {
+        slot: item.slot,
+        markup: `<div class="slot-item" data-slot="${item.slot}" style="grid-column: ${item.slot} / span ${span}">${renderComponent(item)}</div>`
+      };
+    });
+
+    for (let position = 1; position <= 10; position += 1) {
+      if (!occupied.has(position)) {
+        placements.push({
+          slot: position,
+          markup: `<span class="slot-empty" data-slot="${position}" aria-hidden="true" style="grid-column: ${position}"></span>`
+        });
+      }
+    }
+
+    return placements.sort((a, b) => a.slot - b.slot).map(item => item.markup).join("");
+  }
 
   // Layout Permission: permissions are copied from the current Notion records.
   const layoutPermissions = {
@@ -165,58 +189,49 @@
     return "#" + routeFor(pageId) + "?layout=" + encodeURIComponent(layoutId);
   }
 
-  function renderHeaderComponent(component) {
-    switch (component) {
+  function renderHeaderComponent(item) {
+    switch (item.component) {
       case "brand-logo-display":
         return '<a class="brand-mark" href="#/" aria-label="3B TECH HUB">3B</a>';
       case "brand-title-display":
         return '<a class="brand-title" href="#/">3B TECH HUB</a>';
       case "notification-icon":
-        return '<div class="floating-anchor notification-anchor"><button class="icon-button" type="button" id="notification-toggle" aria-label="Notifications" title="Notifications" aria-expanded="false">•</button><div id="notification-panel" class="notification-panel" hidden></div></div>';
+        return '<div class="floating-anchor notification-anchor"><button class="icon-button" type="button" id="notification-toggle" aria-label="Notifications" title="Notifications" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button><div id="notification-panel" class="notification-panel" hidden></div></div>';
       default:
         return "";
     }
   }
 
   function renderHeader() {
-    const slots = headerSlots.slice().sort((a, b) => a.slot - b.slot);
-    const start = slots.filter(item => item.slot < 3)
-      .map(item => renderHeaderComponent(item.component)).join("");
-    const end = slots.filter(item => item.slot >= 3)
-      .map(item => renderHeaderComponent(item.component)).join("");
     return `<header class="header-area">
-      <div class="slot-row">
-        <div class="slot-group">${start}</div>
-        <div class="slot-group">${end}</div>
+      <div class="slot-row slot-grid" aria-label="Header slots">
+        ${renderFixedSlotGrid(headerSlots, renderHeaderComponent)}
       </div>
-      
     </header>`;
   }
 
-  function renderFooterComponent(component, activePage) {
-    switch (component) {
+  function renderFooterComponent(item, activePage) {
+    switch (item.component) {
       case "home-page":
       case "account-page": {
-        const page = pageById.get(component);
-        const icon = component === "home-page" ? "⌂" : "◉";
-        return `<a class="footer-icon-link" href="${pageHref(component)}"
-          aria-label="${escapeHtml(pageLabel(component))}" title="${escapeHtml(pageLabel(component))}"
-          ${activePage.page === component ? 'aria-current="page"' : ""}>${icon}</a>`;
+        const page = pageById.get(item.component);
+        const icon = item.component === "home-page" ? "⌂" : "◉";
+        return `<a class="footer-icon-link" href="${pageHref(item.component)}"
+          aria-label="${escapeHtml(pageLabel(item.component))}" title="${escapeHtml(pageLabel(item.component))}"
+          ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</a>`;
       }
       case "navigation-icon":
-        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" aria-expanded="false">☰</button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
+        return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
       default:
         return "";
     }
   }
 
   function renderFooter(activePage) {
-    const slots = footerSlots.slice().sort((a, b) => a.slot - b.slot);
     return `<footer class="footer-area">
-      <nav class="footer-links" aria-label="Footer">
-        ${slots.map(item => renderFooterComponent(item.component, activePage)).join("")}
+      <nav class="footer-links slot-grid" aria-label="Footer slots">
+        ${renderFixedSlotGrid(footerSlots, item => renderFooterComponent(item, activePage))}
       </nav>
-      
     </footer>`;
   }
 
