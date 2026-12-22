@@ -1,13 +1,13 @@
 /* Global visible-outline mode. Borders apply to UI surfaces and controls,
    not decorative SVG paths or text-only elements. */
 :root {
-  --ui-outline: #8b95a5;
+  --ui-outline: #64748B;
 }
 :root[data-theme="dark"] {
-  --ui-outline: #737f91;
+  --ui-outline: #94A3B8;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { --ui-outline: #737f91; }
+  :root:not([data-theme]) { --ui-outline: #94A3B8; }
 }
 
 /* Remove corner rounding from every element, including controls and pseudo-elements. */
@@ -61,4 +61,32 @@ button {
 /* Keep empty slot placeholders visually empty. */
 .slot-empty {
   border: 0 !important;
+}
+
+
+/* Loaded last so no component stylesheet can silently remove visible edges. */
+:where(
+  .app-shell, .main-area, .middle-area,
+  .header-area, .footer-area, .document-title-area, .content-area,
+  .page-template, .page-template-content,
+  .slot-item, .brand-mark, .icon-button, .footer-icon-link,
+  .page-card, .page-card-icon, .form-card, .form-field input,
+  .primary-action, .secondary-action, .profile-card, .profile-avatar,
+  .profile-sign-out, .navigation-panel, .notification-panel,
+  .navigation-page-link, .color-mode-toggle, .layout-pill-item,
+  .page-card-actions button, input, select, textarea,
+  button, a, [role="button"]
+) {
+  border: 1px solid var(--ui-outline) !important;
+}
+
+/* Empty slots are intentional gaps, not missing components. */
+:where(.slot-empty, .slot-grid, .footer-links) {
+  border: 0 !important;
+}
+
+/* Keep visible focus indication independent from the component border. */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--font-color) !important;
+  outline-offset: 2px;
 }
