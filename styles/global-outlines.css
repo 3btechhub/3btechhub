@@ -109,7 +109,10 @@ button {
 
 /* Preserve intentionally empty slot and layout-track surfaces. */
 :root .header-area .slot-empty,
-:root .footer-area .slot-empty,
+:root .footer-area .slot-empty {
+  border: 1px solid var(--ui-outline) !important;
+}
+
 :root .header-area .slot-grid,
 :root .footer-area .slot-grid,
 :root .footer-area .footer-links {
