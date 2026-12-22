@@ -1,3 +1,5 @@
-export function renderContentAreaShell() {
- return '<section class="content-area" aria-label="Content Area"><div class="page-template-loading" role="status" aria-live="polite">Loading page…</div></section>';
+import { renderRelation } from "../relations/composition.js";
+export function renderContentAreaShell({renderModule}) {
+ const pageContent=renderRelation("content-area","page-content",renderModule,{});
+ return '<section class="content-area" aria-label="Content Area">'+pageContent+'</section>';
 }
