@@ -1288,3 +1288,113 @@ input {
   width: 0;
   height: 0;
 }
+
+
+/* Fixed 10-position Header and Footer slot system */
+.slot-grid,
+.slot-row,
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: minmax(var(--chrome-size), auto);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+}
+
+.slot-row {
+  min-height: var(--chrome-size);
+  padding-block: var(--space-1);
+}
+
+.footer-links {
+  min-height: var(--chrome-size);
+  height: auto;
+  padding-block: var(--space-1);
+  border: 0;
+  flex-wrap: nowrap;
+  justify-content: stretch;
+}
+
+.slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-size);
+  grid-row: 1;
+}
+
+.slot-empty {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 1px;
+  grid-row: 1;
+  pointer-events: none;
+}
+
+.slot-item .brand-mark,
+.slot-item .icon-button,
+.slot-item .footer-icon-link {
+  width: 100%;
+  max-width: var(--control-size);
+  min-width: 0;
+  height: var(--control-size);
+  flex: 0 1 auto;
+}
+
+.slot-item .brand-title {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.slot-item .floating-anchor {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.notification-anchor,
+.navigation-anchor {
+  margin-inline-start: 0;
+}
+
+.slot-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 599px) {
+  .slot-grid,
+  .slot-row,
+  .footer-links {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .slot-item .brand-mark,
+  .slot-item .icon-button,
+  .slot-item .footer-icon-link {
+    max-width: 100%;
+    height: var(--control-size);
+  }
+
+  .slot-item .brand-title {
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+}
