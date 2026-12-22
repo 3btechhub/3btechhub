@@ -1,4 +1,6 @@
-import { renderRelation } from "../relations/composition.js";
+import { renderParent } from "../relations/composition.js";
 export function renderNotificationPanel(context={}) {
- return renderRelation("notification-panel","notification-empty",context.renderModule,{});
+ return renderParent("notification-panel",({children}) =>
+  children["notification-empty"] || '<div class="notification-panel-content" role="status" aria-live="polite"></div>',
+  context.renderModule,context);
 }
