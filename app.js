@@ -28,15 +28,15 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   // Header & Footer: five logical slots. Slot 2 spans positions 2–4.
   // Empty positions remain present; components never auto-flow into other slots.
   const headerSlots = [
-    { slot: 1, span: 1, component: "brand-logo-display", as: "Normal" },
-    { slot: 2, span: 3, component: "brand-title-display", as: "Normal" },
-    { slot: 5, span: 1, component: "notification-component", as: "Clickable Icon" }
+    { slot: 1, span: 1, component: "brand-logo-display", as: "Logo" },
+    { slot: 2, span: 3, component: "brand-title-display", as: "Text" },
+    { slot: 5, span: 1, component: "notification-component", as: "Icon" }
   ].filter(item => registry.has(item.component));
 
   const footerSlots = [
-    { slot: 1, span: 1, component: "home-page", as: "Clickable Icon" },
-    { slot: 3, span: 1, component: "account-page", as: "Clickable Icon" },
-    { slot: 5, span: 1, component: "navigation-component", as: "Clickable Icon" }
+    { slot: 1, span: 1, component: "home-page", as: "Icon" },
+    { slot: 3, span: 1, component: "account-page", as: "Icon" },
+    { slot: 5, span: 1, component: "navigation-component", as: "Icon" }
   ].filter(item => registry.has(item.component));
 
   function renderFixedSlotGrid(slots, renderer) {
