@@ -339,7 +339,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min)), var(--page-card-max)));
   justify-content: center;
   align-items: stretch;
-  gap: clamp(.5rem, 1.5vw, .75rem);
+  gap: var(--standard-gap);
 }
 
 .page-card {
