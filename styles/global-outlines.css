@@ -90,3 +90,28 @@ button {
   outline: 2px solid var(--font-color) !important;
   outline-offset: 2px;
 }
+
+
+/* Override high-specificity borderless chrome rules from component styles. */
+:root .header-area,
+:root .footer-area,
+:root .header-area .icon-button,
+:root .footer-area .icon-button,
+:root .footer-area .footer-icon-link,
+:root .header-area .slot-item,
+:root .footer-area .slot-item,
+:root .navigation-page-link,
+:root .layout-pill-item,
+:root .page-card,
+:root .page-card-icon {
+  border: 1px solid var(--ui-outline) !important;
+}
+
+/* Preserve intentionally empty slot and layout-track surfaces. */
+:root .header-area .slot-empty,
+:root .footer-area .slot-empty,
+:root .header-area .slot-grid,
+:root .footer-area .slot-grid,
+:root .footer-area .footer-links {
+  border: 0 !important;
+}
