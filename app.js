@@ -441,6 +441,21 @@
     ["sign-in-form", "sign-up-form"].forEach(id => {
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
+
+    // Adaptive collapsing title: the shared middle area owns the only scroll.
+    const middle = document.querySelector(".middle-area");
+    const title = document.querySelector(".document-title-area");
+    if (middle && title) {
+      const expandedHeight = title.getBoundingClientRect().height;
+      const updateTitle = () => {
+        const remaining = Math.max(0, expandedHeight - middle.scrollTop);
+        title.style.height = remaining + "px";
+        title.style.flexBasis = remaining + "px";
+        title.style.overflow = "hidden";
+      };
+      middle.addEventListener("scroll", updateTitle, { passive: true });
+      updateTitle();
+    }
     document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
   }
 
