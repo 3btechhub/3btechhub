@@ -140,6 +140,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
     "content-page": "content.html",
     "media-page": "media.html",
     "preference-page": "preference.html",
+    "customization-page": "customization.html",
     "administration-page": "administration.html",
     "settings-page": "settings.html",
     "root-shell-entry": "root.html"
