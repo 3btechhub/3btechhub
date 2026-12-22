@@ -640,3 +640,51 @@ button:disabled {
   position: relative;
   z-index: 201;
 }
+
+
+/* Brand mark letters animate independently without changing the fixed logo box. */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+}
+.brand-mark-letter {
+  display: inline-block;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+.brand-mark-letter.is-transitioning[data-transition="flip"] { animation: brand-letter-flip 720ms ease both; }
+.brand-mark-letter.is-transitioning[data-transition="rotate"] { animation: brand-letter-rotate 720ms cubic-bezier(.2,.75,.25,1) both; }
+.brand-mark-letter.is-transitioning[data-transition="slide"] { animation: brand-letter-slide 720ms ease both; }
+.brand-mark-letter.is-transitioning[data-transition="fade"] { animation: brand-letter-fade 720ms ease both; }
+.brand-mark-letter.is-transitioning[data-transition="bounce"] { animation: brand-letter-bounce 720ms cubic-bezier(.2,.8,.3,1) both; }
+@keyframes brand-letter-flip {
+  0% { transform: perspective(120px) rotateX(0); opacity: 1; }
+  50% { transform: perspective(120px) rotateX(90deg); opacity: .15; }
+  100% { transform: perspective(120px) rotateX(0); opacity: 1; }
+}
+@keyframes brand-letter-rotate {
+  0% { transform: rotate(0) scale(1); }
+  55% { transform: rotate(180deg) scale(.65); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes brand-letter-slide {
+  0% { transform: translateY(0); opacity: 1; }
+  45% { transform: translateY(-120%); opacity: 0; }
+  55% { transform: translateY(120%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes brand-letter-fade {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .12; transform: scale(.72); }
+}
+@keyframes brand-letter-bounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-35%) scale(1.12); }
+  65% { transform: translateY(8%) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark-letter.is-transitioning { animation: none !important; }
+}
