@@ -319,3 +319,14 @@
 .page-card-grid .page-card:not(.is-reordering) {
   transition: transform .16s ease, opacity .16s ease, background .18s ease;
 }
+
+
+/* Root page-card ordering controls */
+.page-card-manager { width: 100%; min-width: 0; }
+.page-card-actions { display: none; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; margin-bottom: var(--space-3); }
+.page-card-manager.is-editing .page-card-actions { display: flex; }
+.page-card-actions[hidden] { display: none !important; }
+.page-card-actions button { min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--font-color); font: inherit; cursor: pointer; }
+.page-card-manager.is-editing .page-card { cursor: grab; }
+.page-card-manager.is-editing .page-card:not(.is-reordering) { outline: 1px dashed color-mix(in srgb, var(--font-color) 30%, transparent); outline-offset: -4px; }
+.page-card-grid .page-card.is-reordering { z-index: 2; opacity: .78; transform: scale(.97); outline: 2px dashed var(--font-color); outline-offset: 3px; cursor: grabbing; }
