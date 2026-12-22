@@ -955,6 +955,71 @@ input {
   border-left: 0;
 }
 
+/* Shared floating-area standard: compact, viewport-safe, trigger-origin panels */
+.navigation-panel,
+.notification-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: max-content;
+  min-width: min(13rem, calc(100vw - 16px));
+  max-width: min(24rem, calc(100vw - 16px));
+  max-height: min(70dvh, 32rem);
+  padding: var(--space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+  z-index: 70;
+}
+
+.navigation-page-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.navigation-page-link,
+.color-mode-toggle {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.notification-empty {
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.navigation-panel::before,
+.notification-panel::before {
+  inset-inline-end: var(--tail-offset, 14px);
+}
+
+@media (max-width: 599px) {
+  .navigation-panel,
+  .notification-panel {
+    min-width: min(12rem, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: var(--space-3);
+  }
+}
+
 /* Navigation sections are separated by a rule, not visible headings */
 .navigation-section + .navigation-separator {
   margin-block: var(--space-3);
