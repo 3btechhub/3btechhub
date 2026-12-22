@@ -442,13 +442,14 @@
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
 
-    // Scroll in two stages: collapse/expand the title first, then scroll content.
+    // Scroll stages: resize the title first; at minimum, scroll the
+    // title and content together inside the shared middle viewport.
     const middle = document.querySelector(".middle-area");
     const title = document.querySelector(".document-title-area");
     const content = document.querySelector(".content-area");
     if (middle && title && content) {
       const expandedHeight = middle.clientHeight * 2 / 5;
-      const minimumHeight = 0;
+      const minimumHeight = middle.clientHeight / 10;
       let titleHeight = expandedHeight;
       let lastTouchY = null;
 
@@ -459,36 +460,49 @@
       };
 
       const handleScrollIntent = delta => {
-        if (delta > 0 && titleHeight > minimumHeight) {
-          applyTitleHeight(titleHeight - delta);
-          return true;
+        let remaining = delta;
+
+        if (remaining < 0 && titleHeight > minimumHeight) {
+          const amount = Math.min(titleHeight - minimumHeight, -remaining);
+          applyTitleHeight(titleHeight - amount);
+          remaining += amount;
+        } else if (remaining > 0 && middle.scrollTop > 0) {
+          const amount = Math.min(middle.scrollTop, remaining);
+          middle.scrollTop -= amount;
+          remaining -= amount;
         }
-        if (delta < 0 && content.scrollTop <= 0 && titleHeight < expandedHeight) {
-          applyTitleHeight(titleHeight - delta);
-          return true;
+
+        if (remaining < 0 && titleHeight <= minimumHeight) {
+          middle.scrollTop += -remaining;
+        } else if (remaining > 0 && middle.scrollTop <= 0 && titleHeight < expandedHeight) {
+          applyTitleHeight(titleHeight + remaining);
         }
-        return false;
       };
 
       applyTitleHeight(expandedHeight);
 
-      content.addEventListener("wheel", event => {
-        if (handleScrollIntent(event.deltaY)) event.preventDefault();
+      middle.addEventListener("wheel", event => {
+        event.preventDefault();
+        handleScrollIntent(event.deltaY);
       }, { passive: false });
 
-      content.addEventListener("touchstart", event => {
+      middle.addEventListener("touchstart", event => {
         lastTouchY = event.touches[0]?.clientY ?? null;
       }, { passive: true });
 
-      content.addEventListener("touchmove", event => {
+      middle.addEventListener("touchmove", event => {
         const currentY = event.touches[0]?.clientY;
         if (lastTouchY === null || currentY === undefined) return;
-        const delta = lastTouchY - currentY;
-        if (handleScrollIntent(delta)) event.preventDefault();
+        event.preventDefault();
+        handleScrollIntent(lastTouchY - currentY);
         lastTouchY = currentY;
       }, { passive: false });
 
-      content.addEventListener("touchend", () => {
+      middle.addEventListener("touchend", () => {
+        lastTouchY = null;
+      }, { passive: true });
+
+      middle.addEventListener("touchcancel", () => {
         lastTouchY = null;
       }, { passive: true });
     }
