@@ -6,7 +6,7 @@ import { createSessionInitializer } from "./src/features/auth/session.js";
 import { createInteractionBinder } from "./src/features/interactions/interaction-binder.js";
 import { createFloatingPanelController } from "./src/features/interactions/floating-panel-controller.js";
 import { registry } from "./src/registry.js";
-import { hasRelation, renderRelation } from "./src/relations/composition.js";
+import { hasRelation, renderChild, renderRelation } from "./src/relations/composition.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
 import { contentByLayout, formComponents } from "./src/components/assignments.js";
@@ -95,6 +95,8 @@ import { renderPageContent } from "./src/areas/page-content.js";
     "navigation-links-section": props => renderNavigationLinksSection(props),
     "navigation-preferences-section": props => renderNavigationPreferencesSection(props),
     "notification-empty": () => renderNotificationEmpty(),
+    "navigation-panel": props => renderNavigationPanelModule(props),
+    "notification-panel": props => renderNotificationPanelModule(props),
     "main-area": props => renderMainArea({...props,renderModule}),
     "header-area": () => renderHeader(),
     "middle-area": props => renderMiddleArea({...props,renderModule}),
@@ -171,11 +173,11 @@ import { renderPageContent } from "./src/areas/page-content.js";
   applyColorMode(getSelectedColorMode());
 
   function renderNavigationPanel() {
-    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
+    return renderChild("navigation-component", "navigation-panel", renderModule, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
   function renderNotificationPanel() {
-    return renderNotificationPanelModule({renderModule});
+    return renderChild("notification-component", "notification-panel", renderModule, {renderModule});
   }
 
   function getAuthClient() { return window.supabaseClient || null; }
