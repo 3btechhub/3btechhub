@@ -359,3 +359,16 @@ html, body, #app {
   width: min(100%, var(--ui-content-max));
   min-width: 0;
 }
+
+
+/* System mode follows the device preference until the user chooses Light or Dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #000000;
+    --font-color: #FFFFFF;
+    --surface: #1F2937;
+    --border: #374151;
+    --muted: #A1A1AA;
+  }
+}
