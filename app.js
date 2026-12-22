@@ -29,6 +29,8 @@ import { renderSignUpButton } from "./src/components/buttons/sign-up-button.js";
 import { renderFormActions } from "./src/components/form-actions.js";
 import { renderHomeIcon } from "./src/components/home-icon.js";
 import { renderAccountIcon } from "./src/components/account-icon.js";
+import { renderSignInForm } from "./src/components/forms/sign-in-form.js";
+import { renderSignUpForm } from "./src/components/forms/sign-up-form.js";
 
 (() => {
   "use strict";
@@ -80,7 +82,9 @@ import { renderAccountIcon } from "./src/components/account-icon.js";
     "sign-up-button": ({formId,layoutHref}) => renderSignUpButton(formId,layoutHref),
     "form-actions": ({formId,layoutHref}) => renderFormActions({formId,layoutHref,renderModule}),
     "home-icon": () => renderHomeIcon(),
-    "account-icon": () => renderAccountIcon()
+    "account-icon": () => renderAccountIcon(),
+    "sign-in-form": props => renderSignInForm(props),
+    "sign-up-form": props => renderSignUpForm(props)
   });
 
   // Layout Permission: permissions are copied from the current Notion records.
