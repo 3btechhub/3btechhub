@@ -1,13 +1,12 @@
 import { setupScrollInteractions } from "./scroll-controller.js";
 export function createInteractionBinder(context) {
- const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit, handleSignOut } = context;
+ const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit } = context;
  const {positionFloatingPanel,restoreFloatingPanel,activateFloatingArea}=context.floatingPanelController;
  function bindInteractions() {
     const toggle = document.getElementById("navigation-toggle");
     const panel = document.getElementById("navigation-panel");
     const notificationToggle = document.getElementById("notification-toggle");
     const notificationPanel = document.getElementById("notification-panel");
-
     notificationToggle?.setAttribute("aria-controls", "notification-panel");
     toggle?.setAttribute("aria-controls", "navigation-panel");
 
@@ -47,13 +46,20 @@ export function createInteractionBinder(context) {
     panel?.addEventListener("pointerdown", () => activateFloatingArea(toggle?.closest(".floating-anchor")));
     notificationPanel?.addEventListener("pointerdown", () => activateFloatingArea(notificationToggle?.closest(".floating-anchor")));
 
+    // Navigation is portalled to document.body while open, outside #app.
+    // Handle its route buttons on the panel itself so taps are not lost.
     panel?.addEventListener("click", event => {
+      const routeButton = event.target.closest("[data-route]");
+      if (routeButton && !routeButton.disabled) {
+        const route = routeButton.getAttribute("data-route");
+        if (route) location.hash = route;
+        return;
+      }
       if (event.target?.id !== "color-mode-toggle") return;
-      const modes = ["system", "light", "dark"];
-      const next = modes[(modes.indexOf(getSelectedColorMode()) + 1) % modes.length];
+      const next = getEffectiveColorMode() === "dark" ? "light" : "dark";
       applyColorMode(next);
       event.target.textContent = "Color: " + next.charAt(0).toUpperCase() + next.slice(1);
-      event.target.setAttribute("aria-label", "Color mode: " + next + ". Activate to change mode");
+      event.target.setAttribute("aria-label", "Color mode: " + next + ". Activate to switch to the other mode");
     });
 
     ["sign-in-form", "sign-up-form"].forEach(id => {
@@ -82,15 +88,8 @@ export function createInteractionBinder(context) {
         if (layout && active.page.children.includes(layout) && canAccessLayout(layout)) {
           location.hash = layoutHref(active.page.page, layout);
         }
-        return;
-      }
-      const routeButton = event.target.closest("[data-route]");
-      if (routeButton && !routeButton.disabled) {
-        const route = routeButton.getAttribute("data-route");
-        if (route) location.hash = route;
       }
     });
-
     setupScrollInteractions();
   }
  return bindInteractions;
