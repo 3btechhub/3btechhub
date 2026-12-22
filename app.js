@@ -109,7 +109,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   applyColorMode(getSelectedColorMode());
 
   function renderNavigationPanel() {
-    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
   }
 
   function renderNotificationPanel() {
@@ -167,7 +167,8 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   });
 
   document.addEventListener("click", event => {
-    const insideOpenPanel = event.target.closest("#navigation-panel, #notification-panel");\n    const insidePanelTrigger = event.target.closest("#navigation-toggle, #notification-toggle");\n    if (!insideOpenPanel && !insidePanelTrigger) closeFloatingPanels(false);
+    const insideOpenPanel = event.target.closest("#navigation-panel, #notification-panel");
+    const insidePanelTrigger = event.target.closest("#navigation-toggle, #notification-toggle");\n    if (!insideOpenPanel && !insidePanelTrigger) closeFloatingPanels(false);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeFloatingPanels(true);
