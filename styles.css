@@ -1146,7 +1146,7 @@ input {
   display: flex;
   flex: 0 0 auto;
   width: 100%;
-  min-height: 0;
+  min-height: clamp(180px, 32dvh, 320px);
   max-height: none;
   margin: 0;
   padding: var(--space-2) 0;
