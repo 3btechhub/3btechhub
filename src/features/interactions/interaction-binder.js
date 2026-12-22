@@ -2,7 +2,14 @@ import { bindPageCardReordering } from "./page-card-reorder.js";
 import { setupScrollInteractions } from "./scroll-controller.js";
 export function createInteractionBinder(context) {
  const { app, getActivePageAndLayout, layoutHref, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel, renderNavigationPanel, handleAuthSubmit, render } = context;
- const navigateToRoute = route => { if (!route) return; if (location.hash !== route) location.hash = route; render(); };
+ const {closeFloatingPanels}=context.floatingPanelController;
+ const navigateToRoute = route => {
+  if (!route) return;
+  // Close and restore the portalled panel before the route replaces the app shell.
+  closeFloatingPanels(false);
+  if (location.hash !== route) location.hash = route;
+  else render();
+ };
  const {positionFloatingPanel,restoreFloatingPanel,activateFloatingArea}=context.floatingPanelController;
  let brandLogoTimer = null;
  const logoTransitions = ["flip","rotate","slide","fade","bounce"];
