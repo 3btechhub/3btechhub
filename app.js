@@ -83,12 +83,12 @@ import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js
   const { pageById, pageByRoute, routeFor, pageLabel, layoutLabel, getLocation, canAccessLayout, getActivePageAndLayout, pageHref, layoutHref } = router;
 
   function renderHeader() {
-    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderHeaderModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
 
   function renderFooter(activePage) {
-    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderFooterModule(activePage, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
 
