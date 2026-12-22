@@ -12,7 +12,7 @@
     "role-display", "email-display", "sign-in-button", "sign-out-button",
     "sign-up-button", "page-title-card", "back-button", "brand-intro-display",
     "brand-logo-display", "brand-title-display", "document-title-display",
-    "user-profile-display", "sign-in-form", "sign-up-form", "email-input",
+    "user-profile-display", "user-avatar", "sign-in-form", "sign-up-form", "email-input",
     "name-input", "password-input", "navigation-icon", "notification-icon",
     "name-display", "content-page", "dashboard-layout", "root-shell-entry",
     "footer-area", "header-area", "home-page", "icon-layout", "image-layout",
@@ -117,9 +117,9 @@
 
   // Explicit form component membership from the 3B TECH HUB specification.
   const formComponents = {
-    "sign-in-form": ["email-input", "password-input", "sign-up-button", "sign-in-button"],
-    "sign-up-form": ["name-input", "email-input", "password-input", "sign-up-button", "sign-in-button"],
-    "user-profile-display": ["name-display", "role-display", "email-display", "sign-out-button"]
+    "sign-in-form": ["email-input", "password-input", "sign-in-button"],
+    "sign-up-form": ["name-input", "email-input", "password-input", "sign-up-button"],
+    "user-profile-display": ["user-avatar", "name-display", "role-display", "email-display", "sign-out-button"]
   };
 
   const app = document.getElementById("app");
@@ -323,10 +323,23 @@
   }
 
   function renderUserProfile() {
+    const user = currentSession?.user;
+    const metadata = user?.user_metadata || {};
+    const appMetadata = user?.app_metadata || {};
+    const display = getUserDisplay();
+    const avatarSource = metadata.avatar_url || metadata.picture || appMetadata.avatar_url || "";
+    const safeAvatarSource = /^https?:\\/\\//i.test(avatarSource) ? avatarSource : "";
+    const initials = display.name.split(/\\s+/).filter(Boolean).slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase()).join("") || "U";
+    const avatar = registry.has("user-avatar")
+      ? `<div class="profile-avatar" role="img" aria-label="User Avatar">${safeAvatarSource
+          ? `<img src="${escapeHtml(safeAvatarSource)}" alt="" referrerpolicy="no-referrer">`
+          : `<span aria-hidden="true">${escapeHtml(initials)}</span>`}</div>`
+      : "";
     const fields = {
-      "name-display": ["Name", getUserDisplay().name],
-      "role-display": ["Role", getUserDisplay().role],
-      "email-display": ["Email", getUserDisplay().email]
+      "name-display": ["Name", display.name],
+      "role-display": ["Role", display.role],
+      "email-display": ["Email", display.email]
     };
     const members = (formComponents["user-profile-display"] || []).filter(item => fields[item]);
     const rows = members.map(item =>
@@ -335,7 +348,7 @@
     const signOut = registry.has("sign-out-button")
       ? '<button class="profile-sign-out" id="sign-out-button" type="button">Sign Out</button>' : "";
     return `<section class="component-panel profile-card" aria-label="User Profile">
-      ${rows}${signOut}
+      ${avatar}${rows}${signOut}
       <p class="form-message" id="profile-message" role="status" aria-live="polite"></p>
     </section>`;
   }
