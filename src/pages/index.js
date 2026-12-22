@@ -7,7 +7,11 @@ import { page as customization } from "./customization-page.js";
 import { page as administration } from "./administration-page.js";
 import { page as settings } from "./settings-page.js";
 import { page as root } from "./root-shell-entry.js";
+import { getChildren } from "../relations/composition.js";
 
-// Page order defines the Root card and Navigation Menu sequence.
-// Root remains routable as the application entry but is not shown as its own card.
-export const pageLayout = Object.freeze([home, account, content, media, preference, customization, administration, settings, root]);
+const records=[home,account,content,media,preference,customization,administration,settings,root];
+export const pageLayout=Object.freeze(records.map(record=>Object.freeze({
+ ...record,
+ children:getChildren(record.page)
+})));
+// Root is the application entry and is not shown as a page card.
