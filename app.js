@@ -63,7 +63,7 @@
       }
       return {
         slot: item.slot,
-        markup: `<div class="slot-item" data-slot="${item.slot}" style="grid-column: ${item.slot} / span ${span}">${renderComponent(item)}</div>`
+        markup: `<div class="slot-item" data-slot="${item.slot}" data-span="${span}">${renderComponent(item)}</div>`
       };
     });
 
@@ -71,7 +71,7 @@
       if (!occupied.has(position)) {
         placements.push({
           slot: position,
-          markup: `<span class="slot-empty" data-slot="${position}" aria-hidden="true" style="grid-column: ${position}"></span>`
+          markup: `<span class="slot-empty" data-slot="${position}" aria-hidden="true"></span>`
         });
       }
     }
