@@ -1,7 +1,10 @@
-import { renderRelation } from "../relations/composition.js";
-export function renderMainArea({active,renderModule}) {
- const header=renderRelation("main-area","header-area",renderModule,{active});
- const middle=renderRelation("main-area","middle-area",renderModule,{active});
- const footer=renderRelation("main-area","footer-area",renderModule,{active});
- return `<main class="main-area">${header}${middle}${footer}</main>`;
+import { renderParent } from "../relations/composition.js";
+export function renderMainArea(props) {
+ return renderParent("main-area",({children}) =>
+  `<main class="main-area">${children["header-area"]||""}${children["middle-area"]||""}${children["footer-area"]||""}</main>`,
+  props.renderModule,props,{
+   "header-area":()=>({active:props.active}),
+   "middle-area":()=>({active:props.active}),
+   "footer-area":()=>({active:props.active})
+  });
 }
