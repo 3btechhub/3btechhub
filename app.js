@@ -579,6 +579,20 @@
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
     });
 
+    app.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const group = event.target.closest(".layout-pill-group");
+      if (!group) return;
+      const buttons = Array.from(group.querySelectorAll(".layout-pill-item"));
+      const currentIndex = buttons.indexOf(document.activeElement);
+      if (currentIndex < 0 || buttons.length < 2) return;
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const next = buttons[(currentIndex + direction + buttons.length) % buttons.length];
+      next.focus();
+      next.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+
     app.addEventListener("click", event => {
       const layoutButton = event.target.closest("[data-layout]");
       if (layoutButton && !layoutButton.disabled) {
