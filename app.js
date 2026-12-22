@@ -194,9 +194,9 @@
   function renderHeaderComponent(item) {
     switch (item.component) {
       case "brand-logo-display":
-        return '<a class="brand-mark" href="#/" aria-label="3B TECH HUB">3B</a>';
+        return '<button class="brand-mark" type="button" data-route="#/" aria-label="3B TECH HUB">3B</button>';
       case "brand-title-display":
-        return '<a class="brand-title" href="#/">3B TECH HUB</a>';
+        return '<button class="brand-title" type="button" data-route="#/">3B TECH HUB</button>';
       case "notification-icon":
         return '<div class="floating-anchor notification-anchor"><button class="icon-button" type="button" id="notification-toggle" aria-label="Notifications" title="Notifications" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button><div id="notification-panel" class="notification-panel" hidden></div></div>';
       default:
@@ -220,9 +220,9 @@
         const icon = item.component === "home-page"
           ? "⌂"
           : '<svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg>';
-        return `<a class="footer-icon-link" href="${pageHref(item.component)}"
+        return `<button class="footer-icon-link" type="button" data-route="${pageHref(item.component)}"
           aria-label="${escapeHtml(pageLabel(item.component))}" title="${escapeHtml(pageLabel(item.component))}"
-          ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</a>`;
+          ${activePage.page === item.component ? 'aria-current="page"' : ""}>${icon}</button>`;
       }
       case "navigation-icon":
         return '<div class="floating-anchor navigation-anchor"><button class="icon-button" type="button" id="navigation-toggle" aria-label="Navigation" title="Navigation" aria-expanded="false"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.2"></circle><path d="M5 20c.7-3.7 3.1-5.6 7-5.6s6.3 1.9 7 5.6"></path></svg></button><div id="navigation-panel" class="navigation-panel" hidden></div></div>';
@@ -242,7 +242,7 @@
   function renderPageTitleCard() {
     // Every Page record is shown once; Layout records are never included.
     return `<div class="page-card-grid">${pageLayout.map(record =>
-      `<a class="page-card" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
+      `<button class="page-card" type="button" data-route="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</button>`
     ).join("")}</div>`;
   }
 
@@ -258,7 +258,7 @@
     const field = definitions[component];
     if (!field) return "";
     return `<label class="form-field">${field.label}
-      <input name="${field.name}" type="${field.type}" autocomplete="${field.autocomplete}">
+      <input name="${field.name}" type="${field.type}" autocomplete="${field.autocomplete}" required ${field.name === "email" ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ""}>
     </label>`;
   }
 
@@ -266,12 +266,12 @@
     if (component === "sign-in-button") {
       return formId === "sign-in-form"
         ? '<button type="submit" class="primary-action">Sign In</button>'
-        : `<a class="secondary-action" href="${layoutHref("account-page", "sign-in-layout")}">Sign In</a>`;
+        : `<button type="button" class="secondary-action" data-route="${layoutHref("account-page", "sign-in-layout")}">Sign In</button>`;
     }
     if (component === "sign-up-button") {
       return formId === "sign-up-form"
         ? '<button type="submit" class="primary-action">Sign Up</button>'
-        : `<a class="secondary-action" href="${layoutHref("account-page", "sign-up-layout")}">Sign Up</a>`;
+        : `<button type="button" class="secondary-action" data-route="${layoutHref("account-page", "sign-up-layout")}">Sign Up</button>`;
     }
     return "";
   }
@@ -339,25 +339,42 @@
     }
   }
 
+  function getSelectedColorMode() {
+    try {
+      const saved = localStorage.getItem("3btechhub-color-mode");
+      return ["system", "light", "dark"].includes(saved) ? saved : "system";
+    } catch (_) { return "system"; }
+  }
+
   function getEffectiveColorMode() {
-    const selected = document.documentElement.dataset.theme;
+    const selected = getSelectedColorMode();
     if (selected === "light" || selected === "dark") return selected;
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
+  function applyColorMode(mode) {
+    const selected = ["system", "light", "dark"].includes(mode) ? mode : "system";
+    try { localStorage.setItem("3btechhub-color-mode", selected); } catch (_) {}
+    if (selected === "system") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = selected;
+  }
+
+  applyColorMode(getSelectedColorMode());
+
   function renderNavigationPanel() {
     // Link Section contains only main Pages recorded in Page & Layout.
     const links = pageLayout.map(record =>
-      `<a class="navigation-page-link" href="${pageHref(record.page)}">${escapeHtml(pageLabel(record.page))}</a>`
+      `<button class="navigation-page-link" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>${escapeHtml(pageLabel(record.page))}</button>`
     ).join("");
-    const nextMode = getEffectiveColorMode() === "dark" ? "Light" : "Dark";
+    const selectedMode = getSelectedColorMode();
+    const modeLabel = selectedMode.charAt(0).toUpperCase() + selectedMode.slice(1);
     return `<div class="navigation-section navigation-links-section">
         <nav class="navigation-page-links" aria-label="Pages">${links}</nav>
       </div>
       <div class="navigation-separator" role="separator" aria-orientation="horizontal"></div>
       <div class="navigation-section navigation-preferences-section">
         <button class="color-mode-toggle" id="color-mode-toggle" type="button"
-          aria-pressed="${getEffectiveColorMode() === "dark"}">Switch to ${nextMode} Mode</button>
+          aria-label="Color mode: ${modeLabel}. Activate to change mode">Color: ${modeLabel}</button>
       </div>`;
   }
 
@@ -383,7 +400,10 @@
       return;
     }
 
+    if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form).entries());
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton) { submitButton.disabled = true; submitButton.setAttribute("aria-busy", "true"); }
     setFormMessage(form.id, "Please wait…");
     try {
       if (form.id === "sign-in-form") {
@@ -395,16 +415,25 @@
         authMessage = "";
         location.hash = "#/account";
       } else {
-        const { error } = await client.auth.signUp({
+        const { data, error } = await client.auth.signUp({
           email: values.email,
           password: values.password,
           options: { data: { full_name: values.name } }
         });
         if (error) throw error;
-        setFormMessage(form.id, "Account request submitted. Complete any verification required by the authentication provider.");
+        if (data?.session) {
+          currentSession = data.session;
+          authMessage = "";
+          location.hash = "#/account";
+        } else {
+          setFormMessage(form.id, "Registration submitted. Check your email and complete verification before signing in.");
+          form.reset();
+        }
       }
     } catch (error) {
       setFormMessage(form.id, error.message || "Authentication failed.");
+    } finally {
+      if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute("aria-busy"); }
     }
   }
 
@@ -415,14 +444,18 @@
       if (message) message.textContent = "Authentication is not connected.";
       return;
     }
-    const { error } = await client.auth.signOut();
-    if (error) {
-      if (message) message.textContent = error.message;
-      return;
+    const button = document.getElementById("sign-out-button");
+    if (button) { button.disabled = true; button.setAttribute("aria-busy", "true"); }
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+      currentSession = null;
+      location.hash = "#/account?layout=sign-in-layout";
+      render();
+    } catch (error) {
+      if (message) message.textContent = error.message || "Unable to sign out. Try again.";
+      if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
     }
-    currentSession = null;
-    location.hash = "#/account?layout=sign-in-layout";
-    render();
   }
 
   function bindInteractions() {
@@ -439,6 +472,8 @@
     const notificationToggle = document.getElementById("notification-toggle");
     const notificationPanel = document.getElementById("notification-panel");
 
+    notificationToggle?.setAttribute("aria-controls", "notification-panel");
+    toggle?.setAttribute("aria-controls", "navigation-panel");
     notificationToggle?.addEventListener("click", () => {
       const open = notificationToggle.getAttribute("aria-expanded") === "true";
       notificationToggle.setAttribute("aria-expanded", String(!open));
@@ -459,14 +494,23 @@
 
     panel?.addEventListener("click", event => {
       if (event.target?.id !== "color-mode-toggle") return;
-      const nextMode = getEffectiveColorMode() === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = nextMode;
-      event.target.textContent = `Switch to ${nextMode === "dark" ? "Light" : "Dark"} Mode`;
-      event.target.setAttribute("aria-pressed", String(nextMode === "dark"));
+      const modes = ["system", "light", "dark"];
+      const next = modes[(modes.indexOf(getSelectedColorMode()) + 1) % modes.length];
+      applyColorMode(next);
+      event.target.textContent = "Color: " + next.charAt(0).toUpperCase() + next.slice(1);
+      event.target.setAttribute("aria-label", "Color mode: " + next + ". Activate to change mode");
     });
 
     ["sign-in-form", "sign-up-form"].forEach(id => {
       document.getElementById(id)?.addEventListener("submit", handleAuthSubmit);
+    });
+
+    app.addEventListener("click", event => {
+      const routeButton = event.target.closest("[data-route]");
+      if (routeButton && !routeButton.disabled) {
+        const route = routeButton.getAttribute("data-route");
+        if (route) location.hash = route;
+      }
     });
 
     // Scroll stages: resize the title first; at minimum, scroll the
@@ -644,6 +688,10 @@
       const { data, error } = await client.auth.getSession();
       if (error) throw error;
       currentSession = data.session;
+      if (currentSession) {
+        const verified = await client.auth.getUser();
+        if (!verified.error && verified.data?.user) currentSession = { ...currentSession, user: verified.data.user };
+      }
       client.auth.onAuthStateChange((_event, session) => {
         // Token refreshes must not replace the application DOM. Re-render only
         // when the authenticated identity or effective role actually changes.
@@ -673,7 +721,37 @@
     }
   }
 
-  window.addEventListener("hashchange", render);
+  function closeFloatingPanels(returnFocus = false) {
+    const nav = document.getElementById("navigation-panel");
+    const navButton = document.getElementById("navigation-toggle");
+    const notice = document.getElementById("notification-panel");
+    const noticeButton = document.getElementById("notification-toggle");
+    if (nav && !nav.hidden) {
+      nav.hidden = true; nav.innerHTML = "";
+      navButton?.setAttribute("aria-expanded", "false");
+      if (returnFocus) navButton?.focus();
+    }
+    if (notice && !notice.hidden) {
+      notice.hidden = true; notice.innerHTML = "";
+      noticeButton?.setAttribute("aria-expanded", "false");
+      if (returnFocus) noticeButton?.focus();
+    }
+  }
+
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".floating-anchor")) closeFloatingPanels(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeFloatingPanels(true);
+  });
+  window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => {
+    if (getSelectedColorMode() === "system") delete document.documentElement.dataset.theme;
+  });
+
+  window.addEventListener("hashchange", () => {
+    closeFloatingPanels(false);
+    render();
+  });
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
   // Render only after the initial auth state is known. Avoid rendering a
   // visitor view first and replacing the entire application immediately after.
