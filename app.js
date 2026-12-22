@@ -6,7 +6,7 @@ import { createSessionInitializer } from "./src/features/auth/session.js";
 import { createInteractionBinder } from "./src/features/interactions/interaction-binder.js";
 import { createFloatingPanelController } from "./src/features/interactions/floating-panel-controller.js";
 import { registry } from "./src/registry.js";
-import { hasRelation } from "./src/relations/composition.js";
+import { hasRelation, renderRelation } from "./src/relations/composition.js";
 import { pageLayout } from "./src/pages/index.js";
 import { layoutPermissions } from "./src/layouts/index.js";
 import { contentByLayout, formComponents } from "./src/components/assignments.js";
@@ -34,6 +34,9 @@ import { renderSignUpForm } from "./src/components/forms/sign-up-form.js";
 import { renderNavigationLinksSection } from "./src/areas/navigation-links-section.js";
 import { renderNavigationPreferencesSection } from "./src/areas/navigation-preferences-section.js";
 import { renderNotificationEmpty } from "./src/areas/notification-empty.js";
+import { renderMainArea } from "./src/areas/main-area.js";
+import { renderMiddleArea } from "./src/areas/middle-area.js";
+import { renderContentAreaShell } from "./src/areas/content-area-shell.js";
 
 (() => {
   "use strict";
@@ -90,7 +93,14 @@ import { renderNotificationEmpty } from "./src/areas/notification-empty.js";
     "sign-up-form": props => renderSignUpForm(props),
     "navigation-links-section": props => renderNavigationLinksSection(props),
     "navigation-preferences-section": props => renderNavigationPreferencesSection(props),
-    "notification-empty": () => renderNotificationEmpty()
+    "notification-empty": () => renderNotificationEmpty(),
+    "main-area": props => renderMainArea({...props,renderModule}),
+    "header-area": () => renderHeader(),
+    "middle-area": props => renderMiddleArea({...props,renderModule}),
+    "footer-area": props => renderFooter(props.active),
+    "document-title-area": props => '<section class="document-title-area" aria-label="Document Title Area">' + renderDocumentTitleDisplay(props.active.layout) + '</section>',
+    "layout-pill-button": props => renderLayoutPillButton(props.active),
+    "content-area": () => renderContentAreaShell()
   });
 
   // Layout Permission: permissions are copied from the current Notion records.
@@ -216,21 +226,7 @@ import { renderNotificationEmpty } from "./src/areas/notification-empty.js";
     const documentTitle = layoutLabel(active.layout);
     const currentRender = ++renderSequence;
 
-    app.innerHTML = `<div class="app-shell">
-      <main class="main-area">
-        ${renderHeader()}
-        <div class="middle-area" aria-label="Document and Content">
-          <section class="document-title-area" aria-label="Document Title Area">
-            ${renderDocumentTitleDisplay(active.layout)}
-          </section>
-          ${renderLayoutPillButton(active)}
-          <section class="content-area" aria-label="Content Area">
-            <div class="page-template-loading" role="status" aria-live="polite">Loading page…</div>
-          </section>
-        </div>
-        ${renderFooter(active)}
-      </main>
-    </div>`;
+    app.innerHTML = `<div class="app-shell">${renderRelation("app-shell","main-area",renderModule,{active})}</div>`;
 
     document.title = documentTitle + " | 3B TECH HUB";
 
