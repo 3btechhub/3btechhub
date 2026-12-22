@@ -11,6 +11,15 @@ import { layoutPermissions } from "./src/layouts/index.js";
 import { contentByLayout, formComponents } from "./src/components/assignments.js";
 import { renderFixedSlotGrid as renderFixedSlotGridModule, renderHeader as renderHeaderModule, renderFooter as renderFooterModule, renderDocumentTitleDisplay as renderDocumentTitleDisplayModule, renderLayoutPillButton as renderLayoutPillButtonModule, renderContentArea as renderContentAreaModule, renderNavigationPanel as renderNavigationPanelModule, renderNotificationPanel as renderNotificationPanelModule } from "./src/areas/index.js";
 import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDisplay, renderForm as renderFormModule, renderUserProfile as renderUserProfileModule } from "./src/components/index.js";
+import { renderBrandLogoDisplay } from "./src/components/brand-logo-display.js";
+import { renderBrandTitleDisplay } from "./src/components/brand-title-display.js";
+import { renderNotificationIcon } from "./src/components/notification-icon.js";
+import { renderNavigationIcon } from "./src/components/navigation-icon.js";
+import { renderUserAvatar } from "./src/components/user-avatar.js";
+import { renderNameDisplay } from "./src/components/name-display.js";
+import { renderRoleDisplay } from "./src/components/role-display.js";
+import { renderEmailDisplay } from "./src/components/email-display.js";
+import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js";
 
 (() => {
   "use strict";
