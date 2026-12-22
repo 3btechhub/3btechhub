@@ -242,7 +242,12 @@
   function renderPageTitleCard() {
     // Every Page record is shown once; Layout records are never included.
     return `<div class="page-card-grid">${pageLayout.map(record =>
-      `<button class="page-card" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>${escapeHtml(pageLabel(record.page))}</button>`
+      `<button class="page-card" type="button" data-route="${pageHref(record.page)}" ${getActivePageAndLayout().page.page === record.page ? 'aria-current="page"' : ""}>
+        <svg class="page-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 3.75h8l4 4v12.5H6z"></path><path d="M14 3.75v4h4M9 12h6M9 15.5h6"></path>
+        </svg>
+        <span class="page-card-label">${escapeHtml(pageLabel(record.page))}</span>
+      </button>`
     ).join("")}</div>`;
   }
 
