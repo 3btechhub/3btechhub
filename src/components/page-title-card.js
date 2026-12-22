@@ -1,4 +1,4 @@
-import { orderPageCards, bindPageCardReordering } from "../features/interactions/page-card-reorder.js";
+import { orderPageCards } from "../features/interactions/page-card-reorder.js";
 const icons={
  "account-page":'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>',
  "administration-page":'<path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path>',
