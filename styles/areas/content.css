@@ -167,3 +167,25 @@
   min-width: 0;
   overflow: visible;
 }
+
+/* Content Area height is content-led: its border wraps its children instead
+   of stretching to fill the remaining viewport or creating an inner scroller. */
+.content-area {
+  display: flex;
+  flex: 0 0 auto !important;
+  align-self: stretch;
+  width: 100%;
+  height: auto !important;
+  min-height: max-content;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: visible !important;
+  box-sizing: border-box;
+}
+.content-area > * {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
