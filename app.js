@@ -452,6 +452,8 @@
       const minimumHeight = middle.clientHeight / 10;
       let titleHeight = expandedHeight;
       let lastTouchY = null;
+      let touchVelocity = 0;
+      let touchFrame = null;
       let wheelRemainder = 0;
       let wheelFrame = null;
 
@@ -500,13 +502,33 @@
         event.preventDefault();
         const unit = event.deltaMode === 1 ? 16
           : event.deltaMode === 2 ? middle.clientHeight : 1;
-        wheelRemainder += -event.deltaY * unit * 1.35;
+        // Wheel/trackpad remains supported as a secondary input.
+        wheelRemainder += -event.deltaY * unit * 1.0;
         wheelRemainder = Math.max(-middle.clientHeight * 2,
           Math.min(middle.clientHeight * 2, wheelRemainder));
         if (wheelFrame === null) wheelFrame = requestAnimationFrame(animateWheel);
       }, { passive: false });
 
+      // Mobile touch is the primary scroll input: direct finger tracking
+      // plus short momentum after release for a natural swipe experience.
+      const stopTouchMomentum = () => {
+        if (touchFrame !== null) cancelAnimationFrame(touchFrame);
+        touchFrame = null;
+        touchVelocity = 0;
+      };
+
+      const animateTouchMomentum = () => {
+        if (Math.abs(touchVelocity) < 0.35) {
+          stopTouchMomentum();
+          return;
+        }
+        handleScrollIntent(touchVelocity);
+        touchVelocity *= 0.92;
+        touchFrame = requestAnimationFrame(animateTouchMomentum);
+      };
+
       middle.addEventListener("touchstart", event => {
+        stopTouchMomentum();
         lastTouchY = event.touches[0]?.clientY ?? null;
       }, { passive: true });
 
@@ -514,16 +536,23 @@
         const currentY = event.touches[0]?.clientY;
         if (lastTouchY === null || currentY === undefined) return;
         event.preventDefault();
-        handleScrollIntent((currentY - lastTouchY) * 1.15);
+        const fingerDelta = currentY - lastTouchY;
+        const scrollDelta = fingerDelta * 1.25;
+        handleScrollIntent(scrollDelta);
+        touchVelocity = scrollDelta;
         lastTouchY = currentY;
       }, { passive: false });
 
       middle.addEventListener("touchend", () => {
         lastTouchY = null;
+        if (Math.abs(touchVelocity) >= 0.35 && touchFrame === null) {
+          touchFrame = requestAnimationFrame(animateTouchMomentum);
+        }
       }, { passive: true });
 
       middle.addEventListener("touchcancel", () => {
         lastTouchY = null;
+        stopTouchMomentum();
       }, { passive: true });
     }
     document.getElementById("sign-out-button")?.addEventListener("click", handleSignOut);
