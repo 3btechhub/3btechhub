@@ -46,8 +46,6 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   // Content Area: only the five assignments currently present in Notion.
   // Explicit form component membership from the 3B TECH HUB specification.
   const app = document.getElementById("app");
-  const pageById = new Map(pageLayout.map(record => [record.page, record]));
-  const pageByRoute = new Map(pageLayout.map(record => [routeFor(record.page), record]));
   let currentSession = null;
   let authMessage = "";
 
