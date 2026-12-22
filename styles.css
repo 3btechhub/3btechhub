@@ -340,6 +340,7 @@ body {
 .document-title-area {
   min-width: 0;
   max-width: 100%;
+  min-height: clamp(180px, 32dvh, 320px);
   padding: var(--mobile-gap) 0 0;
   text-align: center;
 }
