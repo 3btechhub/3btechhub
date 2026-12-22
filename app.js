@@ -20,6 +20,14 @@ import { renderNameDisplay } from "./src/components/name-display.js";
 import { renderRoleDisplay } from "./src/components/role-display.js";
 import { renderEmailDisplay } from "./src/components/email-display.js";
 import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js";
+import { renderEmailInput } from "./src/components/inputs/email-input.js";
+import { renderPasswordInput } from "./src/components/inputs/password-input.js";
+import { renderNameInput } from "./src/components/inputs/name-input.js";
+import { renderSignInButton } from "./src/components/buttons/sign-in-button.js";
+import { renderSignUpButton } from "./src/components/buttons/sign-up-button.js";
+import { renderFormActions } from "./src/components/form-actions.js";
+import { renderHomeIcon } from "./src/components/home-icon.js";
+import { renderAccountIcon } from "./src/components/account-icon.js";
 
 (() => {
   "use strict";
@@ -63,7 +71,15 @@ import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js
     "name-display": ({value,escapeHtml}) => renderNameDisplay(value,escapeHtml),
     "role-display": ({value,escapeHtml}) => renderRoleDisplay(value,escapeHtml),
     "email-display": ({value,escapeHtml}) => renderEmailDisplay(value,escapeHtml),
-    "sign-out-button": () => renderSignOutButton()
+    "sign-out-button": () => renderSignOutButton(),
+    "email-input": ({escapeHtml}) => renderEmailInput(escapeHtml),
+    "password-input": ({formId,escapeHtml}) => renderPasswordInput(formId,escapeHtml),
+    "name-input": ({escapeHtml}) => renderNameInput(escapeHtml),
+    "sign-in-button": ({formId,layoutHref}) => renderSignInButton(formId,layoutHref),
+    "sign-up-button": ({formId,layoutHref}) => renderSignUpButton(formId,layoutHref),
+    "form-actions": ({formId,layoutHref}) => renderFormActions({formId,layoutHref,renderModule}),
+    "home-icon": () => renderHomeIcon(),
+    "account-icon": () => renderAccountIcon()
   });
 
   // Layout Permission: permissions are copied from the current Notion records.
@@ -99,12 +115,12 @@ import { renderSignOutButton } from "./src/components/buttons/sign-out-button.js
 
 
   function renderForm(component) {
-    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, layoutHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderFormModule(component, { registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, layoutHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
 
   function renderUserProfile() {
-    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderUserProfileModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
   function renderDocumentTitleDisplay(layout) {
