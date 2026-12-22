@@ -1,6 +1,9 @@
 /**
- * The single source of truth for parent/child composition.
- * Array order is the sibling order. Modules never import or control peers.
+ * Composition contract
+ * - A parent owns its own rendering and remains usable with zero children.
+ * - A child is rendered only through a declared parent -> child edge.
+ * - Siblings are peers; they never import, call, or control one another.
+ * - This graph is the only source of module relationships.
  */
 export const relations = Object.freeze({
  "header-area": Object.freeze(["brand-logo-display","brand-title-display","notification-component"]),
@@ -48,11 +51,53 @@ export const relations = Object.freeze({
  "navigation-layout": Object.freeze(["Navigation Management"]),
  "activity-logs-layout": Object.freeze(["Activity Logs"])
 });
-export function hasRelation(parentId,childId){return Boolean(relations[parentId]?.includes(childId));}
-export function getChildren(parentId){return relations[parentId]||Object.freeze([]);}
-export function getSiblings(parentId,childId){return hasRelation(parentId,childId)?Object.freeze(getChildren(parentId).filter(id=>id!==childId)):Object.freeze([]);}
-export function renderRelation(parentId,childId,renderModule,props){
- if(!hasRelation(parentId,childId)) return "";
- const renderer=renderModule?.[childId];
- return typeof renderer==="function"?renderer(props):"";
+
+const parentIndex = Object.freeze(Object.fromEntries(
+ Object.entries(relations).flatMap(([parentId, children]) =>
+  children.map(childId => [childId, Object.freeze([...(Object.entries(relations)
+   .filter(([, siblings]) => siblings.includes(childId)).map(([candidate]) => candidate))])])
+ ));
+
+export function hasRelation(parentId,childId) {
+ return Boolean(relations[parentId]?.includes(childId));
 }
+export function getChildren(parentId) {
+ return relations[parentId] || Object.freeze([]);
+}
+export function getParents(childId) {
+ return parentIndex[childId] || Object.freeze([]);
+}
+export function isChildOf(parentId,childId) {
+ return hasRelation(parentId,childId);
+}
+export function getSiblings(parentId,childId) {
+ return hasRelation(parentId,childId)
+  ? Object.freeze(getChildren(parentId).filter(id => id !== childId))
+  : Object.freeze([]);
+}
+
+/** Invoke a child only when its exact parent-child edge is declared. */
+export function renderChild(parentId,childId,renderModule,props={}) {
+ if (!hasRelation(parentId,childId)) return "";
+ const renderer=renderModule?.[childId];
+ return typeof renderer==="function"
+  ? renderer({...props,parentId})
+  : "";
+}
+
+/** Render the parent itself first-class, then provide any available children.
+ * Missing children never suppress the parent's own output.
+ */
+export function renderParent(parentId,renderSelf,renderModule,props={},childProps={}) {
+ if (typeof renderSelf !== "function") return "";
+ const children=Object.fromEntries(getChildren(parentId).map(childId => {
+  const childContext=typeof childProps==="function"
+   ? childProps(childId,props)
+   : (childProps[childId] ?? props);
+  return [childId,renderChild(parentId,childId,renderModule,childContext)];
+ }));
+ return renderSelf({...props,children,childIds:getChildren(parentId)});
+}
+
+/** Backwards-compatible name; all child rendering remains relation-gated. */
+export const renderRelation=renderChild;
