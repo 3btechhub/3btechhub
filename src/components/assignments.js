@@ -1,0 +1,2 @@
+export const contentByLayout = Object.freeze({"dashboard-layout":["page-title-card"],"overview-layout":["brand-intro-display"],"sign-in-layout":["sign-in-form"],"sign-up-layout":["sign-up-form"],"profile-layout":["user-profile-display"]});
+export const formComponents = Object.freeze({"sign-in-form":["email-input","password-input","sign-in-button"],"sign-up-form":["name-input","email-input","password-input","sign-up-button"],"user-profile-display":["user-avatar","name-display","role-display","email-display","sign-out-button"]});
