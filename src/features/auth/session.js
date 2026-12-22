@@ -1,0 +1,16 @@
+export function createSessionInitializer({getAuthClient,getSession,setSession,setAuthMessage,getActivePageAndLayout,render}){
+ return async function initializeAuth(){
+  const client=getAuthClient();
+  if(!client?.auth){setAuthMessage(window.supabaseClientError||"Supabase authentication is not available.");render();return;}
+  try{
+   const{data,error}=await client.auth.getSession();if(error)throw error;setSession(data.session);
+   if(getSession()){const verified=await client.auth.getUser();if(!verified.error&&verified.data?.user)setSession({...getSession(),user:verified.data.user});}
+   client.auth.onAuthStateChange((_event,session)=>{
+    const accessKey=value=>value?.user?value.user.id+":"+(value.user.app_metadata?.role||"Member"):null;
+    const previousAccess=accessKey(getSession()),nextAccess=accessKey(session);setSession(session);if(previousAccess===nextAccess)return;
+    const active=getActivePageAndLayout();if(active.layout==="profile-layout"&&!getSession()){location.hash="#/account?layout=sign-in-layout";return;}render();
+   });
+   if(getActivePageAndLayout().layout==="profile-layout"&&!getSession())location.hash="#/account?layout=sign-in-layout";else render();
+  }catch(error){setAuthMessage(error.message||"Unable to connect to Supabase Auth.");render();}
+ };
+}
