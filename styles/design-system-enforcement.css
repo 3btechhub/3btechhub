@@ -320,3 +320,53 @@
   .content-area:has(.page-card-grid) { padding: var(--standard-gap) !important; }
   .form-card { padding: var(--space-4) !important; }
 }
+
+
+ /* Header and Footer share one chrome sizing contract. */
+.header-area,
+.footer-area {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.header-area .slot-grid,
+.header-area .slot-row,
+.footer-area .slot-grid,
+.footer-area .slot-row,
+.footer-area .footer-links {
+  height: var(--size-slot-height-standard) !important;
+  min-height: var(--size-slot-height-min) !important;
+  max-height: var(--size-slot-height-max) !important;
+  box-sizing: border-box;
+}
+
+.header-area .slot-item,
+.header-area .slot-empty,
+.footer-area .slot-item,
+.footer-area .slot-empty {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.header-area .icon-button,
+.footer-area .icon-button,
+.footer-area .footer-icon-link {
+  width: clamp(
+    var(--size-control-min),
+    var(--size-control-standard),
+    var(--size-control-max)
+  );
+  height: clamp(
+    var(--size-control-min),
+    var(--size-control-standard),
+    var(--size-control-max)
+  );
+  min-width: var(--size-control-min);
+  min-height: var(--size-control-min);
+  max-width: var(--size-control-max);
+  max-height: var(--size-control-max);
+  box-sizing: border-box;
+}
