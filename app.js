@@ -31,6 +31,9 @@ import { renderHomeIcon } from "./src/components/home-icon.js";
 import { renderAccountIcon } from "./src/components/account-icon.js";
 import { renderSignInForm } from "./src/components/forms/sign-in-form.js";
 import { renderSignUpForm } from "./src/components/forms/sign-up-form.js";
+import { renderNavigationLinksSection } from "./src/areas/navigation-links-section.js";
+import { renderNavigationPreferencesSection } from "./src/areas/navigation-preferences-section.js";
+import { renderNotificationEmpty } from "./src/areas/notification-empty.js";
 
 (() => {
   "use strict";
@@ -84,7 +87,10 @@ import { renderSignUpForm } from "./src/components/forms/sign-up-form.js";
     "home-icon": () => renderHomeIcon(),
     "account-icon": () => renderAccountIcon(),
     "sign-in-form": props => renderSignInForm(props),
-    "sign-up-form": props => renderSignUpForm(props)
+    "sign-up-form": props => renderSignUpForm(props),
+    "navigation-links-section": props => renderNavigationLinksSection(props),
+    "navigation-preferences-section": props => renderNavigationPreferencesSection(props),
+    "notification-empty": () => renderNotificationEmpty()
   });
 
   // Layout Permission: permissions are copied from the current Notion records.
@@ -153,11 +159,11 @@ import { renderSignUpForm } from "./src/components/forms/sign-up-form.js";
   applyColorMode(getSelectedColorMode());
 
   function renderNavigationPanel() {
-    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid });
+    return renderNavigationPanelModule({ registry, pageLayout, layoutPermissions, contentByLayout, formComponents, headerSlots, footerSlots, pageById, pageHref, pageLabel, layoutLabel, escapeHtml, getActivePageAndLayout, canAccessLayout, getSelectedColorMode, getEffectiveColorMode, currentSession, authMessage, renderFixedSlotGrid, renderModule });
   }
 
   function renderNotificationPanel() {
-    return renderNotificationPanelModule();
+    return renderNotificationPanelModule({renderModule});
   }
 
   function getAuthClient() { return window.supabaseClient || null; }
