@@ -2261,7 +2261,7 @@ button:disabled {
   outline-offset: 2px;
 }
 
-.layout-pill-item:active { transform: scale(.97); }
+.layout-pill-item:active { transform: scale(.995); }
 
 @media (prefers-reduced-motion: reduce) {
   .layout-pill-item { transition: none; }
