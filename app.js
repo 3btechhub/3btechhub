@@ -198,9 +198,15 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
       if (currentRender !== renderSequence) return;
       const contentArea = app.querySelector(".content-area");
       if (contentArea) {
-        contentArea.innerHTML = '<div class="page-template-error" role="alert">This page could not be loaded. Please refresh and try again.</div>';
+        // Keep the routed page usable if its optional HTML wrapper cannot be
+        // fetched (for example, during a stale Pages/CDN deployment).
+        contentArea.innerHTML = `<section class="page-template page-template--${escapeHtml(active.page.page.replace(/-page$/, "").replace(/[^a-z0-9-]/gi, ""))}" data-page-template="${escapeHtml(active.page.page)}" aria-label="${escapeHtml(pageLabel(active.page.page))} Page"><div class="page-template-content" data-page-components></div></section>`;
+        const componentTarget = contentArea.querySelector("[data-page-components]");
+        if (componentTarget) {
+          componentTarget.innerHTML = renderContentAreaModule(components, renderComponent);
+        }
       }
-      console.error(error);
+      console.error("Page HTML template fetch failed; rendered the page from its registered components.", error);
       bindInteractions();
       document.documentElement.classList.add("app-ready");
     });
