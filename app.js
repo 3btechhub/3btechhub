@@ -37,6 +37,7 @@ import { renderNotificationEmpty } from "./src/areas/notification-empty.js";
 import { renderMainArea } from "./src/areas/main-area.js";
 import { renderMiddleArea } from "./src/areas/middle-area.js";
 import { renderContentAreaShell } from "./src/areas/content-area-shell.js";
+import { renderPageContent } from "./src/areas/page-content.js";
 
 (() => {
   "use strict";
@@ -100,7 +101,8 @@ import { renderContentAreaShell } from "./src/areas/content-area-shell.js";
     "footer-area": props => renderFooter(props.active),
     "document-title-area": props => '<section class="document-title-area" aria-label="Document Title Area">' + renderDocumentTitleDisplay(props.active.layout) + '</section>',
     "layout-pill-button": props => renderLayoutPillButton(props.active),
-    "content-area": () => renderContentAreaShell()
+    "content-area": props => renderContentAreaShell({renderModule}),
+    "page-content": () => renderPageContent()
   });
 
   // Layout Permission: permissions are copied from the current Notion records.
