@@ -275,8 +275,8 @@
     };
     const field = definitions[component];
     if (!field) return "";
-    return `<label class="form-field">${field.label}
-      <input name="${field.name}" type="${field.type}" autocomplete="${field.autocomplete}" required ${field.name === "email" ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ""}>
+    return `<label class="form-field">
+      <input name="${field.name}" type="${field.type}" placeholder="${escapeHtml(field.label)}" aria-label="${escapeHtml(field.label)}" autocomplete="${field.autocomplete}" required ${field.name === "email" ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ""}>
     </label>`;
   }
 
