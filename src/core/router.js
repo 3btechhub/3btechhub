@@ -2,7 +2,11 @@ export function createRouter({pageLayout,layoutPermissions,getCurrentRole}) {
  const pageById=new Map(pageLayout.map(record=>[record.page,record]));
  const routeFor=identity=>identity==="root-shell-entry"?"/":"/"+identity.replace(/-page$/,"");
  const pageByRoute=new Map(pageLayout.map(record=>[routeFor(record.page),record]));
- const pageLabel=identity=>identity==="root-shell-entry"?"Root":identity.replace(/-page$/,"").split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(" ");
+ const pageLabel=identity=>{
+  if(identity==="root-shell-entry") return "Root";
+  if(identity==="settings-page") return "Setting";
+  return identity.replace(/-page$/,"").split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(" ");
+ };
  const layoutLabel=identity=>identity.replace(/-layout$/,"").split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(" ");
  const getLocation=()=>{const raw=location.hash.replace(/^#/,"")||"/";const [path,query=""]=raw.split("?");return{path:decodeURIComponent(path||"/"),params:new URLSearchParams(query)};};
  const canAccessLayout=layout=>(layoutPermissions[layout]||[]).includes(getCurrentRole());
