@@ -54,11 +54,13 @@ export const relations = Object.freeze({
  "activity-logs-layout": Object.freeze(["Activity Logs"])
 });
 
+const childIds = Object.freeze([...new Set(Object.values(relations).flat())]);
 const parentIndex = Object.freeze(Object.fromEntries(
- Object.entries(relations).flatMap(([parentId, children]) =>
-  children.map(childId => [childId, Object.freeze([...(Object.entries(relations)
-   .filter(([, siblings]) => siblings.includes(childId)).map(([candidate]) => candidate))])])
- ));
+ childIds.map(childId => [
+  childId,
+  Object.freeze(Object.keys(relations).filter(parentId => relations[parentId].includes(childId)))
+ ])
+));
 
 export function hasRelation(parentId,childId) {
  return Boolean(relations[parentId]?.includes(childId));
