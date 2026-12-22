@@ -327,6 +327,6 @@
 .page-card-manager.is-editing .page-card-actions { display: flex; }
 .page-card-actions[hidden] { display: none !important; }
 .page-card-actions button { min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--font-color); font: inherit; cursor: pointer; }
-.page-card-manager.is-editing .page-card { cursor: grab; }
+.page-card-manager.is-editing .page-card { cursor: grab; touch-action: none; }
 .page-card-manager.is-editing .page-card:not(.is-reordering) { outline: 1px dashed color-mix(in srgb, var(--font-color) 30%, transparent); outline-offset: -4px; }
 .page-card-grid .page-card.is-reordering { z-index: 2; opacity: .78; transform: scale(.97); outline: 2px dashed var(--font-color); outline-offset: 3px; cursor: grabbing; }
