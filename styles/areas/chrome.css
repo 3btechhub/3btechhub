@@ -841,3 +841,27 @@ button:disabled {
     animation: none !important;
   }
 }
+
+
+/* Equal-height Header slots: one fixed-height track shared by all five slots. */
+.header-area .slot-grid {
+  height: var(--chrome-size) !important;
+  min-height: var(--chrome-size) !important;
+  padding-block: 0 !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+}
+
+.header-area .slot-item,
+.header-area .slot-empty {
+  height: 100% !important;
+  min-height: 0 !important;
+  align-self: stretch !important;
+  box-sizing: border-box;
+}
+
+.header-area .slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
