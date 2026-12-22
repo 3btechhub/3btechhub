@@ -168,7 +168,8 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
 
   document.addEventListener("click", event => {
     const insideOpenPanel = event.target.closest("#navigation-panel, #notification-panel");
-    const insidePanelTrigger = event.target.closest("#navigation-toggle, #notification-toggle");\n    if (!insideOpenPanel && !insidePanelTrigger) closeFloatingPanels(false);
+    const insidePanelTrigger = event.target.closest("#navigation-toggle, #notification-toggle");
+    if (!insideOpenPanel && !insidePanelTrigger) closeFloatingPanels(false);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeFloatingPanels(true);
