@@ -476,20 +476,38 @@
 
     const positionFloatingPanel = (target, trigger, direction) => {
       if (!target || !trigger) return;
-      target.style.position = "fixed";
-      target.style.right = "auto";
-      target.style.top = "auto";
-      target.style.bottom = "auto";
+      const viewportPadding = 8;
+      const triggerGap = 10;
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.visualViewport?.height || window.innerHeight;
       const triggerRect = trigger.getBoundingClientRect();
-      const panelWidth = target.getBoundingClientRect().width;
-      const left = Math.max(8, Math.min(
-        triggerRect.left + triggerRect.width / 2 - panelWidth / 2,
-        window.innerWidth - panelWidth - 8
-      ));
+
+      target.style.position = "fixed";
+      target.style.inset = "auto";
+      target.style.maxWidth = Math.max(0, viewportWidth - viewportPadding * 2) + "px";
+      target.style.maxHeight = Math.max(0, viewportHeight - viewportPadding * 2) + "px";
+      target.style.overflowY = "auto";
+
+      const panelRect = target.getBoundingClientRect();
+      const panelWidth = Math.min(panelRect.width, viewportWidth - viewportPadding * 2);
+      const centeredLeft = triggerRect.left + triggerRect.width / 2 - panelWidth / 2;
+      const left = Math.max(viewportPadding, Math.min(centeredLeft, viewportWidth - panelWidth - viewportPadding));
       target.style.left = left + "px";
-      if (direction === "below") target.style.top = (triggerRect.bottom + 8) + "px";
-      else target.style.bottom = (window.innerHeight - triggerRect.top + 8) + "px";
-      const tail = Math.max(16, Math.min(panelWidth - 16, triggerRect.left + triggerRect.width / 2 - left));
+
+      const roomBelow = viewportHeight - triggerRect.bottom - triggerGap - viewportPadding;
+      const roomAbove = triggerRect.top - triggerGap - viewportPadding;
+      const openBelow = direction === "below"
+        ? roomBelow >= Math.min(panelRect.height, 180) || roomBelow >= roomAbove
+        : roomAbove < Math.min(panelRect.height, 180) && roomBelow > roomAbove;
+      const availableHeight = Math.max(96, openBelow ? roomBelow : roomAbove);
+      target.style.maxHeight = availableHeight + "px";
+      if (openBelow) {
+        target.style.top = Math.min(viewportHeight - availableHeight - viewportPadding, triggerRect.bottom + triggerGap) + "px";
+      } else {
+        target.style.bottom = Math.max(viewportHeight - triggerRect.top + triggerGap, viewportPadding) + "px";
+      }
+
+      const tail = Math.max(12, Math.min(panelWidth - 12, triggerRect.left + triggerRect.width / 2 - left));
       target.style.setProperty("--tail-offset", tail + "px");
     };
 
