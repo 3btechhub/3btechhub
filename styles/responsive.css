@@ -375,3 +375,28 @@
     scroll-behavior: auto;
   }
 }
+
+
+/* Authoritative Header/Footer slot model: five logical slots on every viewport. */
+.slot-grid,
+.slot-row,
+.footer-links {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(var(--chrome-size), auto) !important;
+  grid-auto-rows: 0 !important;
+  grid-auto-flow: row !important;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.slot-item[data-slot="1"], .slot-empty[data-slot="1"] { grid-column: 1 !important; grid-row: 1 !important; }
+.slot-item[data-slot="2"], .slot-empty[data-slot="2"] { grid-column: 2 !important; grid-row: 1 !important; }
+.slot-item[data-slot="3"], .slot-empty[data-slot="3"] { grid-column: 3 !important; grid-row: 1 !important; }
+.slot-item[data-slot="4"], .slot-empty[data-slot="4"] { grid-column: 4 !important; grid-row: 1 !important; }
+.slot-item[data-slot="5"], .slot-empty[data-slot="5"] { grid-column: 5 !important; grid-row: 1 !important; }
+.slot-item[data-slot="2"][data-span="3"] { grid-column: 2 / span 3 !important; }
+.slot-item[data-slot="6"], .slot-empty[data-slot="6"],
+.slot-item[data-slot="7"], .slot-empty[data-slot="7"],
+.slot-item[data-slot="8"], .slot-empty[data-slot="8"],
+.slot-item[data-slot="9"], .slot-empty[data-slot="9"],
+.slot-item[data-slot="10"], .slot-empty[data-slot="10"] { display: none !important; }
