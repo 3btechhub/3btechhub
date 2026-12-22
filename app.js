@@ -328,8 +328,8 @@
     const appMetadata = user?.app_metadata || {};
     const display = getUserDisplay();
     const avatarSource = metadata.avatar_url || metadata.picture || appMetadata.avatar_url || "";
-    const safeAvatarSource = /^https?:\\/\\//i.test(avatarSource) ? avatarSource : "";
-    const initials = display.name.split(/\\s+/).filter(Boolean).slice(0, 2)
+    const safeAvatarSource = /^https?:\/\//i.test(avatarSource) ? avatarSource : "";
+    const initials = display.name.split(/\s+/).filter(Boolean).slice(0, 2)
       .map(part => part.charAt(0).toUpperCase()).join("") || "U";
     const avatar = registry.has("user-avatar")
       ? `<div class="profile-avatar" role="img" aria-label="User Avatar">${safeAvatarSource
