@@ -128,7 +128,7 @@ import { renderPageTitleCard as renderPageTitleCardModule, renderBrandIntroDispl
   const floatingPanelController = createFloatingPanelController();
   const { closeFloatingPanels } = floatingPanelController;
   const bindInteractions = createInteractionBinder({
-    app, getActivePageAndLayout, layoutHref, canAccessLayout,
+    app, getActivePageAndLayout, layoutHref, canAccessLayout, render,
     getSelectedColorMode, getEffectiveColorMode, applyColorMode, renderNotificationPanel,
     renderNavigationPanel, handleAuthSubmit, handleSignOut, floatingPanelController
   });
