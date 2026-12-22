@@ -9,11 +9,22 @@ export function createInteractionBinder(context) {
     bindPageCardReordering(app);
     if (!brandLogoTimer) {
       brandLogoTimer = window.setInterval(() => {
-        document.querySelectorAll(".brand-mark-letter").forEach(letter => {
-          letter.classList.remove("is-transitioning");
-          void letter.offsetWidth;
-          letter.dataset.transition = logoTransitions[Math.floor(Math.random() * logoTransitions.length)];
-          letter.classList.add("is-transitioning");
+        document.querySelectorAll(".brand-mark--cycling").forEach(mark => {
+          const variants = Array.from(mark.querySelectorAll(".brand-mark-letter"));
+          if (variants.length < 2) return;
+          const currentIndex = variants.findIndex(item => !item.hidden);
+          let nextIndex = Math.floor(Math.random() * variants.length);
+          if (nextIndex === currentIndex) nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (variants.length - 1))) % variants.length;
+          const next = variants[nextIndex];
+          variants.forEach(item => {
+            item.hidden = item !== next;
+            item.removeAttribute("data-active");
+            item.classList.remove("is-transitioning");
+          });
+          next.setAttribute("data-active", "true");
+          next.dataset.transition = logoTransitions[Math.floor(Math.random() * logoTransitions.length)];
+          void next.offsetWidth;
+          next.classList.add("is-transitioning");
         });
       }, 5000);
     }
