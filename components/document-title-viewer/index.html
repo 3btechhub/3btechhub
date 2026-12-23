@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Title Viewer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: inherit;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    #document-title {
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="document-title" aria-live="polite"></h1>
+
+  <script>
+    (() => {
+      const titleElement = document.getElementById("document-title");
+
+      function getSourceDocument() {
+        try {
+          if (window.parent !== window) {
+            return window.parent.document;
+          }
+        } catch {
+          // Cross-origin parent: use this document as the fallback.
+        }
+
+        return document;
+      }
+
+      const sourceDocument = getSourceDocument();
+
+      function updateTitle() {
+        const configuredTitle = window.frameElement?.getAttribute("data-title");
+        const title = configuredTitle || sourceDocument.title || "";
+        titleElement.textContent = title;
+        titleElement.hidden = title.length === 0;
+      }
+
+      updateTitle();
+
+      const titleNode = sourceDocument.querySelector("title");
+      if (titleNode) {
+        new MutationObserver(updateTitle).observe(titleNode, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
