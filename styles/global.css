@@ -280,13 +280,7 @@ input {
 }
 
 
-/* Prevent startup placeholder/content swap from flashing before auth settles. */
-
-html:not(.app-ready) #app {
-  visibility: hidden;
-}
-
-
+/* Keep the application visible during startup and recoverable rendering errors. */
 
 /* Final viewport and interaction hardening */
 
