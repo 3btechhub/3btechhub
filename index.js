@@ -11,7 +11,7 @@
   });
 
   function currentPage() {
-    const raw = window.location.hash.replace(/^#\\/?/, "").trim();
+    const raw = window.location.hash.replace(/^#\/?/, "").trim();
     const page = raw || "root";
     return /^[a-zA-Z0-9_-]+$/.test(page) ? page : "root";
   }
