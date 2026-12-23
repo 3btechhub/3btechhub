@@ -1,1 +1,0 @@
-export function renderHomeIcon(){return '<svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"></path></svg>';}

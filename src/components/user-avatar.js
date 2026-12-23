@@ -1,1 +1,0 @@
-export function renderUserAvatar(safeAvatarSource,initials,escapeHtml){return `<div class="profile-avatar" role="img" aria-label="User Avatar">${safeAvatarSource?`<img src="${escapeHtml(safeAvatarSource)}" alt="" referrerpolicy="no-referrer">`:`<span aria-hidden="true">${escapeHtml(initials)}</span>`}</div>`;}

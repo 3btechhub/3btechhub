@@ -1,1 +1,0 @@
-export function renderNotificationEmpty(){return '<div class="notification-empty" role="status" aria-live="polite">No notifications.</div>';}

@@ -1,1 +1,0 @@
-export function renderPasswordInput(formId,escapeHtml){const autocomplete=formId==="sign-up-form"?"new-password":"current-password";return `<div class="form-field"><input name="password" type="password" placeholder="${escapeHtml("Password")}" aria-label="Password" autocomplete="${autocomplete}" required></div>`;}
