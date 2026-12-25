@@ -12,7 +12,6 @@
   background: var(--app-background);
   color: var(--text-color);
 }
-:root[data-color-mode="dark"] { color-scheme: dark; }
 :root[data-color-mode="dark"] {
   color-scheme: dark;
 }
