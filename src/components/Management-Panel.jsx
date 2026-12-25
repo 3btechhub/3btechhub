@@ -29,7 +29,7 @@ export default function ManagementPanel({
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    try { localStorage.setItem(PREFIX + storageKey, JSON.stringify(records)); }
+    try { localStorage.setItem(PREFIX + storageKey, JSON.stringify(records)); window.dispatchEvent(new Event("3btechhub:management-change")); }
     catch { setMessage("Browser storage is full or unavailable."); }
   }, [records, storageKey]);
 
