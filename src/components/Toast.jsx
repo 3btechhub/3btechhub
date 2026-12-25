@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./Toast.css";
 
 export default function Toast({ message, type = "info" }) {
   const [visible, setVisible] = useState(true);
