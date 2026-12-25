@@ -61,6 +61,22 @@ export const VIEW_RECORDS = [
     path: "/account/profile",
     accessPermission: ["Owner", "Admin", "Member"],
   },
+  {
+    id: "brand", name: "Brand", component: "Brand.jsx", parent: "settings.jsx",
+    path: "/settings/brand", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "notification", name: "Notification", component: "Notification.jsx", parent: "settings.jsx",
+    path: "/settings/notification", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "navigation", name: "Navigation", component: "Navigation.jsx", parent: "settings.jsx",
+    path: "/settings/navigation", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "activity", name: "Activity", component: "Activity.jsx", parent: "settings.jsx",
+    path: "/settings/activity", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
 ];
 
 /**
@@ -81,6 +97,13 @@ export const PAGES = [
     url: "#/account",
     icon: null,
     title: "Account",
+  },
+  {
+    id: "settings",
+    name: "Settings",
+    url: "#/settings",
+    icon: null,
+    title: "Settings",
   },
 ];
 
