@@ -1,1 +1,59 @@
-/* Header component styles */
+/*
+ * Header component styles
+ * All selectors are scoped to .site-header to avoid leaking into other areas.
+ * No visual content or theme has been defined.
+ */
+
+.site-header {
+  --header-width: 100%;
+  --header-height: auto;
+  --header-position: relative;
+  --header-inset-block-start: auto;
+  --header-inset-inline: auto;
+  --header-z-index: auto;
+
+  position: var(--header-position);
+  inset-block-start: var(--header-inset-block-start);
+  inset-inline: var(--header-inset-inline);
+  z-index: var(--header-z-index);
+  box-sizing: border-box;
+  inline-size: var(--header-width);
+  min-block-size: var(--header-height);
+}
+
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+  box-sizing: inherit;
+}
+
+.site-header[hidden],
+.site-header.is-hidden {
+  display: none !important;
+}
+
+.site-header__layout {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Position presets are applied only when requested through the controller. */
+.site-header[data-header-position="static"] {
+  --header-position: static;
+}
+
+.site-header[data-header-position="relative"] {
+  --header-position: relative;
+}
+
+.site-header[data-header-position="sticky"] {
+  --header-position: sticky;
+}
+
+.site-header[data-header-position="fixed"] {
+  --header-position: fixed;
+}
+
+.site-header[data-header-position="absolute"] {
+  --header-position: absolute;
+}
