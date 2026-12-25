@@ -1,13 +1,9 @@
 import "./slot.css";
 
 /**
- * Responsive grid container for arranging independent content areas.
- *
- * Example:
- * <Slot columns="repeat(3, minmax(0, 1fr))" gap={12}>
- *   <Slot.Cell>...</Slot.Cell>
- *   <Slot.Cell colSpan={2}>...</Slot.Cell>
- * </Slot>
+ * Responsive grid with two ready-made cell types:
+ * - icon: compact rounded-square tile
+ * - title: wider rectangular tile for labels or headings
  */
 export default function Slot({
   children,
@@ -40,6 +36,7 @@ export default function Slot({
 
 function SlotCell({
   children,
+  type = "title",
   colSpan,
   rowSpan,
   area,
@@ -54,8 +51,14 @@ function SlotCell({
     ...style,
   };
 
+  const slotType = type === "icon" ? "icon" : "title";
+
   return (
-    <div className={`slot-cell ${className}`.trim()} style={cellStyle} {...props}>
+    <div
+      className={`slot-cell slot-cell--${slotType} ${className}`.trim()}
+      style={cellStyle}
+      {...props}
+    >
       {children}
     </div>
   );
