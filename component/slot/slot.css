@@ -24,8 +24,6 @@
   display: flex; align-items: center; justify-content: center;
   box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem;
 }
-:host([layout="header"]) .slot-cell,
-:host([layout="footer"]) .slot-cell { display: flex; grid-column: auto; }
 @media (max-width: 360px) {
   .slot-layout { gap: 0.2rem; padding: 0.2rem; }
   .slot-cell { min-height: 3rem; padding: 0.15rem; }
