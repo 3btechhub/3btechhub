@@ -55,8 +55,7 @@
   stroke-linejoin: round;
 }
 
-.page-card-title,
-.page-card-url {
+.page-card-title {
   display: block;
   max-width: 100%;
   padding: 0;
