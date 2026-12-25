@@ -25,7 +25,7 @@
   width: 100%;
   min-width: 0;
   min-height: 3rem;
-  border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
+  border: 1px solid color-mix(in srgb, CanvasText 92%, transparent);
   background: color-mix(in srgb, Canvas 72%, transparent);
 }
 
@@ -61,6 +61,6 @@
 }
 
 :host { border: var(--slot-border, 1px solid currentColor); }
-.slot-layout { border: 1px solid color-mix(in srgb, CanvasText 52%, transparent); }
-.slot-cell { border: 1px solid color-mix(in srgb, CanvasText 62%, transparent); }
-.slot-cell slot { box-sizing: border-box; border: 1px dashed color-mix(in srgb, CanvasText 30%, transparent); }
+.slot-layout { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); }
+.slot-cell { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); }
+.slot-cell slot { box-sizing: border-box; border: 1px dashed color-mix(in srgb, CanvasText 92%, transparent); }
