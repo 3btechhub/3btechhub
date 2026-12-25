@@ -29,7 +29,7 @@ body { overflow: hidden; }
   background: var(--app-main-background);
   visibility: hidden;
   box-sizing: border-box;
-  border: var(--app-border);
+  border: var(--app-parent-border);
 }
 
 #app-root[data-ready="true"] { visibility: visible; }
@@ -42,6 +42,7 @@ app-footer-area {
   flex: 0 0 auto;
   min-width: 0;
   width: 100%;
+  border: var(--app-child-border);
 }
 
 /* Header and Footer remain outside the scrolling content and float above it. */
@@ -90,7 +91,7 @@ app-footer-area { margin-top: auto; }
   padding: var(--app-gap);
   overflow: auto;
   overscroll-behavior: contain;
-  border: var(--app-border);
+  border: var(--app-child-border);
   box-sizing: border-box;
 }
 
