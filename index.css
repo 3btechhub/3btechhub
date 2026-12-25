@@ -1,7 +1,7 @@
 @import url("./global-standard.css");
 
 :root {
-  background: var(--main-surface-background, var(--app-main-background));
+  background: var(--app-main-background);
 }
 
 html,
@@ -11,7 +11,7 @@ body {
   height: 100%;
   min-height: 100%;
   margin: 0;
-  background: var(--main-surface-background, var(--app-main-background));
+  background: var(--app-main-background);
 }
 
 body { overflow: hidden; }
@@ -24,16 +24,30 @@ body { overflow: hidden; }
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--main-surface-background, var(--app-main-background));
+  padding: var(--app-page-gutter);
+  gap: 0;
+  background: var(--app-main-background);
   visibility: hidden;
+  box-sizing: border-box;
+  border: var(--app-border);
 }
 
 #app-root[data-ready="true"] { visibility: visible; }
 
 app-header-area,
 app-footer-area {
+  position: relative;
+  z-index: var(--app-header-z-index);
+  display: block;
   flex: 0 0 auto;
   min-width: 0;
+  width: 100%;
+}
+
+/* Header and Footer remain outside the scrolling content and float above it. */
+app-header-area,
+app-footer-area {
+  isolation: isolate;
 }
 
 app-footer-area { margin-top: auto; }
@@ -50,12 +64,15 @@ app-footer-area { margin-top: auto; }
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 }
 
- #home-control .app-icon { width: var(--app-icon-size-large); height: var(--app-icon-size-large); display: block; }
+#home-control .app-icon {
+  display: block;
+  width: var(--app-icon-size-large);
+  height: var(--app-icon-size-large);
+}
 
 #home-control:focus-visible {
   outline: var(--app-focus-outline);
@@ -63,14 +80,24 @@ app-footer-area { margin-top: auto; }
 }
 
 #app-page-outlet {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
   min-width: 0;
   min-height: 0;
+  margin-block: var(--app-gap);
+  padding: var(--app-gap);
   overflow: auto;
   overscroll-behavior: contain;
-  padding-inline: var(--app-page-gutter);
+  border: var(--app-border);
+  box-sizing: border-box;
 }
 
-
-#app-root { box-sizing: border-box; border: var(--app-border); }
-#app-page-outlet { box-sizing: border-box; border: var(--app-border); }
+/* Auto margins center short pages vertically; long pages start at the top and scroll. */
+#app-page-outlet > * {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-block: auto;
+  min-width: 0;
+}
