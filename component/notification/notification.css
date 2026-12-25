@@ -12,8 +12,8 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: .4rem;
-  border: 1px solid currentColor;
-  border-radius: 0;
+  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border, 1px solid currentColor);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -31,8 +31,8 @@
   max-height: min(70vh, 32rem);
   overflow: auto;
   padding: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0;
+  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border, 1px solid currentColor);
   background: Canvas;
   color: CanvasText;
   box-shadow: 0 8px 24px #0002;
