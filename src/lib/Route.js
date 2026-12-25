@@ -8,6 +8,7 @@ import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import { getViewByPath } from "../data/Pages.js";
+import { useAuth } from "../auth/Auth.jsx";
 
 const components = {
   "Dashboard.jsx": Dashboard,
@@ -41,11 +42,25 @@ export function navigate(path) {
 
 export default function Route() {
   const path = useRoute().replace(/\/+$/, "") || "/";
+  const { role, loading } = useAuth();
   const view = getViewByPath(path) ??
     (path === "/account" ? getViewByPath("/account/signin") : null) ??
     getViewByPath("/");
 
   const ActiveView = components[view.component];
+
+  if (loading) {
+    return createElement("div", { role: "status", "aria-live": "polite" }, "Loading access...");
+  }
+
+  if (!view.accessPermission.includes(role)) {
+    return createElement(
+      "div",
+      { role: "alert", "data-access-denied": "true" },
+      createElement(DocumentTitle, { viewName: view.name }),
+      createElement("p", null, "Access denied. Your account role cannot open this page.")
+    );
+  }
 
   return createElement(
     "div",
