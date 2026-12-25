@@ -68,3 +68,4 @@
   border: 1px solid var(--page-card-border-color, currentColor);
   opacity: 0.7;
 }
+:host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); }
