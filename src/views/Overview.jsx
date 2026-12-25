@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../auth/Database.js";
+import servicesList from "../data/services.js";
 import products from "../data/products.js";
 import technicians from "../data/technicians.js";
 import workshops from "../data/workshops.js";
@@ -87,7 +88,7 @@ export default function Overview() {
       <h1>Overview</h1>
 
       <OverviewSection title="Service" emptyMessage="No public services are available.">
-        <RecordGrid records={services} renderRecord={service => (
+        <RecordGrid records={[...servicesList, ...services]} renderRecord={service => (
           <>
             <h3>{service.name}</h3>
             {service.description && <p>{service.description}</p>}
