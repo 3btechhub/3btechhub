@@ -161,7 +161,7 @@ export default function ManagementPanel({
               ) : field.type === "file" ? (
                 <><input type="file" accept={field.accept || "*/*"} onChange={(event) => upload(event, field.name)} />
                   {draft[field.name + "Name"] && <span>{draft[field.name + "Name"]}</span>}
-                  {draft[field.name]?.startsWith?.("data:image/") && <img className="management-panel__preview" src={draft[field.name]} alt="Upload preview" />}
+                  {field.accept?.includes("image") && draft[field.name] && <img className="management-panel__preview" src={draft[field.name]} alt="Upload preview" />}{field.accept?.includes("video") && draft[field.name] && <video className="management-panel__preview" src={draft[field.name]} controls /> }
                 </>
               ) : (
                 <input type={field.type || "text"} value={draft[field.name] ?? ""} required={field.required}
