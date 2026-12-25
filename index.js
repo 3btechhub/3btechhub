@@ -33,13 +33,37 @@ async function loadArea(modulePath, host) {
   await ready;
 }
 
+function reveal(element) {
+  element.dataset.visible = "true";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+
+  return new Promise((resolve) => {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      element.removeEventListener("transitionend", onEnd);
+      clearTimeout(fallback);
+      resolve();
+    };
+    const onEnd = (event) => {
+      if (event.target === element && event.propertyName === "opacity") finish();
+    };
+    const fallback = setTimeout(finish, 360);
+    element.addEventListener("transitionend", onEnd);
+  });
+}
+
 async function loadAreas() {
   await loadArea("./area/main/main.js", areaHosts.main);
-  await loadArea("./area/header/header.js", areaHosts.header);
-  await loadArea("./area/footer/footer.js", areaHosts.footer);
-
-  // Reveal the application root only after each foundational Area is ready.
   areaHosts.main.dataset.ready = "true";
+  await reveal(areaHosts.main);
+
+  await loadArea("./area/header/header.js", areaHosts.header);
+  await reveal(areaHosts.header);
+
+  await loadArea("./area/footer/footer.js", areaHosts.footer);
+  await reveal(areaHosts.footer);
 }
 
 function waitForComponent(element) {
@@ -72,6 +96,7 @@ async function createComponent(modulePath, tagName, parent, configure) {
   const ready = waitForComponent(element);
   parent.append(element);
   await ready;
+  await reveal(element);
   return element;
 }
 
