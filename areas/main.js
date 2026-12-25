@@ -15,11 +15,14 @@ class AppMainArea extends HTMLElement {
       Promise.resolve(new URL("./main.css", import.meta.url).href)
     ]);
 
+    const template = document.createElement("template");
+    template.innerHTML = markup;
+
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = stylesheet;
-    this.shadowRoot.append(link);
-    this.shadowRoot.insertAdjacentHTML("beforeend", markup);
+
+    this.shadowRoot.append(link, template.content.cloneNode(true));
   }
 }
 
