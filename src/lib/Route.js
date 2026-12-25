@@ -6,6 +6,10 @@ import DetailView from "../views/Detail.jsx";
 import SignIn from "../views/Sign-In.jsx";
 import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
+import Brand from "../views/Brand.jsx";
+import Notification from "../views/Notification.jsx";
+import Navigation from "../views/Navigation.jsx";
+import Activity from "../views/Activity.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
@@ -19,6 +23,10 @@ const components = {
   "Sign-In.jsx": SignIn,
   "Sign-Up.jsx": SignUp,
   "Profile.jsx": Profile,
+  "Brand.jsx": Brand,
+  "Notification.jsx": Notification,
+  "Navigation.jsx": Navigation,
+  "Activity.jsx": Activity,
 };
 
 const SIGN_IN_PATH = "/account/signin";
@@ -51,6 +59,7 @@ export default function Route() {
 
   const view = getViewByPath(path) ??
     (path === "/account" ? getViewByPath(SIGN_IN_PATH) : null) ??
+    (path === "/settings" ? getViewByPath("/settings/brand") : null) ??
     getViewByPath("/");
   const ActiveView = components[view.component];
   const isSignInRoute = view.path === SIGN_IN_PATH;
