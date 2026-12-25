@@ -2,7 +2,7 @@ import "./Page-Card.css";
 import { PAGES } from "../data/Pages.js";
 
 /**
- * Displays page information and an optional icon supplied by the page registry.
+ * Displays each page name and its optional supplied icon.
  * This component does not create or select icons.
  */
 export default function PageCard({ pages = PAGES, className = "" }) {
@@ -19,7 +19,6 @@ export default function PageCard({ pages = PAGES, className = "" }) {
             <span className="page-card__icon">{page.icon}</span>
           ) : null}
           <span className="page-card__name">{page.name}</span>
-          <span className="page-card__url">{page.url}</span>
         </a>
       ))}
     </nav>
