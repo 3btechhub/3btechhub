@@ -1,6 +1,6 @@
-import Header from "../../areas/Header.jsx";
-import Body from "../../areas/Body.jsx";
-import Footer from "../../areas/Footer.jsx";
+import Header from "../areas/Header.jsx";
+import Body from "../areas/Body.jsx";
+import Footer from "../areas/Footer.jsx";
 
 export default function Root() {
   return (
