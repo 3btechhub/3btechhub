@@ -16,5 +16,5 @@
 }
 ::slotted(*) { color: inherit; font: inherit; }
 
-:host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); padding: .25rem; }
-.brand-title { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); padding: .2rem .35rem; }
+:host { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); padding: .25rem; }
+.brand-title { border: var(--app-border, 1px solid currentColor); padding: .2rem .35rem; }
