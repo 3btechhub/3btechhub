@@ -31,3 +31,7 @@
 @media (prefers-reduced-motion: reduce) {
   :host { transition: none; transform: none; }
 }
+
+
+:host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); padding: .35rem; }
+.document-title { border: 1px solid color-mix(in srgb, CanvasText 38%, transparent); padding: .25rem; }
