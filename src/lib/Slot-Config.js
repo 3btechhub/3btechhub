@@ -128,8 +128,14 @@ export function getSlotMedia() {
 
 export function saveSlotMedia(media) {
   try {
+    const previous = getSlotMedia();
+    const nextIds = new Set(media.map((item) => item.id));
+    const removed = previous.filter((item) => !nextIds.has(item.id));
     window.localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
-    Promise.all(media.map((item) => supabase.from("app_records").upsert({ collection: "slot-media", record_id: item.id, data: item }, { onConflict: "collection,record_id" }))).then(() => {});
+    Promise.all([
+      ...media.map((item) => supabase.from("app_records").upsert({ collection: "slot-media", record_id: item.id, data: item }, { onConflict: "collection,record_id" })),
+      ...removed.map((item) => supabase.from("app_records").delete().eq("collection", "slot-media").eq("record_id", item.id)),
+    ]).then(() => {});
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return { success: true };
   } catch {
