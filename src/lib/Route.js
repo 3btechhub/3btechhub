@@ -148,7 +148,7 @@ export default function Route() {
       window.localStorage.setItem(key, JSON.stringify(records.slice(0, 1000)));
       window.dispatchEvent(new Event("3btechhub:management-change"));
       if (user?.id) {
-        supabase.from("activity_events").insert({ user_id: user.id, action: "Navigate", route: path }).then(() => {});
+        supabase.from("activity_events").insert({ user_id: user.id, user_email: user.email, action: "Navigate", route: path }).then(() => {});
       }
     } catch {
       // Activity logging must not block route rendering.
