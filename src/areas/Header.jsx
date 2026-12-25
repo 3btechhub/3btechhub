@@ -1,4 +1,4 @@
-import { useAuth } from "../auth/AuthProvider.jsx";
+import { useAuth } from "../auth/Auth.jsx";
 
 export default function Header() {
   const { user } = useAuth();
