@@ -1,29 +1,16 @@
-:host(:not([data-ready])) {
-  visibility: hidden;
-}
-
+:host(:not([data-ready])) { visibility: hidden; }
 :host {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  z-index: 1;
-  isolation: isolate;
-  opacity: 1;
-  transform: none;
-  border: var(--area-border, 2px solid currentColor);
+  position: relative; display: block; box-sizing: border-box;
+  width: 100%; min-width: 0; z-index: 1; isolation: isolate;
+  opacity: 1; transform: none;
+  border: 1px solid color-mix(in srgb, CanvasText 28%, transparent);
 }
-
 footer {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
+  display: block; box-sizing: border-box; width: 100%; min-width: 0;
   color: CanvasText;
   background: var(--footer-surface-background, color-mix(in srgb, Canvas 84%, transparent));
-  border: 1px solid var(--footer-surface-border, color-mix(in srgb, CanvasText 92%, transparent));
-  box-shadow: var(--footer-surface-shadow, 0 -8px 28px color-mix(in srgb, CanvasText 12%, transparent));
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  backdrop-filter: blur(20px) saturate(1.35);
+  border: 1px solid var(--footer-surface-border, color-mix(in srgb, CanvasText 22%, transparent));
+  box-shadow: var(--footer-surface-shadow, 0 -6px 20px color-mix(in srgb, CanvasText 8%, transparent));
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
