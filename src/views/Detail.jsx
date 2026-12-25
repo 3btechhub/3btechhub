@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../auth/Database.js";
 const KEYS={Service:"services",Product:"products",Technician:"technicians",Workshop:"workshops"};
-const MEDIA={images:"images",videos:"videos",icons:"icons"};
+const MEDIA={images:"images",videos:"videos",icons:"icons",files:"files"};
 function localRecords(key){try{return JSON.parse(localStorage.getItem("3btechhub:manager:"+key)||"[]")}catch{return[]}}
 export default function DetailView(){
  const params=new URLSearchParams(window.location.hash.split("?")[1]||"");
@@ -14,5 +14,5 @@ export default function DetailView(){
   .then(groups=>{if(active)setMedia(groups.flat())});
   return()=>{active=false};
  },[item]);
- return <main style={{padding:24}}><h1>{item?.name||"Content Details"}</h1>{item?<><p>{item.description}</p><dl>{Object.entries(item).filter(([key,value])=>!["id","createdAt","updatedAt","file","images","videos","icons"].includes(key)&&value).map(([key,value])=><div key={key} style={{marginBottom:12}}><dt><strong>{key}</strong></dt><dd>{Array.isArray(value)?value.join(", "):String(value)}</dd></div>)}</dl>{media.length>0&&<section><h2>Gallery</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12}}>{media.map(asset=><article key={asset.id}>{asset.mediaType==="images"&&asset.file&&<img src={asset.file} alt={asset.alt||asset.name} style={{width:"100%",maxHeight:220,objectFit:"contain"}}/>}{asset.mediaType==="videos"&&asset.file&&<video src={asset.file} controls style={{width:"100%"}}/>}{asset.mediaType==="icons"&&asset.file&&<img src={asset.file} alt={asset.name} style={{width:64,height:64,objectFit:"contain"}}/>}<p>{asset.name}</p></article>)}</div></section>}</>:<p>Select an item from the List View to see its details.</p>}</main>;
+ return <main style={{padding:24}}><h1>{item?.name||"Content Details"}</h1>{item?<><p>{item.description}</p><dl>{Object.entries(item).filter(([key,value])=>!["id","createdAt","updatedAt","file","images","videos","icons","files"].includes(key)&&value).map(([key,value])=><div key={key} style={{marginBottom:12}}><dt><strong>{key}</strong></dt><dd>{Array.isArray(value)?value.join(", "):String(value)}</dd></div>)}</dl>{media.length>0&&<section><h2>Gallery</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12}}>{media.map(asset=><article key={asset.id}>{asset.mediaType==="images"&&asset.file&&<img src={asset.file} alt={asset.alt||asset.name} style={{width:"100%",maxHeight:220,objectFit:"contain"}}/>}{asset.mediaType==="videos"&&asset.file&&<video src={asset.file} controls style={{width:"100%"}}/>}{asset.mediaType==="icons"&&asset.file&&<img src={asset.file} alt={asset.name} style={{width:64,height:64,objectFit:"contain"}}/>}{asset.mediaType==="files"&&asset.file&&<a href={asset.file} target="_blank" rel="noreferrer">{asset.name}</a>}<p>{asset.name}</p></article>)}</div></section>}</>:<p>Select an item from the List View to see its details.</p>}</main>;
 }
