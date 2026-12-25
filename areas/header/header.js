@@ -1,14 +1,9 @@
 /*
  * Independent Header Controller
  *
- * Responsibilities:
- * - Initialize and manage the header's own state.
- * - Control its dimensions, visibility and positioning.
- * - Expose a small reusable public API.
- * - Communicate through documented custom events.
- * - Avoid dependencies on page, footer or other area scripts.
- *
- * Header content is intentionally not created here.
+ * Owns only the Header component's lifecycle, state, dimensions,
+ * visibility, positioning and public event interface.
+ * It does not define or create Header content.
  */
 
 (() => {
@@ -29,8 +24,13 @@
         throw new TypeError("HeaderController requires a valid root element.");
       }
 
+      const layout = root.querySelector("[data-header-layout]");
+      if (!layout) {
+        throw new Error("Header layout container is missing.");
+      }
+
       this.root = root;
-      this.layout = root.querySelector("[data-header-layout]");
+      this.layout = layout;
       this.state = {
         initialized: false,
         visible: !root.hidden,
@@ -56,7 +56,7 @@
     }
 
     destroy() {
-      if (!this.state.initialized) return;
+      if (!this.state.initialized) return this;
 
       this.root.removeEventListener("header:command", this.handleCommand);
       window.removeEventListener("pageshow", this.handlePageShow);
@@ -64,6 +64,7 @@
       this.state.initialized = false;
       this.root.dataset.headerState = "destroyed";
       this.emit("header:destroyed", { state: this.getState() });
+      return this;
     }
 
     getState() {
@@ -87,12 +88,12 @@
     }
 
     setDimensions({ width, height } = {}) {
-      if (width !== undefined) {
-        this.setCssDimension("--header-width", width);
+      if (width !== undefined && !this.setCssDimension("--header-width", width)) {
+        return this;
       }
 
-      if (height !== undefined) {
-        this.setCssDimension("--header-height", height);
+      if (height !== undefined && !this.setCssDimension("--header-height", height)) {
+        return this;
       }
 
       this.emit("header:statechange", {
@@ -106,19 +107,19 @@
 
     setPosition(position, { top, inline, zIndex } = {}) {
       if (!VALID_POSITIONS.has(position)) {
-        this.reportError(new TypeError("Unsupported header position."));
+        this.reportError(new TypeError("Unsupported Header position."));
         return this;
       }
 
       this.state.position = position;
       this.root.dataset.headerPosition = position;
 
-      if (top !== undefined) {
-        this.setCssDimension("--header-inset-block-start", top);
+      if (top !== undefined && !this.setCssDimension("--header-inset-block-start", top)) {
+        return this;
       }
 
-      if (inline !== undefined) {
-        this.setCssDimension("--header-inset-inline", inline);
+      if (inline !== undefined && !this.setCssDimension("--header-inset-inline", inline)) {
+        return this;
       }
 
       if (zIndex !== undefined) {
@@ -135,22 +136,22 @@
     }
 
     setCssDimension(property, value) {
-      if (typeof value === "number") {
+      if (typeof value === "number" && Number.isFinite(value)) {
         this.root.style.setProperty(property, `${value}px`);
-        return;
+        return true;
       }
 
       if (typeof value === "string" && value.trim()) {
         this.root.style.setProperty(property, value.trim());
-        return;
+        return true;
       }
 
       this.reportError(new TypeError(`Invalid value for ${property}.`));
+      return false;
     }
 
     handleCommand(event) {
       const command = event.detail;
-
       if (!command || typeof command !== "object") return;
 
       switch (command.type) {
@@ -164,7 +165,7 @@
           this.setDimensions(command.value);
           break;
         default:
-          this.reportError(new Error("Unknown header command."));
+          this.reportError(new Error("Unknown Header command."));
       }
     }
 
@@ -174,16 +175,11 @@
 
     emit(name, detail = {}) {
       this.root.dispatchEvent(
-        new CustomEvent(name, {
-          bubbles: true,
-          detail
-        })
+        new CustomEvent(name, { bubbles: true, detail })
       );
     }
 
     reportError(error) {
-      this.root.dataset.headerState = "error";
-
       this.emit("header:error", {
         message: error instanceof Error ? error.message : String(error)
       });
@@ -196,8 +192,6 @@
 
     try {
       const controller = new HeaderController(root).init();
-
-      // Public integration point; no other area is imported or required.
       window.siteHeader = controller;
       return controller;
     } catch (error) {
