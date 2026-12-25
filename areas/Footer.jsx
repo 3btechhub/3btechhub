@@ -1,13 +1,14 @@
-import Slot from "../components/slot.jsx";
-
 export default function Footer() {
   return (
     <footer className="area-surface footer-surface" aria-label="Site footer">
-      <Slot
-        columns="minmax(0, 1fr)"
-        className="footer-slot"
-        aria-label="Footer slot layout"
-      />
+      <div className="footer-content">
+        <span>3B Tech Hub</span>
+        <nav aria-label="Footer navigation">
+          <a href="#/">Dashboard</a>
+          <a href="#/home">Overview</a>
+          <a href="#/account">Account</a>
+        </nav>
+      </div>
     </footer>
   );
 }
