@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { navigate } from "../lib/Route.js";
+import { supabase } from "../auth/Database.js";
 import { getSlotMedia, getSlotConfigSnapshot, subscribeSlotConfig } from "../lib/Slot-Config.js";
 import "./Slot-Item.css";
 
@@ -34,10 +35,18 @@ export default function SlotItem({ item, area }) {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
   const [brandRecords, setBrandRecords] = useState(() => { try { return JSON.parse(localStorage.getItem("3btechhub:manager:brand-settings") || "[]"); } catch { return []; } });
   useEffect(() => {
+    let active = true;
     const refresh = () => { try { setBrandRecords(JSON.parse(localStorage.getItem("3btechhub:manager:brand-settings") || "[]")); } catch { setBrandRecords([]); } };
+    supabase.from("app_records").select("record_id,data").eq("collection", "brand-settings").then(({ data, error }) => {
+      if (active && !error && data) {
+        const nextRecords = data.map((row) => ({ ...row.data, id: row.record_id }));
+        localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(nextRecords));
+        setBrandRecords(nextRecords);
+      }
+    });
     window.addEventListener("3btechhub:management-change", refresh);
     window.addEventListener("storage", refresh);
-    return () => { window.removeEventListener("3btechhub:management-change", refresh); window.removeEventListener("storage", refresh); };
+    return () => { active = false; window.removeEventListener("3btechhub:management-change", refresh); window.removeEventListener("storage", refresh); };
   }, []);
   const brandLogo = brandRecords.find((entry) => entry.type === "Logo")?.file || "";
   const brandTitle = brandRecords.find((entry) => entry.type === "Brand Title")?.value || "";
