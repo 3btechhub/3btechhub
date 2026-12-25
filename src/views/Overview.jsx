@@ -183,6 +183,13 @@ export default function Overview() {
         .gallery-caption small{display:block;margin-top:4px;color:var(--overview-muted);font-size:11px}
         @media(min-width:700px){.service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-carousel{grid-auto-columns:190px}.technician-list{grid-template-columns:repeat(2,minmax(0,1fr))}.workshop-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-masonry{columns:3}}
         @media(min-width:1050px){.gallery-masonry{columns:4}.workshop-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+        /* Shared Slot surface finish across Overview content cards. */
+        .service-tile,.product-card,.technician-card,.workshop-card,.gallery-item{border:1px solid var(--overview-line);border-radius:14px;background:linear-gradient(180deg,var(--surface-color) 0%,var(--app-background) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 3px rgba(15,23,42,.08);transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+        .service-tile:hover,.product-card:hover,.technician-card:hover,.workshop-card:hover,.gallery-item:hover{border-color:var(--overview-muted);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 14px rgba(15,23,42,.12);transform:translateY(-2px)}
+        .service-tile:focus-visible,.product-card:focus-visible,.technician-card:focus-visible,.workshop-card:focus-within,.gallery-item:focus-visible{outline:2px solid var(--primary-color,#2563eb);outline-offset:3px}
+        @media(prefers-reduced-motion:reduce){.service-tile,.product-card,.technician-card,.workshop-card,.gallery-item{transition:none}.service-tile:hover,.product-card:hover,.technician-card:hover,.workshop-card:hover,.gallery-item:hover{transform:none}}
+
       `}</style>
 
       <section className="overview-section">
