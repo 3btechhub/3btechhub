@@ -11,6 +11,7 @@ const NAVIGATION_STATE_EVENT = "3btechhub:navigation-menu-state";
 
 export default function NavigationMenu({ children, className = "", style = {}, label = "Navigation menu", ...props }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [revision, setRevision] = useState(0);
   const menuRef = useRef(null);
   const { role } = useAuth();
   const activeRegion = localStorage.getItem("3btechhub:active-region") || "Global";
@@ -34,7 +35,7 @@ export default function NavigationMenu({ children, className = "", style = {}, l
     const handleKeyDown = (event) => { if (event.key === "Escape") setIsOpen(false); };
     const refresh = () => {
       supabase.from("app_records").select("record_id,data").eq("collection", "navigation-items").then(({ data, error }) => {
-        if (!error && data) localStorage.setItem("3btechhub:manager:navigation-items", JSON.stringify(data.map((row) => ({ ...row.data, id: row.record_id }))));
+        if (!error && data) { localStorage.setItem("3btechhub:manager:navigation-items", JSON.stringify(data.map((row) => ({ ...row.data, id: row.record_id })))); setRevision((value) => value + 1); }
       });
     };
     refresh();
@@ -52,7 +53,7 @@ export default function NavigationMenu({ children, className = "", style = {}, l
     };
   }, []);
   if (!isOpen || typeof document === "undefined") return null;
-  return createPortal(<nav ref={menuRef} className={`navigation-menu ${className}`.trim()} aria-label={label} {...props} style={style}>
+  return createPortal(<nav ref={menuRef} className={`navigation-menu ${className}`.trim()} data-nav-revision={revision} aria-label={label} {...props} style={style}>
     {children ?? <div className="navigation-menu-content">
       <section className="navigation-menu-group" aria-labelledby="navigation-pages-heading"><h2 id="navigation-pages-heading">Pages</h2>
         {PAGES.filter((page) => isVisible(page.url.replace(/^#/, ""))).map((page) => <button className="navigation-menu-link" key={page.id} type="button" onClick={() => { setIsOpen(false); navigate(page.url.replace(/^#/, "")); }}>{page.name}</button>)}
