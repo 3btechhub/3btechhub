@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { navigate } from "../lib/Route.js";
 import { getSlotMedia, getSlotConfigSnapshot, subscribeSlotConfig } from "../lib/Slot-Config.js";
+import "./Slot-Item.css";
 
 const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
 const NOTIFICATION_EVENT = "3btechhub:notification-toggle";
