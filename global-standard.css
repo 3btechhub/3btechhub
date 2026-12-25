@@ -39,6 +39,9 @@
   --app-space-2: 0.5rem;
   --app-space-3: 0.75rem;
   --app-space-4: 1rem;
+
+  /* Standard layout gap — use this token in every layout */
+  --app-gap: var(--app-space-3);
 }
 
 :where(*, *::before, *::after) {
