@@ -1,0 +1,2 @@
+:host { display: inline-flex; align-items: center; }
+.brand-logo { display: block; width: var(--brand-logo-size, 2.5rem); height: var(--brand-logo-size, 2.5rem); object-fit: contain; }
