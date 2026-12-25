@@ -16,6 +16,19 @@ import Media from "../views/Media.jsx";
 import Preferences from "../views/Preferences.jsx";
 import Customization from "../views/Customization.jsx";
 import Administration from "../views/Administration.jsx";
+import Service from "../views/Service.jsx";
+import Product from "../views/Product.jsx";
+import Technician from "../views/Technician.jsx";
+import Workshop from "../views/Workshop.jsx";
+import Image from "../views/Image.jsx";
+import Video from "../views/Video.jsx";
+import Icon from "../views/Icon.jsx";
+import File from "../views/File.jsx";
+import Region from "../views/Region.jsx";
+import Language from "../views/Language.jsx";
+import Theme from "../views/Theme.jsx";
+import Color from "../views/Color.jsx";
+import User-Role-Permission from "../views/User-Role-Permission.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
@@ -39,6 +52,19 @@ const components = {
   "Preferences.jsx": Preferences,
   "Customization.jsx": Customization,
   "Administration.jsx": Administration,
+  "Service.jsx": Service,
+  "Product.jsx": Product,
+  "Technician.jsx": Technician,
+  "Workshop.jsx": Workshop,
+  "Image.jsx": Image,
+  "Video.jsx": Video,
+  "Icon.jsx": Icon,
+  "File.jsx": File,
+  "Region.jsx": Region,
+  "Language.jsx": Language,
+  "Theme.jsx": Theme,
+  "Color.jsx": Color,
+  "User-Role-Permission.jsx": User-Role-Permission,
 };
 
 const SIGN_IN_PATH = "/account/signin";
