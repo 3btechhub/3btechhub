@@ -11,7 +11,7 @@ class AppNavigation extends HTMLElement {
 
   async connectedCallback() {
     if (!this.initialized) await this.initialize();
-    if (!this.initialized) return;
+    if (!this.initialized || !this.isConnected) return;
     document.addEventListener("pointerdown", this.onOutside);
     document.addEventListener("keydown", this.onKeydown);
     this.syncAttributes();
