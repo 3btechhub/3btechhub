@@ -9,8 +9,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--app-gap);
-  min-width: var(--app-control-min-size);
-  min-height: var(--app-control-min-size);
+  min-width: var(--app-control-size);
+  min-height: var(--app-control-size);
   padding: var(--app-space-2);
   border: var(--app-border);
   border-radius: var(--app-radius);
@@ -25,7 +25,7 @@
 .panel {
   position: absolute;
   z-index: var(--app-overlay-z-index);
-  inset-block-start: calc(100% + .5rem);
+  inset-block-start: calc(100% + var(--app-space-2));
   inset-inline-end: 0;
   box-sizing: border-box;
   width: var(--app-panel-width);
