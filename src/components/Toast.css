@@ -1,0 +1,15 @@
+.app-toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: #252525;
+  color: #fff;
+  box-shadow: 0 0.4rem 1.5rem rgb(0 0 0 / 18%);
+}
+.app-toast--error {
+  background: #9f2424;
+}
