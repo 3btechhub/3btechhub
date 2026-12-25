@@ -14,6 +14,7 @@ class BrandLogo extends HTMLElement {
     if (!this.initialized) return;
     this.image.addEventListener("load", this.onImageLoad);
     this.image.addEventListener("error", this.onImageError);
+    if (!this.isConnected) return;
     this.syncAttributes();
   }
 
