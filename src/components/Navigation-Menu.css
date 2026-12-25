@@ -7,3 +7,38 @@
   max-height: calc(100dvh - 32px);
   overflow: auto;
 }
+
+.navigation-menu-content {
+  display: grid;
+  gap: 18px;
+}
+
+.navigation-menu-group {
+  display: grid;
+  gap: 6px;
+}
+
+.navigation-menu-group h2 {
+  margin: 0 0 4px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navigation-menu-link {
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navigation-menu-link:hover,
+.navigation-menu-link:focus-visible {
+  background: #f1f5f9;
+  outline: none;
+}
