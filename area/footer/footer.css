@@ -39,3 +39,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   :host { transition: none; transform: none; }
 }
+
+
+:host { box-sizing: border-box; border: var(--area-border, 2px solid currentColor); }
+footer { border: 1px solid var(--footer-surface-border, color-mix(in srgb, CanvasText 28%, transparent)); }
