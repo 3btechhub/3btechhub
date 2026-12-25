@@ -79,10 +79,23 @@ export function useRoute() {
   return useSyncExternalStore(subscribe, getRoute, () => "/");
 }
 
-export function navigate(path) {
-  if (typeof window !== "undefined") {
-    window.location.hash = path.startsWith("/") ? path : `/${path}`;
+export function navigate(path, { replace = false } = {}) {
+  if (typeof window === "undefined") return;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const nextHash = `#${normalizedPath}`;
+
+  if (window.location.hash === nextHash) return;
+
+  if (replace) {
+    // Replace the current history entry instead of leaving an unwanted
+    // intermediate route (for example, a protected page before Sign-In).
+    window.location.replace(nextHash);
+    return;
   }
+
+  // Normal in-app navigation creates a real browser history entry, so
+  // Back and Forward follow the visitor's actual navigation sequence.
+  window.location.hash = normalizedPath;
 }
 
 export default function Route() {
@@ -164,7 +177,7 @@ export default function Route() {
     } catch {
       // The route can still be opened manually after sign-in if storage is unavailable.
     }
-    navigate(SIGN_IN_PATH);
+    navigate(SIGN_IN_PATH, { replace: true });
   }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
   useEffect(() => {
