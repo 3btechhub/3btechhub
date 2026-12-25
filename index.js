@@ -122,7 +122,8 @@ async function startApplication() {
       "./component/document-title/document-title.js",
       "document-title",
       headerSlots,
-      "slot-2"
+      "slot-2",
+      (element) => element.setAttribute("slot-span", "3")
     );
 
     await mountComponent(
@@ -151,7 +152,8 @@ async function startApplication() {
       "./component/brand-title/brand-title.js",
       "brand-title",
       footerSlots,
-      "slot-2"
+      "slot-2",
+      (element) => element.setAttribute("slot-span", "3")
     );
     brandTitle.textContent = "3B TECH HUB";
 
