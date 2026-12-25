@@ -28,7 +28,7 @@
   gap: var(--app-gap);
   width: 100%;
   min-width: 0;
-  min-height: var(--page-card-min-height, var(--app-card-height-standard));
+  min-height: var(--page-card-min-height, var(--app-card-height-standard));\n  max-width: var(--app-card-width-max);
   padding: var(--page-card-padding, var(--app-space-4));
   border: var(--app-border);
   border-radius: var(--app-radius);
