@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { supabase } from "../auth/Database.js";
 const keys=["services","products","technicians","workshops"];
 function readPublic(){try{const active=localStorage.getItem("3btechhub:active-region")||"Global";return keys.flatMap(key=>JSON.parse(localStorage.getItem("3btechhub:manager:"+key)||"[]").filter(item=>item.visibility==="Public"&&(!item.region||item.region==="Global"||active==="Global"||item.region===active)).map(item=>({...item,category:key})));}catch{return[]}}
 export default function Overview(){
  const [items,setItems]=useState(readPublic);
- useEffect(()=>{const refresh=()=>setItems(readPublic());window.addEventListener("storage",refresh);return()=>window.removeEventListener("storage",refresh)},[]);
+ useEffect(()=>{let active=true;const refresh=async()=>{const region=localStorage.getItem("3btechhub:active-region")||"Global";const {data,error}=await supabase.from("app_records").select("collection,record_id,data").in("collection",keys).eq("visibility","Public");if(!active)return;if(!error&&data){setItems(data.map(row=>({...row.data,id:row.record_id,category:row.collection})).filter(item=>!item.region||item.region==="Global"||region==="Global"||item.region===region));}else setItems(readPublic());};refresh();window.addEventListener("storage",refresh);window.addEventListener("3btechhub:management-change",refresh);return()=>{active=false;window.removeEventListener("storage",refresh);window.removeEventListener("3btechhub:management-change",refresh)}},[]);
  return <main style={{padding:24}}><h1>Overview</h1><section style={{display:"grid",gap:16}}>{items.length?items.map(item=><article key={item.id} style={{padding:16,border:"1px solid #cbd5e1",borderRadius:8,background:"#fff"}}><h2>{item.name}</h2><p>{item.description}</p><small>{item.category}</small></article>):<p>No public content is available.</p>}</section></main>;
 }
