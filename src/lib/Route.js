@@ -10,6 +10,7 @@ import Brand from "../views/Brand.jsx";
 import Notification from "../views/Notification.jsx";
 import Navigation from "../views/Navigation.jsx";
 import Activity from "../views/Activity.jsx";
+import SlotManagement from "../views/Slot-Management.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
@@ -27,6 +28,7 @@ const components = {
   "Notification.jsx": Notification,
   "Navigation.jsx": Navigation,
   "Activity.jsx": Activity,
+  "Slot-Management.jsx": SlotManagement,
 };
 
 const SIGN_IN_PATH = "/account/signin";
