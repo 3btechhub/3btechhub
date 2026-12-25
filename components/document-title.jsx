@@ -44,8 +44,8 @@ export default function DocumentTitle({ viewName }) {
   }, [viewName]);
 
   return (
-    <span className="document-title" aria-live="polite">
+    <h1 className="document-title" aria-live="polite">
       {currentTitle}
-    </span>
+    </h1>
   );
 }
