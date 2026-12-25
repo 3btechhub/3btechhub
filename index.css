@@ -65,3 +65,14 @@ app-footer-area { margin-top: auto; }
   overflow: auto;
   overscroll-behavior: contain;
 }
+
+
+:root {
+  --root-border: 2px solid color-mix(in srgb, CanvasText 70%, transparent);
+  --area-border: 2px solid color-mix(in srgb, CanvasText 58%, transparent);
+  --slot-border: 1px solid color-mix(in srgb, CanvasText 48%, transparent);
+  --component-border: 1px solid color-mix(in srgb, CanvasText 62%, transparent);
+  --content-border: 1px dashed color-mix(in srgb, CanvasText 55%, transparent);
+}
+#app-root { border: var(--root-border); }
+#app-page-outlet { border: var(--content-border); }
