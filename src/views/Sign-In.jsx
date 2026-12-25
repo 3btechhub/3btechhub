@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/Auth.jsx";
+import { navigate } from "../lib/Route.js";
 import "./Account-Form.css";
 
 const RETURN_PATH_KEY = "3btechhub:return-after-signin";
@@ -26,7 +27,7 @@ export default function SignIn() {
 
   useEffect(() => {
     if (user && !loading) {
-      window.location.hash = getReturnPath();
+      navigate(getReturnPath(), { replace: true });
     }
   }, [user, loading]);
 
@@ -74,7 +75,7 @@ export default function SignIn() {
         </label>
         {error && <p className="account-form-message" role="alert">{error}</p>}
         <div className="account-form-actions">
-          <button type="button" onClick={() => { window.location.hash = "/account/signup"; }}>
+          <button type="button" onClick={() => navigate("/account/signup")}>
             Sign Up
           </button>
           <button type="submit" disabled={submitting}>
