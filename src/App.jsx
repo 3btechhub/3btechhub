@@ -1,5 +1,5 @@
 import Root from "./pages/Root.jsx";
-import { AuthProvider } from "./auth/AuthProvider.jsx";
+import { AuthProvider } from "./auth/Auth.jsx";
 
 export default function App() {
   return (
