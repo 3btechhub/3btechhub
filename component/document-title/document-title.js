@@ -22,6 +22,7 @@ class DocumentTitle extends HTMLElement {
       link.rel = "stylesheet";
       link.href = stylesheet;
       root.append(link, template.content.cloneNode(true));
+      this.dataset.ready = "true";
       this.updateTitle();
 
       this.titleObserver = new MutationObserver(() => this.updateTitle());
