@@ -1,5 +1,5 @@
 :host { display:block; min-width:0; color:inherit; font:inherit; }
-.page-card { width:100%; min-width:0; padding:var(--app-gap); border:var(--app-border); }
+.page-card { width:100%; min-width:0; padding:0; border:var(--app-border); }
 .page-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--page-card-min-width,var(--app-card-width-min))),1fr)); gap:var(--app-gap); min-width:0; }
 .page-grid[hidden] { display:none; }
 .page-card-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--app-gap); width:100%; min-width:0; min-height:var(--page-card-min-height,var(--app-card-height-standard)); max-width:var(--app-card-width-max); padding:var(--page-card-padding,var(--app-space-4)); border:var(--app-border); border-radius:var(--app-radius); background:var(--page-card-background,transparent); color:inherit; font:inherit; text-align:center; cursor:pointer; }
