@@ -69,7 +69,10 @@ export function subscribeSlotConfig(callback) {
 }
 
 export function getSlotConfigSnapshot() {
-  return readRawConfig();
+  if (typeof window === "undefined") return readRawConfig();
+  let media = "[]";
+  try { media = window.localStorage.getItem(MEDIA_KEY) || "[]"; } catch {}
+  return JSON.stringify({ config: readRawConfig(), media });
 }
 
 export function saveSlotConfig(nextConfig) {
