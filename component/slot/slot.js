@@ -22,6 +22,7 @@ class AppSlot extends HTMLElement {
       link.rel = "stylesheet";
       link.href = stylesheet;
       this.shadowRoot.append(link, template.content.cloneNode(true));
+      this.dataset.ready = "true";
       document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "component" } }));
     } catch (error) {
       console.error("Slot Component failed:", error);
