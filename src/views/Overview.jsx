@@ -195,7 +195,7 @@ export default function Overview() {
               <button type="button" className="service-tile" key={service.id || service.name || index} onClick={() => navigate(`/home/service?id=${encodeURIComponent(service.id || `static-service-${index}`)}&collection=services`)}>
                 <span className="service-icon" aria-hidden="true">{serviceIcons[service.name] || "✦"}</span>
                 <strong>{service.name}</strong>
-              </article>
+              </button>
             ))}
           </div>
         ) : <EmptyState>No public services are available.</EmptyState>}
@@ -212,7 +212,7 @@ export default function Overview() {
                   <strong>{product.name}</strong>
                   {product.category && <small>{product.category}</small>}
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         ) : <EmptyState>No products are available.</EmptyState>}
@@ -230,7 +230,7 @@ export default function Overview() {
                   <p>{(technician.skills || []).join(" · ")}</p>
                   <p className="technician-workshop">{technician.workshop}</p>
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         ) : <EmptyState>No technicians are available.</EmptyState>}
@@ -242,12 +242,16 @@ export default function Overview() {
           <div className="workshop-list">
             {workshops.map((workshop, index) => (
               <article className="workshop-card" key={workshop.id || workshop.name || index}>
-                <div className="workshop-banner" aria-hidden="true">⌖ <span>3B TECH HUB</span></div>
-                <div className="workshop-info">
-                  <h3>{workshop.name}</h3>
-                  <p>Technician: {workshop.technician}</p>
-                  <p>Skills: {(workshop.skills || []).join(" · ")}</p>
-                  <p className="workshop-location">⌖ <span>{workshop.location}</span></p>
+                <button type="button" className="workshop-open" onClick={() => navigate(`/home/workshop?id=${encodeURIComponent(workshop.id || `static-workshop-${index}`)}&collection=workshops`)}>
+                  <div className="workshop-banner" aria-hidden="true">⌖ <span>3B TECH HUB</span></div>
+                  <div className="workshop-info">
+                    <h3>{workshop.name}</h3>
+                    <p>Technician: {workshop.technician}</p>
+                    <p>Skills: {(workshop.skills || []).join(" · ")}</p>
+                    <p className="workshop-location">⌖ <span>{workshop.location}</span></p>
+                  </div>
+                </button>
+                <div className="workshop-info" style={{ paddingTop: 0 }}>
                   <a className="workshop-map" href={workshop.mapLink} target="_blank" rel="noreferrer">View Location →</a>
                 </div>
               </article>
