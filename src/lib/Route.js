@@ -53,8 +53,10 @@ export function navigate(path) {
  * Selects the active page view directly from the current URL.
  */
 export default function Route() {
-  const path = useRoute();
-  const activeRoute = routes[path] || routes["/home"];
+  const path = useRoute().replace(/\/+$/, "") || "/home";
+  const activeRoute =
+    routes[path] ||
+    (path.startsWith("/account/") ? routes["/account"] : routes["/home"]);
   const ActiveView = activeRoute.component;
 
   return (
