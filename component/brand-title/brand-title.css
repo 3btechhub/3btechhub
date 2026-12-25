@@ -1,2 +1,17 @@
-:host { display: inline-flex; align-items: center; min-width: 0; }
-.brand-title { display: block; color: inherit; font: inherit; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+:host {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.brand-title {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+::slotted(*) { color: inherit; font: inherit; }
