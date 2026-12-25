@@ -5,6 +5,7 @@ import { navigate } from "../lib/Route.js";
 import { useAuth } from "../auth/Auth.jsx";
 import { supabase } from "../auth/Database.js";
 import { PAGES, VIEW_RECORDS } from "../data/Pages.js";
+import { applyLanguage, defaultLanguageForRegion } from "../lib/Localization.js";
 
 const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
 const NAVIGATION_STATE_EVENT = "3btechhub:navigation-menu-state";
@@ -99,12 +100,15 @@ export default function NavigationMenu({ children, className = "", style = {}, l
   }
 
   async function chooseRegion(value) {
+    const nextLanguage = defaultLanguageForRegion(value);
     setActiveRegion(value);
+    setActiveLanguage(nextLanguage);
     localStorage.setItem("3btechhub:active-region", value);
+    applyLanguage(nextLanguage);
     setReferenceMessage("Region updated.");
     if (user) {
       const { error } = await supabase.from("user_preferences")
-        .update({ region: value, updated_at: new Date().toISOString() }).eq("user_id", user.id);
+        .upsert({ user_id: user.id, region: value, language: nextLanguage, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
       if (error) setReferenceMessage("Region saved in this browser; account sync failed.");
     }
     setRevision((current) => current + 1);
@@ -112,11 +116,12 @@ export default function NavigationMenu({ children, className = "", style = {}, l
 
   async function chooseLanguage(value) {
     setActiveLanguage(value);
+    applyLanguage(value);
     localStorage.setItem("3btechhub:active-language", value);
     setReferenceMessage("Language updated.");
     if (user) {
       const { error } = await supabase.from("user_preferences")
-        .update({ language: value, updated_at: new Date().toISOString() }).eq("user_id", user.id);
+        .upsert({ user_id: user.id, region: activeRegion, language: value, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
       if (error) setReferenceMessage("Language saved in this browser; account sync failed.");
     }
   }
@@ -181,7 +186,7 @@ export default function NavigationMenu({ children, className = "", style = {}, l
     supabase.from("user_preferences").select("region,language").eq("user_id", user.id).maybeSingle()
       .then(({ data }) => {
         if (data?.region) { setActiveRegion(data.region); localStorage.setItem("3btechhub:active-region", data.region); }
-        if (data?.language) { setActiveLanguage(data.language); localStorage.setItem("3btechhub:active-language", data.language); }
+        if (data?.language) { setActiveLanguage(data.language); applyLanguage(data.language); localStorage.setItem("3btechhub:active-language", data.language); }
       });
   }, [user?.id]);
 
