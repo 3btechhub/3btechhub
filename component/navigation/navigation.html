@@ -1,2 +1,6 @@
-<button class="trigger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open navigation"><slot name="icon">Menu</slot></button>
-<nav class="panel" id="panel" part="panel" hidden aria-label="Application navigation"><slot></slot></nav>
+<button class="trigger" type="button" aria-expanded="false" aria-controls="navigation-panel">
+  <slot name="icon">Menu</slot>
+</button>
+<nav class="panel" id="navigation-panel" part="panel" hidden aria-label="Application navigation">
+  <slot><p class="empty">No navigation items.</p></slot>
+</nav>
