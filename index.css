@@ -1,5 +1,6 @@
+@import url("./global-standard.css");
+
 :root {
-  --app-border: var(--app-border);
   background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
 }
 
@@ -41,11 +42,11 @@ app-footer-area { margin-top: auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  min-height: 2.75rem;
+  width: var(--app-control-min-size);
+  min-height: var(--app-control-min-size);
   padding: 0.4rem;
   border: var(--app-border);
-  border-radius: 0;
+  border-radius: var(--app-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -55,8 +56,8 @@ app-footer-area { margin-top: auto; }
 }
 
 #home-control:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: var(--app-focus-outline);
+  outline-offset: var(--app-focus-outline-offset);
 }
 
 #app-page-outlet {
@@ -68,12 +69,5 @@ app-footer-area { margin-top: auto; }
 }
 
 
-:root {
-  --root-border: var(--app-border);
-  --area-border: var(--app-border);
-  --slot-border: var(--app-border);
-  --component-border: var(--app-border);
-  --content-border: var(--app-border);
-}
 #app-root { box-sizing: border-box; border: var(--app-border); }
 #app-page-outlet { box-sizing: border-box; border: var(--app-border); }
