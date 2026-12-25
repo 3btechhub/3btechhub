@@ -27,6 +27,7 @@ class DocumentTitle extends HTMLElement {
       root.append(template.content.cloneNode(true));
       this.dataset.ready = "true";
       this.updateTitle();
+      this.dataset.visible = "true";
 
       this.titleObserver = new MutationObserver(() => this.updateTitle());
       this.titleObserver.observe(document.head, {
