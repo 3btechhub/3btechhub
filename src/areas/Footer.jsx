@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Slot from "../components/Slot.jsx";
 import SlotItem from "../components/Slot-Item.jsx";
 import NavigationMenu from "../components/Navigation-Menu.jsx";
@@ -11,6 +11,7 @@ export default function Foot() {
   const slotItems = getSlotConfig().footer;
   const [listPanel, setListPanel] = useState("");
   const [records, setRecords] = useState([]);
+  const footerRef = useRef(null);
   useEffect(() => {
     const openList = async (event) => {
       const panel = event.detail?.panel;
@@ -28,8 +29,50 @@ export default function Foot() {
     window.addEventListener("3btechhub:footer-list-toggle", openList);
     return () => window.removeEventListener("3btechhub:footer-list-toggle", openList);
   }, []);
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    let previousY = null;
+    const isOverlay = (target) => target instanceof Element && Boolean(target.closest(".footer-quick-list, .footer-navigation-panel"));
+    const forwardWheel = (event) => {
+      if (isOverlay(event.target)) return;
+      const body = document.querySelector(".area-content");
+      if (!body || !event.deltaY) return;
+      event.preventDefault();
+      body.scrollTop += event.deltaY;
+    };
+    const startTouch = (event) => {
+      if (isOverlay(event.target)) { previousY = null; return; }
+      previousY = event.touches[0]?.clientY ?? null;
+    };
+    const moveTouch = (event) => {
+      if (previousY === null || isOverlay(event.target)) return;
+      const currentY = event.touches[0]?.clientY;
+      if (currentY === undefined) return;
+      const delta = previousY - currentY;
+      const body = document.querySelector(".area-content");
+      if (body && delta) {
+        event.preventDefault();
+        body.scrollTop += delta;
+      }
+      previousY = currentY;
+    };
+    const endTouch = () => { previousY = null; };
+    footer.addEventListener("wheel", forwardWheel, { passive: false });
+    footer.addEventListener("touchstart", startTouch, { passive: true });
+    footer.addEventListener("touchmove", moveTouch, { passive: false });
+    footer.addEventListener("touchend", endTouch, { passive: true });
+    footer.addEventListener("touchcancel", endTouch, { passive: true });
+    return () => {
+      footer.removeEventListener("wheel", forwardWheel);
+      footer.removeEventListener("touchstart", startTouch);
+      footer.removeEventListener("touchmove", moveTouch);
+      footer.removeEventListener("touchend", endTouch);
+      footer.removeEventListener("touchcancel", endTouch);
+    };
+  }, []);
   const title = listPanel === "services" ? "Services" : "Products";
-  return <footer className="area-footer footer-area">
+  return <footer ref={footerRef} className="area-footer footer-area">
     <Slot columns="repeat(5, minmax(0, 1fr))" gap={8} className="area-slots">
       {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"}><SlotItem item={item} area="footer" /></Slot.Cell>)}
     </Slot>
