@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useAuth } from "../auth/AuthProvider.jsx";
-import { navigate, useRoute } from "../lib/useRoute.js";
+import { useAuth } from "../auth/Auth.jsx";
+import { navigate, useRoute } from "../lib/Route.js";
 
 export default function Account() {
   const { user, loading, signIn, signUp, signOut } = useAuth();
