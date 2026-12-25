@@ -68,7 +68,7 @@ export default function ManagementPanel({
   }
 
   function edit(record) {
-    setDraft(Object.fromEntries(fields.map((field) => [field.name, record[field.name] ?? ""])));
+    setDraft({ ...Object.fromEntries(fields.map((field) => [field.name, record[field.name] ?? ""])), filePath: record.filePath || "", fileName: record.fileName || "" });
     setEditingId(record.id);
     setMessage("");
   }
@@ -76,6 +76,10 @@ export default function ManagementPanel({
   async function remove(record) {
     if (immutableNames.includes(record.name)) { setMessage("This default item is permanent and cannot be deleted."); return; }
     if (!window.confirm(`Delete "${record.name || record.title || "this item"}"?`)) return;
+    if (record.filePath) {
+      const { error: mediaError } = await supabase.functions.invoke("admin-operations", { body: { action: "delete-media", path: record.filePath } });
+      if (mediaError) { setMessage("Unable to remove the stored media file."); return; }
+    }
     setRecords((current) => current.filter((item) => item.id !== record.id));
     const { error } = await supabase.from("app_records").delete().eq("collection", storageKey).eq("record_id", record.id);
     setMessage(error ? "Deleted from this browser. Cloud deletion is unavailable for this account." : "Item deleted from the shared database.");
@@ -86,13 +90,18 @@ export default function ManagementPanel({
     const file = event.target.files?.[0];
     if (!file) return;
     if (file.size > 900000) { setMessage("Choose a file smaller than 900 KB for browser storage."); return; }
-    const data = await new Promise((resolve, reject) => {
+    const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
-    setDraft((current) => ({ ...current, [fieldName]: data, [fieldName + "Name"]: file.name }));
+    const { data, error } = await supabase.functions.invoke("admin-operations", {
+      body: { action: "upload-media", collection: storageKey, fileName: file.name, dataUrl },
+    });
+    if (error || data?.error) { setMessage(data?.error || error.message); return; }
+    setDraft((current) => ({ ...current, [fieldName]: data.url, filePath: data.path, fileName: file.name, [fieldName + "Name"]: file.name }));
+    setMessage("Media uploaded to shared storage.");
   }
 
   return (
@@ -157,7 +166,7 @@ export default function ManagementPanel({
         ))}</ul> : <p className="management-panel__empty">No records found.</p>}
       </section>
       <p className="management-panel__message" role="status">{message}</p>
-      <p className="management-panel__notice">Changes are currently saved in this browser only. Connect the application database for shared, cross-device records.</p>
+      <p className="management-panel__notice">Records sync to the shared database when your role has permission. Browser storage provides an offline fallback.</p>
     </main>
   );
 }
