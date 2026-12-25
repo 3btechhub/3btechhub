@@ -84,26 +84,6 @@ export const VIEW_RECORDS = [
     path: "/settings/slot-management", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
   {
-    id: "content", name: "Content", component: "Content.jsx", parent: "content.jsx",
-    path: "/content", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
-  },
-  {
-    id: "media", name: "Media", component: "Media.jsx", parent: "media.jsx",
-    path: "/media", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
-  },
-  {
-    id: "preferences", name: "Preferences", component: "Preferences.jsx", parent: "preferences.jsx",
-    path: "/preferences", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
-  },
-  {
-    id: "customization", name: "Customization", component: "Customization.jsx", parent: "customization.jsx",
-    path: "/customization", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
-  },
-  {
-    id: "administration", name: "Administration", component: "Administration.jsx", parent: "administration.jsx",
-    path: "/administration", accessPermission: ["Owner", "Admin"],
-  },
-  {
     id: "service", name: "Service", component: "Service.jsx", parent: "content.jsx",
     path: "/content/service", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
@@ -168,6 +148,7 @@ export const VIEW_RECORDS = [
 /**
  * PageCard lists regular Pages only. Root is structural and is excluded.
  * Dashboard is the Root Page View, not a Home Page View.
+ * Page records do not create same-named Views; each Page route resolves to its first child View.
  */
 export const PAGES = [
   {
