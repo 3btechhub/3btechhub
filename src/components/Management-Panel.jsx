@@ -31,7 +31,7 @@ export default function ManagementPanel({
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
   const [, setReferenceRevision] = useState(0);
-  const referenceKeys = [...new Set(fields.filter((field) => field.type === "references" && field.sourceKey).map((field) => field.sourceKey))].join("|");
+  const referenceKeys = [...new Set(fields.filter((field) => ["references", "dynamic-select"].includes(field.type) && field.sourceKey).map((field) => field.sourceKey))].join("|");
 
   useEffect(() => {
     let active = true;
@@ -142,6 +142,12 @@ export default function ManagementPanel({
                 <select multiple value={Array.isArray(draft[field.name]) ? draft[field.name] : []}
                   onChange={(event) => setDraft((current) => ({ ...current, [field.name]: Array.from(event.target.selectedOptions).map((option) => option.value) }))}>
                   {readRecords(field.sourceKey, []).map((record) => <option key={record.id} value={record.id}>{record.name || record.title || record.id}</option>)}
+                </select>
+              ) : field.type === "dynamic-select" ? (
+                <select value={draft[field.name] ?? field.defaultValue ?? ""} required={field.required}
+                  onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))}>
+                  <option value="">Select {field.label}</option>
+                  {readRecords(field.sourceKey, []).map((record) => <option key={record.id} value={record.name}>{record.name}</option>)}
                 </select>
               ) : field.type === "select" ? (
                 <select value={draft[field.name] ?? field.defaultValue ?? ""} required={field.required}
