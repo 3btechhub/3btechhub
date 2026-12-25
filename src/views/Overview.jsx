@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 const keys=["services","products","technicians","workshops"];
-function readPublic(){try{return keys.flatMap(key=>JSON.parse(localStorage.getItem("3btechhub:manager:"+key)||"[]").filter(item=>item.visibility==="Public").map(item=>({...item,category:key})));}catch{return[]}}
+function readPublic(){try{const active=localStorage.getItem("3btechhub:active-region")||"Global";return keys.flatMap(key=>JSON.parse(localStorage.getItem("3btechhub:manager:"+key)||"[]").filter(item=>item.visibility==="Public"&&(!item.region||item.region==="Global"||active==="Global"||item.region===active)).map(item=>({...item,category:key})));}catch{return[]}}
 export default function Overview(){
  const [items,setItems]=useState(readPublic);
  useEffect(()=>{const refresh=()=>setItems(readPublic());window.addEventListener("storage",refresh);return()=>window.removeEventListener("storage",refresh)},[]);
