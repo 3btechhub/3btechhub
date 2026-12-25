@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../auth/Database.js";
+import { useAuth } from "../auth/Auth.jsx";
 import "./Management-Panel.css";
 
 const PREFIX = "3btechhub:manager:";
@@ -23,6 +24,7 @@ export default function ManagementPanel({
   immutableNames = [],
   allowUpload = false,
 }) {
+  const { user } = useAuth();
   const [records, setRecords] = useState(() => readRecords(storageKey, initialRecords));
   const [draft, setDraft] = useState({});
   const [editingId, setEditingId] = useState("");
@@ -78,6 +80,9 @@ export default function ManagementPanel({
       collection: storageKey, record_id: savedRecord.id, data: savedRecord,
     }, { onConflict: "collection,record_id" });
     setMessage(error ? "Saved in this browser. Cloud save is unavailable for this account." : (editingId ? "Changes saved to the shared database." : "Item created in the shared database."));
+    if (!error && user?.id) {
+      await supabase.from("activity_events").insert({ user_id: user.id, user_email: user.email, action: editingId ? "Update" : "Create", route: window.location.hash.replace(/^#/, "") || "/", });
+    }
     resetForm();
   }
 
@@ -97,6 +102,9 @@ export default function ManagementPanel({
     setRecords((current) => current.filter((item) => item.id !== record.id));
     const { error } = await supabase.from("app_records").delete().eq("collection", storageKey).eq("record_id", record.id);
     setMessage(error ? "Deleted from this browser. Cloud deletion is unavailable for this account." : "Item deleted from the shared database.");
+    if (!error && user?.id) {
+      await supabase.from("activity_events").insert({ user_id: user.id, user_email: user.email, action: "Delete", route: window.location.hash.replace(/^#/, "") || "/" });
+    }
     if (editingId === record.id) resetForm();
   }
 
