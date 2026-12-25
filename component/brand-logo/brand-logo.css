@@ -30,4 +30,4 @@
 [hidden] { display: none !important; }
 
 :host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); }
-.brand-logo { box-sizing: border-box; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); }
+.brand-logo { box-sizing: border-box; border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); }
