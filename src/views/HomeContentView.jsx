@@ -30,17 +30,50 @@ export default function HomeContentView({ viewKey }) {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    Promise.all(collections.map(async (collection) => {
-      const { data, error } = await supabase.from("app_records")
-        .select("record_id,data").eq("collection", collection).eq("visibility", "Public");
-      const rows = !error && data
-        ? data.map(row => ({ ...row.data, id: row.record_id, collection }))
-        : localRecords(collection).map(row => ({ ...row, collection }));
-      return rows.filter(item => matchesPreference(item, region, language));
-    })).then(groups => {
+    const load = async () => {
+      if (viewKey === "gallery") {
+        const sourceCollections = ["services", "products", "technicians", "workshops"];
+        const sourceGroups = await Promise.all(sourceCollections.map(async collection => {
+          const { data, error } = await supabase.from("app_records")
+            .select("record_id,data").eq("collection", collection).eq("visibility", "Public");
+          const rows = !error && data
+            ? data.map(row => ({ ...row.data, id: row.record_id }))
+            : localRecords(collection);
+          return rows.filter(item => matchesPreference(item, region, language));
+        }));
+        const referenced = Object.fromEntries(collections.map(collection => [collection, new Set()]));
+        sourceGroups.flat().forEach(record => {
+          collections.forEach(collection => {
+            (Array.isArray(record[collection]) ? record[collection] : []).forEach(id => referenced[collection].add(id));
+          });
+        });
+        return Promise.all(collections.map(async collection => {
+          const ids = [...referenced[collection]];
+          if (!ids.length) return [];
+          const { data, error } = await supabase.from("app_records")
+            .select("record_id,data").eq("collection", collection).in("record_id", ids);
+          const rows = !error && data
+            ? data.map(row => ({ ...row.data, id: row.record_id, collection }))
+            : localRecords(collection).filter(item => ids.includes(item.id)).map(item => ({ ...item, collection }));
+          return rows;
+        })).then(groups => groups.flat());
+      }
+      const groups = await Promise.all(collections.map(async collection => {
+        const { data, error } = await supabase.from("app_records")
+          .select("record_id,data").eq("collection", collection).eq("visibility", "Public");
+        const rows = !error && data
+          ? data.map(row => ({ ...row.data, id: row.record_id, collection }))
+          : localRecords(collection).map(row => ({ ...row, collection }));
+        return rows.filter(item => matchesPreference(item, region, language));
+      }));
+      return groups.flat();
+    };
+    load().then(items => {
       if (!active) return;
-      setRecords(groups.flat());
+      setRecords(items);
       setLoading(false);
+    }).catch(() => {
+      if (active) { setRecords([]); setLoading(false); }
     });
     return () => { active = false; };
   }, [viewKey, region, language]);
