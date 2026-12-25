@@ -7,10 +7,19 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 3rem;
 }
 
-.slot-surface {
+.slot-layout {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem;
+}
+
+.slot-cell {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,7 +27,15 @@
   width: 100%;
   min-width: 0;
   min-height: 3rem;
-  height: 100%;
   border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
   background: color-mix(in srgb, Canvas 72%, transparent);
+}
+
+.slot-cell slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: inherit;
 }
