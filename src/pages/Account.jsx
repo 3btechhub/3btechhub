@@ -8,7 +8,16 @@ const accountViews = {
   profile: Profile,
 };
 
-export default function Account({ view = "signin" }) {
-  const SelectedView = accountViews[view] ?? SignIn;
+function getActiveAccountView() {
+  if (typeof window === "undefined") return "signin";
+
+  const route = window.location.hash.replace(/^#\/account\/?/, "");
+  return route || "signin";
+}
+
+export default function Account() {
+  const activeView = getActiveAccountView();
+  const SelectedView = accountViews[activeView] ?? SignIn;
+
   return <SelectedView />;
 }
