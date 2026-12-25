@@ -8,7 +8,7 @@
 header {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
   color: var(--app-surface-foreground);
-  background: var(--header-surface-background, color-mix(in srgb, Canvas 84%, transparent));
+  background: var(--header-surface-background, var(--app-glass-background));
   border: var(--app-border);
   box-shadow: var(--header-surface-shadow, var(--app-header-shadow));
   -webkit-backdrop-filter: var(--app-surface-blur);
