@@ -78,3 +78,14 @@ body {
 :root[data-theme="future"] .area-header,
 :root[data-theme="future"] .area-content,
 :root[data-theme="future"] .area-footer { border-radius: 20px; box-shadow: 0 8px 28px rgba(15, 23, 42, .12); }
+
+/* Direction-aware layout support for Arabic. */
+:root[dir="rtl"] body {
+  direction: rtl;
+  text-align: start;
+}
+:root[dir="rtl"] input,
+:root[dir="rtl"] textarea,
+:root[dir="rtl"] select {
+  text-align: start;
+}
