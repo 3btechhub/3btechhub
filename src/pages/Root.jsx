@@ -1,6 +1,6 @@
-import Head from "../areas/Head.jsx";
+import Head from "../areas/Header.jsx";
 import Body from "../areas/Body.jsx";
-import Foot from "../areas/Foot.jsx";
+import Foot from "../areas/Footer.jsx";
 import Route from "../lib/Route.js";
 
 export default function Root() {
