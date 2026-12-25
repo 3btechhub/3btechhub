@@ -1,6 +1,8 @@
 /**
  * Page and View registry synchronized with the Notion "Page & View" database.
  * Paths are application routes; parent values preserve the database hierarchy.
+ * Dashboard belongs to the structural Root Page. Home has exactly three Views:
+ * Overview, List, and Detail.
  */
 export const ACCESS_ROLES = ["Owner", "Admin", "Member", "Visitor"];
 
@@ -164,8 +166,8 @@ export const VIEW_RECORDS = [
 ];
 
 /**
- * Dashboard navigation cards represent the Home and Account parent pages.
- * Root is structural and is intentionally excluded from PageCard.
+ * PageCard lists regular Pages only. Root is structural and is excluded.
+ * Dashboard is the Root Page View, not a Home Page View.
  */
 export const PAGES = [
   {
