@@ -7,17 +7,16 @@ import SignIn from "../views/Sign-In.jsx";
 import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
+import { getViewByPath } from "../data/Pages.js";
 
-const routes = {
-  "/": { title: "Dashboard", component: Dashboard },
-  "/home": { title: "Overview", component: Overview },
-  "/home/overview": { title: "Overview", component: Overview },
-  "/home/list": { title: "List View", component: ListView },
-  "/home/detail": { title: "Detail View", component: DetailView },
-  "/account": { title: "Sign In", component: SignIn },
-  "/account/signin": { title: "Sign In", component: SignIn },
-  "/account/signup": { title: "Sign Up", component: SignUp },
-  "/account/profile": { title: "Profile", component: Profile },
+const components = {
+  "Dashboard.jsx": Dashboard,
+  "Overview.jsx": Overview,
+  "List.jsx": ListView,
+  "Detail.jsx": DetailView,
+  "Sign-In.jsx": SignIn,
+  "Sign-Up.jsx": SignUp,
+  "Profile.jsx": Profile,
 };
 
 function getRoute() {
@@ -42,14 +41,16 @@ export function navigate(path) {
 
 export default function Route() {
   const path = useRoute().replace(/\/+$/, "") || "/";
-  const activeRoute = routes[path] ||
-    (path.startsWith("/account/") ? routes["/account"] : routes["/"]);
-  const ActiveView = activeRoute.component;
+  const view = getViewByPath(path) ??
+    (path === "/account" ? getViewByPath("/account/signin") : null) ??
+    getViewByPath("/");
+
+  const ActiveView = components[view.component];
 
   return createElement(
     "div",
     null,
-    createElement(DocumentTitle, { viewName: activeRoute.title }),
+    createElement(DocumentTitle, { viewName: view.name }),
     createElement(ActiveView)
   );
 }
