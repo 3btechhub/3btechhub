@@ -5,13 +5,11 @@ import Home from "./pages/Home.jsx";
 export default function App() {
   return (
     <div className="site-shell">
-      <div className="top-areas">
-        <Header />
-        <Footer />
-      </div>
+      <Header />
       <main className="page-surface">
         <Home />
       </main>
+      <Footer />
     </div>
   );
 }
