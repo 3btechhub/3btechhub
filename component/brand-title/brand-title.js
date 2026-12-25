@@ -2,10 +2,11 @@ class BrandTitle extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    this.initialized = false;
   }
 
   async connectedCallback() {
-    if (this.shadowRoot.childNodes.length) return;
+    if (this.initialized) return;
     try {
       const response = await fetch(new URL("./brand-title.html", import.meta.url));
       if (!response.ok) throw new Error("Unable to load Brand Title markup.");
@@ -22,6 +23,7 @@ class BrandTitle extends HTMLElement {
       });
 
       this.shadowRoot.append(template.content.cloneNode(true));
+      this.initialized = true;
       this.dataset.ready = "true";
       this.dispatchEvent(new CustomEvent("app-component-ready", {
         bubbles: true, composed: true, detail: { component: "brand-title", element: this }
