@@ -100,8 +100,8 @@ function createHomeControl(slotHost) {
   icon.append(path);
   button.append(icon);
   button.addEventListener("click", () => {
-    document.dispatchEvent(new CustomEvent("app-home-request", {
-      detail: { page: "home" }
+    document.dispatchEvent(new CustomEvent("app-route-request", {
+      detail: { url: "./page/home/home.html", title: "Home" }
     }));
   });
   slotHost.append(button);
@@ -129,6 +129,13 @@ function registerPageMetadata() {
   }
 }
 
+function getPageMetadata() {
+  return [...document.querySelectorAll("[data-page-name][data-page-url]")].map((source) => ({
+    name: source.dataset.pageName,
+    url: source.dataset.pageUrl
+  }));
+}
+
 async function startApplication() {
   try {
     initializeRouter({ outlet: "#app-page-outlet" });
@@ -137,9 +144,6 @@ async function startApplication() {
     // Load the two Areas in order and wait for each Area's HTML and CSS.
     await loadArea("./area/header/header.js", areaHosts.header);
     await loadArea("./area/footer/footer.js", areaHosts.footer);
-
-    // Reveal the Root only after both Areas are ready.
-    document.querySelector("#app-root").dataset.ready = "true";
 
     // Create each five-cell Slot component in order.
     const headerSlots = await createSlot(areaHosts.header, "header");
@@ -201,10 +205,7 @@ async function startApplication() {
     );
 
     // Build the menu from the same Page metadata consumed by Page Card.
-    for (const page of [
-      { name: "Home", url: "./page/home/home.html" },
-      { name: "Account", url: "./page/account/account.html" }
-    ]) {
+    for (const page of getPageMetadata()) {
       const item = document.createElement("button");
       item.type = "button";
       item.textContent = page.name;
@@ -225,6 +226,9 @@ async function startApplication() {
     // Notification and Navigation panels are mutually exclusive.
     navigation.addEventListener("navigation-open", () => notification.close());
     notification.addEventListener("notification-open", () => navigation.close());
+
+    // Reveal the complete Root only after Areas, Slots and Components are ready.
+    document.querySelector("#app-root").dataset.ready = "true";
   } catch (error) {
     console.error("Application startup failed:", error);
     document.querySelector("#app-root")?.setAttribute("data-startup-error", "true");
