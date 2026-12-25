@@ -1,8 +1,8 @@
 <main part="surface" id="main-content" aria-label="Application main content">
   <section class="document-title-area" aria-label="Document title">
-    <document-title></document-title>
+    <slot name="document-title"></slot>
   </section>
   <section class="main-content-area" aria-label="Page content">
-    <slot></slot>
+    <slot name="content"></slot>
   </section>
 </main>
