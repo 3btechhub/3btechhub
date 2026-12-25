@@ -68,9 +68,19 @@ export default function SlotItem({ item, area }) {
   const brandTitle = brandRecords.find((entry) => entry.type === "Brand Title")?.value || "";
   const favicon = faviconRecord?.file || imageLibrary.find((entry) => entry.id === (faviconRecord?.mediaId || faviconRecord?.media?.[0]))?.file || "";
   useEffect(() => {
-    if (!favicon) return;
     let link = document.querySelector("link[rel~='icon']");
+    if (!favicon) {
+      if (link?.dataset.brandManaged === "true") {
+        if (link.dataset.originalHref) link.href = link.dataset.originalHref;
+        else link.remove();
+        delete link.dataset.brandManaged;
+        delete link.dataset.originalHref;
+      }
+      return;
+    }
     if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+    if (link.dataset.brandManaged !== "true") link.dataset.originalHref = link.href || "";
+    link.dataset.brandManaged = "true";
     link.href = favicon;
   }, [favicon]);
   const selectedMedia = getSlotMedia().find((entry) => entry.id === item.mediaId);
