@@ -1,34 +1,18 @@
 export const PAGES = [
   {
-    id: "dashboard",
-    name: "Dashboard",
-    url: "#/dashboard",
+    id: "home",
+    name: "Home",
+    url: "#/home",
     icon: null,
-    title: "Dashboard",
+    title: "Home",
   },
   {
-    id: "signin",
-    name: "Sign In",
-    url: "#/signin",
+    id: "account",
+    name: "Account",
+    url: "#/account",
     icon: null,
-    title: "Sign In",
+    title: "Account",
     accountView: "signin",
-  },
-  {
-    id: "signup",
-    name: "Sign Up",
-    url: "#/signup",
-    icon: null,
-    title: "Sign Up",
-    accountView: "signup",
-  },
-  {
-    id: "profile",
-    name: "Profile",
-    url: "#/profile",
-    icon: null,
-    title: "Profile",
-    accountView: "profile",
   },
 ];
 
