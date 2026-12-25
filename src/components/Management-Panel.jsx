@@ -1,0 +1,141 @@
+import { useEffect, useMemo, useState } from "react";
+import "./Management-Panel.css";
+
+const PREFIX = "3btechhub:manager:";
+const makeId = () => globalThis.crypto?.randomUUID?.() || `record-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+function readRecords(storageKey, initialRecords = []) {
+  try {
+    const saved = localStorage.getItem(PREFIX + storageKey);
+    return saved ? JSON.parse(saved) : initialRecords;
+  } catch {
+    return initialRecords;
+  }
+}
+
+export default function ManagementPanel({
+  title,
+  description,
+  storageKey,
+  fields = [{ name: "name", label: "Name", required: true }],
+  initialRecords = [],
+  immutableNames = [],
+  allowUpload = false,
+}) {
+  const [records, setRecords] = useState(() => readRecords(storageKey, initialRecords));
+  const [draft, setDraft] = useState({});
+  const [editingId, setEditingId] = useState("");
+  const [message, setMessage] = useState("");
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    try { localStorage.setItem(PREFIX + storageKey, JSON.stringify(records)); }
+    catch { setMessage("Browser storage is full or unavailable."); }
+  }, [records, storageKey]);
+
+  const filtered = useMemo(() => records.filter((record) =>
+    fields.some((field) => String(record[field.name] ?? "").toLowerCase().includes(query.toLowerCase()))
+  ), [records, fields, query]);
+
+  function resetForm() { setDraft({}); setEditingId(""); }
+
+  function save(event) {
+    event.preventDefault();
+    const missing = fields.find((field) => field.required && !String(draft[field.name] ?? "").trim());
+    if (missing) { setMessage(`${missing.label} is required.`); return; }
+    const record = { ...draft, id: editingId || makeId(), updatedAt: new Date().toISOString() };
+    setRecords((current) => editingId
+      ? current.map((item) => item.id === editingId ? record : item)
+      : [{ ...record, createdAt: new Date().toISOString() }, ...current]);
+    setMessage(editingId ? "Changes saved." : "Item created.");
+    resetForm();
+  }
+
+  function edit(record) {
+    setDraft(Object.fromEntries(fields.map((field) => [field.name, record[field.name] ?? ""])));
+    setEditingId(record.id);
+    setMessage("");
+  }
+
+  function remove(record) {
+    if (immutableNames.includes(record.name)) { setMessage("This default item is permanent and cannot be deleted."); return; }
+    if (!window.confirm(`Delete "${record.name || record.title || "this item"}"?`)) return;
+    setRecords((current) => current.filter((item) => item.id !== record.id));
+    setMessage("Item deleted.");
+    if (editingId === record.id) resetForm();
+  }
+
+  async function upload(event, fieldName) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 900000) { setMessage("Choose a file smaller than 900 KB for browser storage."); return; }
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    setDraft((current) => ({ ...current, [fieldName]: data, [fieldName + "Name"]: file.name }));
+  }
+
+  return (
+    <main className="management-panel">
+      <header className="management-panel__header">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      <form className="management-panel__form" onSubmit={save}>
+        <h2>{editingId ? "Edit Item" : "Create Item"}</h2>
+        <div className="management-panel__fields">
+          {fields.map((field) => (
+            <label className="management-panel__field" key={field.name}>
+              {field.label}
+              {field.type === "select" ? (
+                <select value={draft[field.name] ?? field.defaultValue ?? ""} required={field.required}
+                  onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))}>
+                  <option value="">Select {field.label}</option>
+                  {(field.options || []).map((option) => <option key={option.value ?? option} value={option.value ?? option}>{option.label ?? option}</option>)}
+                </select>
+              ) : field.type === "textarea" ? (
+                <textarea rows="3" value={draft[field.name] ?? ""} required={field.required}
+                  onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))} />
+              ) : field.type === "file" ? (
+                <><input type="file" accept={field.accept || "*/*"} onChange={(event) => upload(event, field.name)} />
+                  {draft[field.name + "Name"] && <span>{draft[field.name + "Name"]}</span>}
+                  {draft[field.name]?.startsWith?.("data:image/") && <img className="management-panel__preview" src={draft[field.name]} alt="Upload preview" />}
+                </>
+              ) : (
+                <input type={field.type || "text"} value={draft[field.name] ?? ""} required={field.required}
+                  placeholder={field.placeholder || ""} onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))} />
+              )}
+            </label>
+          ))}
+        </div>
+        <div className="management-panel__actions">
+          <button type="submit">{editingId ? "Save Changes" : "Create"}</button>
+          {editingId && <button type="button" className="management-panel__secondary" onClick={resetForm}>Cancel</button>}
+        </div>
+      </form>
+      <section className="management-panel__records">
+        <div className="management-panel__list-heading"><h2>Records ({filtered.length})</h2>
+          <input aria-label="Search records" placeholder="Search records" value={query} onChange={(event) => setQuery(event.target.value)} />
+        </div>
+        {filtered.length ? <ul>{filtered.map((record) => (
+          <li key={record.id}>
+            <div className="management-panel__record">
+              <strong>{record.name || record.title || record.key || "Untitled"}</strong>
+              <span>{fields.filter((field) => field.name !== "name" && field.name !== "title").map((field) => record[field.name]).filter(Boolean).join(" · ")}</span>
+              {record.description && <p>{record.description}</p>}
+            </div>
+            <div className="management-panel__record-actions">
+              <button type="button" onClick={() => edit(record)}>Edit</button>
+              <button type="button" className="management-panel__danger" onClick={() => remove(record)}>Delete</button>
+            </div>
+          </li>
+        ))}</ul> : <p className="management-panel__empty">No records found.</p>}
+      </section>
+      <p className="management-panel__message" role="status">{message}</p>
+      <p className="management-panel__notice">Changes are currently saved in this browser only. Connect the application database for shared, cross-device records.</p>
+    </main>
+  );
+}
