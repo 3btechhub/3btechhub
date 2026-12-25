@@ -234,7 +234,7 @@ export default function NavigationMenu({ children, className = "", style = {}, l
           <select value={activeTheme} onChange={(event) => chooseTheme(event.target.value)}>{themes.map((value) => <option key={value} value={value}>{value}</option>)}</select>
         </label>
         <label className="navigation-menu-control">Color
-          <select value={colorMode} onChange={(event) => chooseColorMode(event.target.value)}><option value="light">Day</option><option value="dark">Night</option></select>
+          <select value={colorMode} onChange={(event) => chooseColorMode(event.target.value)}><option value="light">Light</option><option value="dark">Dark</option></select>
         </label>
         <p className="navigation-menu-status" role="status" aria-live="polite">{referenceMessage}</p>
       </section>
