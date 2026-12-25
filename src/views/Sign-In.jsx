@@ -1,14 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/Auth.jsx";
 
 const RETURN_PATH_KEY = "3btechhub:return-after-signin";
 
+function getReturnPath() {
+  try {
+    const requestedPath = window.sessionStorage.getItem(RETURN_PATH_KEY);
+    if (requestedPath && requestedPath.startsWith("/") && !requestedPath.startsWith("//")) {
+      window.sessionStorage.removeItem(RETURN_PATH_KEY);
+      return requestedPath;
+    }
+  } catch {
+    // Fall back to the Dashboard when session storage is unavailable.
+  }
+  return "/";
+}
+
 export default function SignIn() {
-  const { signIn, user } = useAuth();
+  const { signIn, user, loading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (user && !loading) {
+      window.location.hash = getReturnPath();
+    }
+  }, [user, loading]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -23,33 +42,11 @@ export default function SignIn() {
       return;
     }
 
-    let destination = "/";
-    try {
-      const requestedPath = window.sessionStorage.getItem(RETURN_PATH_KEY);
-      if (requestedPath && requestedPath.startsWith("/") && !requestedPath.startsWith("//")) {
-        destination = requestedPath;
-      }
-      window.sessionStorage.removeItem(RETURN_PATH_KEY);
-    } catch {
-      // Fall back to the Dashboard when session storage is unavailable.
-    }
-
-    window.location.hash = destination;
+    // Route back only after AuthProvider observes the new session and loads its role.
+    window.location.hash = getReturnPath();
   }
 
-  if (user) {
-    let destination = "/";
-    try {
-      destination = window.sessionStorage.getItem(RETURN_PATH_KEY) || "/";
-      window.sessionStorage.removeItem(RETURN_PATH_KEY);
-    } catch {
-      // Use Dashboard as the safe default.
-    }
-    if (typeof window !== "undefined" && window.location.hash !== `#${destination}`) {
-      window.location.hash = destination;
-    }
-    return <p role="status">Opening your requested page...</p>;
-  }
+  if (user) return <p role="status">Opening your requested page...</p>;
 
   return (
     <section aria-labelledby="sign-in-heading">
