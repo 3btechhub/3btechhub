@@ -1,3 +1,3 @@
 :host(:not([data-ready])) { visibility:hidden; }
-:host { position:relative; display:block; box-sizing:border-box; width:100%; min-width:0; z-index:var(--app-header-z-index); isolation:isolate; opacity:1; transform:none; padding:var(--app-gap); border:var(--app-border); }
+:host { position:relative; display:block; box-sizing:border-box; width:100%; min-width:0; z-index:var(--app-header-z-index); isolation:isolate; opacity:1; transform:none; padding:0; border:var(--app-border); }
 header { display:block; box-sizing:border-box; width:100%; min-width:0; color:var(--app-surface-foreground); background:var(--header-surface-background,var(--app-glass-background)); border:var(--app-border); box-shadow:var(--header-surface-shadow,var(--app-header-shadow)); -webkit-backdrop-filter:var(--app-surface-blur); backdrop-filter:var(--app-surface-blur); }
