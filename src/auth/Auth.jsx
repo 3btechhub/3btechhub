@@ -6,6 +6,8 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [role, setRole] = useState("Visitor");
+  const [roleLoading, setRoleLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -29,10 +31,41 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    const userId = session?.user?.id;
+
+    if (!userId) {
+      setRole("Visitor");
+      setRoleLoading(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    setRoleLoading(true);
+    supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId)
+      .maybeSingle()
+      .then(({ data: roleRecord, error }) => {
+        if (!active) return;
+        // Missing or unreadable role records fail closed to Visitor.
+        setRole(error ? "Visitor" : roleRecord?.role ?? "Visitor");
+        setRoleLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [session?.user?.id]);
+
   const value = useMemo(() => ({
     session,
     user: session?.user ?? null,
-    loading,
+    role,
+    loading: loading || roleLoading,
     signIn: ({ email, password }) =>
       supabase.auth.signInWithPassword({ email, password }),
     signUp: ({ email, password, displayName }) =>
@@ -45,7 +78,7 @@ export function AuthProvider({ children }) {
         },
       }),
     signOut: () => supabase.auth.signOut(),
-  }), [session, loading]);
+  }), [session, role, loading, roleLoading]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
