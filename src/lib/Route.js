@@ -11,11 +11,6 @@ import Notification from "../views/Notification.jsx";
 import Navigation from "../views/Navigation.jsx";
 import Activity from "../views/Activity.jsx";
 import SlotManagement from "../views/Slot-Management.jsx";
-import Content from "../views/Content.jsx";
-import Media from "../views/Media.jsx";
-import Preferences from "../views/Preferences.jsx";
-import Customization from "../views/Customization.jsx";
-import Administration from "../views/Administration.jsx";
 import Service from "../views/Service.jsx";
 import Product from "../views/Product.jsx";
 import Technician from "../views/Technician.jsx";
@@ -49,11 +44,6 @@ const components = {
   "Navigation.jsx": Navigation,
   "Activity.jsx": Activity,
   "Slot-Management.jsx": SlotManagement,
-  "Content.jsx": Content,
-  "Media.jsx": Media,
-  "Preferences.jsx": Preferences,
-  "Customization.jsx": Customization,
-  "Administration.jsx": Administration,
   "Service.jsx": Service,
   "Product.jsx": Product,
   "Technician.jsx": Technician,
