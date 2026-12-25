@@ -40,7 +40,7 @@ export default function Color(){
  return <main className="color-editor" style={{padding:24,color:"var(--text-color)"}}>
   <h1>Color Mode</h1><p>Edit the existing application color tokens for Day and Night modes.</p>
   <label>Color Mode <select value={settings.mode} onChange={e=>switchMode(e.target.value)}><option value="light">Day</option><option value="dark">Night</option></select></label>
-  <section style={{display:"grid",gap:14,marginTop:20,maxWidth:680}}>{active.map((item,index)=><label key={item.key} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,padding:12,border:"1px solid var(--border-color)",borderRadius:8,background:"var(--surface-color)"}}><span><strong>{item.name}</strong><br/><small>{item.key}</small></span><input aria-label={item.name} type="color" value={item.value} onChange={e=>update(index,e.target.value)}/></label>)}</section>
+  <section style={{display:"grid",gap:14,marginTop:20,maxWidth:680}}>{active.map((item,index)=><label key={item.key} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,padding:12,border:"1px solid var(--border-color)",borderRadius:8,background:"var(--surface-color)"}}><span><strong>{item.name}</strong><br/><small>{item.key}</small><br/><code>{item.value}</code></span><input aria-label={item.name} type="color" value={item.value} onChange={e=>update(index,e.target.value)}/></label>)}</section>
   <button type="button" onClick={restore} style={{marginTop:20}}>Restore Default Colors</button><p role="status">{message}</p>
  </main>
 }
