@@ -38,8 +38,11 @@ function readNames(key, defaults) {
 
 function readColors() {
   try {
-    return JSON.parse(localStorage.getItem("3btechhub:color-settings")) || {
-      mode: "system", light: LIGHT_COLORS, dark: DARK_COLORS,
+    const saved = JSON.parse(localStorage.getItem("3btechhub:color-settings")) || {};
+    return {
+      mode: ["system", "light", "dark"].includes(saved.mode) ? saved.mode : "system",
+      light: Array.isArray(saved.light) ? saved.light : LIGHT_COLORS,
+      dark: Array.isArray(saved.dark) ? saved.dark : DARK_COLORS,
     };
   } catch {
     return { mode: "system", light: LIGHT_COLORS, dark: DARK_COLORS };
