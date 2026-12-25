@@ -88,7 +88,31 @@ function translateElement(element) {
   }
 }
 
+function restoreEnglish(element) {
+  const previous = translations[activeLanguage];
+  if (!previous || !(element instanceof Element)) return;
+  const reverse = new Map(Object.entries(previous).map(([english, translated]) => [translated, english]));
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const value = node.nodeValue || "";
+    const leading = value.match(/^\\s*/)?.[0] || "";
+    const trailing = value.match(/\\s*$/)?.[0] || "";
+    const restored = reverse.get(value.trim());
+    if (restored) node.nodeValue = leading + restored + trailing;
+  }
+  for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
+    if (element.hasAttribute(attribute)) {
+      const value = element.getAttribute(attribute);
+      if (reverse.has(value)) element.setAttribute(attribute, reverse.get(value));
+    }
+  }
+}
+
 export function applyLanguage(language) {
+  if (observer) observer.disconnect();
+  restoreEnglish(document.body);
   activeLanguage = ["Bengali", "Arabic"].includes(language) ? language : "English";
   document.documentElement.lang = activeLanguage === "Bengali" ? "bn" : activeLanguage === "Arabic" ? "ar" : "en";
   document.documentElement.dir = activeLanguage === "Arabic" ? "rtl" : "ltr";
