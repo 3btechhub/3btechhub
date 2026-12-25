@@ -185,8 +185,6 @@ export default function Overview() {
         @media(min-width:1050px){.gallery-masonry{columns:4}.workshop-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
       `}</style>
 
-      <h1>Overview</h1>
-
       <section className="overview-section">
         <SectionHeading title="Our Services" subtitle="What can we do for you?" path="/home/service" />
         {allServices.length ? (
