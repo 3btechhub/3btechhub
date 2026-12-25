@@ -8,7 +8,7 @@
 footer {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
   color: var(--app-surface-foreground);
-  background: var(--footer-surface-background, color-mix(in srgb, Canvas 84%, transparent));
+  background: var(--footer-surface-background, var(--app-glass-background));
   border: var(--app-border);
   box-shadow: var(--footer-surface-shadow, var(--app-footer-shadow));
   -webkit-backdrop-filter: var(--app-surface-blur);
