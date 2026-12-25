@@ -5,6 +5,7 @@
   box-sizing: border-box;
   color: inherit;
   font: inherit;
+  padding: var(--app-gap);
   border: var(--app-border);
 }
 :host([open]) {
