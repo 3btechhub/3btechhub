@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/Auth.jsx";
+import "./Account-Form.css";
 
 const RETURN_PATH_KEY = "3btechhub:return-after-signin";
 
@@ -34,25 +35,24 @@ export default function SignIn() {
     setError("");
     setSubmitting(true);
 
-    const { error: signInError } = await signIn({ email, password });
-    setSubmitting(false);
-
-    if (signInError) {
+    try {
+      const { error: signInError } = await signIn({ email, password });
+      if (signInError) {
+        setError(signInError.message || "Unable to sign in.");
+      }
+    } catch (signInError) {
       setError(signInError.message || "Unable to sign in.");
-      return;
+    } finally {
+      setSubmitting(false);
     }
-
-    // AuthProvider observes the session, loads the role, then the effect above
-    // returns the user to the originally requested route.
   }
 
   if (user) return <p role="status">Opening your requested page...</p>;
 
   return (
-    <section aria-labelledby="sign-in-heading">
-      <h2 id="sign-in-heading">Sign In</h2>
-      <form onSubmit={handleSubmit}>
-        <label>
+    <section className="account-form-page" aria-label="Sign in">
+      <form className="account-form" onSubmit={handleSubmit}>
+        <label className="account-form-field">
           Email
           <input
             type="email"
@@ -62,7 +62,7 @@ export default function SignIn() {
             required
           />
         </label>
-        <label>
+        <label className="account-form-field">
           Password
           <input
             type="password"
@@ -72,10 +72,15 @@ export default function SignIn() {
             required
           />
         </label>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" disabled={submitting}>
-          {submitting ? "Signing in..." : "Sign In"}
-        </button>
+        {error && <p className="account-form-message" role="alert">{error}</p>}
+        <div className="account-form-actions">
+          <button type="button" onClick={() => { window.location.hash = "/account/signup"; }}>
+            Sign Up
+          </button>
+          <button type="submit" disabled={submitting}>
+            {submitting ? "Signing in..." : "Sign In"}
+          </button>
+        </div>
       </form>
     </section>
   );
