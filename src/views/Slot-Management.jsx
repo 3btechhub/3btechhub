@@ -55,7 +55,7 @@ export default function SlotManagement() {
   const commit = (next) => {
     const result = saveSlotConfig(next);
     setError(!result.success);
-    setMessage(result.success ? "Slot settings saved in this browser." : result.error);
+    setMessage(result.success ? "Slot settings saved; shared sync is queued." : result.error);
     return result.success;
   };
   const updateArea = (area, items) => commit({ ...config, [area]: items });
