@@ -4,6 +4,7 @@ import {
   DEFAULT_SLOT_CONFIG, getSlotConfig, getSlotConfigSnapshot, getSlotMedia,
   resetSlotConfig, saveSlotConfig, saveSlotMedia, subscribeSlotConfig,
 } from "../lib/Slot-Config.js";
+import { supabase } from "../auth/Database.js";
 import "./Slot-Management.css";
 
 const DESTINATIONS = [
@@ -72,21 +73,27 @@ export default function SlotManagement() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleUpload = (event) => {
+  const handleUpload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) { setError(true); setMessage("Select an image file only."); return; }
-    if (file.size > 1500000) { setError(true); setMessage("The file must be 1.5 MB or smaller."); return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const entry = { id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: file.name, mimeType: file.type, dataUrl: reader.result };
-      const result = saveSlotMedia([...getSlotMedia(), entry]);
-      setError(!result.success);
-      setMessage(result.success ? "File added to the media library." : result.error);
-      if (result.success) setDraft((current) => ({ ...current, mediaId: entry.id }));
-    };
-    reader.onerror = () => { setError(true); setMessage("Unable to read the file."); };
-    reader.readAsDataURL(file);
+    if (file.size > 4000000) { setError(true); setMessage("The file must be 4 MB or smaller."); return; }
+    setError(false); setMessage("Uploading media...");
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    const { data, error } = await supabase.functions.invoke("admin-operations", {
+      body: { action: "upload-media", collection: "slot-media", fileName: file.name, dataUrl },
+    });
+    if (error || data?.error) { setError(true); setMessage(data?.error || error.message); setFileInputKey((key) => key + 1); return; }
+    const entry = { id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: file.name, mimeType: file.type, url: data.url, path: data.path };
+    const result = saveSlotMedia([...getSlotMedia(), entry]);
+    setError(!result.success);
+    setMessage(result.success ? "File uploaded to shared media storage." : result.error);
+    if (result.success) setDraft((current) => ({ ...current, mediaId: entry.id }));
     setFileInputKey((key) => key + 1);
   };
 
@@ -141,7 +148,7 @@ export default function SlotManagement() {
         ) : <>
           <label>Select from Media Library<select value={draft.mediaId} onChange={(e) => setDraft({ ...draft, mediaId: e.target.value })}><option value="">Select Media</option>{media.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
           <label>Or upload a new {draft.type === "icon" ? "Icon" : "Image"} Upload<input key={fileInputKey} type="file" accept="image/*" onChange={handleUpload} /></label>
-          {draft.mediaId && media.find((entry) => entry.id === draft.mediaId) && <img className="slot-manager-preview" src={media.find((entry) => entry.id === draft.mediaId).dataUrl} alt="Selected media preview" />}
+          {draft.mediaId && media.find((entry) => entry.id === draft.mediaId) && <img className="slot-manager-preview" src={media.find((entry) => entry.id === draft.mediaId).dataUrl || media.find((entry) => entry.id === draft.mediaId).url} alt="Selected media preview" />}
         </>}
         <fieldset>
           <legend>On Tap</legend>
@@ -158,7 +165,7 @@ export default function SlotManagement() {
       <SlotSection area="header" title="Header Slot" items={config.header} onChange={(items) => updateArea("header", items)} onEdit={editItem} />
       <SlotSection area="footer" title="Footer Slot" items={config.footer} onChange={(items) => updateArea("footer", items)} onEdit={editItem} />
       <div className="slot-manager-footer"><button type="button" className="slot-manager-reset" onClick={reset}>Restore Defaults</button><p className={error ? "slot-manager-message is-error" : "slot-manager-message"} role="status">{message}</p></div>
-      <p className="slot-manager-note">Settings and uploaded media are stored in this browser's Local Storage and do not sync across devices. Upload limit: 1.5 MB per file.</p>
+      <p className="slot-manager-note">Slot settings sync to the shared database. Uploaded media is stored in Supabase Storage. Upload limit: 4 MB per file.</p>
     </main>
   );
 }
