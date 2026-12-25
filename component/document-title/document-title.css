@@ -3,6 +3,17 @@
 }
 
 :host {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+:host([data-visible="true"]) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:host {
   display: block;
   width: 100%;
 }
@@ -14,4 +25,8 @@
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 700;
   line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { transition: none; transform: none; }
 }
