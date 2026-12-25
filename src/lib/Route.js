@@ -85,7 +85,7 @@ export function navigate(path) {
 }
 
 export default function Route() {
-  const path = useRoute().replace(/\/+$/, "") || "/";
+  const path = useRoute().split("?")[0].replace(/\/+$/, "") || "/";
   const { user, role, loading } = useAuth();
   const [denied, setDenied] = useState(false);
 
