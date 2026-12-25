@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   DEFAULT_SLOT_CONFIG,
   getSlotConfig,
@@ -108,7 +108,7 @@ export default function SlotManagement() {
         <button type="button" className="slot-manager-reset" onClick={reset}>Restore Defaults</button>
         {message && <p className={error ? "slot-manager-message is-error" : "slot-manager-message"} role="status">{message}</p>}
       </div>
-      <p className="slot-manager-note">পরিবর্তনগুলো এই ব্রাউজারের Local Storage-এ সংরক্ষিত হবে। অন্য ডিভাইস বা ব্রাউজারে স্বয়ংক্রিয়ভাবে同步 হবে না।</p>
+      <p className="slot-manager-note">পরিবর্তনগুলো এই ব্রাউজারের Local Storage-এ সংরক্ষিত হবে। অন্য ডিভাইস বা ব্রাউজারে স্বয়ংক্রিয়ভাবে সিঙ্ক হবে না।</p>
     </main>
   );
 }
