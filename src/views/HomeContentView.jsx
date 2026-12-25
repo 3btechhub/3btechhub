@@ -34,7 +34,7 @@ function staticRecords(viewKey, collection) {
 }
 
 function matchesPreference(item, region, language) {
-  return item?.visibility !== "Draft" &&
+  return (item?.isStaticRecord || item?.visibility === "Public") &&
     (!item.region || item.region === "Global" || region === "Global" || item.region === region) &&
     (!item.language || item.language === language);
 }
