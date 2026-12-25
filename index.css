@@ -12,9 +12,7 @@ body {
   background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
 }
 
-body {
-  overflow: hidden;
-}
+body { overflow: hidden; }
 
 #app-root {
   position: fixed;
@@ -28,9 +26,7 @@ body {
   visibility: hidden;
 }
 
-#app-root[data-ready="true"] {
-  visibility: visible;
-}
+#app-root[data-ready="true"] { visibility: visible; }
 
 app-header-area,
 app-footer-area {
@@ -38,6 +34,26 @@ app-footer-area {
   min-width: 0;
 }
 
-app-footer-area {
-  margin-top: auto;
+app-footer-area { margin-top: auto; }
+
+#home-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#home-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
