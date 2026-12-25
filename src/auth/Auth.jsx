@@ -12,17 +12,21 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true;
 
+    const applySession = (nextSession) => {
+      setRole("Visitor");
+      setRoleLoading(Boolean(nextSession?.user?.id));
+      setSession(nextSession);
+      setLoading(false);
+    };
+
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (active) {
-        setSession(nextSession);
-        setLoading(false);
-      }
+      if (active) applySession(nextSession);
     });
 
     supabase.auth.getSession().then(({ data: sessionData, error }) => {
       if (!active) return;
-      if (!error) setSession(sessionData.session);
-      setLoading(false);
+      if (!error) applySession(sessionData.session);
+      else setLoading(false);
     });
 
     return () => {
@@ -38,9 +42,7 @@ export function AuthProvider({ children }) {
     if (!userId) {
       setRole("Visitor");
       setRoleLoading(false);
-      return () => {
-        active = false;
-      };
+      return () => { active = false; };
     }
 
     setRoleLoading(true);
@@ -51,14 +53,11 @@ export function AuthProvider({ children }) {
       .maybeSingle()
       .then(({ data: roleRecord, error }) => {
         if (!active) return;
-        // Missing or unreadable role records fail closed to Visitor.
         setRole(error ? "Visitor" : roleRecord?.role ?? "Visitor");
         setRoleLoading(false);
       });
 
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, [session?.user?.id]);
 
   const value = useMemo(() => ({
@@ -85,8 +84,6 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
+  if (!context) throw new Error("useAuth must be used inside AuthProvider");
   return context;
 }
