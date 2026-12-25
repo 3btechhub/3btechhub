@@ -1,4 +1,4 @@
-import { navigate } from "../lib/useRoute.js";
+import { navigate } from "../lib/Route.js";
 
 export default function Dashboard() {
   return (
