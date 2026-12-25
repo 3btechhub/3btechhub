@@ -1,4 +1,4 @@
-import { useRoute, navigate } from "../lib/useRoute.js";
+import { useRoute, navigate } from "../lib/Route.js";
 
 const sampleItems = [
   { id: "item-01", title: "Sample item 01", description: "A sample record for the List View." },
