@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--brand-logo-size, 2.5rem);
-  height: var(--brand-logo-size, 2.5rem);
+  width: var(--brand-logo-size, var(--app-logo-size));
+  height: var(--brand-logo-size, var(--app-logo-size));
   min-width: 0;
   vertical-align: middle;
 }
