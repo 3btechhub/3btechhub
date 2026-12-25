@@ -72,14 +72,27 @@ body {
   min-height: 0;
   height: 100%;
   padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
 
-.home-content h1 { margin: 14px 0 8px; }
-.home-content p { color: #64748b; line-height: 1.7; }
+.home-content {
+  width: 100%;
+  text-align: center;
+}
+
+.document-title {
+  display: block;
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.2;
+  font-weight: 700;
+}
 
 @media (max-width: 600px) {
   .site-shell { padding: 8px; gap: 8px; }
