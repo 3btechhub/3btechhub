@@ -1,24 +1,27 @@
 .page-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  gap: 10px;
   width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
 }
 
 .page-card {
   display: flex;
   min-width: 0;
-  min-height: 142px;
+  min-height: 88px;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   box-sizing: border-box;
-  padding: 16px;
+  padding: 10px;
   border: 1px solid #dbe2ea;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #ffffff;
   color: #172033;
+  text-align: center;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -37,33 +40,24 @@
 
 .page-card__icon {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #f1f5f9;
   color: #334155;
 }
 
 .page-card__icon svg {
   display: block;
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
 }
 
 .page-card__name {
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   font-weight: 650;
   line-height: 1.3;
-}
-
-.page-card__url {
-  max-width: 100%;
-  overflow: hidden;
-  color: #64748b;
-  font-size: 0.75rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
