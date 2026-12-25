@@ -11,6 +11,11 @@ import Notification from "../views/Notification.jsx";
 import Navigation from "../views/Navigation.jsx";
 import Activity from "../views/Activity.jsx";
 import SlotManagement from "../views/Slot-Management.jsx";
+import Content from "../views/Content.jsx";
+import Media from "../views/Media.jsx";
+import Preferences from "../views/Preferences.jsx";
+import Customization from "../views/Customization.jsx";
+import Administration from "../views/Administration.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
@@ -29,6 +34,11 @@ const components = {
   "Navigation.jsx": Navigation,
   "Activity.jsx": Activity,
   "Slot-Management.jsx": SlotManagement,
+  "Content.jsx": Content,
+  "Media.jsx": Media,
+  "Preferences.jsx": Preferences,
+  "Customization.jsx": Customization,
+  "Administration.jsx": Administration,
 };
 
 const SIGN_IN_PATH = "/account/signin";
