@@ -37,11 +37,18 @@ export default function SlotItem({ item, area }) {
   useEffect(() => {
     let active = true;
     const refresh = () => { try { setBrandRecords(JSON.parse(localStorage.getItem("3btechhub:manager:brand-settings") || "[]")); } catch { setBrandRecords([]); } };
-    supabase.from("app_records").select("record_id,data").eq("collection", "brand-settings").then(({ data, error }) => {
-      if (active && !error && data) {
-        const nextRecords = data.map((row) => ({ ...row.data, id: row.record_id }));
+    Promise.all([
+      supabase.from("app_records").select("record_id,data").eq("collection", "brand-settings"),
+      supabase.from("app_records").select("record_id,data").eq("collection", "images"),
+    ]).then(([brandResult, imageResult]) => {
+      if (!active) return;
+      if (!brandResult.error && brandResult.data) {
+        const nextRecords = brandResult.data.map((row) => ({ ...row.data, id: row.record_id }));
         localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(nextRecords));
         setBrandRecords(nextRecords);
+      }
+      if (!imageResult.error && imageResult.data) {
+        localStorage.setItem("3btechhub:manager:images", JSON.stringify(imageResult.data.map((row) => ({ ...row.data, id: row.record_id }))));
       }
     });
     window.addEventListener("3btechhub:management-change", refresh);
