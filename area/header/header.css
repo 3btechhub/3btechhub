@@ -12,23 +12,14 @@
 }
 
 header {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  display: block;
   box-sizing: border-box;
   width: 100%;
-  min-height: 4rem;
-  padding: 0.5rem;
+  min-width: 0;
   color: CanvasText;
   background: var(--header-surface-background, color-mix(in srgb, Canvas 84%, transparent));
   border-bottom: 1px solid var(--header-surface-border, color-mix(in srgb, CanvasText 16%, transparent));
   box-shadow: var(--header-surface-shadow, 0 8px 28px color-mix(in srgb, CanvasText 12%, transparent));
   -webkit-backdrop-filter: blur(20px) saturate(1.35);
   backdrop-filter: blur(20px) saturate(1.35);
-}
-
-app-slot {
-  display: block;
-  min-width: 0;
-  min-height: 3rem;
 }
