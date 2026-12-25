@@ -89,6 +89,7 @@ export default function Head() {
           aria-label="Notification panel"
         >
           <h2>Notifications</h2>
+          <p className="header-no-notifications">No notification</p>
         </section>
       )}
     </header>
