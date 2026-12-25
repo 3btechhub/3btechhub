@@ -13,6 +13,7 @@
   gap: var(--page-card-gap, 0.75rem);
   min-width: 0;
 }
+.page-grid[hidden] { display: none; }
 
 .page-card-button {
   display: flex;
