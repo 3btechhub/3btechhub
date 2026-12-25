@@ -74,5 +74,5 @@ app-footer-area { margin-top: auto; }
   --component-border: 1px solid color-mix(in srgb, CanvasText 62%, transparent);
   --content-border: 1px dashed color-mix(in srgb, CanvasText 55%, transparent);
 }
-#app-root { border: var(--root-border); }
-#app-page-outlet { border: var(--content-border); }
+#app-root { box-sizing: border-box; border: var(--root-border); }
+#app-page-outlet { box-sizing: border-box; border: var(--content-border); }
