@@ -195,7 +195,13 @@ export default function Route() {
   }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
   if (loading || permissionLoading) {
-    return createElement("div", { role: "status", "aria-live": "polite" }, "Loading access...");
+    return createElement("div", {
+      role: "status",
+      "aria-label": "Checking access",
+      "aria-live": "polite",
+      "aria-busy": "true",
+      style: { position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 },
+    });
   }
 
   if (!user && !allowed && !isSignInRoute) {
