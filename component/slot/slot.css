@@ -1,21 +1,21 @@
 :host(:not([data-ready])) { visibility: hidden; }
 :host {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
-  padding: 0.25rem; color: var(--app-surface-foreground);
+  padding: var(--app-space-1); color: var(--app-surface-foreground);
   border: var(--app-border);
   background: transparent;
 }
 .slot-layout {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.35rem; box-sizing: border-box; width: 100%; min-width: 0;
-  padding: 0.25rem;
+  padding: var(--app-space-1);
   border: var(--app-border);
   background: transparent;
 }
 .slot-cell {
   display: flex; align-items: center; justify-content: center;
   box-sizing: border-box; width: 100%; min-width: 0;
-  min-height: 3.25rem; padding: 0.25rem;
+  min-height: 3.25rem; padding: var(--app-space-1);
   border: var(--app-border);
   background: transparent;
 }
