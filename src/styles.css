@@ -1,0 +1,75 @@
+:root {
+  font-family: Arial, "Noto Sans Bengali", sans-serif;
+  color: #182230;
+  background: #f2f4f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body { min-width: 320px; }
+
+.site-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  padding: 14px;
+}
+
+.area-surface {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  padding: 16px 22px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.header-surface { border-top: 4px solid #2563eb; }
+.footer-surface { border-bottom: 4px solid #475569; }
+
+.area-inner {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.area-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #475569;
+}
+
+.area-note { color: #64748b; font-size: 13px; }
+
+.page-surface {
+  width: min(100%, 1100px);
+  min-height: 55vh;
+  margin: 0 auto;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+}
+
+.home-content h1 { margin: 14px 0 8px; }
+.home-content p { color: #64748b; line-height: 1.7; }
+
+@media (max-width: 600px) {
+  .site-shell { padding: 8px; gap: 8px; }
+  .area-surface { min-height: 64px; padding: 12px; }
+  .area-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .page-surface { padding: 22px; }
+}
