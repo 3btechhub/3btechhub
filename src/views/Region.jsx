@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ManagementPanel from "../components/Management-Panel.jsx";
 import { useAuth } from "../auth/Auth.jsx";
 import { supabase } from "../auth/Database.js";
@@ -6,7 +6,8 @@ const regions=[{id:"global",name:"Global",code:"GLOBAL",description:"Worldwide c
 export default function Region() {
  const [active,setActive]=useState(()=>localStorage.getItem("3btechhub:active-region")||"Global");
  const {user}=useAuth();
- async function choose(value){setActive(value);localStorage.setItem("3btechhub:active-region",value);if(user)await supabase.from("user_preferences").upsert({user_id:user.id,region:value},{onConflict:"user_id"})}
+ useEffect(()=>{if(!user)return;supabase.from("user_preferences").select("region").eq("user_id",user.id).maybeSingle().then(({data})=>{if(data?.region){setActive(data.region);localStorage.setItem("3btechhub:active-region",data.region)}})},[user?.id]);
+ async function choose(value){setActive(value);localStorage.setItem("3btechhub:active-region",value);if(user)await supabase.from("user_preferences").update({region:value,updated_at:new Date().toISOString()}).eq("user_id",user.id)}
  return <><section style={{padding:24}}><h1>Active Region</h1><label>Default Region <select value={active} onChange={e=>choose(e.target.value)}>{["Global","Bangladesh","Saudi Arabia"].map(x=><option key={x}>{x}</option>)}</select></label></section><ManagementPanel title="Regions" description="Manage content regions. Global is permanent and cannot be deleted. The active region can be changed without deleting it." storageKey="regions" initialRecords={regions} immutableNames={["Global"]} fields={[
  {name:"name",label:"Region Name",required:true},{name:"code",label:"Region Code",required:true},{name:"description",label:"Description",type:"textarea"}
 ]} /></>;
