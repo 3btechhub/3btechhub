@@ -1,4 +1,4 @@
-import { createElement, useSyncExternalStore } from "react";
+import { createElement, useEffect, useState, useSyncExternalStore } from "react";
 import Dashboard from "../views/Dashboard.jsx";
 import Overview from "../views/Overview.jsx";
 import ListView from "../views/List.jsx";
@@ -7,6 +7,7 @@ import SignIn from "../views/Sign-In.jsx";
 import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
+import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
 
@@ -19,6 +20,9 @@ const components = {
   "Sign-Up.jsx": SignUp,
   "Profile.jsx": Profile,
 };
+
+const SIGN_IN_PATH = "/account/signin";
+const RETURN_PATH_KEY = "3btechhub:return-after-signin";
 
 function getRoute() {
   if (typeof window === "undefined") return "/";
@@ -42,23 +46,53 @@ export function navigate(path) {
 
 export default function Route() {
   const path = useRoute().replace(/\/+$/, "") || "/";
-  const { role, loading } = useAuth();
-  const view = getViewByPath(path) ??
-    (path === "/account" ? getViewByPath("/account/signin") : null) ??
-    getViewByPath("/");
+  const { user, role, loading } = useAuth();
+  const [denied, setDenied] = useState(false);
 
+  const view = getViewByPath(path) ??
+    (path === "/account" ? getViewByPath(SIGN_IN_PATH) : null) ??
+    getViewByPath("/");
   const ActiveView = components[view.component];
+  const isSignInRoute = view.path === SIGN_IN_PATH;
+  const allowed = view.accessPermission.includes(role);
+
+  useEffect(() => {
+    if (loading || user || allowed || isSignInRoute) return;
+
+    // A signed-out Visitor may not open this route: preserve it and request sign-in.
+    try {
+      window.sessionStorage.setItem(RETURN_PATH_KEY, path);
+    } catch {
+      // The route can still be opened manually after sign-in if storage is unavailable.
+    }
+    navigate(SIGN_IN_PATH);
+  }, [path, user, loading, allowed, isSignInRoute]);
+
+  useEffect(() => {
+    if (loading || !user || allowed || isSignInRoute) {
+      setDenied(false);
+      return;
+    }
+    setDenied(true);
+  }, [path, user, loading, allowed, isSignInRoute]);
 
   if (loading) {
     return createElement("div", { role: "status", "aria-live": "polite" }, "Loading access...");
   }
 
-  if (!view.accessPermission.includes(role)) {
+  if (!user && !allowed && !isSignInRoute) {
+    return createElement("div", { role: "status", "aria-live": "polite" }, "Redirecting to sign in...");
+  }
+
+  if (user && !allowed && !isSignInRoute) {
     return createElement(
       "div",
-      { role: "alert", "data-access-denied": "true" },
-      createElement(DocumentTitle, { viewName: view.name }),
-      createElement("p", null, "Access denied. Your account role cannot open this page.")
+      null,
+      createElement(Toast, {
+        key: path,
+        message: denied ? "Access denied. Your account role cannot open this page." : "Checking page access...",
+        type: "error",
+      })
     );
   }
 
