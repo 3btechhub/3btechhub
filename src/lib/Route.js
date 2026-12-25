@@ -106,6 +106,27 @@ export default function Route() {
   const allowed = view.accessPermission.includes(role);
 
   useEffect(() => {
+    try {
+      const key = "3btechhub:manager:activity-records";
+      const records = JSON.parse(window.localStorage.getItem(key) || "[]");
+      const now = new Date();
+      records.unshift({
+        id: globalThis.crypto?.randomUUID?.() || `visit-${Date.now()}`,
+        name: "View opened",
+        user: user?.email || "Visitor",
+        action: "Navigate",
+        route: path,
+        occurredAt: now.toISOString(),
+        reportMonth: now.toISOString().slice(0, 7),
+      });
+      window.localStorage.setItem(key, JSON.stringify(records.slice(0, 1000)));
+      window.dispatchEvent(new Event("3btechhub:management-change"));
+    } catch {
+      // Activity logging must not block route rendering.
+    }
+  }, [path, user?.id]);
+
+  useEffect(() => {
     if (loading || user || allowed || isSignInRoute) return;
 
     // A signed-out Visitor may not open this route: preserve it and request sign-in.
