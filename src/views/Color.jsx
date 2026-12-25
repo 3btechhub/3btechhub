@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { supabase } from "../auth/Database.js";
 
 const LIGHT=[
  {name:"Page Background",key:"--app-background",value:"#f2f4f7"},
@@ -18,19 +19,28 @@ const KEY="3btechhub:color-settings";
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{mode:"light",light:LIGHT,dark:DARK}}catch{return{mode:"light",light:LIGHT,dark:DARK}}}
 export default function Color(){
  const [settings,setSettings]=useState(load);
+ const [message,setMessage]=useState("");
  const active=settings[settings.mode]||LIGHT;
  useEffect(()=>{
   const root=document.documentElement;
   root.dataset.colorMode=settings.mode;
   active.forEach(item=>root.style.setProperty(item.key,item.value));
  },[settings,active]);
- function update(index,value){const next={...settings,[settings.mode]:active.map((item,i)=>i===index?{...item,value}:item)};setSettings(next);localStorage.setItem(KEY,JSON.stringify(next))}
- function switchMode(mode){const next={...settings,mode};setSettings(next);localStorage.setItem(KEY,JSON.stringify(next))}
- function restore(){const next={mode:settings.mode,light:LIGHT,dark:DARK};setSettings(next);localStorage.setItem(KEY,JSON.stringify(next))}
+ useEffect(()=>{let activeRequest=true;supabase.from("app_records").select("data").eq("collection","appearance-settings").eq("record_id","global").maybeSingle().then(({data,error})=>{if(activeRequest&&!error&&data?.data?.colors){setSettings(data.data.colors);localStorage.setItem(KEY,JSON.stringify(data.data.colors))}});return()=>{activeRequest=false}},[]);
+ async function persist(next){
+  setSettings(next);localStorage.setItem(KEY,JSON.stringify(next));
+  let appearance={};try{appearance=JSON.parse(localStorage.getItem("3btechhub:appearance-settings")||"{}")}catch{}
+  appearance={...appearance,colors:next};localStorage.setItem("3btechhub:appearance-settings",JSON.stringify(appearance));
+  const {error}=await supabase.from("app_records").upsert({collection:"appearance-settings",record_id:"global",data:appearance},{onConflict:"collection,record_id"});
+  setMessage(error?"Saved in this browser. Shared save requires Owner or Admin access.":"Color settings saved to the shared application.");
+ }
+ function update(index,value){const next={...settings,[settings.mode]:active.map((item,i)=>i===index?{...item,value}:item)};persist(next)}
+ function switchMode(mode){persist({...settings,mode})}
+ function restore(){persist({mode:settings.mode,light:LIGHT,dark:DARK})}
  return <main className="color-editor" style={{padding:24,color:"var(--text-color)"}}>
   <h1>Color Mode</h1><p>Edit the existing application color tokens for Day and Night modes.</p>
   <label>Color Mode <select value={settings.mode} onChange={e=>switchMode(e.target.value)}><option value="light">Day</option><option value="dark">Night</option></select></label>
   <section style={{display:"grid",gap:14,marginTop:20,maxWidth:680}}>{active.map((item,index)=><label key={item.key} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,padding:12,border:"1px solid var(--border-color)",borderRadius:8,background:"var(--surface-color)"}}><span><strong>{item.name}</strong><br/><small>{item.key}</small></span><input aria-label={item.name} type="color" value={item.value} onChange={e=>update(index,e.target.value)}/></label>)}</section>
-  <button type="button" onClick={restore} style={{marginTop:20}}>Restore Default Colors</button>
+  <button type="button" onClick={restore} style={{marginTop:20}}>Restore Default Colors</button><p role="status">{message}</p>
  </main>
 }
