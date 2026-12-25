@@ -11,6 +11,9 @@ class BrandLogo extends HTMLElement {
 
   async connectedCallback() {
     if (!this.initialized) await this.initialize();
+    if (!this.initialized) return;
+    this.image.addEventListener("load", this.onImageLoad);
+    this.image.addEventListener("error", this.onImageError);
     this.syncAttributes();
   }
 
@@ -33,8 +36,6 @@ class BrandLogo extends HTMLElement {
       this.shadowRoot.append(template.content.cloneNode(true));
       this.image = this.shadowRoot.querySelector("img");
       this.fallbackNode = this.shadowRoot.querySelector(".fallback");
-      this.image.addEventListener("load", this.onImageLoad);
-      this.image.addEventListener("error", this.onImageError);
       this.initialized = true;
       this.dataset.ready = "true";
       this.dispatchEvent(new CustomEvent("app-component-ready", {
