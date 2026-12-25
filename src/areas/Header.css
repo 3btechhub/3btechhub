@@ -41,7 +41,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  color: #1e293b;
+  color:var(--text-color);
   font-size: 17px;
   font-weight: 700;
   text-align: center;
@@ -67,15 +67,15 @@
   overflow: auto;
   min-height: 60px;
   padding: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: #fff;
+  background:var(--surface-color);
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
 }
 
 .header-notification-panel h2 {
   margin: 0;
-  color: #1e293b;
+  color:var(--text-color);
   font-size: 12px;
   font-weight: 700;
 }
@@ -89,6 +89,6 @@
   }
 }
 
-.header-notification-item{padding:10px 4px;border-top:1px solid #e2e8f0;cursor:pointer;color:#172033;}
+.header-notification-item{padding:10px 4px;border-top:1px solid var(--border-color);cursor:pointer;color:var(--text-color);}
 .header-notification-item p{margin:6px 0;font-size:12px;overflow-wrap:anywhere;}
-.header-notification-item small{color:#64748b;font-size:10px;}
+.header-notification-item small{color:var(--muted-color);font-size:10px;}
