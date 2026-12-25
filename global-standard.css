@@ -22,28 +22,70 @@
   --app-footer-shadow: 0 -6px 20px color-mix(in srgb, CanvasText 8%, transparent);
   --app-panel-shadow: 0 8px 24px #0002;
 
-  /* Icons */
-  --app-icon-size: 1.35rem;
-  --app-icon-stroke-width: 1.8;
-  --app-icon-size-large: 1.75rem;
-
-  /* Layout */
-  --app-panel-width: min(20rem, calc(100vw - 2rem));
-  --app-panel-max-height: min(70vh, 32rem);
-  --app-control-min-size: 2.75rem;
-  --app-header-z-index: 1;
-  --app-overlay-z-index: 1000;
-
   /* Spacing scale */
   --app-space-1: 0.25rem;
   --app-space-2: 0.5rem;
   --app-space-3: 0.75rem;
   --app-space-4: 1rem;
-
-  /* Standard layout gap — use this token in every layout */
   --app-gap: var(--app-space-3);
+
+  /* Responsive page gutter — shared horizontal page inset */
+  --app-page-gutter-min: 1rem;
+  --app-page-gutter-standard: 1.5rem;
+  --app-page-gutter-max: 2rem;
+  --app-page-gutter: clamp(var(--app-page-gutter-min), 4vw, var(--app-page-gutter-max));
+  --app-page-content-max-width: 80rem;
+
+  /* Standard control sizes */
+  --app-control-size-min: 2.75rem;
+  --app-control-size-standard: 3rem;
+  --app-control-size-max: 3.5rem;
+  --app-control-size: clamp(var(--app-control-size-min), var(--app-control-size-standard), var(--app-control-size-max));
+  --app-control-min-size: var(--app-control-size-min);
+
+  /* Standard icon sizes */
+  --app-icon-size-min: 1rem;
+  --app-icon-size-standard: 1.35rem;
+  --app-icon-size-max: 1.75rem;
+  --app-icon-size: clamp(var(--app-icon-size-min), var(--app-icon-size-standard), var(--app-icon-size-max));
+  --app-icon-size-large-min: 1.5rem;
+  --app-icon-size-large-standard: 1.75rem;
+  --app-icon-size-large-max: 2rem;
+  --app-icon-size-large: clamp(var(--app-icon-size-large-min), var(--app-icon-size-large-standard), var(--app-icon-size-large-max));
+  --app-icon-stroke-width: 1.8;
+
+  /* Standard logo sizes */
+  --app-logo-size-min: 2rem;
+  --app-logo-size-standard: 2.5rem;
+  --app-logo-size-max: 3rem;
+  --app-logo-size: clamp(var(--app-logo-size-min), var(--app-logo-size-standard), var(--app-logo-size-max));
+
+  /* Standard page-card sizes */
+  --app-card-width-min: 9rem;
+  --app-card-width-standard: 12rem;
+  --app-card-width-max: 18rem;
+  --app-card-height-min: 6rem;
+  --app-card-height-standard: 7rem;
+  --app-card-height-max: 9rem;
+
+  /* Standard typography sizes */
+  --app-title-size-min: 1.5rem;
+  --app-title-size-standard: 1.75rem;
+  --app-title-size-max: 2.25rem;
+  --app-title-size: clamp(var(--app-title-size-min), 4vw, var(--app-title-size-max));
+
+  /* Panels and layers */
+  --app-panel-width: min(20rem, calc(100vw - (2 * var(--app-page-gutter))));
+  --app-panel-max-height: min(70vh, 32rem);
+  --app-header-z-index: 1;
+  --app-overlay-z-index: 1000;
 }
 
 :where(*, *::before, *::after) {
   box-sizing: border-box;
+}
+
+:where(button, input:not([type="checkbox"]):not([type="radio"]), select) {
+  min-height: var(--app-control-size);
+  font: inherit;
 }
