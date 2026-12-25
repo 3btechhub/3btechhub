@@ -12,7 +12,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: .4rem;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -31,7 +31,7 @@
   max-height: min(70vh, 32rem);
   overflow: auto;
   padding: 1rem;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   border-radius: 0;
   background: Canvas;
   color: CanvasText;
@@ -40,8 +40,8 @@
 .empty { margin: 0; }
 [hidden] { display: none !important; }
 
-:host { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); }
-.trigger { border: var(--app-border, 1px solid currentColor); }
-.panel { border: var(--app-border, 1px solid currentColor); }
-.empty { border: var(--app-border, 1px solid currentColor); padding: .5rem; }
-::slotted(*) { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); }
+:host { box-sizing: border-box; border: var(--app-border); }
+.trigger { border: var(--app-border); }
+.panel { border: var(--app-border); }
+.empty { border: var(--app-border); padding: .5rem; }
+::slotted(*) { box-sizing: border-box; border: var(--app-border); }
