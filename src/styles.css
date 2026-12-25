@@ -58,3 +58,7 @@ body {
 .area-content {
   overflow: auto;
 }
+
+.document-title {
+  text-align: center;
+}
