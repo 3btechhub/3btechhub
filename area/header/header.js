@@ -1,3 +1,5 @@
+import "../../component/slot/slot.js";
+
 class AppHeaderArea extends HTMLElement {
   constructor() {
     super();
@@ -15,15 +17,17 @@ class AppHeaderArea extends HTMLElement {
       Promise.resolve(new URL("./header.css", import.meta.url).href)
     ]);
 
+    await customElements.whenDefined("app-slot");
     const template = document.createElement("template");
     template.innerHTML = markup;
-
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = stylesheet;
-
     this.shadowRoot.append(link, template.content.cloneNode(true));
+    document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "area" } }));
   }
 }
 
-customElements.define("app-header-area", AppHeaderArea);
+if (!customElements.get("app-header-area")) {
+  customElements.define("app-header-area", AppHeaderArea);
+}
