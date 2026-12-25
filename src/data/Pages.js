@@ -77,6 +77,10 @@ export const VIEW_RECORDS = [
     id: "activity", name: "Activity", component: "Activity.jsx", parent: "settings.jsx",
     path: "/settings/activity", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
+  {
+    id: "slot-management", name: "Slot Management", component: "Slot-Management.jsx", parent: "settings.jsx",
+    path: "/settings/slot-management", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
 ];
 
 /**
