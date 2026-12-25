@@ -7,8 +7,8 @@ export const DEFAULT_SLOT_CONFIG = {
   ],
   footer: [
     { id: "home", builtin: "home", label: "Home", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home" } },
-    { id: "service", builtin: "service", label: "Services", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "services" } },
-    { id: "product", builtin: "product", label: "Products", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "products" } },
+    { id: "service", builtin: "service", label: "Service", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home/service" } },
+    { id: "product", builtin: "product", label: "Product", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home/product" } },
     { id: "account", builtin: "account", label: "Account", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/account" } },
     { id: "navigation", builtin: "navigation", label: "Navigation Menu", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "navigation" } },
   ],
@@ -65,7 +65,7 @@ function normalizeFooterItems(items) {
   const existing = new Map((Array.isArray(items) ? items : []).map((item) => [typeof item === "string" ? item : item?.id, item]));
   return DEFAULT_SLOT_CONFIG.footer.map((base) => {
     const saved = normalizeItem(existing.get(base.id));
-    return saved ? { ...base, ...saved, action: saved.action || base.action } : normalizeItem(base);
+    return saved ? { ...base, ...saved, action: { ...base.action } } : normalizeItem(base);
   });
 }
 
