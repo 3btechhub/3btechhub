@@ -31,14 +31,14 @@ export default function Root() {
   }, []);
 
   const activePage = getPageByUrl(activeUrl);
-  const isHome = activePage.id === "home";
+  const PageComponent = activePage.id === "account" ? Account : Home;
 
   return (
     <div className="site-shell">
       <Head />
       <Body>
         <DocumentTitle viewName={activePage.title} />
-        {isHome ? <Home /> : <Account view={activePage.accountView} />}
+        <PageComponent />
       </Body>
       <Foot />
     </div>
