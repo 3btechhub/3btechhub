@@ -39,10 +39,10 @@ function readNames(key, defaults) {
 function readColors() {
   try {
     return JSON.parse(localStorage.getItem("3btechhub:color-settings")) || {
-      mode: "light", light: LIGHT_COLORS, dark: DARK_COLORS,
+      mode: "system", light: LIGHT_COLORS, dark: DARK_COLORS,
     };
   } catch {
-    return { mode: "light", light: LIGHT_COLORS, dark: DARK_COLORS };
+    return { mode: "system", light: LIGHT_COLORS, dark: DARK_COLORS };
   }
 }
 
@@ -52,7 +52,7 @@ export default function NavigationMenu({ children, className = "", style = {}, l
   const [activeRegion, setActiveRegion] = useState(() => localStorage.getItem("3btechhub:active-region") || "Global");
   const [activeLanguage, setActiveLanguage] = useState(() => localStorage.getItem("3btechhub:active-language") || "English");
   const [activeTheme, setActiveTheme] = useState(() => localStorage.getItem("3btechhub:active-theme") || "Classic");
-  const [colorMode, setColorMode] = useState(() => readColors().mode || "light");
+  const [colorMode, setColorMode] = useState(() => getResolvedColorMode(readColors()));
   const [regions, setRegions] = useState(() => readNames("regions", DEFAULT_REGIONS));
   const [languages, setLanguages] = useState(() => readNames("languages", DEFAULT_LANGUAGES));
   const [themes, setThemes] = useState(() => readNames("themes", DEFAULT_THEMES));
@@ -147,6 +147,14 @@ export default function NavigationMenu({ children, className = "", style = {}, l
   }
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => setColorMode(getResolvedColorMode(readColors()));
+    media.addEventListener?.("change", sync);
+    window.addEventListener("storage", sync);
+    return () => { media.removeEventListener?.("change", sync); window.removeEventListener("storage", sync); };
+  }, []);
+
+  useEffect(() => {
     window.dispatchEvent(new CustomEvent(NAVIGATION_STATE_EVENT, { detail: { open: isOpen } }));
   }, [isOpen]);
 
@@ -234,9 +242,16 @@ export default function NavigationMenu({ children, className = "", style = {}, l
   </nav>, document.body);
 }
 
+function getResolvedColorMode(settings) {
+  return settings.mode === "system"
+    ? (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : settings.mode;
+}
+
 function setColorModeOnDocument(settings) {
   const root = document.documentElement;
-  root.dataset.colorMode = settings.mode;
-  (settings[settings.mode] || (settings.mode === "dark" ? DARK_COLORS : LIGHT_COLORS))
+  const resolved = getResolvedColorMode(settings);
+  root.dataset.colorMode = resolved;
+  (settings[resolved] || (resolved === "dark" ? DARK_COLORS : LIGHT_COLORS))
     .forEach((token) => root.style.setProperty(token.key, token.value));
 }
