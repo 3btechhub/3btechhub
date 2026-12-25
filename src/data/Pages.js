@@ -101,6 +101,58 @@ export const VIEW_RECORDS = [
     id: "administration", name: "Administration", component: "Administration.jsx", parent: "administration.jsx",
     path: "/administration", accessPermission: ["Owner", "Admin"],
   },
+  {
+    id: "service", name: "Service", component: "Service.jsx", parent: "content.jsx",
+    path: "/content/service", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "product", name: "Product", component: "Product.jsx", parent: "content.jsx",
+    path: "/content/product", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "technician", name: "Technician", component: "Technician.jsx", parent: "content.jsx",
+    path: "/content/technician", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "workshop", name: "Workshop", component: "Workshop.jsx", parent: "content.jsx",
+    path: "/content/workshop", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "image", name: "Image", component: "Image.jsx", parent: "media.jsx",
+    path: "/media/image", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "video", name: "Video", component: "Video.jsx", parent: "media.jsx",
+    path: "/media/video", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "icon", name: "Icon", component: "Icon.jsx", parent: "media.jsx",
+    path: "/media/icon", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "file", name: "File", component: "File.jsx", parent: "media.jsx",
+    path: "/media/file", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "region", name: "Region", component: "Region.jsx", parent: "preferences.jsx",
+    path: "/preferences/region", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "language", name: "Language", component: "Language.jsx", parent: "preferences.jsx",
+    path: "/preferences/language", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "theme", name: "Theme", component: "Theme.jsx", parent: "customization.jsx",
+    path: "/customization/theme", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "color", name: "Color", component: "Color.jsx", parent: "customization.jsx",
+    path: "/customization/color", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "user-role-permission", name: "User Role Permission", component: "User-Role-Permission.jsx", parent: "administration.jsx",
+    path: "/administration/user-role-permission", accessPermission: ["Owner", "Admin"],
+  },
 ];
 
 /**
