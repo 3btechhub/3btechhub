@@ -18,17 +18,18 @@ body { min-width: 320px; }
 .site-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
   gap: 14px;
   padding: 14px;
 }
 
-.top-areas {
+.area-surface,
+.page-surface {
   width: min(100%, 1100px);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  margin-inline: auto;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
 }
 
 .area-surface {
@@ -36,9 +37,6 @@ body { min-width: 320px; }
   align-items: center;
   min-height: 76px;
   padding: 16px 22px;
-  background: #fff;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
 }
 
 .header-surface { border-top: 4px solid #2563eb; }
@@ -62,13 +60,8 @@ body { min-width: 320px; }
 .area-note { color: #64748b; font-size: 13px; }
 
 .page-surface {
-  width: min(100%, 1100px);
   min-height: 55vh;
-  margin: 0 auto;
   padding: 36px;
-  background: #fff;
-  border: 1px solid #dbe2ea;
-  border-radius: 12px;
 }
 
 .home-content h1 { margin: 14px 0 8px; }
@@ -76,7 +69,6 @@ body { min-width: 320px; }
 
 @media (max-width: 600px) {
   .site-shell { padding: 8px; gap: 8px; }
-  .top-areas { gap: 8px; }
   .area-surface {
     min-height: 64px;
     padding: 10px;
