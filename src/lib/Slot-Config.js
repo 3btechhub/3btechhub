@@ -1,10 +1,38 @@
 export const DEFAULT_SLOT_CONFIG = {
-  header: ["brand-mark", "brand-title", "notification"],
-  footer: ["home", "account", "root", "navigation"],
+  header: [
+    { id: "brand-mark", builtin: "brand-mark", label: "Brand Logo", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home" } },
+    { id: "brand-title", builtin: "brand-title", label: "Brand Title", type: "text", value: "3B TECH HUB", mediaId: "", action: { type: "none" } },
+    { id: "notification", builtin: "notification", label: "Notification", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "notification" } },
+  ],
+  footer: [
+    { id: "home", builtin: "home", label: "Home", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home" } },
+    { id: "account", builtin: "account", label: "Account", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/account" } },
+    { id: "root", builtin: "root", label: "Root", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/" } },
+    { id: "navigation", builtin: "navigation", label: "Navigation Menu", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "navigation" } },
+  ],
 };
 
 const STORAGE_KEY = "3btechhub:slot-config";
+const MEDIA_KEY = "3btechhub:slot-media";
 const CHANGE_EVENT = "3btechhub:slot-config-change";
+const legacyItems = Object.fromEntries([...DEFAULT_SLOT_CONFIG.header, ...DEFAULT_SLOT_CONFIG.footer].map((item) => [item.id, item]));
+
+function normalizeItem(item) {
+  if (typeof item === "string") {
+    const legacy = legacyItems[item];
+    return legacy ? { ...legacy, action: { ...legacy.action } } : null;
+  }
+  if (!item || typeof item !== "object" || !item.id) return null;
+  return {
+    id: String(item.id),
+    builtin: item.builtin || "",
+    label: String(item.label || "Slot Item"),
+    type: ["text", "icon", "image"].includes(item.type) ? item.type : "text",
+    value: String(item.value || ""),
+    mediaId: String(item.mediaId || ""),
+    action: item.action && typeof item.action === "object" ? item.action : { type: "none" },
+  };
+}
 
 function readRawConfig() {
   if (typeof window === "undefined") return JSON.stringify(DEFAULT_SLOT_CONFIG);
@@ -19,13 +47,13 @@ export function getSlotConfig() {
   try {
     const parsed = JSON.parse(readRawConfig());
     return {
-      header: Array.isArray(parsed.header) ? parsed.header : [...DEFAULT_SLOT_CONFIG.header],
-      footer: Array.isArray(parsed.footer) ? parsed.footer : [...DEFAULT_SLOT_CONFIG.footer],
+      header: (Array.isArray(parsed.header) ? parsed.header : DEFAULT_SLOT_CONFIG.header).map(normalizeItem).filter(Boolean),
+      footer: (Array.isArray(parsed.footer) ? parsed.footer : DEFAULT_SLOT_CONFIG.footer).map(normalizeItem).filter(Boolean),
     };
   } catch {
     return {
-      header: [...DEFAULT_SLOT_CONFIG.header],
-      footer: [...DEFAULT_SLOT_CONFIG.footer],
+      header: DEFAULT_SLOT_CONFIG.header.map(normalizeItem),
+      footer: DEFAULT_SLOT_CONFIG.footer.map(normalizeItem),
     };
   }
 }
@@ -46,15 +74,35 @@ export function getSlotConfigSnapshot() {
 
 export function saveSlotConfig(nextConfig) {
   const safeConfig = {
-    header: [...nextConfig.header],
-    footer: [...nextConfig.footer],
+    header: nextConfig.header.map(normalizeItem).filter(Boolean),
+    footer: nextConfig.footer.map(normalizeItem).filter(Boolean),
   };
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safeConfig));
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return { success: true };
   } catch {
-    return { success: false, error: "Unable to save slot settings in this browser." };
+    return { success: false, error: "Storage is full or unavailable. Try a smaller image." };
+  }
+}
+
+export function getSlotMedia() {
+  if (typeof window === "undefined") return [];
+  try {
+    const value = JSON.parse(window.localStorage.getItem(MEDIA_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveSlotMedia(media) {
+  try {
+    window.localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+    return { success: true };
+  } catch {
+    return { success: false, error: "Media storage is full. Use a smaller image." };
   }
 }
 
