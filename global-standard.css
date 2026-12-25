@@ -5,8 +5,6 @@
   --app-border-style: solid;
   --app-border-color: color-mix(in srgb, CanvasText 92%, transparent);
   --app-border: var(--app-border-width) var(--app-border-style) var(--app-border-color);
-  --app-parent-border: var(--app-border-width) solid var(--app-border-color);
-  --app-child-border: var(--app-border-width) dashed var(--app-border-color);
 
   /* Shape and interaction */
   --app-radius: 0;
