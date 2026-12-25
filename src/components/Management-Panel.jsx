@@ -90,7 +90,12 @@ export default function ManagementPanel({
           {fields.map((field) => (
             <label className="management-panel__field" key={field.name}>
               {field.label}
-              {field.type === "select" ? (
+              {field.type === "references" ? (
+                <select multiple value={Array.isArray(draft[field.name]) ? draft[field.name] : []}
+                  onChange={(event) => setDraft((current) => ({ ...current, [field.name]: Array.from(event.target.selectedOptions).map((option) => option.value) }))}>
+                  {readRecords(field.sourceKey, []).map((record) => <option key={record.id} value={record.id}>{record.name || record.title || record.id}</option>)}
+                </select>
+              ) : field.type === "select" ? (
                 <select value={draft[field.name] ?? field.defaultValue ?? ""} required={field.required}
                   onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))}>
                   <option value="">Select {field.label}</option>
