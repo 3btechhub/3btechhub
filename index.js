@@ -10,48 +10,80 @@ function waitForArea(host) {
   return new Promise((resolve, reject) => {
     const onReady = (event) => {
       if (event.detail?.element !== host) return;
-      document.removeEventListener("app-area-loaded", onReady);
+      cleanup();
       resolve();
+    };
+    const onError = (event) => {
+      cleanup();
+      reject(event.detail?.error ?? new Error("Area failed to load."));
+    };
+    const cleanup = () => {
+      document.removeEventListener("app-area-loaded", onReady);
+      host.removeEventListener("app-area-error", onError);
     };
 
     document.addEventListener("app-area-loaded", onReady);
-    host.addEventListener("app-area-error", (event) => {
-      document.removeEventListener("app-area-loaded", onReady);
-      reject(event.detail?.error ?? new Error("Area failed to load."));
-    }, { once: true });
+    host.addEventListener("app-area-error", onError, { once: true });
   });
 }
 
+async function loadArea(modulePath, host) {
+  const ready = waitForArea(host);
+  await import(modulePath);
+  await ready;
+}
+
 async function loadAreas() {
-  await Promise.all([
-    import("./area/main/main.js"),
-    import("./area/header/header.js"),
-    import("./area/footer/footer.js")
-  ]);
+  await loadArea("./area/main/main.js", areaHosts.main);
+  await loadArea("./area/header/header.js", areaHosts.header);
+  await loadArea("./area/footer/footer.js", areaHosts.footer);
 
-  await Promise.all(Object.values(areaHosts).map(waitForArea));
-
-  // Reveal the application root only after all foundational Areas and styles are ready.
+  // Reveal the application root only after each foundational Area is ready.
   areaHosts.main.dataset.ready = "true";
 }
 
+function waitForComponent(element) {
+  if (element.dataset.ready === "true") return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    const onReady = (event) => {
+      if (event.detail?.element !== element) return;
+      cleanup();
+      resolve();
+    };
+    const onError = (event) => {
+      cleanup();
+      reject(event.detail?.error ?? new Error("Component failed to load."));
+    };
+    const cleanup = () => {
+      document.removeEventListener("app-component-ready", onReady);
+      element.removeEventListener("app-component-error", onError);
+    };
+
+    document.addEventListener("app-component-ready", onReady);
+    element.addEventListener("app-component-error", onError, { once: true });
+  });
+}
+
+async function createComponent(modulePath, tagName, parent, configure) {
+  await import(modulePath);
+  const element = document.createElement(tagName);
+  configure?.(element);
+  const ready = waitForComponent(element);
+  parent.append(element);
+  await ready;
+  return element;
+}
+
 async function loadComponents() {
-  await Promise.all([
-    import("./component/slot/slot.js"),
-    import("./component/document-title/document-title.js")
-  ]);
+  await createComponent("./component/slot/slot.js", "app-slot", areaHosts.header,
+    (element) => element.setAttribute("aria-label", "Header Slot Component"));
 
-  const headerSlot = document.createElement("app-slot");
-  headerSlot.setAttribute("aria-label", "Header Slot Component");
-  areaHosts.header.append(headerSlot);
+  await createComponent("./component/slot/slot.js", "app-slot", areaHosts.footer,
+    (element) => element.setAttribute("aria-label", "Footer Slot Component"));
 
-  const footerSlot = document.createElement("app-slot");
-  footerSlot.setAttribute("aria-label", "Footer Slot Component");
-  areaHosts.footer.append(footerSlot);
-
-  const documentTitle = document.createElement("document-title");
-  documentTitle.slot = "document-title";
-  areaHosts.main.append(documentTitle);
+  await createComponent("./component/document-title/document-title.js", "document-title", areaHosts.main,
+    (element) => { element.slot = "document-title"; });
 }
 
 async function startApplication() {
