@@ -37,7 +37,8 @@ export default function ManagementPanel({
       .then(({ data, error }) => {
         if (!active) return;
         if (!error && data?.length) setRecords(data.map((row) => ({ ...row.data, id: row.record_id })));
-        else if (error) setMessage("Cloud records are unavailable. Browser storage is being used.");
+        else if (!error) setRecords(initialRecords);
+        else setMessage("Cloud records are unavailable. Browser storage is being used.");
       });
     return () => { active = false; };
   }, [storageKey]);
