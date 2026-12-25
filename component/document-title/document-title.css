@@ -33,5 +33,5 @@
 }
 
 
-:host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); padding: .35rem; }
-.document-title { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); padding: .25rem; }
+:host { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); padding: .35rem; }
+.document-title { border: var(--app-border, 1px solid currentColor); padding: .25rem; }
