@@ -130,7 +130,7 @@ export default function Profile() {
           </button>
           <button
             type="button"
-            className={editing ? "profile-save-button" : "profile-signout-button"}
+            className="profile-signout-button"
             onClick={handleRightAction}
             disabled={busy}
           >
