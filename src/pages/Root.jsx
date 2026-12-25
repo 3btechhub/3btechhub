@@ -1,31 +1,44 @@
+import { useEffect, useState } from "react";
 import Head from "../areas/Head.jsx";
 import Body from "../areas/Body.jsx";
 import Foot from "../areas/Foot.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Home from "./Home.jsx";
 import Account from "./Account.jsx";
+import { getPageByUrl } from "../data/Pages.js";
 
-const viewTitles = {
-  dashboard: "Dashboard",
-  overview: "Overview",
-  list: "List View",
-  detail: "Detail View",
-  signin: "Sign In",
-  signup: "Sign Up",
-  profile: "Profile",
-};
+export default function Root() {
+  const [activeUrl, setActiveUrl] = useState(() => {
+    if (typeof window === "undefined") return "#/dashboard";
+    return window.location.hash || "#/dashboard";
+  });
 
-export default function Root({ page = "home", accountView = "signin" }) {
-  const isAccountPage = page === "account";
-  const activeView = isAccountPage ? accountView : "dashboard";
-  const title = viewTitles[activeView] ?? "Dashboard";
+  useEffect(() => {
+    const updateRoute = () => {
+      const nextUrl = window.location.hash || "#/dashboard";
+      if (!window.location.hash) {
+        window.history.replaceState(null, "", "#/dashboard");
+      }
+      setActiveUrl(nextUrl);
+    };
+
+    if (!window.location.hash) {
+      window.history.replaceState(null, "", "#/dashboard");
+    }
+
+    window.addEventListener("hashchange", updateRoute);
+    return () => window.removeEventListener("hashchange", updateRoute);
+  }, []);
+
+  const activePage = getPageByUrl(activeUrl);
+  const isDashboard = activePage.id === "dashboard";
 
   return (
     <div className="site-shell">
       <Head />
       <Body>
-        <DocumentTitle viewName={title} />
-        {isAccountPage ? <Account view={accountView} /> : <Home />}
+        <DocumentTitle viewName={activePage.title} />
+        {isDashboard ? <Home /> : <Account view={activePage.accountView} />}
       </Body>
       <Foot />
     </div>
