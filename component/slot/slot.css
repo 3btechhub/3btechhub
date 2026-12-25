@@ -1,7 +1,7 @@
 :host(:not([data-ready])) { visibility: hidden; }
 :host {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
-  padding: var(--app-space-1); color: var(--app-surface-foreground);
+  padding: var(--app-space-1) var(--app-page-gutter); color: var(--app-surface-foreground);
   border: var(--app-border);
   background: transparent;
 }
@@ -15,16 +15,16 @@
 .slot-cell {
   display: flex; align-items: center; justify-content: center;
   box-sizing: border-box; width: 100%; min-width: 0;
-  min-height: 3.25rem; padding: var(--app-space-1);
+  min-height: var(--app-control-size-standard); padding: var(--app-space-1);
   border: var(--app-border);
   background: transparent;
 }
 .slot-cell[hidden] { display: none; }
 .slot-cell slot {
   display: flex; align-items: center; justify-content: center;
-  box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem;
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--app-control-size-min);
 }
 @media (max-width: 360px) {
   .slot-layout { gap: var(--app-gap); padding: var(--app-space-1); }
-  .slot-cell { min-height: 3rem; padding: var(--app-space-1); }
+  .slot-cell { min-height: var(--app-control-size); padding: var(--app-space-1); }
 }
