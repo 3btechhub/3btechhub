@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import "./Navigation-Menu.css";
 import { navigate } from "../lib/Route.js";
 import { useAuth } from "../auth/Auth.jsx";
+import { supabase } from "../auth/Database.js";
 import { PAGES, VIEW_RECORDS } from "../data/Pages.js";
 
 const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
@@ -50,7 +51,17 @@ export default function NavigationMenu({
       if (event.key === "Escape") setIsOpen(false);
     };
 
-    const refresh = () => setRevision((value) => value + 1);
+    const refresh = () => {
+      setRevision((value) => value + 1);
+      supabase.from("app_records").select("record_id,data").eq("collection", "navigation-items")
+        .then(({ data, error }) => {
+          if (!error && data) {
+            localStorage.setItem("3btechhub:manager:navigation-items", JSON.stringify(data.map((row) => ({ ...row.data, id: row.record_id }))));
+            setRevision((value) => value + 1);
+          }
+        });
+    };
+    refresh();
     window.addEventListener("3btechhub:management-change", refresh);
     window.addEventListener("storage", refresh);
     window.addEventListener(NAVIGATION_MENU_EVENT, toggleMenu);
