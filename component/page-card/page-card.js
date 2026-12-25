@@ -100,11 +100,7 @@ class PageCard extends HTMLElement {
       title.className = "page-card-title";
       title.setAttribute("part", "title");
       title.textContent = page.name;
-      const url = document.createElement("span");
-      url.className = "page-card-url";
-      url.setAttribute("part", "url");
-      url.textContent = new URL(page.url).pathname;
-      button.append(this.createPageIcon(page.name), title, url);
+      button.append(this.createPageIcon(page.name), title);
       button.addEventListener("click", () => this.navigate(page));
       this.grid.append(button);
     }
