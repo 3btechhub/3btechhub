@@ -42,9 +42,9 @@ app-footer-area { margin-top: auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--app-control-min-size);
-  min-height: var(--app-control-min-size);
-  padding: 0.4rem;
+  width: var(--app-control-size);
+  min-height: var(--app-control-size);
+  padding: var(--app-space-2);
   border: var(--app-border);
   border-radius: var(--app-radius);
   background: transparent;
