@@ -9,12 +9,30 @@
     html.app-loading body { visibility: hidden; }
     html.app-ready body { visibility: visible; }
   </style>
+  <script type="module" src="./component/slot/slot.js"></script>
+  <script type="module" src="./component/document-title/document-title.js"></script>
+  <script type="module" src="./index.js"></script>
 </head>
 <body>
-  <app-header-area></app-header-area>
-  <app-main-area></app-main-area>
-  <app-footer-area></app-footer-area>
+  <app-header-area>
+    <app-slot aria-label="Header slot 1"></app-slot>
+    <app-slot aria-label="Header slot 2"></app-slot>
+    <app-slot aria-label="Header slot 3"></app-slot>
+    <app-slot aria-label="Header slot 4"></app-slot>
+    <app-slot aria-label="Header slot 5"></app-slot>
+  </app-header-area>
 
-  <script type="module" src="./index.js"></script>
+  <app-main-area>
+    <document-title slot="document-title"></document-title>
+    <div slot="content" id="page-content"></div>
+  </app-main-area>
+
+  <app-footer-area>
+    <app-slot aria-label="Footer slot 1"></app-slot>
+    <app-slot aria-label="Footer slot 2"></app-slot>
+    <app-slot aria-label="Footer slot 3"></app-slot>
+    <app-slot aria-label="Footer slot 4"></app-slot>
+    <app-slot aria-label="Footer slot 5"></app-slot>
+  </app-footer-area>
 </body>
 </html>
