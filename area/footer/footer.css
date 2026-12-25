@@ -1,16 +1,16 @@
 :host(:not([data-ready])) { visibility: hidden; }
 :host {
   position: relative; display: block; box-sizing: border-box;
-  width: 100%; min-width: 0; z-index: 1; isolation: isolate;
+  width: 100%; min-width: 0; z-index: var(--app-header-z-index); isolation: isolate;
   opacity: 1; transform: none;
   border: var(--app-border);
 }
 footer {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
-  color: CanvasText;
+  color: var(--app-surface-foreground);
   background: var(--footer-surface-background, color-mix(in srgb, Canvas 84%, transparent));
   border: var(--app-border);
-  box-shadow: var(--footer-surface-shadow, 0 -6px 20px color-mix(in srgb, CanvasText 8%, transparent));
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--footer-surface-shadow, var(--app-footer-shadow));
+  -webkit-backdrop-filter: var(--app-surface-blur);
+  backdrop-filter: var(--app-surface-blur);
 }
