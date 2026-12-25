@@ -12,30 +12,30 @@
   min-height: 2.75rem;
   padding: .4rem;
   border: var(--app-border);
-  border-radius: 0;
+  border-radius: var(--app-radius);
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
-.trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.trigger:focus-visible { outline: var(--app-focus-outline); outline-offset: var(--app-focus-outline-offset); }
 .panel {
   position: absolute;
-  z-index: 1000;
+  z-index: var(--app-overlay-z-index);
   inset-block-start: calc(100% + .5rem);
   inset-inline-end: 0;
   display: grid;
   gap: .5rem;
   box-sizing: border-box;
-  width: min(20rem, calc(100vw - 2rem));
-  max-height: min(70vh, 32rem);
+  width: var(--app-panel-width);
+  max-height: var(--app-panel-max-height);
   overflow: auto;
   padding: 1rem;
   border: var(--app-border);
-  border-radius: 0;
-  background: Canvas;
-  color: CanvasText;
-  box-shadow: 0 8px 24px #0002;
+  border-radius: var(--app-radius);
+  background: var(--app-surface-background);
+  color: var(--app-surface-foreground);
+  box-shadow: var(--app-panel-shadow);
 }
 .empty { margin: 0; }
 [hidden] { display: none !important; }
