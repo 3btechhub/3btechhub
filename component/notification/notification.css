@@ -8,10 +8,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .35rem;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: .4rem;
+  gap: var(--app-gap);
+  min-width: var(--app-control-min-size);
+  min-height: var(--app-control-min-size);
+  padding: var(--app-space-2);
   border: var(--app-border);
   border-radius: var(--app-radius);
   background: transparent;
@@ -44,5 +44,5 @@
 :host { box-sizing: border-box; border: var(--app-border); }
 .trigger { border: var(--app-border); }
 .panel { border: var(--app-border); }
-.empty { border: var(--app-border); padding: .5rem; }
+.empty { border: var(--app-border); padding: var(--app-space-2); }
 ::slotted(*) { box-sizing: border-box; border: var(--app-border); }
