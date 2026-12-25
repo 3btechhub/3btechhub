@@ -166,7 +166,7 @@ async function startApplication() {
       }
     );
 
-    await mountComponent(
+    const notification = await mountComponent(
       "./component/notification/notification.js",
       "app-notification",
       headerSlots,
@@ -192,13 +192,39 @@ async function startApplication() {
       document.querySelector("#app-page-outlet")
     );
 
-    await mountComponent(
+    const navigation = await mountComponent(
       "./component/navigation/navigation.js",
       "app-navigation",
       footerSlots,
       "slot-5",
       (element) => element.setAttribute("label", "Open navigation")
     );
+
+    // Build the menu from the same Page metadata consumed by Page Card.
+    for (const page of [
+      { name: "Home", url: "./page/home/home.html" },
+      { name: "Account", url: "./page/account/account.html" }
+    ]) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.textContent = page.name;
+      item.dataset.navigationUrl = page.url;
+      item.dataset.navigationTitle = page.name;
+      navigation.append(item);
+    }
+
+    navigation.addEventListener("navigation-select", (event) => {
+      const item = event.detail?.item;
+      const url = item?.dataset.navigationUrl;
+      if (!url) return;
+      document.dispatchEvent(new CustomEvent("app-route-request", {
+        detail: { url, title: item.dataset.navigationTitle }
+      }));
+    });
+
+    // Notification and Navigation panels are mutually exclusive.
+    navigation.addEventListener("navigation-open", () => notification.close());
+    notification.addEventListener("notification-open", () => navigation.close());
   } catch (error) {
     console.error("Application startup failed:", error);
     document.querySelector("#app-root")?.setAttribute("data-startup-error", "true");
