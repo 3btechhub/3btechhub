@@ -85,7 +85,8 @@ export function navigate(path) {
 }
 
 export default function Route() {
-  const path = useRoute().split("?")[0].replace(/\/+$/, "") || "/";
+  const routeValue = useRoute();
+  const path = routeValue.split("?")[0].replace(/\/+$/, "") || "/";
   const { user, role, loading } = useAuth();
   const [denied, setDenied] = useState(false);
 
@@ -131,7 +132,7 @@ export default function Route() {
 
     // A signed-out Visitor may not open this route: preserve it and request sign-in.
     try {
-      window.sessionStorage.setItem(RETURN_PATH_KEY, path);
+      window.sessionStorage.setItem(RETURN_PATH_KEY, routeValue);
     } catch {
       // The route can still be opened manually after sign-in if storage is unavailable.
     }
