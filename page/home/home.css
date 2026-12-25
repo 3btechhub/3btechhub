@@ -1,8 +1,7 @@
 .page-content {
   width: min(100%, var(--app-page-content-max-width));
-  min-height: 100%;
   margin-inline: auto;
-  padding-block: var(--app-space-4);
+  padding-block: var(--app-space-2);
   color: var(--app-surface-foreground);
 }
 .page-content h1,
