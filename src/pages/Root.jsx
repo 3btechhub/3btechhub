@@ -9,21 +9,21 @@ import { getPageByUrl } from "../data/Pages.js";
 
 export default function Root() {
   const [activeUrl, setActiveUrl] = useState(() => {
-    if (typeof window === "undefined") return "#/dashboard";
-    return window.location.hash || "#/dashboard";
+    if (typeof window === "undefined") return "#/home";
+    return window.location.hash || "#/home";
   });
 
   useEffect(() => {
     const updateRoute = () => {
-      const nextUrl = window.location.hash || "#/dashboard";
+      const nextUrl = window.location.hash || "#/home";
       if (!window.location.hash) {
-        window.history.replaceState(null, "", "#/dashboard");
+        window.history.replaceState(null, "", "#/home");
       }
       setActiveUrl(nextUrl);
     };
 
     if (!window.location.hash) {
-      window.history.replaceState(null, "", "#/dashboard");
+      window.history.replaceState(null, "", "#/home");
     }
 
     window.addEventListener("hashchange", updateRoute);
@@ -31,14 +31,14 @@ export default function Root() {
   }, []);
 
   const activePage = getPageByUrl(activeUrl);
-  const isDashboard = activePage.id === "dashboard";
+  const isHome = activePage.id === "home";
 
   return (
     <div className="site-shell">
       <Head />
       <Body>
         <DocumentTitle viewName={activePage.title} />
-        {isDashboard ? <Home /> : <Account view={activePage.accountView} />}
+        {isHome ? <Home /> : <Account view={activePage.accountView} />}
       </Body>
       <Foot />
     </div>
