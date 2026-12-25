@@ -1,31 +1,30 @@
-const templateUrl = new URL("./document-title.html", import.meta.url);
 const styleUrl = new URL("./document-title.css", import.meta.url);
 
 class DocumentTitle extends HTMLElement {
-  async connectedCallback() {
-    if (this.shadowRoot) return;
+  connectedCallback() {
+    if (this.shadowRoot) {
+      this.updateTitle();
+      return;
+    }
 
     const root = this.attachShadow({ mode: "open" });
     const style = document.createElement("link");
     style.rel = "stylesheet";
     style.href = styleUrl.href;
-    root.append(style);
 
-    try {
-      const response = await fetch(templateUrl);
-      if (!response.ok) throw new Error(`Unable to load document title template: ${response.status}`);
-      root.insertAdjacentHTML("beforeend", await response.text());
-      this.updateTitle();
+    const heading = document.createElement("h1");
+    heading.className = "document-title";
+    heading.setAttribute("part", "heading");
 
-      this.titleObserver = new MutationObserver(() => this.updateTitle());
-      this.titleObserver.observe(document.head, {
-        subtree: true,
-        childList: true,
-        characterData: true
-      });
-    } catch (error) {
-      console.error(error);
-    }
+    root.append(style, heading);
+    this.updateTitle();
+
+    this.titleObserver = new MutationObserver(() => this.updateTitle());
+    this.titleObserver.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true
+    });
   }
 
   disconnectedCallback() {
@@ -34,7 +33,9 @@ class DocumentTitle extends HTMLElement {
 
   updateTitle() {
     const heading = this.shadowRoot?.querySelector(".document-title");
-    if (heading) heading.textContent = document.title;
+    if (heading) {
+      heading.textContent = document.title.trim() || "3B TECH HUB";
+    }
   }
 }
 
