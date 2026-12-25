@@ -1,14 +1,33 @@
 import { useSyncExternalStore } from "react";
 import Dashboard from "../views/Dashboard.jsx";
+import Overview from "../views/Overview.jsx";
+import ListView from "../views/List-View.jsx";
+import DetailView from "../views/Detail-View.jsx";
 import SignIn from "../views/SignIn.jsx";
 import SignUp from "../views/SignUp.jsx";
 import Profile from "../views/Profile.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 
 const routes = {
-  "/home": {
+  "/": {
     title: "Dashboard",
     component: Dashboard,
+  },
+  "/home": {
+    title: "Overview",
+    component: Overview,
+  },
+  "/home/overview": {
+    title: "Overview",
+    component: Overview,
+  },
+  "/home/list": {
+    title: "List View",
+    component: ListView,
+  },
+  "/home/detail": {
+    title: "Detail View",
+    component: DetailView,
   },
   "/account": {
     title: "Sign In",
@@ -29,8 +48,8 @@ const routes = {
 };
 
 function getRoute() {
-  if (typeof window === "undefined") return "/home";
-  return window.location.hash.replace(/^#/, "") || "/home";
+  if (typeof window === "undefined") return "/";
+  return window.location.hash.replace(/^#/, "") || "/";
 }
 
 function subscribe(callback) {
@@ -39,7 +58,7 @@ function subscribe(callback) {
 }
 
 export function useRoute() {
-  return useSyncExternalStore(subscribe, getRoute, () => "/home");
+  return useSyncExternalStore(subscribe, getRoute, () => "/");
 }
 
 export function navigate(path) {
@@ -53,10 +72,10 @@ export function navigate(path) {
  * Selects the active page view directly from the current URL.
  */
 export default function Route() {
-  const path = useRoute().replace(/\/+$/, "") || "/home";
+  const path = useRoute().replace(/\/+$/, "") || "/";
   const activeRoute =
     routes[path] ||
-    (path.startsWith("/account/") ? routes["/account"] : routes["/home"]);
+    (path.startsWith("/account/") ? routes["/account"] : routes["/"]);
   const ActiveView = activeRoute.component;
 
   return (
