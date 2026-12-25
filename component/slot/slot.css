@@ -59,3 +59,8 @@
   .slot-layout { gap: 0.25rem; padding: 0.25rem; }
   .slot-cell { min-height: 2.75rem; }
 }
+
+:host { border: var(--slot-border, 1px solid currentColor); }
+.slot-layout { border: 1px solid color-mix(in srgb, CanvasText 52%, transparent); }
+.slot-cell { border: 1px solid color-mix(in srgb, CanvasText 62%, transparent); }
+.slot-cell slot { box-sizing: border-box; border: 1px dashed color-mix(in srgb, CanvasText 30%, transparent); }
