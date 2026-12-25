@@ -8,7 +8,7 @@
 .page-card {
   width: 100%;
   min-width: 0;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
 }
 
 .page-grid {
@@ -16,7 +16,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min-width, 9rem)), 1fr));
   gap: var(--page-card-gap, 0.75rem);
   min-width: 0;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
 }
 .page-grid[hidden] { display: none; }
 
@@ -30,7 +30,7 @@
   min-width: 0;
   min-height: var(--page-card-min-height, 7rem);
   padding: var(--page-card-padding, 1rem);
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   border-radius: 0;
   background: var(--page-card-background, transparent);
   color: inherit;
@@ -47,7 +47,7 @@
   display: block;
   max-width: 100%;
   padding: 0.25rem;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   overflow-wrap: anywhere;
 }
 
@@ -65,7 +65,7 @@
 .empty-state {
   margin: 0;
   padding: 1rem;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   opacity: 0.7;
 }
-:host { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); }
+:host { box-sizing: border-box; border: var(--app-border); }
