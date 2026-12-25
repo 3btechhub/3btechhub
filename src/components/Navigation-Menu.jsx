@@ -23,7 +23,10 @@ export default function NavigationMenu({
     const toggleMenu = () => setIsOpen((open) => !open);
 
     const handlePointerDown = (event) => {
-      if (!menuRef.current?.contains(event.target)) {
+      if (
+        !menuRef.current?.contains(event.target) &&
+        !event.target.closest('[aria-label="Navigation menu"]')
+      ) {
         setIsOpen(false);
       }
     };
