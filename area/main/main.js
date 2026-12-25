@@ -10,7 +10,6 @@ class AppMainArea extends HTMLElement {
     if (this.shadowRoot.childNodes.length) return;
 
     await customElements.whenDefined("document-title");
-
     const [markup, stylesheet] = await Promise.all([
       fetch(new URL("./main.html", import.meta.url)).then((response) => {
         if (!response.ok) throw new Error("Unable to load Main markup.");
@@ -21,12 +20,11 @@ class AppMainArea extends HTMLElement {
 
     const template = document.createElement("template");
     template.innerHTML = markup;
-
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = stylesheet;
-
     this.shadowRoot.append(link, template.content.cloneNode(true));
+    document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "area" } }));
   }
 }
 
