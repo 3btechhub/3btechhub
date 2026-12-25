@@ -43,6 +43,18 @@ body {
   background: #fff;
 }
 
+.area-header,
+.area-footer {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+}
+
+.area-slots {
+  height: 100%;
+  align-items: center;
+}
+
 .area-content {
   overflow: auto;
 }
