@@ -74,11 +74,12 @@ export default function SlotItem({ item, area }) {
     link.href = favicon;
   }, [favicon]);
   const selectedMedia = getSlotMedia().find((entry) => entry.id === item.mediaId);
+  const selectedMediaUrl = selectedMedia?.dataUrl || selectedMedia?.url;
   const content = item.type === "text"
     ? <span className="slot-custom-text">{item.builtin === "brand-title" ? (brandTitle || item.value || item.label) : (item.value || item.label)}</span>
     : item.type === "image" || item.type === "icon"
-      ? selectedMedia?.dataUrl
-        ? <img className={item.type === "icon" ? "slot-custom-icon" : "slot-custom-image"} src={selectedMedia.dataUrl} alt={item.label} />
+      ? selectedMediaUrl
+        ? <img className={item.type === "icon" ? "slot-custom-icon" : "slot-custom-image"} src={selectedMediaUrl} alt={item.label} />
         : item.builtin ? <BuiltinIcon name={item.builtin} brandLogo={brandLogo} navigationOpen={navigationOpen} /> : <span className="slot-missing-media" aria-hidden="true">＋</span>
       : null;
   const className = area === "footer" ? "footer-icon-button" : "header-icon-button";
