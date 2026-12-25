@@ -3,12 +3,12 @@
 }
 
 :host {
-  display: block !important;
+  display: block;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   padding: 0.35rem;
-  border: 3px solid #e53935 !important;
+  border: 3px solid #e53935;
   background: #fff1f0;
 }
 
@@ -20,7 +20,7 @@
   width: 100%;
   min-width: 0;
   padding: 0.5rem;
-  border: 3px dashed #1565c0 !important;
+  border: 3px dashed #1565c0;
   background: #eaf3ff;
 }
 
@@ -33,10 +33,11 @@
   min-width: 0;
   min-height: 3.5rem;
   padding: 0.25rem;
-  border: 3px solid #2e7d32 !important;
+  border: 3px solid #2e7d32;
   background: #eaf7eb;
 }
 
+/* Each named slot has its own visible content boundary. */
 .slot-cell slot {
   display: flex;
   align-items: center;
@@ -45,28 +46,25 @@
   width: 100%;
   min-width: 0;
   min-height: 3rem;
-  border: 2px dashed #ef6c00 !important;
+  border: 2px dashed #ef6c00;
   background: #fff4e5;
 }
 
-/* Header: Slot 2 occupies the combined width of Slots 2–4. */
-:host([layout="header"]) .slot-cell:nth-child(2) {
-  grid-column: 2 / span 3;
-}
-:host([layout="header"]) .slot-cell:nth-child(3),
-:host([layout="header"]) .slot-cell:nth-child(4) {
-  display: none;
-}
-
-/* Footer: Slot 2 occupies the combined width of Slots 2–3. */
-:host([layout="footer"]) .slot-cell:nth-child(2) {
-  grid-column: 2 / span 2;
-}
-:host([layout="footer"]) .slot-cell:nth-child(3) {
-  display: none;
+/* Keep all five Slot cells visible and independent in Header and Footer. */
+:host([layout="header"]) .slot-cell,
+:host([layout="footer"]) .slot-cell {
+  display: flex;
+  grid-column: auto;
 }
 
 @media (max-width: 360px) {
-  .slot-layout { gap: 0.25rem; padding: 0.25rem; }
-  .slot-cell { min-height: 3.25rem; }
+  .slot-layout {
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  .slot-cell {
+    min-height: 3.25rem;
+    padding: 0.15rem;
+  }
 }
