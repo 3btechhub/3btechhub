@@ -150,8 +150,16 @@ export const VIEW_RECORDS = [
     path: "/customization/color", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
   {
-    id: "user-role-permission", name: "User Role Permission", component: "User-Role-Permission.jsx", parent: "administration.jsx",
-    path: "/administration/user-role-permission", accessPermission: ["Owner", "Admin"],
+    id: "user", name: "User", component: "User.jsx", parent: "administration.jsx",
+    path: "/administration/user", accessPermission: ["Owner", "Admin"],
+  },
+  {
+    id: "role", name: "Role", component: "Role.jsx", parent: "administration.jsx",
+    path: "/administration/role", accessPermission: ["Owner", "Admin"],
+  },
+  {
+    id: "permission", name: "Permission", component: "Permission.jsx", parent: "administration.jsx",
+    path: "/administration/permission", accessPermission: ["Owner", "Admin"],
   },
 ];
 
