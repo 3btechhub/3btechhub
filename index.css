@@ -68,11 +68,11 @@ app-footer-area { margin-top: auto; }
 
 
 :root {
-  --root-border: 2px solid color-mix(in srgb, CanvasText 70%, transparent);
-  --area-border: 2px solid color-mix(in srgb, CanvasText 58%, transparent);
-  --slot-border: 1px solid color-mix(in srgb, CanvasText 48%, transparent);
-  --component-border: 1px solid color-mix(in srgb, CanvasText 62%, transparent);
-  --content-border: 1px dashed color-mix(in srgb, CanvasText 55%, transparent);
+  --root-border: 2px solid color-mix(in srgb, CanvasText 92%, transparent);
+  --area-border: 2px solid color-mix(in srgb, CanvasText 92%, transparent);
+  --slot-border: 1px solid color-mix(in srgb, CanvasText 92%, transparent);
+  --component-border: 1px solid color-mix(in srgb, CanvasText 92%, transparent);
+  --content-border: 1px dashed color-mix(in srgb, CanvasText 92%, transparent);
 }
 #app-root { box-sizing: border-box; border: var(--root-border); }
 #app-page-outlet { box-sizing: border-box; border: var(--content-border); }
