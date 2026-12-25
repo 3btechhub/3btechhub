@@ -42,7 +42,19 @@
 .page-card-button:hover { background: var(--page-card-hover-background, var(--app-hover-background)); }
 .page-card-button:focus-visible { outline: var(--app-focus-outline); outline-offset: var(--app-focus-outline-offset); }
 
-.page-card-icon {\n  display: block;\n  width: var(--app-icon-size-large);\n  height: var(--app-icon-size-large);\n  flex: 0 0 auto;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: var(--app-icon-stroke-width);\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.page-card-title,
+.page-card-icon {
+  display: block;
+  width: var(--app-icon-size-large);
+  height: var(--app-icon-size-large);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--app-icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-card-title,
 .page-card-url {
   display: block;
   max-width: 100%;
