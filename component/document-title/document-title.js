@@ -1,29 +1,40 @@
-const styleUrl = new URL("./document-title.css", import.meta.url);
-
 class DocumentTitle extends HTMLElement {
-  connectedCallback() {
+  async connectedCallback() {
     if (this.shadowRoot) {
       this.updateTitle();
       return;
     }
 
     const root = this.attachShadow({ mode: "open" });
-    const style = document.createElement("link");
-    style.rel = "stylesheet";
-    style.href = styleUrl.href;
-    const heading = document.createElement("h1");
-    heading.className = "document-title";
-    heading.setAttribute("part", "heading");
-    root.append(style, heading);
-    this.updateTitle();
-    document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "component" } }));
 
-    this.titleObserver = new MutationObserver(() => this.updateTitle());
-    this.titleObserver.observe(document.head, {
-      subtree: true,
-      childList: true,
-      characterData: true
-    });
+    try {
+      const [markup, stylesheet] = await Promise.all([
+        fetch(new URL("./document-title.html", import.meta.url)).then((response) => {
+          if (!response.ok) throw new Error("Unable to load Document Title markup.");
+          return response.text();
+        }),
+        Promise.resolve(new URL("./document-title.css", import.meta.url).href)
+      ]);
+
+      const template = document.createElement("template");
+      template.innerHTML = markup;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = stylesheet;
+      root.append(link, template.content.cloneNode(true));
+      this.updateTitle();
+
+      this.titleObserver = new MutationObserver(() => this.updateTitle());
+      this.titleObserver.observe(document.head, {
+        subtree: true,
+        childList: true,
+        characterData: true
+      });
+
+      document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "component" } }));
+    } catch (error) {
+      console.error("Document Title Component failed:", error);
+    }
   }
 
   disconnectedCallback() {
