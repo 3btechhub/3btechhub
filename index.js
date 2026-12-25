@@ -162,7 +162,7 @@ async function startApplication() {
       (element) => {
         element.setAttribute("alt", "3B TECH HUB");
         element.setAttribute("fallback", "3B");
-        element.setAttribute("size", "2.25rem");
+        element.setAttribute("size", "var(--app-logo-size)");
       }
     );
 
