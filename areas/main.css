@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+main {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+}
