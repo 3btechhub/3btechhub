@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "../auth/Database.js";
 const KEY="3btechhub:manager:notifications";
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}}
 export default function Notification(){
  const [records,setRecords]=useState(read);
+ useEffect(()=>{let active=true;supabase.from("app_records").select("record_id,data").eq("collection","notifications").then(({data,error})=>{if(active&&!error&&data)setRecords(data.map(row=>({...row.data,id:row.record_id}))) });return()=>{active=false}},[]);
  const [draft,setDraft]=useState({name:"",message:"",roles:"",regions:"",status:"Draft"});
  const [preview,setPreview]=useState(false);
  const [message,setMessage]=useState("");
- function save(event){event.preventDefault();if(!draft.name.trim()||!draft.message.trim()){setMessage("Title and message are required.");return}
+ async function save(event){event.preventDefault();if(!draft.name.trim()||!draft.message.trim()){setMessage("Title and message are required.");return}
  const item={...draft,id:globalThis.crypto?.randomUUID?.()||String(Date.now()),createdAt:new Date().toISOString()};
- const next=[item,...records];setRecords(next);localStorage.setItem(KEY,JSON.stringify(next));setDraft({name:"",message:"",roles:"",regions:"",status:"Draft"});setPreview(false);setMessage("Notification record saved in this browser.");
+ const next=[item,...records];setRecords(next);localStorage.setItem(KEY,JSON.stringify(next));const {error}=await supabase.from("app_records").upsert({collection:"notifications",record_id:item.id,data:item},{onConflict:"collection,record_id"});setDraft({name:"",message:"",roles:"",regions:"",status:"Draft"});setPreview(false);setMessage(error?"Notification saved in this browser only.":"Notification campaign saved to the shared database.");
  }
  return <main style={{padding:24,maxWidth:900,margin:"0 auto"}}><h1>Notifications</h1><p>Create notification records, preview a test message, and review notification history.</p>
  <form onSubmit={save} style={{display:"grid",gap:12,padding:18,border:"1px solid #cbd5e1",borderRadius:10,background:"var(--surface-color,#fff)"}}>
