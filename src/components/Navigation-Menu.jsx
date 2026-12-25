@@ -191,8 +191,16 @@ export default function NavigationMenu({ children, className = "", style = {}, l
     if (!user) return;
     supabase.from("user_preferences").select("region,language").eq("user_id", user.id).maybeSingle()
       .then(({ data }) => {
-        if (data?.region) { setActiveRegion(data.region); localStorage.setItem("3btechhub:active-region", data.region); }
-        if (data?.language) { setActiveLanguage(data.language); applyLanguage(data.language); localStorage.setItem("3btechhub:active-language", data.language); }
+        if (data?.region) {
+          setActiveRegion(data.region);
+          localStorage.setItem("3btechhub:active-region", data.region);
+        }
+        const language = data?.language || (data?.region ? defaultLanguageForRegion(data.region) : null);
+        if (language) {
+          setActiveLanguage(language);
+          applyLanguage(language);
+          localStorage.setItem("3btechhub:active-language", language);
+        }
       });
   }, [user?.id]);
 
