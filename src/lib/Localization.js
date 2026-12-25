@@ -79,11 +79,14 @@ function translateElement(element) {
     const translated = translateText(node.nodeValue || "");
     if (translated !== node.nodeValue) node.nodeValue = translated;
   }
-  for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
-    if (element.hasAttribute(attribute)) {
-      const value = element.getAttribute(attribute);
-      const translated = translateText(value);
-      if (translated !== value) element.setAttribute(attribute, translated);
+  const elements = [element, ...element.querySelectorAll("*")];
+  for (const currentElement of elements) {
+    for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
+      if (currentElement.hasAttribute(attribute)) {
+        const value = currentElement.getAttribute(attribute);
+        const translated = translateText(value);
+        if (translated !== value) currentElement.setAttribute(attribute, translated);
+      }
     }
   }
 }
@@ -102,10 +105,13 @@ function restoreEnglish(element) {
     const restored = reverse.get(value.trim());
     if (restored) node.nodeValue = leading + restored + trailing;
   }
-  for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
-    if (element.hasAttribute(attribute)) {
-      const value = element.getAttribute(attribute);
-      if (reverse.has(value)) element.setAttribute(attribute, reverse.get(value));
+  const elements = [element, ...element.querySelectorAll("*")];
+  for (const currentElement of elements) {
+    for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
+      if (currentElement.hasAttribute(attribute)) {
+        const value = currentElement.getAttribute(attribute);
+        if (reverse.has(value)) currentElement.setAttribute(attribute, reverse.get(value));
+      }
     }
   }
 }
