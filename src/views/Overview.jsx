@@ -55,7 +55,7 @@ function SectionHeading({ title, subtitle, path }) {
   return (
     <div className="overview-heading">
       <div>
-        <h2>{title}</h2>
+        <button type="button" className="overview-section-title" onClick={() => navigate(path)}>{title}</button>
         {subtitle && <p>{subtitle}</p>}
       </div>
       <button type="button" className="overview-view-all" onClick={() => navigate(path)}>
@@ -144,23 +144,23 @@ export default function Overview() {
         .overview-page h1{font-size:clamp(25px,4vw,32px);margin:0 0 26px;font-weight:750;letter-spacing:-.03em}
         .overview-section{margin:0 0 34px;min-width:0}
         .overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-        .overview-heading h2{font-size:19px;margin:0;font-weight:750;letter-spacing:-.02em}
+        .overview-section-title{border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;font-size:19px;font-weight:750;letter-spacing:-.02em;cursor:pointer}.overview-section-title:focus-visible{outline:2px solid var(--primary-color,#2563eb);outline-offset:4px;border-radius:3px}
         .overview-heading p{margin:4px 0 0;color:var(--overview-muted);font-size:13px}
         .overview-view-all{border:0;background:transparent;color:var(--primary-color,#2563eb);font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;padding:8px 0 8px 8px}
         .overview-view-all span{font-size:17px;margin-left:3px}
         .overview-empty{padding:20px;border:1px dashed var(--overview-line);border-radius:14px;color:var(--overview-muted);font-size:14px;text-align:center}
         .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-        .service-tile{min-height:112px;border:1px solid var(--overview-line);border-radius:17px;background:var(--card-background, #fff);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:17px;text-align:left;box-shadow:0 4px 14px rgba(15,23,42,.045)}
+        .service-tile{width:100%;min-height:112px;cursor:pointer;color:inherit;font:inherit;border:1px solid var(--overview-line);border-radius:17px;background:var(--card-background, #fff);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:17px;text-align:left;box-shadow:0 4px 14px rgba(15,23,42,.045)}
         .service-icon{width:43px;height:43px;border-radius:13px;background:var(--surface-secondary,#f1f5f9);display:grid;place-items:center;font-size:23px}
         .service-tile strong{font-size:14px}
         .product-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,42%);gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
-        .product-card{scroll-snap-align:start;min-width:0;overflow:hidden;border:1px solid var(--overview-line);border-radius:16px;background:var(--card-background,#fff)}
+        .product-card{display:block;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;scroll-snap-align:start;min-width:0;overflow:hidden;border:1px solid var(--overview-line);border-radius:16px;background:var(--card-background,#fff)}
         .product-art{height:112px;display:grid;place-items:center;background:linear-gradient(135deg,#e0f2fe,#eef2ff);font-size:43px}
         .product-info{padding:12px}
         .product-info strong{display:block;font-size:14px;line-height:1.35}
         .product-info small{display:block;margin-top:5px;color:var(--overview-muted);font-size:12px}
         .technician-list,.workshop-list{display:grid;gap:12px}
-        .technician-card{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--overview-line);border-radius:17px;background:var(--card-background,#fff);box-shadow:0 4px 14px rgba(15,23,42,.04)}
+        .technician-card{width:100%;text-align:left;color:inherit;cursor:pointer;font:inherit;display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--overview-line);border-radius:17px;background:var(--card-background,#fff);box-shadow:0 4px 14px rgba(15,23,42,.04)}
         .technician-avatar{width:62px;height:62px;flex:0 0 62px;border-radius:18px;background:var(--surface-secondary,#eef2ff);display:grid;place-items:center;font-size:27px}
         .technician-info{min-width:0}
         .technician-info h3,.workshop-info h3{font-size:15px;margin:0 0 5px}
@@ -169,7 +169,7 @@ export default function Overview() {
         .workshop-card{overflow:hidden;border:1px solid var(--overview-line);border-radius:17px;background:var(--card-background,#fff)}
         .workshop-banner{height:104px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(120deg,#dbeafe,#e0e7ff);color:#1e40af;font-size:35px}
         .workshop-banner span{font-size:12px;font-weight:750;letter-spacing:.12em}
-        .workshop-info{padding:14px}
+        .workshop-info{padding:14px}.workshop-open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
         .workshop-location{display:flex;align-items:flex-start;gap:7px}
         .workshop-map{display:inline-flex;margin-top:8px;color:var(--primary-color,#2563eb);font-size:13px;font-weight:700;text-decoration:none}
         .gallery-masonry{columns:2;column-gap:12px}
@@ -192,7 +192,7 @@ export default function Overview() {
         {allServices.length ? (
           <div className="service-grid">
             {allServices.map((service, index) => (
-              <article className="service-tile" key={service.id || service.name || index}>
+              <button type="button" className="service-tile" key={service.id || service.name || index} onClick={() => navigate(`/home/service?id=${encodeURIComponent(service.id || `static-service-${index}`)}&collection=services`)}>
                 <span className="service-icon" aria-hidden="true">{serviceIcons[service.name] || "✦"}</span>
                 <strong>{service.name}</strong>
               </article>
@@ -206,7 +206,7 @@ export default function Overview() {
         {products.length ? (
           <div className="product-carousel">
             {products.map((product, index) => (
-              <article className="product-card" key={product.id || product.name || index}>
+              <button type="button" className="product-card" key={product.id || product.name || index} onClick={() => navigate(`/home/product?id=${encodeURIComponent(product.id || `static-product-${index}`)}&collection=products`)}>
                 <div className="product-art" aria-hidden="true">{categoryIcons[product.category] || "▧"}</div>
                 <div className="product-info">
                   <strong>{product.name}</strong>
@@ -223,7 +223,7 @@ export default function Overview() {
         {technicians.length ? (
           <div className="technician-list">
             {technicians.map((technician, index) => (
-              <article className="technician-card" key={technician.id || technician.name || index}>
+              <button type="button" className="technician-card" key={technician.id || technician.name || index} onClick={() => navigate(`/home/technician?id=${encodeURIComponent(technician.id || `static-technician-${index}`)}&collection=technicians`)}>
                 <div className="technician-avatar" aria-hidden="true">👨‍🔧</div>
                 <div className="technician-info">
                   <h3>{technician.name}</h3>
