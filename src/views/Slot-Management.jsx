@@ -1,10 +1,11 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { PAGES, VIEW_RECORDS } from "../data/Pages.js";
 import {
   DEFAULT_SLOT_CONFIG, getSlotConfig, getSlotConfigSnapshot, getSlotMedia,
   resetSlotConfig, saveSlotConfig, saveSlotMedia, subscribeSlotConfig,
 } from "../lib/Slot-Config.js";
 import { supabase } from "../auth/Database.js";
+import { useAuth } from "../auth/Auth.jsx";
 import "./Slot-Management.css";
 
 const DESTINATIONS = [
@@ -43,6 +44,18 @@ function SlotSection({ area, title, items, onChange, onEdit }) {
 
 export default function SlotManagement() {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => JSON.stringify(DEFAULT_SLOT_CONFIG));
+  const { user } = useAuth();
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    supabase.from("app_records").select("record_id,data").eq("collection", "slot-media").then(({ data, error }) => {
+      if (active && !error && data) {
+        localStorage.setItem("3btechhub:slot-media", JSON.stringify(data.map((row) => ({ ...row.data, id: row.record_id }))));
+        window.dispatchEvent(new Event("3btechhub:slot-config-change"));
+      }
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   const config = getSlotConfig();
   const media = getSlotMedia();
   const [draft, setDraft] = useState(blankDraft);
