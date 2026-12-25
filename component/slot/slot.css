@@ -1,18 +1,4 @@
-:host(:not([data-ready])) {
-  visibility: hidden;
-}
-
-:host {
-  opacity: 0;
-  transform: perspective(900px) rotateY(-5deg) translateX(10px);
-  transform-origin: left center;
-  transition: opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-:host([data-visible="true"]) {
-  opacity: 1;
-  transform: perspective(900px) rotateY(0) translateX(0);
-}
+:host(:not([data-ready])) { visibility: hidden; }
 
 :host {
   display: block;
@@ -52,6 +38,24 @@
   min-height: inherit;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host { transition: none; transform: none; }
+/* Header: Slot 2 occupies the combined width of Slots 2–4. */
+:host([layout="header"]) .slot-cell:nth-child(2) {
+  grid-column: 2 / span 3;
+}
+:host([layout="header"]) .slot-cell:nth-child(3),
+:host([layout="header"]) .slot-cell:nth-child(4) {
+  display: none;
+}
+
+/* Footer: Slot 2 occupies the combined width of Slots 2–3. */
+:host([layout="footer"]) .slot-cell:nth-child(2) {
+  grid-column: 2 / span 2;
+}
+:host([layout="footer"]) .slot-cell:nth-child(3) {
+  display: none;
+}
+
+@media (max-width: 360px) {
+  .slot-layout { gap: 0.25rem; padding: 0.25rem; }
+  .slot-cell { min-height: 2.75rem; }
 }
