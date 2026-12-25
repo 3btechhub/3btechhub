@@ -86,7 +86,19 @@ function createHomeControl(slotHost) {
   button.slot = "slot-1";
   button.setAttribute("aria-label", "Home");
   button.title = "Home";
-  button.textContent = "⌂";
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.classList.add("app-icon");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M3 10.8 12 3l9 7.8M5.5 9.2V21h13V9.2M9.5 21v-7h5v7");
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", "currentColor");
+  path.setAttribute("stroke-width", "1.8");
+  path.setAttribute("stroke-linecap", "round");
+  path.setAttribute("stroke-linejoin", "round");
+  icon.append(path);
+  button.append(icon);
   button.addEventListener("click", () => {
     document.dispatchEvent(new CustomEvent("app-home-request", {
       detail: { page: "home" }
