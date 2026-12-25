@@ -60,7 +60,7 @@
 }
 .panel > slot {
   display: grid;
-  gap: var(--app-space-2);
+  gap: var(--app-gap);
 }
 ::slotted(button),
 ::slotted([role="menuitem"]),
