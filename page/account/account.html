@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account</title>
+  <link rel="stylesheet" href="./account.css">
+  <script type="module" src="./account.js"></script>
+</head>
+<body>
+  <section class="account-page" aria-labelledby="account-title">
+    <h1 id="account-title">Account</h1>
+    <section class="account-panel" data-account-view="sign-in">
+      <h2>Sign In</h2>
+      <form data-account-form="sign-in">
+        <input name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+        <input name="password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+        <div class="account-actions">
+          <button type="submit">Sign In</button>
+          <button type="button" data-show-view="sign-up">Sign Up</button>
+        </div>
+      </form>
+    </section>
+    <section class="account-panel" data-account-view="sign-up" hidden>
+      <h2>Sign Up</h2>
+      <form data-account-form="sign-up">
+        <input name="name" type="text" autocomplete="name" placeholder="Name" aria-label="Name" required>
+        <input name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+        <input name="password" type="password" autocomplete="new-password" placeholder="Password" aria-label="Password" required>
+        <div class="account-actions">
+          <button type="button" data-show-view="sign-in">Sign In</button>
+          <button type="submit">Sign Up</button>
+        </div>
+      </form>
+    </section>
+    <section class="account-panel" data-account-view="profile" hidden>
+      <h2>Profile</h2>
+      <div class="profile-avatar" aria-label="Human Avatar" role="img">◉</div>
+      <p data-profile-name>Name</p>
+      <p data-profile-role>Role</p>
+      <p data-profile-email>Email</p>
+      <button class="sign-out" type="button" data-sign-out>Sign Out</button>
+    </section>
+    <p class="account-status" role="status" aria-live="polite"></p>
+  </section>
+</body>
+</html>
