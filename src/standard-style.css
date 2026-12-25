@@ -6,6 +6,9 @@
   --text-color: #172033;
   --border-color: #cbd5e1;
   --muted-color: #64748b;
+  --card-background: var(--surface-color);
+  --surface-secondary: var(--app-background);
+  --primary-color: #2563eb;
   background: var(--app-background);
   color: var(--text-color);
 }
@@ -98,4 +101,5 @@ html, body, #app { background-color: var(--app-background); color: var(--text-co
 body { color: var(--text-color); }
 button, input, select, textarea { font-family: inherit; }
 input, select, textarea { color: var(--text-color); background-color: var(--surface-color); border-color: var(--border-color); color-scheme: inherit; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--primary-color); }
 ::placeholder { color: var(--muted-color); opacity: 1; }
