@@ -1,4 +1,41 @@
-:host { position: relative; display: inline-flex; }
-.trigger { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.panel { position: absolute; z-index: 1000; inset-block-start: calc(100% + .5rem); inset-inline-end: 0; display: grid; gap: .5rem; width: min(20rem, calc(100vw - 2rem)); padding: 1rem; border: 1px solid currentColor; background: Canvas; color: CanvasText; box-shadow: 0 8px 24px #0002; }
+:host {
+  position: relative;
+  display: inline-flex;
+  color: inherit;
+  font: inherit;
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: .4rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.panel {
+  position: absolute;
+  z-index: 1000;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  display: grid;
+  gap: .5rem;
+  box-sizing: border-box;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: min(70vh, 32rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 8px 24px #0002;
+}
+.empty { margin: 0; }
 [hidden] { display: none !important; }
