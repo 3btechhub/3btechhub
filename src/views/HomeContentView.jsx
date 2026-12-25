@@ -279,7 +279,7 @@ export default function HomeContentView({ viewKey }) {
       </section> : <p className="content-empty">This item is unavailable.</p>}
     </> : <>
       <h1>{config.name}</h1>
-      <p className="content-intro">{listConfig.purpose}</p>
+      <p className="content-intro">{config.listPurpose || listConfig.purpose}</p>
       <input className="content-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder={`Search ${config.name.toLowerCase()}...`} aria-label={`Search ${config.name.toLowerCase()}`} />
       {filteredRecords.length ? <div className={`content-${viewKey}-${viewKey === "service" ? "grid" : viewKey === "product" ? "grid" : viewKey === "technician" ? "list" : viewKey === "workshop" ? "grid" : "grid"}`}>
         {filteredRecords.map(renderListItem)}
