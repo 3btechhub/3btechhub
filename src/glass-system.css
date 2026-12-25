@@ -113,3 +113,34 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     background: var(--surface-color) !important;
   }
 }
+
+
+/* Consistent treatment for additional and future card/panel components. */
+main [class*="card"]:not(.page-card-grid),
+main [class$="-panel"],
+main article,
+main details,
+main > .view-surface,
+main > .content-surface {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--glass-radius) !important;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+  box-shadow: var(--glass-shadow) !important;
+}
+main [class*="card"]:not(.page-card-grid):hover,
+main article:hover {
+  border-color: color-mix(in srgb, var(--border-color) 92%, var(--text-color)) !important;
+}
+main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+main th, main td { border-color: var(--glass-border); }
