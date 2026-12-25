@@ -30,6 +30,7 @@ import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
 import { getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
+import { supabase } from "../auth/Database.js";
 
 const components = {
   "Dashboard.jsx": Dashboard,
@@ -122,6 +123,9 @@ export default function Route() {
       });
       window.localStorage.setItem(key, JSON.stringify(records.slice(0, 1000)));
       window.dispatchEvent(new Event("3btechhub:management-change"));
+      if (user?.id) {
+        supabase.from("activity_events").insert({ user_id: user.id, action: "Navigate", route: path }).then(() => {});
+      }
     } catch {
       // Activity logging must not block route rendering.
     }
