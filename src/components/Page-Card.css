@@ -8,6 +8,7 @@
   padding: 14px;
 }
 
+/* Page cards use the same surface treatment as Slot cells. */
 .page-card {
   position: relative;
   display: flex;
@@ -20,24 +21,28 @@
   box-sizing: border-box;
   padding: 16px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  background: var(--surface-color);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-color) 0%, var(--app-background) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(15, 23, 42, 0.08);
   color: var(--text-color);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .page-card:hover {
   border-color: var(--muted-color);
-  box-shadow: 0 9px 24px rgba(15, 23, 42, 0.16);
-  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 14px rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px);
 }
 
 .page-card:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .page-card:focus-visible {
@@ -51,9 +56,13 @@
   height: 40px;
   flex: 0 0 40px;
   place-items: center;
-  border-radius: 13px;
-  background: var(--app-background);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-color) 0%, var(--app-background) 100%);
   color: var(--text-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .page-card__icon svg {
@@ -69,71 +78,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Shape rules use data attributes and stronger selectors so generic card
-   styles cannot flatten the purpose-specific silhouettes. */
-
-/* Home: open organic doorway silhouette. */
-.page-card[data-card-style="home"] {
-  min-height: 118px;
-  border-radius: 42% 58% 48% 52% / 24% 24% 76% 76% !important;
-  padding-inline: 17px;
-}
-
-/* Account: full capsule, reflecting a personal access point. */
-.page-card[data-card-style="account"] {
-  border-radius: 999px !important;
-  padding-inline: 18px;
-}
-
-/* Settings: gear-inspired notched control panel. */
-.page-card[data-card-style="settings"] {
-  border-radius: 0 !important;
-  clip-path: polygon(12% 0, 38% 0, 50% 10%, 62% 0, 88% 0, 88% 25%, 100% 38%, 100% 62%, 88% 75%, 88% 100%, 62% 100%, 50% 90%, 38% 100%, 12% 100%, 12% 75%, 0 62%, 0 38%, 12% 25%) !important;
-  padding: 18px 15px;
-}
-
-/* Content: layered document silhouette. */
-.page-card[data-card-style="content"] {
-  border-radius: 5px 20px 5px 20px !important;
-  box-shadow: 5px 5px 0 var(--app-background), 8px 8px 0 var(--border-color), 0 4px 12px rgba(15, 23, 42, 0.10);
-  margin: 0 5px 5px 0;
-}
-
-/* Media: circular lens/disc. */
-.page-card[data-card-style="media"] {
-  width: min(100%, 148px);
-  min-height: 112px;
-  aspect-ratio: 1;
-  justify-self: center;
-  border-radius: 50% !important;
-  padding: 15px;
-}
-
-/* Preferences: arch-top shape, like a personal settings portal. */
-.page-card[data-card-style="preferences"] {
-  border-radius: 50% 50% 12px 12px / 34% 34% 12px 12px !important;
-  padding-top: 22px;
-}
-
-/* Customization: angled canvas with two clipped corners. */
-.page-card[data-card-style="customization"] {
-  border-radius: 0 !important;
-  clip-path: polygon(0 0, 86% 0, 100% 18%, 100% 100%, 14% 100%, 0 82%) !important;
-  padding-inline: 16px;
-}
-
-/* Administration: shield silhouette. */
-.page-card[data-card-style="administration"] {
-  border-radius: 0 !important;
-  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%) !important;
-  padding: 17px 14px 24px;
-}
-
-/* Future pages: distinct neutral fallback, without changing navigation. */
-.page-card[data-card-style="general"] {
-  border-radius: 14px 14px 14px 4px !important;
-}
-
 @media (max-width: 360px) {
   .page-card-grid {
     gap: 11px;
@@ -143,11 +87,6 @@
   .page-card {
     min-height: 100px;
     padding: 12px 8px;
-  }
-
-  .page-card[data-card-style="media"] {
-    min-height: 100px;
-    padding: 11px;
   }
 }
 
