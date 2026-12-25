@@ -1,6 +1,15 @@
 :root {
   font-family: Arial, sans-serif;
-  background: #f2f4f7;
+  --app-background: var(--app-background);
+  --surface-color: #ffffff;
+  --text-color: #172033;
+  --border-color: #cbd5e1;
+  --muted-color: #64748b;
+  background: var(--app-background);
+  color: var(--text-color);
+}
+:root[data-color-mode="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -38,9 +47,9 @@ body {
 .area-footer {
   min-width: 0;
   min-height: 0;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface-color);
 }
 
 .area-header,
