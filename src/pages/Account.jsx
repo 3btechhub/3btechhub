@@ -5,8 +5,7 @@ import { navigate, useRoute } from "../lib/useRoute.js";
 export default function Account() {
   const { user, loading, signIn, signUp, signOut } = useAuth();
   const route = useRoute();
-  const isSignUpRoute = route === "/account/signup";
-  const [mode, setMode] = useState(isSignUpRoute ? "signup" : "signin");
+  const mode = route === "/account/signup" ? "signup" : "signin";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -69,7 +68,6 @@ export default function Account() {
   };
 
   const changeMode = (nextMode) => {
-    setMode(nextMode);
     setError("");
     setMessage("");
     navigate(nextMode === "signup" ? "/account/signup" : "/account/signin");
