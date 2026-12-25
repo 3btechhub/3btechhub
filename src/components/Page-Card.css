@@ -8,7 +8,6 @@
 }
 
 .page-card {
-  --card-shape-radius: 16px;
   display: flex;
   min-width: 0;
   min-height: 104px;
@@ -19,7 +18,7 @@
   box-sizing: border-box;
   padding: 14px 10px;
   border: 1px solid var(--border-color);
-  border-radius: var(--card-shape-radius);
+  border-radius: 16px;
   background: var(--surface-color);
   color: var(--text-color);
   text-align: center;
@@ -68,53 +67,64 @@
   overflow-wrap: anywhere;
 }
 
-/* 1. Pill */
-.page-card--pill {
-  --card-shape-radius: 999px;
-  padding-inline: 14px;
-}
-
-/* 2. Hexagon */
-.page-card--hexagon {
-  border-radius: 0;
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  background: var(--surface-color);
-  box-shadow: none;
-  outline-offset: 2px;
-  filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.16));
-}
-
-/* 3. Diagonal corner */
-.page-card--diagonal {
-  --card-shape-radius: 13px;
-  clip-path: polygon(0 0, 84% 0, 100% 18%, 100% 100%, 0 100%);
-}
-
-/* 4. Asymmetric corners */
-.page-card--asymmetric {
-  border-radius: 28px 8px 26px 8px;
-}
-
-/* 5. Organic silhouette */
-.page-card--organic {
+/* Home: welcoming, open organic silhouette. */
+.page-card--home {
   border-radius: 38% 62% 54% 46% / 18% 30% 70% 82%;
+  min-height: 112px;
 }
 
-/* 6. Notched edges */
-.page-card--notched {
+/* Account: approachable capsule form. */
+.page-card--account {
+  border-radius: 999px;
+  padding-inline: 16px;
+}
+
+/* Settings: precision-cut gear-inspired silhouette. */
+.page-card--settings {
   border-radius: 0;
-  clip-path: polygon(0 0, 42% 0, 50% 9%, 58% 0, 100% 0, 100% 42%, 92% 50%, 100% 58%, 100% 100%, 58% 100%, 50% 92%, 42% 100%, 0 100%, 0 58%, 8% 50%, 0 42%);
+  clip-path: polygon(12% 0, 38% 0, 50% 10%, 62% 0, 88% 0, 88% 25%, 100% 38%, 100% 62%, 88% 75%, 88% 100%, 62% 100%, 50% 90%, 38% 100%, 12% 100%, 12% 75%, 0 62%, 0 38%, 12% 25%);
+  padding: 16px 13px;
 }
 
-/* 7. Ticket silhouette */
-.page-card--ticket {
-  border-radius: 13px;
-  background:
-    radial-gradient(circle at 0 50%, var(--app-background) 0 9px, transparent 10px),
-    radial-gradient(circle at 100% 50%, var(--app-background) 0 9px, transparent 10px),
-    var(--surface-color);
-  border-style: dashed;
-  border-width: 1.5px;
+/* Content: layered document/card impression. */
+.page-card--content {
+  border-radius: 5px 18px 5px 18px;
+  box-shadow: 4px 4px 0 var(--app-background), 7px 7px 0 var(--border-color), 0 3px 12px rgba(15, 23, 42, 0.08);
+  margin: 0 4px 4px 0;
+}
+
+/* Media: compact circular lens/disc form. */
+.page-card--media {
+  width: min(100%, 150px);
+  min-height: 112px;
+  justify-self: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 16px;
+}
+
+/* Preferences: arch, suggesting personal choices and configuration. */
+.page-card--preferences {
+  border-radius: 48% 48% 12px 12px / 34% 34% 12px 12px;
+  padding-top: 20px;
+}
+
+/* Customization: angled creative canvas. */
+.page-card--customization {
+  border-radius: 12px 28px 12px 28px;
+  clip-path: polygon(0 0, 88% 0, 100% 14%, 100% 100%, 12% 100%, 0 86%);
+}
+
+/* Administration: shield form suggesting control and protection. */
+.page-card--administration {
+  border-radius: 18px 18px 38% 38%;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  padding-bottom: 22px;
+}
+
+/* Unknown/future pages receive a neutral shape without breaking navigation. */
+.page-card--general {
+  border-radius: 14px 14px 14px 4px;
 }
 
 @media (max-width: 360px) {
@@ -126,6 +136,11 @@
   .page-card {
     min-height: 96px;
     padding: 11px 7px;
+  }
+
+  .page-card--media {
+    min-height: 100px;
+    padding: 12px;
   }
 }
 
