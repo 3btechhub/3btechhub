@@ -1,0 +1,115 @@
+/* 3B TECH HUB — Unified Glassmorphism Design System
+   Shared surface tokens and component treatments for Light and Dark modes. */
+:root {
+  --glass-blur: 16px;
+  --glass-blur-strong: 24px;
+  --glass-radius: 16px;
+  --glass-border: color-mix(in srgb, var(--border-color) 72%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface-color) 76%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--surface-color) 88%, transparent);
+  --glass-shadow: 0 8px 28px rgba(15, 23, 42, .10), inset 0 1px 0 rgba(255,255,255,.42);
+  --glass-shadow-raised: 0 16px 42px rgba(15, 23, 42, .16), inset 0 1px 0 rgba(255,255,255,.48);
+  --glass-highlight: color-mix(in srgb, var(--surface-color) 64%, transparent);
+}
+:root[data-color-mode="dark"] {
+  --glass-fill: color-mix(in srgb, var(--surface-color) 78%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--surface-color) 91%, transparent);
+  --glass-shadow: 0 8px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.08);
+  --glass-shadow-raised: 0 16px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.10);
+  --glass-highlight: rgba(255,255,255,.08);
+}
+:root { --glass-backdrop: saturate(155%) blur(var(--glass-blur)); }
+
+.area-header, .area-content, .area-footer,
+.slot-cell, .page-card, .page-card__icon,
+.navigation-menu, .navigation-menu-link,
+.navigation-menu-control select,
+.header-notification-panel, .header-notification-item,
+.footer-quick-list, .footer-quick-list li button,
+.profile-card, .profile-detail,
+.account-form,
+.management-panel__form, .management-panel__records,
+.management-panel__records li,
+.slot-manager-editor, .slot-manager-section, .slot-manager-item,
+.brand-card,
+.app-toast {
+  border: 1px solid var(--glass-border) !important;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+  box-shadow: var(--glass-shadow) !important;
+}
+.area-header, .area-footer, .area-content { border-radius: var(--glass-radius) !important; }
+.slot-cell, .page-card, .page-card__icon,
+.navigation-menu, .navigation-menu-link,
+.navigation-menu-control select,
+.header-notification-panel, .header-notification-item,
+.footer-quick-list, .footer-quick-list li button,
+.profile-card, .profile-detail,
+.management-panel__form, .management-panel__records,
+.management-panel__records li,
+.slot-manager-editor, .slot-manager-section, .slot-manager-item,
+.brand-card { border-radius: var(--glass-radius) !important; }
+
+.page-card:hover, .navigation-menu-link:hover, .navigation-menu-link:focus-visible,
+.footer-quick-list li button:hover, .footer-quick-list li button:focus-visible {
+  background: var(--glass-fill-strong) !important;
+  box-shadow: var(--glass-shadow-raised) !important;
+}
+.page-card__icon { background: var(--glass-highlight) !important; }
+.header-notification-panel, .footer-quick-list, .navigation-menu {
+  background: var(--glass-fill-strong) !important;
+  -webkit-backdrop-filter: saturate(170%) blur(var(--glass-blur-strong));
+  backdrop-filter: saturate(170%) blur(var(--glass-blur-strong));
+  box-shadow: var(--glass-shadow-raised) !important;
+}
+.account-form { width: min(100%, 420px); padding: 22px; border-radius: 20px !important; }
+.account-form-field input, .profile-name-input,
+.management-panel__field input, .management-panel__field select,
+.management-panel__field textarea, .management-panel__list-heading input,
+.slot-manager-editor input, .slot-manager-editor select, .slot-manager-editor textarea,
+.brand-field input, main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+main select, main textarea {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
+  color: var(--text-color) !important;
+}
+.account-form-actions button, .profile-actions button,
+.management-panel button, .slot-manager-form-actions button,
+.slot-manager-item-actions button, .slot-manager-reset,
+.brand-actions button, main button:not(.profile-signout-button):not(.brand-danger) {
+  border-radius: 12px;
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
+}
+.app-toast { border-radius: 14px !important; background: var(--glass-fill-strong) !important; color: var(--text-color) !important; }
+.app-toast--error { background: color-mix(in srgb, #9f2424 82%, transparent) !important; color: #fff !important; }
+.management-panel__form, .management-panel__records,
+.slot-manager-editor, .slot-manager-section, .brand-card { padding: 18px; }
+main > form, main > section[role="status"] {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--glass-radius) !important;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+  box-shadow: var(--glass-shadow) !important;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline-color: var(--primary-color);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .area-header, .area-content, .area-footer,
+  .slot-cell, .page-card, .page-card__icon,
+  .navigation-menu, .navigation-menu-link, .header-notification-panel,
+  .header-notification-item, .footer-quick-list, .footer-quick-list li button,
+  .profile-card, .profile-detail, .account-form,
+  .management-panel__form, .management-panel__records, .management-panel__records li,
+  .slot-manager-editor, .slot-manager-section, .slot-manager-item, .brand-card, .app-toast {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-color) !important;
+  }
+}
