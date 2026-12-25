@@ -1,24 +1,101 @@
 class AppNotification extends HTMLElement {
-  constructor() { super(); this.attachShadow({ mode: "open" }); this.onOutside = this.onOutside.bind(this); }
-  async connectedCallback() {
-    if (this.shadowRoot.childNodes.length) return;
-    try {
-      const markup = await fetch(new URL("./notification.html", import.meta.url)).then(r => { if (!r.ok) throw new Error("Unable to load Notification markup."); return r.text(); });
-      const template = document.createElement("template"); template.innerHTML = markup;
-      const style = document.createElement("link"); style.rel = "stylesheet"; style.href = new URL("./notification.css", import.meta.url).href;
-      await new Promise((resolve, reject) => { style.onload = resolve; style.onerror = reject; this.shadowRoot.append(style); });
-      this.shadowRoot.append(template.content.cloneNode(true));
-      this.button = this.shadowRoot.querySelector("button"); this.panel = this.shadowRoot.querySelector(".panel"); this.count = this.shadowRoot.querySelector(".count");
-      this.button.addEventListener("click", () => this.toggle());
-      this.syncCount();
-      this.observer = new MutationObserver(() => this.syncCount()); this.observer.observe(this, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["count"] });
-      document.addEventListener("pointerdown", this.onOutside);
-      this.dataset.ready = "true"; document.dispatchEvent(new CustomEvent("app-component-ready", { detail: { element: this } }));
-    } catch (error) { console.error("Notification failed:", error); this.dispatchEvent(new CustomEvent("app-component-error", { detail: { error } })); }
+  static get observedAttributes() { return ["count", "label", "open"]; }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.onOutside = this.onOutside.bind(this);
+    this.onKeydown = this.onKeydown.bind(this);
   }
-  disconnectedCallback() { document.removeEventListener("pointerdown", this.onOutside); this.observer?.disconnect(); }
-  syncCount() { if (!this.count) return; const value = this.getAttribute("count"); this.count.textContent = value || ""; this.count.hidden = !value || value === "0"; }
-  toggle(force) { const open = force ?? this.panel.hidden; this.panel.hidden = !open; this.button.setAttribute("aria-expanded", String(open)); }
-  onOutside(event) { if (!event.composedPath().includes(this)) this.toggle(false); }
+
+  async connectedCallback() {
+    if (!this.initialized) await this.initialize();
+    if (!this.initialized) return;
+    document.addEventListener("pointerdown", this.onOutside);
+    document.addEventListener("keydown", this.onKeydown);
+    this.syncAttributes();
+  }
+
+  async initialize() {
+    try {
+      const response = await fetch(new URL("./notification.html", import.meta.url));
+      if (!response.ok) throw new Error("Unable to load Notification markup.");
+      const template = document.createElement("template");
+      template.innerHTML = await response.text();
+
+      const style = document.createElement("link");
+      style.rel = "stylesheet";
+      style.href = new URL("./notification.css", import.meta.url).href;
+      await new Promise((resolve, reject) => {
+        style.onload = resolve;
+        style.onerror = () => reject(new Error("Unable to load Notification styles."));
+        this.shadowRoot.append(style);
+      });
+
+      this.shadowRoot.append(template.content.cloneNode(true));
+      this.button = this.shadowRoot.querySelector(".trigger");
+      this.panel = this.shadowRoot.querySelector(".panel");
+      this.countNode = this.shadowRoot.querySelector(".count");
+      this.button.addEventListener("click", () => this.toggle());
+      this.initialized = true;
+      this.dataset.ready = "true";
+      this.dispatchEvent(new CustomEvent("app-component-ready", {
+        bubbles: true, composed: true, detail: { component: "notification", element: this }
+      }));
+    } catch (error) {
+      this.dispatchEvent(new CustomEvent("app-component-error", {
+        bubbles: true, composed: true, detail: { component: "notification", error }
+      }));
+      console.error("Notification failed:", error);
+    }
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener("pointerdown", this.onOutside);
+    document.removeEventListener("keydown", this.onKeydown);
+  }
+
+  attributeChangedCallback() {
+    if (this.initialized) this.syncAttributes();
+  }
+
+  syncAttributes() {
+    if (!this.initialized) return;
+    const count = this.getAttribute("count");
+    this.countNode.textContent = count || "";
+    this.countNode.hidden = !count || count === "0";
+    this.button.setAttribute("aria-label", this.getAttribute("label") || "Notifications");
+    this.setOpen(this.hasAttribute("open"), false);
+  }
+
+  setOpen(open, reflect = true) {
+    if (!this.initialized) return;
+    const changed = this.panel.hidden === open;
+    this.panel.hidden = !open;
+    this.button.setAttribute("aria-expanded", String(open));
+    if (reflect) {
+      if (open && !this.hasAttribute("open")) this.setAttribute("open", "");
+      if (!open && this.hasAttribute("open")) this.removeAttribute("open");
+    }
+    if (changed) this.dispatchEvent(new CustomEvent(open ? "notification-open" : "notification-close", {
+      bubbles: true, composed: true, detail: { element: this }
+    }));
+  }
+
+  open() { this.setOpen(true); }
+  close() { this.setOpen(false); }
+  toggle() { this.setOpen(this.panel.hidden); }
+
+  onOutside(event) {
+    if (!event.composedPath().includes(this)) this.close();
+  }
+
+  onKeydown(event) {
+    if (event.key === "Escape" && !this.panel.hidden) {
+      this.close();
+      this.button.focus();
+    }
+  }
 }
+
 if (!customElements.get("app-notification")) customElements.define("app-notification", AppNotification);
