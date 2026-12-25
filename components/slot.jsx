@@ -1,11 +1,12 @@
 import "./slot.css";
 
 /**
- * Responsive grid with two ready-made cell types:
- * - icon: compact rounded-square tile
- * - title: wider rectangular tile for labels or headings
+ * Independent responsive grid.
+ * Slot controls layout only; it does not create or provide page icons.
+ * Put the referenced page's own icon/component inside its Cell.
  */
 export default function Slot({
+  as: Element = "div",
   children,
   columns = "repeat(2, minmax(0, 1fr))",
   rows,
@@ -28,13 +29,14 @@ export default function Slot({
   };
 
   return (
-    <div className={`slot-grid ${className}`.trim()} style={gridStyle} {...props}>
+    <Element className={`slot-grid ${className}`.trim()} style={gridStyle} {...props}>
       {children}
-    </div>
+    </Element>
   );
 }
 
 function SlotCell({
+  as: Element = "div",
   children,
   type = "title",
   colSpan,
@@ -54,13 +56,13 @@ function SlotCell({
   const slotType = type === "icon" ? "icon" : "title";
 
   return (
-    <div
+    <Element
       className={`slot-cell slot-cell--${slotType} ${className}`.trim()}
       style={cellStyle}
       {...props}
     >
       {children}
-    </div>
+    </Element>
   );
 }
 
