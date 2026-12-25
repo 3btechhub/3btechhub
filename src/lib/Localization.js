@@ -123,6 +123,7 @@ export function applyLanguage(language) {
   document.documentElement.lang = activeLanguage === "Bengali" ? "bn" : activeLanguage === "Arabic" ? "ar" : "en";
   document.documentElement.dir = activeLanguage === "Arabic" ? "rtl" : "ltr";
   document.documentElement.dataset.language = activeLanguage.toLowerCase();
+  window.dispatchEvent(new CustomEvent("3btechhub:localization-change", { detail: { language: activeLanguage } }));
   if (observer) observer.disconnect();
   translateElement(document.body);
   observer = new MutationObserver((mutations) => {
