@@ -1,5 +1,4 @@
 const areaHosts = {
-  main: document.querySelector("app-main-area"),
   header: document.querySelector("app-header-area"),
   footer: document.querySelector("app-footer-area")
 };
@@ -55,17 +54,13 @@ function reveal(element) {
 }
 
 async function loadAreas() {
-  // Load all foundational Areas concurrently, then reveal them together.
   await Promise.all([
-    loadArea("./area/main/main.js", areaHosts.main),
     loadArea("./area/header/header.js", areaHosts.header),
     loadArea("./area/footer/footer.js", areaHosts.footer)
   ]);
 
-  // Keep the application root hidden until every Area and stylesheet is ready.
-  areaHosts.main.dataset.ready = "true";
+  document.querySelector("#app-root").dataset.ready = "true";
   await Promise.all([
-    reveal(areaHosts.main),
     reveal(areaHosts.header),
     reveal(areaHosts.footer)
   ]);
@@ -106,16 +101,12 @@ async function createComponent(modulePath, tagName, parent, configure) {
 }
 
 async function loadComponents() {
-  // Create and initialize all Components concurrently after Areas are ready.
   await Promise.all([
     createComponent("./component/slot/slot.js", "app-slot", areaHosts.header,
       (element) => element.setAttribute("aria-label", "Header Slot Component")),
 
     createComponent("./component/slot/slot.js", "app-slot", areaHosts.footer,
-      (element) => element.setAttribute("aria-label", "Footer Slot Component")),
-
-    createComponent("./component/document-title/document-title.js", "document-title", areaHosts.main,
-      (element) => { element.slot = "document-title"; })
+      (element) => element.setAttribute("aria-label", "Footer Slot Component"))
   ]);
 }
 
