@@ -14,7 +14,7 @@
 .page-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min-width, 9rem)), 1fr));
-  gap: var(--page-card-gap, 0.75rem);
+  gap: var(--page-card-gap, var(--app-space-3));
   min-width: 0;
   border: var(--app-border);
 }
@@ -25,11 +25,11 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--app-space-2);
   width: 100%;
   min-width: 0;
   min-height: var(--page-card-min-height, 7rem);
-  padding: var(--page-card-padding, 1rem);
+  padding: var(--page-card-padding, var(--app-space-4));
   border: var(--app-border);
   border-radius: var(--app-radius);
   background: var(--page-card-background, transparent);
@@ -39,14 +39,14 @@
   cursor: pointer;
 }
 
-.page-card-button:hover { background: var(--page-card-hover-background, color-mix(in srgb, currentColor 7%, transparent)); }
+.page-card-button:hover { background: var(--page-card-hover-background, var(--app-hover-background)); }
 .page-card-button:focus-visible { outline: var(--app-focus-outline); outline-offset: var(--app-focus-outline-offset); }
 
 .page-card-title,
 .page-card-url {
   display: block;
   max-width: 100%;
-  padding: 0.25rem;
+  padding: var(--app-space-1);
   border: var(--app-border);
   overflow-wrap: anywhere;
 }
@@ -64,7 +64,7 @@
 
 .empty-state {
   margin: 0;
-  padding: 1rem;
+  padding: var(--app-space-4);
   border: var(--app-border);
   opacity: 0.7;
 }
