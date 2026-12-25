@@ -232,9 +232,23 @@ export default function HomeContentView({ viewKey }) {
       .content-gallery-caption small{color:var(--content-muted);margin-top:4px}
       .content-back{border:0;background:transparent;color:var(--primary-color,#2563eb);font:inherit;font-weight:700;padding:0;margin-bottom:18px;cursor:pointer}
       .content-detail-card{padding:18px;border:1px solid var(--content-line);border-radius:16px;background:var(--card-background,#fff)}
-      .content-detail-card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-      .content-detail-card dt{font-size:12px;color:var(--content-muted);text-transform:capitalize}
-      .content-detail-card dd{margin:5px 0 0;font-size:14px;overflow-wrap:anywhere}
+      .content-detail-card{max-width:900px;overflow:hidden}
+      .content-detail-hero{display:flex;align-items:center;gap:16px;padding:8px 0 20px;border-bottom:1px solid var(--content-line)}
+      .content-detail-symbol{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:20px;background:var(--surface-secondary,#eef2ff);font-size:38px}
+      .content-detail-kicker{margin:0 0 5px;color:var(--content-muted);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+      .content-detail-hero h2{margin:0;font-size:clamp(21px,4vw,29px);overflow-wrap:anywhere}
+      .content-detail-subtitle{margin:6px 0 0;color:var(--content-muted);font-size:13px}
+      .content-detail-tag,.content-detail-skills span{display:inline-flex;margin:8px 5px 0 0;padding:6px 10px;border-radius:999px;background:var(--surface-secondary,#eef2ff);font-size:12px}
+      .content-detail-description{margin:20px 0;color:var(--content-ink);line-height:1.7}
+      .content-detail-skills{margin:20px 0}.content-detail-skills h3{font-size:15px;margin:0 0 8px}.content-detail-skills span{margin:0 6px 6px 0}
+      .content-detail-map,.content-detail-file{display:inline-flex;margin:8px 0 18px;padding:11px 14px;border-radius:11px;background:var(--primary-color,#2563eb);color:white;text-decoration:none;font-size:13px;font-weight:700}
+      .content-detail-media{display:block;width:100%;max-height:560px;object-fit:contain;margin:18px 0;border-radius:13px;background:var(--surface-secondary,#f1f5f9)}
+      .content-detail-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}
+      .content-detail-field{min-width:0;padding:13px;border:1px solid var(--content-line);border-radius:12px;background:var(--surface-secondary,rgba(148,163,184,.06))}
+      .content-detail-field span{display:block;margin-bottom:6px;color:var(--content-muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+      .content-detail-field strong{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+      .content-detail-gallery .content-detail-hero{align-items:flex-start}
+      @media(max-width:420px){.content-detail-hero{align-items:flex-start;gap:11px}.content-detail-symbol{width:58px;height:58px;flex-basis:58px;font-size:29px}}
       @media(min-width:680px){.content-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-technician-list{grid-template-columns:repeat(2,minmax(0,1fr))}.content-workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-gallery-grid{columns:3}}
       @media(min-width:1000px){.content-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.content-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.content-workshop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-gallery-grid{columns:4}}
     `}</style>
@@ -242,15 +256,26 @@ export default function HomeContentView({ viewKey }) {
     {loading && !isDetail ? <p role="status">Loading {config.name.toLowerCase()}...</p> : isDetail ? <>
       <button type="button" className="content-back" onClick={showList}>← Back to {config.name} List</button>
       <h1>{selected?.name || `${config.name} Details`}</h1>
-      {detailLoading ? <p role="status">Loading details...</p> : selected && matchesPreference(selected, region, language) ? <section className="content-detail-card">
-        {selected.description && <p>{selected.description}</p>}
-        <dl>{config.detailFields.filter(field => !["name", "description"].includes(field) && selected[field] != null && selected[field] !== "")
-          .map(field => <div key={field}><dt>{titleCase(field)}</dt><dd>{Array.isArray(selected[field]) ? selected[field].join(", ") : String(selected[field])}</dd></div>)}</dl>
-        {selected.file && (selected.collection === "videos"
-          ? <video src={selected.file} controls style={{ maxWidth: "100%" }} />
+      {detailLoading ? <p role="status">Loading details...</p> : selected && matchesPreference(selected, region, language) ? <section className={`content-detail-card content-detail-${viewKey}`}>
+        <div className="content-detail-hero">
+          <span className="content-detail-symbol">{viewKey === "service" ? (ICONS[selected.name] || "✦") : viewKey === "product" ? (ICONS[selected.category] || "▧") : viewKey === "technician" ? "👨‍🔧" : viewKey === "workshop" ? "⌖" : selected.collection === "videos" ? "▶" : "▧"}</span>
+          <div><p className="content-detail-kicker">{config.name} Details</p><h2>{selected.name || selected.title || "Untitled"}</h2>
+          {viewKey === "product" && selected.category && <span className="content-detail-tag">{selected.category}</span>}
+          {viewKey === "technician" && selected.specialty && <p className="content-detail-subtitle">{selected.specialty}</p>}
+          {viewKey === "workshop" && selected.location && <p className="content-detail-subtitle">{selected.location}</p>}</div>
+        </div>
+        {selected.description && <p className="content-detail-description">{selected.description}</p>}
+        {viewKey === "technician" && Array.isArray(selected.skills) && <div className="content-detail-skills"><h3>Skills & Expertise</h3><div>{selected.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>}
+        {viewKey === "workshop" && selected.mapLink && <a className="content-detail-map" href={selected.mapLink} target="_blank" rel="noreferrer">Open Workshop Location ↗</a>}
+        {viewKey === "gallery" && selected.file && (selected.collection === "videos"
+          ? <video className="content-detail-media" src={selected.file} controls />
           : selected.collection === "files"
-            ? <p><a href={selected.file} target="_blank" rel="noreferrer">{selected.fileName || selected.name || "Open file"}</a></p>
-            : <img src={selected.file} alt={selected.alt || selected.name || ""} style={{ maxWidth: "100%", maxHeight: 520, objectFit: "contain" }} />)}
+            ? <a className="content-detail-file" href={selected.file} target="_blank" rel="noreferrer">{selected.fileName || selected.name || "Open file"} ↗</a>
+            : <img className="content-detail-media" src={selected.file} alt={selected.alt || selected.name || ""} />)}
+        <div className="content-detail-fields">
+          {config.detailFields.filter(field => !["name", "description", "skills", "mapLink"].includes(field) && selected[field] != null && selected[field] !== "")
+            .map(field => <div className="content-detail-field" key={field}><span>{titleCase(field)}</span><strong>{Array.isArray(selected[field]) ? selected[field].join(" · ") : String(selected[field])}</strong></div>)}
+        </div>
       </section> : <p className="content-empty">This item is unavailable.</p>}
     </> : <>
       <h1>{config.name}</h1>
