@@ -22,6 +22,7 @@ class AppHeaderArea extends HTMLElement {
       link.rel = "stylesheet";
       link.href = stylesheet;
       this.shadowRoot.append(link, template.content.cloneNode(true));
+      this.dataset.ready = "true";
       document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "area" } }));
     } catch (error) {
       console.error("Header Area failed:", error);
