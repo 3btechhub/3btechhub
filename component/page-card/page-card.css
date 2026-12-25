@@ -31,7 +31,7 @@
   min-height: var(--page-card-min-height, 7rem);
   padding: var(--page-card-padding, 1rem);
   border: var(--app-border, 1px solid currentColor);
-  border: var(--app-border, 1px solid currentColor);
+  border-radius: 0;
   background: var(--page-card-background, transparent);
   color: inherit;
   font: inherit;
