@@ -5,6 +5,9 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
+  padding: 0.25rem;
+  border: 2px solid CanvasText;
+  background: color-mix(in srgb, Canvas 92%, CanvasText 8%);
 }
 
 .slot-layout {
@@ -15,6 +18,8 @@
   width: 100%;
   min-width: 0;
   padding: 0.5rem;
+  border: 2px dashed CanvasText;
+  background: Canvas;
 }
 
 .slot-cell {
@@ -24,18 +29,22 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 3rem;
-  border: 1px solid color-mix(in srgb, CanvasText 92%, transparent);
-  background: color-mix(in srgb, Canvas 72%, transparent);
+  min-height: 3.5rem;
+  padding: 0.25rem;
+  border: 2px solid CanvasText;
+  background: color-mix(in srgb, Canvas 78%, CanvasText 22%);
 }
 
 .slot-cell slot {
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: inherit;
+  min-height: 3rem;
+  border: 1px dashed CanvasText;
+  background: Canvas;
 }
 
 /* Header: Slot 2 occupies the combined width of Slots 2–4. */
@@ -57,10 +66,5 @@
 
 @media (max-width: 360px) {
   .slot-layout { gap: 0.25rem; padding: 0.25rem; }
-  .slot-cell { min-height: 2.75rem; }
+  .slot-cell { min-height: 3.25rem; }
 }
-
-:host { border: var(--slot-border, 1px solid currentColor); }
-.slot-layout { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); }
-.slot-cell { border: 1px solid color-mix(in srgb, CanvasText 92%, transparent); }
-.slot-cell slot { box-sizing: border-box; border: 1px dashed color-mix(in srgb, CanvasText 92%, transparent); }
