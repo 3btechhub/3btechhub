@@ -28,6 +28,8 @@ export default function ManagementPanel({
   const [editingId, setEditingId] = useState("");
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
+  const [, setReferenceRevision] = useState(0);
+  const referenceKeys = [...new Set(fields.filter((field) => field.type === "references" && field.sourceKey).map((field) => field.sourceKey))].join("|");
 
   useEffect(() => {
     let active = true;
@@ -39,6 +41,17 @@ export default function ManagementPanel({
       });
     return () => { active = false; };
   }, [storageKey]);
+
+  useEffect(() => {
+    let active = true;
+    const keys = referenceKeys ? referenceKeys.split("|") : [];
+    Promise.all(keys.map(async (key) => {
+      const { data, error } = await supabase.from("app_records").select("record_id,data").eq("collection", key);
+      if (!active || error || !data) return;
+      localStorage.setItem(PREFIX + key, JSON.stringify(data.map((row) => ({ ...row.data, id: row.record_id }))));
+    })).then(() => { if (active) setReferenceRevision((value) => value + 1); });
+    return () => { active = false; };
+  }, [referenceKeys]);
 
   useEffect(() => {
     try { localStorage.setItem(PREFIX + storageKey, JSON.stringify(records)); window.dispatchEvent(new Event("3btechhub:management-change")); }
@@ -89,7 +102,7 @@ export default function ManagementPanel({
   async function upload(event, fieldName) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (file.size > 900000) { setMessage("Choose a file smaller than 900 KB for browser storage."); return; }
+    if (file.size > 4000000) { setMessage("Choose a file smaller than 4 MB for this upload form."); return; }
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
