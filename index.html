@@ -5,22 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="transparent">
   <title>3B TECH HUB</title>
-  <script type="module" src="./component/slot/slot.js"></script>
-  <script type="module" src="./component/document-title/document-title.js"></script>
   <script type="module" src="./index.js"></script>
 </head>
 <body>
   <app-main-area>
-    <app-header-area slot="header">
-      <app-slot aria-label="Header Slot Component"></app-slot>
-    </app-header-area>
-
-    <document-title slot="document-title"></document-title>
+    <app-header-area slot="header"></app-header-area>
     <div slot="content" id="page-content"></div>
-
-    <app-footer-area slot="footer">
-      <app-slot aria-label="Footer Slot Component"></app-slot>
-    </app-footer-area>
+    <app-footer-area slot="footer"></app-footer-area>
   </app-main-area>
 </body>
 </html>
