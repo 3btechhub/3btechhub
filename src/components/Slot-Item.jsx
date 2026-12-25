@@ -1,0 +1,47 @@
+import { useSyncExternalStore } from "react";
+import { navigate } from "../lib/Route.js";
+import { getSlotMedia, getSlotConfigSnapshot, subscribeSlotConfig } from "../lib/Slot-Config.js";
+
+const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
+const NOTIFICATION_EVENT = "3btechhub:notification-toggle";
+
+function BuiltinIcon({ name }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+  if (name === "brand-mark") return <span className="header-brand-mark" aria-hidden="true">3B</span>;
+  if (name === "notification") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>;
+  if (name === "home") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>;
+  if (name === "account") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle {...common} cx="12" cy="8" r="4" /><path {...common} d="M4 21a8 8 0 0 1 16 0" /></svg>;
+  if (name === "root") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /><circle {...common} cx="12" cy="12" r="3" /></svg>;
+  if (name === "navigation") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M4 6h16M4 12h16M4 18h16" /></svg>;
+  return null;
+}
+
+function runAction(action) {
+  if (!action || action.type === "none") return;
+  if (action.type === "navigate" && action.path) navigate(action.path);
+  if (action.type === "external-link" && action.url) window.open(action.url, "_blank", "noopener,noreferrer");
+  if (action.type === "open-panel") {
+    if (action.panel === "navigation") window.dispatchEvent(new Event(NAVIGATION_MENU_EVENT));
+    if (action.panel === "notification") window.dispatchEvent(new Event(NOTIFICATION_EVENT));
+  }
+  if (action.type === "trigger" && action.eventName) {
+    window.dispatchEvent(new CustomEvent("3btechhub:slot-trigger", { detail: { name: action.eventName, payload: action.payload || "" } }));
+  }
+}
+
+export default function SlotItem({ item, area }) {
+  useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
+  const selectedMedia = getSlotMedia().find((entry) => entry.id === item.mediaId);
+  const content = item.type === "text"
+    ? <span className="slot-custom-text">{item.value || item.label}</span>
+    : item.type === "image" || item.type === "icon"
+      ? selectedMedia?.dataUrl
+        ? <img className={item.type === "icon" ? "slot-custom-icon" : "slot-custom-image"} src={selectedMedia.dataUrl} alt={item.label} />
+        : item.builtin ? <BuiltinIcon name={item.builtin} /> : <span className="slot-missing-media" aria-hidden="true">＋</span>
+      : null;
+  const className = area === "footer" ? "footer-icon-button" : "header-icon-button";
+  if (item.action?.type && item.action.type !== "none") {
+    return <button className={className} type="button" aria-label={item.label} onClick={() => runAction(item.action)}>{content}</button>;
+  }
+  return <span className={`slot-item-static ${className}`} aria-label={item.label}>{content}</span>;
+}
