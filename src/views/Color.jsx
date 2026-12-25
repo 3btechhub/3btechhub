@@ -16,7 +16,8 @@ const DARK=[
  {name:"Muted Text",key:"--muted-color",value:"#cbd5e1"}
 ];
 const KEY="3btechhub:color-settings";
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{mode:"system",light:LIGHT,dark:DARK}}catch{return{mode:"system",light:LIGHT,dark:DARK}}}
+function normalizeSettings(value){const settings=value&&typeof value==="object"?value:{};const mode=["system","light","dark"].includes(settings.mode)?settings.mode:"system";return{mode,light:Array.isArray(settings.light)?settings.light:LIGHT,dark:Array.isArray(settings.dark)?settings.dark:DARK}}
+function load(){try{return normalizeSettings(JSON.parse(localStorage.getItem(KEY)))}catch{return normalizeSettings(null)}}
 export default function Color(){
  const [settings,setSettings]=useState(load);
  const [message,setMessage]=useState("");
@@ -29,7 +30,7 @@ export default function Color(){
   active.forEach(item=>root.style.setProperty(item.key,item.value));
  },[settings,active,resolvedMode]);
  useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const sync=()=>setDeviceDark(media.matches);media.addEventListener?.("change",sync);return()=>media.removeEventListener?.("change",sync)},[]);
- useEffect(()=>{let activeRequest=true;supabase.from("app_records").select("data").eq("collection","appearance-settings").eq("record_id","global").maybeSingle().then(({data,error})=>{if(activeRequest&&!error&&data?.data?.colors){setSettings(data.data.colors);localStorage.setItem(KEY,JSON.stringify(data.data.colors))}});return()=>{activeRequest=false}},[]);
+ useEffect(()=>{let activeRequest=true;supabase.from("app_records").select("data").eq("collection","appearance-settings").eq("record_id","global").maybeSingle().then(({data,error})=>{if(activeRequest&&!error&&data?.data?.colors){const normalized=normalizeSettings(data.data.colors);setSettings(normalized);localStorage.setItem(KEY,JSON.stringify(normalized))}});return()=>{activeRequest=false}},[]);
  async function persist(next){
   setSettings(next);localStorage.setItem(KEY,JSON.stringify(next));
   let appearance={};try{appearance=JSON.parse(localStorage.getItem("3btechhub:appearance-settings")||"{}")}catch{}
