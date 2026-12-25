@@ -14,6 +14,9 @@
   /* Surface colors and effects */
   --app-surface-background: Canvas;
   --app-surface-foreground: CanvasText;
+  --app-main-background: color-mix(in srgb, Canvas 96%, CanvasText 4%);
+  --app-glass-background: color-mix(in srgb, Canvas 84%, transparent);
+  --app-hover-background: color-mix(in srgb, currentColor 7%, transparent);
   --app-surface-blur: blur(20px) saturate(1.2);
   --app-header-shadow: 0 6px 20px color-mix(in srgb, CanvasText 8%, transparent);
   --app-footer-shadow: 0 -6px 20px color-mix(in srgb, CanvasText 8%, transparent);
