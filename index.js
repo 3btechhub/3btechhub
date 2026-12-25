@@ -1,5 +1,6 @@
 const areaHosts = {
   header: document.querySelector("app-header-area"),
+  main: document.querySelector("app-main-area"),
   footer: document.querySelector("app-footer-area")
 };
 
@@ -56,12 +57,14 @@ function reveal(element) {
 async function loadAreas() {
   await Promise.all([
     loadArea("./area/header/header.js", areaHosts.header),
+    loadArea("./area/main/main.js", areaHosts.main),
     loadArea("./area/footer/footer.js", areaHosts.footer)
   ]);
 
   document.querySelector("#app-root").dataset.ready = "true";
   await Promise.all([
     reveal(areaHosts.header),
+    reveal(areaHosts.main),
     reveal(areaHosts.footer)
   ]);
 }
