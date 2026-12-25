@@ -251,6 +251,14 @@ export default function HomeContentView({ viewKey }) {
       @media(max-width:420px){.content-detail-hero{align-items:flex-start;gap:11px}.content-detail-symbol{width:58px;height:58px;flex-basis:58px;font-size:29px}}
       @media(min-width:680px){.content-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-technician-list{grid-template-columns:repeat(2,minmax(0,1fr))}.content-workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-gallery-grid{columns:3}}
       @media(min-width:1000px){.content-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.content-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.content-workshop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.content-gallery-grid{columns:4}}
+
+      /* Shared Slot surface finish for Home list, gallery and detail cards. */
+      .content-service-tile,.content-product-card,.content-technician-card,.content-workshop-card,.content-gallery-card,.content-detail-card,.content-detail-field{border:1px solid var(--content-line);border-radius:14px;background:linear-gradient(180deg,var(--surface-color) 0%,var(--app-background) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 3px rgba(15,23,42,.08)}
+      .content-service-tile,.content-product-card,.content-technician-card,.content-workshop-card,.content-gallery-card{transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+      .content-service-tile:hover,.content-product-card:hover,.content-technician-card:hover,.content-workshop-card:hover,.content-gallery-card:hover{border-color:var(--content-muted);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 14px rgba(15,23,42,.12);transform:translateY(-2px)}
+      .content-service-tile:focus-visible,.content-product-card:focus-visible,.content-technician-card:focus-visible,.content-workshop-card:focus-visible,.content-gallery-card:focus-visible{outline:2px solid var(--primary-color,#2563eb);outline-offset:3px}
+      @media(prefers-reduced-motion:reduce){.content-service-tile,.content-product-card,.content-technician-card,.content-workshop-card,.content-gallery-card{transition:none}.content-service-tile:hover,.content-product-card:hover,.content-technician-card:hover,.content-workshop-card:hover,.content-gallery-card:hover{transform:none}}
+
     `}</style>
 
     {loading && !isDetail ? <p role="status">Loading {config.name.toLowerCase()}...</p> : isDetail ? <>
