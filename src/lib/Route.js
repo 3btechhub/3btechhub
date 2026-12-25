@@ -28,7 +28,7 @@ import Role from "../views/Role.jsx";
 import Permission from "../views/Permission.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
-import { getViewByPath } from "../data/Pages.js";
+import { ACCESS_ROLES, getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
 import { supabase } from "../auth/Database.js";
 
@@ -90,6 +90,8 @@ export default function Route() {
   const path = routeValue.split("?")[0].replace(/\/+$/, "") || "/";
   const { user, role, loading } = useAuth();
   const [denied, setDenied] = useState(false);
+  const [customPermission, setCustomPermission] = useState(false);
+  const [permissionLoading, setPermissionLoading] = useState(false);
 
   const pageDefaultPaths = {
     "/home": "/home",
@@ -105,7 +107,29 @@ export default function Route() {
     getViewByPath(pageDefaultPaths[path] || "/");
   const ActiveView = components[view.component];
   const isSignInRoute = view.path === SIGN_IN_PATH;
-  const allowed = view.accessPermission.includes(role);
+  const allowed = view.accessPermission.includes(role) || customPermission;
+
+  useEffect(() => {
+    if (!user || ACCESS_ROLES.includes(role)) {
+      setCustomPermission(false);
+      setPermissionLoading(false);
+      return;
+    }
+    let active = true;
+    setPermissionLoading(true);
+    supabase.from("app_records").select("data").eq("collection", "permissions")
+      .then(({ data, error }) => {
+        if (!active) return;
+        const hasPermission = !error && (data || []).some(({ data: item }) => {
+          const roles = String(item?.roles || "").split(",").map((value) => value.trim());
+          const actions = String(item?.actions || "").split(",").map((value) => value.trim().toLowerCase());
+          return item?.key === `view:${view.path}` && roles.includes(role) && actions.includes("view");
+        });
+        setCustomPermission(hasPermission);
+        setPermissionLoading(false);
+      });
+    return () => { active = false; };
+  }, [view.path, role, user?.id]);
 
   useEffect(() => {
     try {
@@ -132,7 +156,7 @@ export default function Route() {
   }, [path, user?.id]);
 
   useEffect(() => {
-    if (loading || user || allowed || isSignInRoute) return;
+    if (loading || permissionLoading || user || allowed || isSignInRoute) return;
 
     // A signed-out Visitor may not open this route: preserve it and request sign-in.
     try {
@@ -141,17 +165,17 @@ export default function Route() {
       // The route can still be opened manually after sign-in if storage is unavailable.
     }
     navigate(SIGN_IN_PATH);
-  }, [path, user, loading, allowed, isSignInRoute]);
+  }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
   useEffect(() => {
-    if (loading || !user || allowed || isSignInRoute) {
+    if (loading || permissionLoading || !user || allowed || isSignInRoute) {
       setDenied(false);
       return;
     }
     setDenied(true);
-  }, [path, user, loading, allowed, isSignInRoute]);
+  }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
-  if (loading) {
+  if (loading || permissionLoading) {
     return createElement("div", { role: "status", "aria-live": "polite" }, "Loading access...");
   }
 
