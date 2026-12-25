@@ -87,7 +87,9 @@ export default function HomeContentView({ viewKey }) {
           </div>)}</dl>
         {visible.file && (visible.collection === "videos"
           ? <video src={visible.file} controls style={{ maxWidth: "100%" }} />
-          : <img src={visible.file} alt={visible.alt || visible.name || ""} style={{ maxWidth: "100%", maxHeight: 520, objectFit: "contain" }} />)}
+          : visible.collection === "files"
+            ? <p><a href={visible.file} target="_blank" rel="noreferrer">{visible.fileName || visible.name || "Open file"}</a></p>
+            : <img src={visible.file} alt={visible.alt || visible.name || ""} style={{ maxWidth: "100%", maxHeight: 520, objectFit: "contain" }} />)}
       </> : <p>This item is unavailable.</p>}
     </main>;
   }
@@ -98,8 +100,9 @@ export default function HomeContentView({ viewKey }) {
     {records.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
       {records.map(item => <button key={`${item.collection}:${item.id}`} type="button" onClick={() => openDetail(item)}
         style={{ textAlign: "left", padding: 16, border: "1px solid var(--border-color, #cbd5e1)", borderRadius: 8, background: "var(--surface-color, white)", color: "var(--text-color, inherit)" }}>
-        {item.file && item.collection === "images" && <img src={item.file} alt={item.alt || item.name || ""} style={{ width: "100%", height: 150, objectFit: "cover" }} />}
+        {item.file && ["images", "icons"].includes(item.collection) && <img src={item.file} alt={item.alt || item.name || ""} style={{ width: "100%", height: 150, objectFit: "cover" }} />}
         {item.file && item.collection === "videos" && <video src={item.file} muted style={{ width: "100%", height: 150, objectFit: "cover" }} />}
+        {item.collection === "files" && <span>File: {item.fileName || item.name}</span>}
         <strong>{item.name || item.title || "Untitled"}</strong>
         {item.description && <p>{item.description}</p>}
       </button>)}
