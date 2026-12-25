@@ -9,10 +9,10 @@
   <script type="module" src="./index.js"></script>
 </head>
 <body>
-  <app-main-area>
-    <app-header-area slot="header"></app-header-area>
-    <div slot="content" id="page-content"></div>
-    <app-footer-area slot="footer"></app-footer-area>
-  </app-main-area>
+  <div id="app-root">
+    <app-header-area></app-header-area>
+    <div id="page-root" aria-label="Current page body"></div>
+    <app-footer-area></app-footer-area>
+  </div>
 </body>
 </html>
