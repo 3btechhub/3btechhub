@@ -61,11 +61,4 @@
 .site-header[data-header-position="absolute"] {
   --header-position: absolute;
 }
-
-/* Prevent accidental overflow at narrow viewport widths. */
-@media (max-width: 100%) {
-  .site-header,
-  .site-header__layout {
-    min-inline-size: 0;
-  }
-}
+ 
