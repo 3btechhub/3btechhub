@@ -149,7 +149,7 @@ button:not(.header-icon-button):not(.footer-icon-button):active:not(:disabled),
 input[type="button"]:active:not(:disabled),
 input[type="submit"]:active:not(:disabled),
 input[type="reset"]:active:not(:disabled) {
-  transform: scale((0.98));
+  transform: scale(0.98);
 }
 
 button:not(.header-icon-button):not(.footer-icon-button):focus-visible,
