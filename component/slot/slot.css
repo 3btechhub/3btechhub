@@ -3,6 +3,17 @@
 }
 
 :host {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+:host([data-visible="true"]) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:host {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -38,4 +49,8 @@
   width: 100%;
   min-width: 0;
   min-height: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { transition: none; transform: none; }
 }
