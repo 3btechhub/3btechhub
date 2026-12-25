@@ -25,6 +25,6 @@
   box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--app-control-size-min);
 }
 @media (max-width: 360px) {
-  .slot-layout { gap: var(--app-gap); padding: var(--app-space-1); }
+  .slot-layout { gap: var(--app-gap); padding: var(--app-space-1) var(--app-page-gutter); }
   .slot-cell { min-height: var(--app-control-size); padding: var(--app-space-1); }
 }
