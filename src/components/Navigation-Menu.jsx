@@ -152,6 +152,10 @@ export default function NavigationMenu({ children, className = "", style = {}, l
 
   useEffect(() => {
     const toggleMenu = () => setIsOpen((open) => !open);
+    const syncLocalization = (event) => {
+      if (event.detail?.language) setActiveLanguage(event.detail.language);
+      if (event.detail?.region) setActiveRegion(event.detail.region);
+    };
     const handlePointerDown = (event) => {
       if (event.target.closest?.("[data-navigation-trigger]")) return;
       if (!menuRef.current?.contains(event.target)) setIsOpen(false);
@@ -170,12 +174,14 @@ export default function NavigationMenu({ children, className = "", style = {}, l
     window.addEventListener("3btechhub:management-change", refresh);
     window.addEventListener("storage", refresh);
     window.addEventListener(NAVIGATION_MENU_EVENT, toggleMenu);
+    window.addEventListener("3btechhub:localization-change", syncLocalization);
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("3btechhub:management-change", refresh);
       window.removeEventListener("storage", refresh);
       window.removeEventListener(NAVIGATION_MENU_EVENT, toggleMenu);
+      window.removeEventListener("3btechhub:localization-change", syncLocalization);
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
