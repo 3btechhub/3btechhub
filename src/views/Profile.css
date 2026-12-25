@@ -1,0 +1,138 @@
+.profile-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100% - 2.5rem);
+  padding: 24px 16px;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: min(100%, 420px);
+  padding: 28px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.profile-avatar {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.profile-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-label {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-value {
+  overflow-wrap: anywhere;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.profile-name-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #94a3b8;
+  border-radius: 7px;
+  color: #0f172a;
+  font: inherit;
+}
+
+.profile-name-input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.profile-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-edit-button {
+  border-color: #000 !important;
+  background: #000;
+}
+
+.profile-save-button {
+  border-color: #166534 !important;
+  background: #166534;
+}
+
+.profile-signout-button {
+  border-color: #dc2626 !important;
+  background: #dc2626;
+}
+
+.profile-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.profile-actions button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.profile-message {
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-message-error {
+  color: #b91c1c;
+}
+
+.profile-message-success {
+  color: #166534;
+}
