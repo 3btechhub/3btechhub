@@ -1,104 +1,14 @@
 @import url("./global-standard.css");
-
-:root {
-  background: var(--app-main-background);
-}
-
-html,
-body {
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  min-height: 100%;
-  margin: 0;
-  background: var(--app-main-background);
-}
-
-body { overflow: hidden; }
-
-#app-root {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  padding: var(--app-gap);
-  gap: 0;
-  background: var(--app-main-background);
-  visibility: hidden;
-  box-sizing: border-box;
-  border: var(--app-border);
-}
-
-#app-root[data-ready="true"] { visibility: visible; }
-
-app-header-area,
-app-footer-area {
-  position: relative;
-  z-index: var(--app-header-z-index);
-  display: block;
-  flex: 0 0 auto;
-  min-width: 0;
-  width: 100%;
-  border: var(--app-border);
-}
-
-/* Header and Footer remain outside the scrolling content and float above it. */
-app-header-area,
-app-footer-area {
-  isolation: isolate;
-}
-
-app-footer-area { margin-top: auto; }
-
-#home-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--app-control-size);
-  min-height: var(--app-control-size);
-  padding: var(--app-space-2);
-  border: var(--app-border);
-  border-radius: var(--app-radius);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  line-height: 1;
-  cursor: pointer;
-}
-
-#home-control .app-icon {
-  display: block;
-  width: var(--app-icon-size-large);
-  height: var(--app-icon-size-large);
-}
-
-#home-control:focus-visible {
-  outline: var(--app-focus-outline);
-  outline-offset: var(--app-focus-outline-offset);
-}
-
-#app-page-outlet {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: flex-start;
-  min-width: 0;
-  min-height: 0;
-  margin-block: var(--app-gap);
-  padding: var(--app-gap);
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: var(--app-border);
-  box-sizing: border-box;
-}
-
-/* Auto margins center short pages vertically; long pages start at the top and scroll. */
-#app-page-outlet > * {
-  flex: 0 0 auto;
-  width: 100%;
-  margin-block: auto;
-  min-width: 0;
-}
+:root { background:var(--app-main-background); }
+html,body { width:100%; min-width:0; height:100%; min-height:100%; margin:0; background:var(--app-main-background); }
+body { overflow:hidden; }
+#app-root { position:fixed; inset:0; display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; padding:var(--app-gap); gap:0; background:var(--app-main-background); visibility:hidden; box-sizing:border-box; border:var(--app-border); }
+#app-root[data-ready="true"] { visibility:visible; }
+app-header-area,app-footer-area { position:relative; z-index:var(--app-header-z-index); display:block; flex:0 0 auto; min-width:0; width:100%; }
+app-header-area,app-footer-area { isolation:isolate; padding:var(--app-gap); border:var(--app-border); }
+app-footer-area { margin-top:auto; }
+#home-control { display:inline-flex; align-items:center; justify-content:center; width:var(--app-control-size); min-height:var(--app-control-size); padding:var(--app-space-2); border:var(--app-border); border-radius:var(--app-radius); background:transparent; color:inherit; font:inherit; line-height:1; cursor:pointer; }
+#home-control .app-icon { display:block; width:var(--app-icon-size-large); height:var(--app-icon-size-large); }
+#home-control:focus-visible { outline:var(--app-focus-outline); outline-offset:var(--app-focus-outline-offset); }
+#app-page-outlet { display:flex; flex:1 1 auto; flex-direction:column; justify-content:flex-start; min-width:0; min-height:0; margin-block:var(--app-gap); padding:var(--app-gap); overflow:auto; overscroll-behavior:contain; border:var(--app-border); box-sizing:border-box; }
+#app-page-outlet > * { flex:0 0 auto; width:100%; margin-block:auto; min-width:0; }
