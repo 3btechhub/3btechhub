@@ -3,9 +3,17 @@
   inset: 0 0 auto 0;
   display: block;
   z-index: 1000;
+  isolation: isolate;
 }
 
 header {
   display: block;
   box-sizing: border-box;
+  min-width: 0;
+  color: CanvasText;
+  background: var(--header-surface-background, color-mix(in srgb, Canvas 84%, transparent));
+  border-bottom: 1px solid var(--header-surface-border, color-mix(in srgb, CanvasText 16%, transparent));
+  box-shadow: var(--header-surface-shadow, 0 8px 28px color-mix(in srgb, CanvasText 12%, transparent));
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  backdrop-filter: blur(20px) saturate(1.35);
 }
