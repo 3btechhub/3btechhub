@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+footer {
+  display: block;
+  box-sizing: border-box;
+}
