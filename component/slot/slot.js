@@ -17,12 +17,11 @@ class AppSlot extends HTMLElement {
 
     const template = document.createElement("template");
     template.innerHTML = markup;
-
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = stylesheet;
-
     this.shadowRoot.append(link, template.content.cloneNode(true));
+    document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "component" } }));
   }
 }
 
