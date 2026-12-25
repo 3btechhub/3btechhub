@@ -15,3 +15,6 @@
   overflow-wrap: anywhere;
 }
 ::slotted(*) { color: inherit; font: inherit; }
+
+:host { box-sizing: border-box; border: var(--component-border, 1px solid currentColor); padding: .25rem; }
+.brand-title { border: 1px solid color-mix(in srgb, CanvasText 32%, transparent); padding: .2rem .35rem; }
