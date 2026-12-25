@@ -14,9 +14,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--app-control-min-size);
-  min-width: var(--app-control-min-size);
-  min-height: var(--app-control-min-size);
+  width: var(--app-control-size);
+  min-width: var(--app-control-size);
+  min-height: var(--app-control-size);
   padding: var(--app-space-2);
   border: var(--app-border);
   border-radius: var(--app-radius);
@@ -69,7 +69,7 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: var(--app-control-min-size);
+  min-height: var(--app-control-size);
   padding: var(--app-space-3) var(--app-space-4);
   border: var(--app-border);
   border-radius: var(--app-radius);
