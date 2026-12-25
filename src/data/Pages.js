@@ -12,10 +12,13 @@ export const PAGES = [
     url: "#/account",
     icon: null,
     title: "Account",
-    accountView: "signin",
   },
 ];
 
 export function getPageByUrl(url) {
-  return PAGES.find((page) => page.url === url) ?? PAGES[0];
+  return (
+    PAGES.find(
+      (page) => url === page.url || url.startsWith(`${page.url}/`)
+    ) ?? PAGES[0]
+  );
 }
