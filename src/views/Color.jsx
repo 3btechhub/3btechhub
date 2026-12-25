@@ -16,16 +16,19 @@ const DARK=[
  {name:"Muted Text",key:"--muted-color",value:"#cbd5e1"}
 ];
 const KEY="3btechhub:color-settings";
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{mode:"light",light:LIGHT,dark:DARK}}catch{return{mode:"light",light:LIGHT,dark:DARK}}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{mode:"system",light:LIGHT,dark:DARK}}catch{return{mode:"system",light:LIGHT,dark:DARK}}}
 export default function Color(){
  const [settings,setSettings]=useState(load);
  const [message,setMessage]=useState("");
- const active=settings[settings.mode]||LIGHT;
+ const [deviceDark,setDeviceDark]=useState(()=>window.matchMedia("(prefers-color-scheme: dark)").matches);
+ const resolvedMode=settings.mode==="system"?(deviceDark?"dark":"light"):settings.mode;
+ const active=settings[resolvedMode]||LIGHT;
  useEffect(()=>{
   const root=document.documentElement;
-  root.dataset.colorMode=settings.mode;
+  root.dataset.colorMode=resolvedMode;
   active.forEach(item=>root.style.setProperty(item.key,item.value));
- },[settings,active]);
+ },[settings,active,resolvedMode]);
+ useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const sync=()=>setDeviceDark(media.matches);media.addEventListener?.("change",sync);return()=>media.removeEventListener?.("change",sync)},[]);
  useEffect(()=>{let activeRequest=true;supabase.from("app_records").select("data").eq("collection","appearance-settings").eq("record_id","global").maybeSingle().then(({data,error})=>{if(activeRequest&&!error&&data?.data?.colors){setSettings(data.data.colors);localStorage.setItem(KEY,JSON.stringify(data.data.colors))}});return()=>{activeRequest=false}},[]);
  async function persist(next){
   setSettings(next);localStorage.setItem(KEY,JSON.stringify(next));
@@ -34,12 +37,12 @@ export default function Color(){
   const {error}=await supabase.from("app_records").upsert({collection:"appearance-settings",record_id:"global",data:appearance},{onConflict:"collection,record_id"});
   setMessage(error?"Saved in this browser. Shared save requires Owner or Admin access.":"Color settings saved to the shared application.");
  }
- function update(index,value){const next={...settings,[settings.mode]:active.map((item,i)=>i===index?{...item,value}:item)};persist(next)}
+ function update(index,value){const next={...settings,[resolvedMode]:active.map((item,i)=>i===index?{...item,value}:item)};persist(next)}
  function switchMode(mode){persist({...settings,mode})}
  function restore(){persist({mode:settings.mode,light:LIGHT,dark:DARK})}
  return <main className="color-editor" style={{padding:24,color:"var(--text-color)"}}>
   <h1>Color Mode</h1><p>Edit the existing application color tokens for Day and Night modes.</p>
-  <label>Color Mode <select value={settings.mode} onChange={e=>switchMode(e.target.value)}><option value="light">Day</option><option value="dark">Night</option></select></label>
+  <label>Color Mode <select value={settings.mode} onChange={e=>switchMode(e.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   <section style={{display:"grid",gap:14,marginTop:20,maxWidth:680}}>{active.map((item,index)=><label key={item.key} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,padding:12,border:"1px solid var(--border-color)",borderRadius:8,background:"var(--surface-color)"}}><span><strong>{item.name}</strong><br/><small>{item.key}</small><br/><code>{item.value}</code></span><input aria-label={item.name} type="color" value={item.value} onChange={e=>update(index,e.target.value)}/></label>)}</section>
   <button type="button" onClick={restore} style={{marginTop:20}}>Restore Default Colors</button><p role="status">{message}</p>
  </main>
