@@ -45,7 +45,7 @@ app-footer-area { margin-top: auto; }
   min-height: 2.75rem;
   padding: 0.4rem;
   border: var(--app-border, 1px solid currentColor);
-  border: var(--app-border, 1px solid currentColor);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
