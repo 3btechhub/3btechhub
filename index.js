@@ -32,38 +32,12 @@ async function loadArea(modulePath, host) {
   await ready;
 }
 
-function reveal(element) {
-  element.dataset.visible = "true";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
-
-  return new Promise((resolve) => {
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      element.removeEventListener("transitionend", onEnd);
-      clearTimeout(fallback);
-      resolve();
-    };
-    const onEnd = (event) => {
-      if (event.target === element && event.propertyName === "opacity") finish();
-    };
-    const fallback = setTimeout(finish, 520);
-    element.addEventListener("transitionend", onEnd);
-  });
-}
-
 async function loadAreas() {
   await Promise.all([
     loadArea("./area/header/header.js", areaHosts.header),
     loadArea("./area/footer/footer.js", areaHosts.footer)
   ]);
-
   document.querySelector("#app-root").dataset.ready = "true";
-  await Promise.all([
-    reveal(areaHosts.header),
-    reveal(areaHosts.footer)
-  ]);
 }
 
 function waitForComponent(element) {
@@ -96,24 +70,80 @@ async function createComponent(modulePath, tagName, parent, configure) {
   const ready = waitForComponent(element);
   parent.append(element);
   await ready;
-  await reveal(element);
   return element;
 }
 
-async function loadComponents() {
-  await Promise.all([
-    createComponent("./component/slot/slot.js", "app-slot", areaHosts.header,
-      (element) => element.setAttribute("aria-label", "Header Slot Component")),
+async function createSlot(area, layout) {
+  return createComponent(
+    "./component/slot/slot.js",
+    "app-slot",
+    area,
+    (element) => {
+      element.setAttribute("layout", layout);
+      element.setAttribute("aria-label", layout === "header" ? "Header Slots" : "Footer Slots");
+    }
+  );
+}
 
-    createComponent("./component/slot/slot.js", "app-slot", areaHosts.footer,
-      (element) => element.setAttribute("aria-label", "Footer Slot Component"))
+function createHomeControl(slotHost) {
+  const button = document.createElement("button");
+  button.id = "home-control";
+  button.type = "button";
+  button.slot = "slot-1";
+  button.setAttribute("aria-label", "Home");
+  button.title = "Home";
+  button.textContent = "⌂";
+  button.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("app-home-request", {
+      detail: { page: "home" }
+    }));
+  });
+  slotHost.append(button);
+}
+
+async function mountComponent(modulePath, tagName, slotHost, slotName, configure) {
+  return createComponent(modulePath, tagName, slotHost, (element) => {
+    element.slot = slotName;
+    configure?.(element);
+  });
+}
+
+async function loadHeaderContent(slotHost) {
+  await Promise.all([
+    mountComponent("./component/brand-logo/brand-logo.js", "brand-logo", slotHost, "slot-1", (element) => {
+      element.setAttribute("alt", "3B TECH HUB");
+      element.setAttribute("fallback", "3B");
+      element.setAttribute("size", "2.25rem");
+    }),
+    mountComponent("./component/document-title/document-title.js", "document-title", slotHost, "slot-2"),
+    mountComponent("./component/notification/notification.js", "app-notification", slotHost, "slot-5", (element) => {
+      element.setAttribute("label", "Notifications");
+    })
+  ]);
+}
+
+async function loadFooterContent(slotHost) {
+  createHomeControl(slotHost);
+  await Promise.all([
+    mountComponent("./component/brand-title/brand-title.js", "brand-title", slotHost, "slot-2")
+      .then((element) => { element.textContent = "3B TECH HUB"; }),
+    mountComponent("./component/navigation/navigation.js", "app-navigation", slotHost, "slot-5", (element) => {
+      element.setAttribute("label", "Open navigation");
+    })
   ]);
 }
 
 async function startApplication() {
   try {
     await loadAreas();
-    await loadComponents();
+    const [headerSlots, footerSlots] = await Promise.all([
+      createSlot(areaHosts.header, "header"),
+      createSlot(areaHosts.footer, "footer")
+    ]);
+    await Promise.all([
+      loadHeaderContent(headerSlots),
+      loadFooterContent(footerSlots)
+    ]);
   } catch (error) {
     console.error("Application startup failed:", error);
   }
