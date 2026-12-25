@@ -72,11 +72,14 @@ export default function Overview() {
       const { data, error } = await supabase
         .from("app_records")
         .select("collection,record_id,data")
-        .in("collection", collectionKeys)
+        .in("collection", [...collectionKeys, ...galleryCollections])
         .eq("visibility", "Public");
 
       if (!active) return;
       if (!error && data) {
+        setGallery(data.filter(row => galleryCollections.includes(row.collection))
+          .map(row => ({ ...row.data, id: row.record_id, collection: row.collection }))
+          .filter(item => (!item.region || item.region === "Global" || region === "Global" || item.region === region) && (!item.language || item.language === language)));
         setServices(data
           .filter(row => row.collection === "services")
           .map(row => ({ ...row.data, id: row.record_id }))
@@ -87,6 +90,7 @@ export default function Overview() {
         );
       } else {
         setServices(readPublicServices());
+        setGallery(readPublicGallery());
       }
     };
 
@@ -141,6 +145,18 @@ export default function Overview() {
             <p>{workshop.location}</p>
             <a href={workshop.mapLink} target="_blank" rel="noreferrer">View Location</a>
           </>
+        )} />
+      </OverviewSection>
+
+      <OverviewSection title="Gallery" emptyMessage="No public gallery items are available.">
+        <RecordGrid records={gallery} renderRecord={item => (
+          <button type="button" onClick={() => navigate(`/home/gallery?id=${encodeURIComponent(item.id)}&collection=${encodeURIComponent(item.collection)}`)} style={{ width: "100%", textAlign: "left", border: 0, padding: 0, background: "transparent", color: "inherit", cursor: "pointer" }}>
+            {item.file && ["images", "icons"].includes(item.collection) && <img src={item.file} alt={item.alt || item.name || ""} style={{ width: "100%", height: 140, objectFit: "cover" }} />}
+            {item.file && item.collection === "videos" && <video src={item.file} muted style={{ width: "100%", height: 140, objectFit: "cover" }} />}
+            <h3>{item.name || item.title || "Untitled"}</h3>
+            {item.description && <p>{item.description}</p>}
+            {item.collection === "files" && <small>{item.fileName || "File"}</small>}
+          </button>
         )} />
       </OverviewSection>
     </main>
