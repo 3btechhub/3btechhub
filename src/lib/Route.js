@@ -99,10 +99,18 @@ export default function Route() {
   const { user, role, loading } = useAuth();
   const [denied, setDenied] = useState(false);
 
+  const pageDefaultPaths = {
+    "/home": "/home",
+    "/account": SIGN_IN_PATH,
+    "/settings": "/settings/brand",
+    "/content": "/content/service",
+    "/media": "/media/image",
+    "/preferences": "/preferences/region",
+    "/customization": "/customization/theme",
+    "/administration": "/administration/user",
+  };
   const view = getViewByPath(path) ??
-    (path === "/account" ? getViewByPath(SIGN_IN_PATH) : null) ??
-    (path === "/settings" ? getViewByPath("/settings/brand") : null) ??
-    getViewByPath("/");
+    getViewByPath(pageDefaultPaths[path] || "/");
   const ActiveView = components[view.component];
   const isSignInRoute = view.path === SIGN_IN_PATH;
   const allowed = view.accessPermission.includes(role);
