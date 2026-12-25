@@ -1,3 +1,0 @@
-:host { display:inline-flex; align-items:center; box-sizing:border-box; min-width:0; max-width:100%; vertical-align:middle; padding:var(--app-space-1); border:var(--app-border); }
-.brand-title { display:block; box-sizing:border-box; max-width:100%; padding:var(--app-space-1) var(--app-space-2); border:var(--app-border); color:inherit; font:inherit; font-weight:700; line-height:1.2; overflow-wrap:anywhere; }
-::slotted(*) { color:inherit; font:inherit; }
