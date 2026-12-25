@@ -10,10 +10,11 @@ export default function NavigationIcon({
   children,
   className = "",
   label = "Toggle navigation menu",
+  onClick,
   ...props
 }) {
   function handleClick(event) {
-    props.onClick?.(event);
+    onClick?.(event);
     if (event.defaultPrevented) return;
 
     window.dispatchEvent(new CustomEvent(NAVIGATION_MENU_EVENT));
