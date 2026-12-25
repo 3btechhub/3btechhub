@@ -11,7 +11,9 @@
 <body>
   <div id="app-root">
     <app-header-area></app-header-area>
-    <div id="page-root" aria-label="Current page body"></div>
+    <app-main-area>
+      <div slot="view" id="page-root" aria-label="Current view"></div>
+    </app-main-area>
     <app-footer-area></app-footer-area>
   </div>
 </body>
