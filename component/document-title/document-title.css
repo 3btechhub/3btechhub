@@ -23,7 +23,7 @@
   margin: 0;
   text-align: center;
   font: inherit;
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: var(--app-title-size);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -33,5 +33,5 @@
 }
 
 
-:host { box-sizing: border-box; border: var(--app-border); padding: .35rem; }
-.document-title { border: var(--app-border); padding: .25rem; }
+:host { box-sizing: border-box; border: var(--app-border); padding: var(--app-space-2); }
+.document-title { border: var(--app-border); padding: var(--app-space-1); }
