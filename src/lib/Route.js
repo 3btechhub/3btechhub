@@ -1,8 +1,11 @@
 import { createElement, useEffect, useState, useSyncExternalStore } from "react";
 import Dashboard from "../views/Dashboard.jsx";
 import Overview from "../views/Overview.jsx";
-import ListView from "../views/List.jsx";
-import DetailView from "../views/Detail.jsx";
+import HomeService from "../views/Home-Service.jsx";
+import HomeProduct from "../views/Home-Product.jsx";
+import HomeTechnician from "../views/Home-Technician.jsx";
+import HomeWorkshop from "../views/Home-Workshop.jsx";
+import HomeGallery from "../views/Home-Gallery.jsx";
 import SignIn from "../views/Sign-In.jsx";
 import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
@@ -35,8 +38,11 @@ import { supabase } from "../auth/Database.js";
 const components = {
   "Dashboard.jsx": Dashboard,
   "Overview.jsx": Overview,
-  "List.jsx": ListView,
-  "Detail.jsx": DetailView,
+  "Home-Service.jsx": HomeService,
+  "Home-Product.jsx": HomeProduct,
+  "Home-Technician.jsx": HomeTechnician,
+  "Home-Workshop.jsx": HomeWorkshop,
+  "Home-Gallery.jsx": HomeGallery,
   "Sign-In.jsx": SignIn,
   "Sign-Up.jsx": SignUp,
   "Profile.jsx": Profile,
