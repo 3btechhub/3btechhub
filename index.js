@@ -55,15 +55,20 @@ function reveal(element) {
 }
 
 async function loadAreas() {
-  await loadArea("./area/main/main.js", areaHosts.main);
+  // Load all foundational Areas concurrently, then reveal them together.
+  await Promise.all([
+    loadArea("./area/main/main.js", areaHosts.main),
+    loadArea("./area/header/header.js", areaHosts.header),
+    loadArea("./area/footer/footer.js", areaHosts.footer)
+  ]);
+
+  // Keep the application root hidden until every Area and stylesheet is ready.
   areaHosts.main.dataset.ready = "true";
-  await reveal(areaHosts.main);
-
-  await loadArea("./area/header/header.js", areaHosts.header);
-  await reveal(areaHosts.header);
-
-  await loadArea("./area/footer/footer.js", areaHosts.footer);
-  await reveal(areaHosts.footer);
+  await Promise.all([
+    reveal(areaHosts.main),
+    reveal(areaHosts.header),
+    reveal(areaHosts.footer)
+  ]);
 }
 
 function waitForComponent(element) {
@@ -101,14 +106,17 @@ async function createComponent(modulePath, tagName, parent, configure) {
 }
 
 async function loadComponents() {
-  await createComponent("./component/slot/slot.js", "app-slot", areaHosts.header,
-    (element) => element.setAttribute("aria-label", "Header Slot Component"));
+  // Create and initialize all Components concurrently after Areas are ready.
+  await Promise.all([
+    createComponent("./component/slot/slot.js", "app-slot", areaHosts.header,
+      (element) => element.setAttribute("aria-label", "Header Slot Component")),
 
-  await createComponent("./component/slot/slot.js", "app-slot", areaHosts.footer,
-    (element) => element.setAttribute("aria-label", "Footer Slot Component"));
+    createComponent("./component/slot/slot.js", "app-slot", areaHosts.footer,
+      (element) => element.setAttribute("aria-label", "Footer Slot Component")),
 
-  await createComponent("./component/document-title/document-title.js", "document-title", areaHosts.main,
-    (element) => { element.slot = "document-title"; });
+    createComponent("./component/document-title/document-title.js", "document-title", areaHosts.main,
+      (element) => { element.slot = "document-title"; })
+  ]);
 }
 
 async function startApplication() {
