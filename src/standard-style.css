@@ -1,6 +1,6 @@
 :root {
   font-family: Arial, sans-serif;
-  --app-background: var(--app-background);
+  --app-background: #f2f4f7;
   --surface-color: #ffffff;
   --text-color: #172033;
   --border-color: #cbd5e1;
