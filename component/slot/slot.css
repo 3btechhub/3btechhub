@@ -1,7 +1,7 @@
 :host(:not([data-ready])) { visibility: hidden; }
 :host {
   display: block; box-sizing: border-box; width: 100%; min-width: 0;
-  padding: var(--app-space-1) var(--app-page-gutter); color: var(--app-surface-foreground);
+  padding: var(--app-space-1); color: var(--app-surface-foreground);
   border: var(--app-border);
   background: transparent;
 }
