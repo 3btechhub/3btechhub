@@ -4,7 +4,7 @@ import Footer from "../../areas/Footer.jsx";
 
 export default function Root() {
   return (
-    <div className="site-shell" data-page="Root">
+    <div className="site-shell" data-page-controller="Root">
       <Header />
       <Body />
       <Footer />
