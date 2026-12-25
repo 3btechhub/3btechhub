@@ -11,13 +11,12 @@ class DocumentTitle extends HTMLElement {
     const style = document.createElement("link");
     style.rel = "stylesheet";
     style.href = styleUrl.href;
-
     const heading = document.createElement("h1");
     heading.className = "document-title";
     heading.setAttribute("part", "heading");
-
     root.append(style, heading);
     this.updateTitle();
+    document.dispatchEvent(new CustomEvent("app-part-ready", { detail: { type: "component" } }));
 
     this.titleObserver = new MutationObserver(() => this.updateTitle());
     this.titleObserver.observe(document.head, {
@@ -33,9 +32,7 @@ class DocumentTitle extends HTMLElement {
 
   updateTitle() {
     const heading = this.shadowRoot?.querySelector(".document-title");
-    if (heading) {
-      heading.textContent = document.title.trim() || "3B TECH HUB";
-    }
+    if (heading) heading.textContent = document.title.trim() || "3B TECH HUB";
   }
 }
 
