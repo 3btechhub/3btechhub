@@ -15,9 +15,15 @@ main {
   width: 100%;
   height: 100%;
   min-width: 0;
-  padding: 5rem 0 5rem;
-  overflow: auto;
+  overflow: hidden;
   background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
+}
+
+.header-placement,
+.footer-placement {
+  flex: 0 0 auto;
+  min-width: 0;
+  z-index: 1;
 }
 
 .document-title-area {
@@ -31,7 +37,9 @@ main {
 }
 
 .main-content-area {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
   padding: 1rem;
+  overflow: auto;
 }
