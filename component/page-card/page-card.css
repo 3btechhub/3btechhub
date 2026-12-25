@@ -31,7 +31,7 @@
   min-height: var(--page-card-min-height, 7rem);
   padding: var(--page-card-padding, 1rem);
   border: var(--app-border);
-  border-radius: 0;
+  border-radius: var(--app-radius);
   background: var(--page-card-background, transparent);
   color: inherit;
   font: inherit;
@@ -40,7 +40,7 @@
 }
 
 .page-card-button:hover { background: var(--page-card-hover-background, color-mix(in srgb, currentColor 7%, transparent)); }
-.page-card-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.page-card-button:focus-visible { outline: var(--app-focus-outline); outline-offset: var(--app-focus-outline-offset); }
 
 .page-card-title,
 .page-card-url {
