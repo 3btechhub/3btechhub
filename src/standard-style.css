@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   font-family: Arial, sans-serif;
   --app-background: #f2f4f7;
   --surface-color: #ffffff;
@@ -8,6 +9,7 @@
   background: var(--app-background);
   color: var(--text-color);
 }
+:root[data-color-mode="dark"] { color-scheme: dark; }
 :root[data-color-mode="dark"] {
   color-scheme: dark;
 }
@@ -89,3 +91,11 @@ body {
 :root[dir="rtl"] select {
   text-align: start;
 }
+
+
+/* Shared semantic colors: components should inherit these instead of fixed light-only colors. */
+html, body, #app { background-color: var(--app-background); color: var(--text-color); }
+body { color: var(--text-color); }
+button, input, select, textarea { font-family: inherit; }
+input, select, textarea { color: var(--text-color); background-color: var(--surface-color); border-color: var(--border-color); color-scheme: inherit; }
+::placeholder { color: var(--muted-color); opacity: 1; }
