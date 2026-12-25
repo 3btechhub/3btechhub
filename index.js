@@ -114,9 +114,25 @@ async function mountComponent(modulePath, tagName, slotHost, slotName, configure
   });
 }
 
+function registerPageMetadata() {
+  const pages = [
+    { name: "Home", url: "./page/home/home.html" },
+    { name: "Account", url: "./page/account/account.html" }
+  ];
+
+  for (const page of pages) {
+    const source = document.createElement("div");
+    source.hidden = true;
+    source.dataset.pageName = page.name;
+    source.dataset.pageUrl = page.url;
+    document.body.append(source);
+  }
+}
+
 async function startApplication() {
   try {
     initializeRouter({ outlet: "#app-page-outlet" });
+    registerPageMetadata();
 
     // Load the two Areas in order and wait for each Area's HTML and CSS.
     await loadArea("./area/header/header.js", areaHosts.header);
@@ -168,6 +184,13 @@ async function startApplication() {
       (element) => element.setAttribute("slot-span", "3")
     );
     brandTitle.textContent = "3B TECH HUB";
+
+    // Mount the reusable Page Card Component in the Root page outlet.
+    await createComponent(
+      "./component/page-card/page-card.js",
+      "page-card",
+      document.querySelector("#app-page-outlet")
+    );
 
     await mountComponent(
       "./component/navigation/navigation.js",
