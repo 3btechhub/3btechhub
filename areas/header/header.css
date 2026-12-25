@@ -1,7 +1,8 @@
 /*
  * Header component styles
- * All selectors are scoped to .site-header to avoid leaking into other areas.
- * No visual content or theme has been defined.
+ * Scoped exclusively to .site-header.
+ * This file defines component behaviour and layout boundaries only.
+ * Visual content, colours, typography and theme are intentionally undecided.
  */
 
 .site-header {
@@ -17,14 +18,16 @@
   inset-inline: var(--header-inset-inline);
   z-index: var(--header-z-index);
   box-sizing: border-box;
-  inline-size: var(--header-width);
+  inline-size: min(var(--header-width), 100%);
+  min-inline-size: 0;
   min-block-size: var(--header-height);
+  max-inline-size: 100%;
 }
 
 .site-header *,
 .site-header *::before,
 .site-header *::after {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 .site-header[hidden],
@@ -35,9 +38,10 @@
 .site-header__layout {
   inline-size: 100%;
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
-/* Position presets are applied only when requested through the controller. */
+/* Position modes are activated only through the Header Controller. */
 .site-header[data-header-position="static"] {
   --header-position: static;
 }
@@ -56,4 +60,12 @@
 
 .site-header[data-header-position="absolute"] {
   --header-position: absolute;
+}
+
+/* Prevent accidental overflow at narrow viewport widths. */
+@media (max-width: 100%) {
+  .site-header,
+  .site-header__layout {
+    min-inline-size: 0;
+  }
 }
