@@ -49,7 +49,7 @@ function reveal(element) {
     const onEnd = (event) => {
       if (event.target === element && event.propertyName === "opacity") finish();
     };
-    const fallback = setTimeout(finish, 360);
+    const fallback = setTimeout(finish, 520);
     element.addEventListener("transitionend", onEnd);
   });
 }
