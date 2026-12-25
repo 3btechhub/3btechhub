@@ -1,9 +1,130 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../auth/Database.js";
-const keys=["services","products","technicians","workshops"];
-function readPublic(){try{const active=localStorage.getItem("3btechhub:active-region")||"Global";const language=localStorage.getItem("3btechhub:active-language")||"English";return keys.flatMap(key=>JSON.parse(localStorage.getItem("3btechhub:manager:"+key)||"[]").filter(item=>item.visibility==="Public"&&(!item.region||item.region==="Global"||active==="Global"||item.region===active)&&(!item.language||item.language===language)).map(item=>({...item,category:key})));}catch{return[]}}
-export default function Overview(){
- const [items,setItems]=useState(readPublic);
- useEffect(()=>{let active=true;const refresh=async()=>{const region=localStorage.getItem("3btechhub:active-region")||"Global";const language=localStorage.getItem("3btechhub:active-language")||"English";const {data,error}=await supabase.from("app_records").select("collection,record_id,data").in("collection",keys).eq("visibility","Public");if(!active)return;if(!error&&data){setItems(data.map(row=>({...row.data,id:row.record_id,category:row.collection})).filter(item=>(!item.region||item.region==="Global"||region==="Global"||item.region===region)&&(!item.language||item.language===language)));}else setItems(readPublic());};refresh();window.addEventListener("storage",refresh);window.addEventListener("3btechhub:management-change",refresh);return()=>{active=false;window.removeEventListener("storage",refresh);window.removeEventListener("3btechhub:management-change",refresh)}},[]);
- return <main style={{padding:24}}><h1>Overview</h1><section style={{display:"grid",gap:16}}>{items.length?items.map(item=><article key={item.id} style={{padding:16,border:"1px solid #cbd5e1",borderRadius:8,background:"#fff"}}><h2>{item.name}</h2><p>{item.description}</p><small>{item.category}</small></article>):<p>No public content is available.</p>}</section></main>;
+import products from "../data/products.js";
+import technicians from "../data/technicians.js";
+import workshops from "../data/workshops.js";
+
+const collectionKeys = ["services"];
+
+function readPublicServices() {
+  try {
+    const activeRegion = localStorage.getItem("3btechhub:active-region") || "Global";
+    const language = localStorage.getItem("3btechhub:active-language") || "English";
+    return JSON.parse(localStorage.getItem("3btechhub:manager:services") || "[]")
+      .filter(item =>
+        item.visibility === "Public" &&
+        (!item.region || item.region === "Global" || activeRegion === "Global" || item.region === activeRegion) &&
+        (!item.language || item.language === language)
+      );
+  } catch {
+    return [];
+  }
+}
+
+function OverviewSection({ title, children, emptyMessage }) {
+  return (
+    <section style={{ marginBottom: 28 }}>
+      <h2 style={{ marginBottom: 12 }}>{title}</h2>
+      {children || <p>{emptyMessage}</p>}
+    </section>
+  );
+}
+
+function RecordGrid({ records, renderRecord }) {
+  if (!records.length) return null;
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+      {records.map((record, index) => (
+        <article key={record.id || record.name || index} style={{ padding: 16, border: "1px solid #cbd5e1", borderRadius: 8 }}>
+          {renderRecord(record)}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export default function Overview() {
+  const [services, setServices] = useState(readPublicServices);
+
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      const region = localStorage.getItem("3btechhub:active-region") || "Global";
+      const language = localStorage.getItem("3btechhub:active-language") || "English";
+      const { data, error } = await supabase
+        .from("app_records")
+        .select("collection,record_id,data")
+        .in("collection", collectionKeys)
+        .eq("visibility", "Public");
+
+      if (!active) return;
+      if (!error && data) {
+        setServices(data
+          .filter(row => row.collection === "services")
+          .map(row => ({ ...row.data, id: row.record_id }))
+          .filter(item =>
+            (!item.region || item.region === "Global" || region === "Global" || item.region === region) &&
+            (!item.language || item.language === language)
+          )
+        );
+      } else {
+        setServices(readPublicServices());
+      }
+    };
+
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener("3btechhub:management-change", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("3btechhub:management-change", refresh);
+    };
+  }, []);
+
+  return (
+    <main style={{ padding: 24 }}>
+      <h1>Overview</h1>
+
+      <OverviewSection title="Service" emptyMessage="No public services are available.">
+        <RecordGrid records={services} renderRecord={service => (
+          <>
+            <h3>{service.name}</h3>
+            {service.description && <p>{service.description}</p>}
+          </>
+        )} />
+      </OverviewSection>
+
+      <OverviewSection title="Product" emptyMessage="No products are available.">
+        <RecordGrid records={products} renderRecord={product => (
+          <>
+            <h3>{product.name}</h3>
+            {product.category && <p>{product.category}</p>}
+          </>
+        )} />
+      </OverviewSection>
+
+      <OverviewSection title="Technician" emptyMessage="No technicians are available.">
+        <RecordGrid records={technicians} renderRecord={technician => (
+          <>
+            <h3>{technician.name}</h3>
+            <p>{technician.skills.join(", ")}</p>
+            <small>{technician.workshop}</small>
+          </>
+        )} />
+      </OverviewSection>
+
+      <OverviewSection title="Workshop" emptyMessage="No workshops are available.">
+        <RecordGrid records={workshops} renderRecord={workshop => (
+          <>
+            <h3>{workshop.name}</h3>
+            <p>{workshop.technician}</p>
+            <p>{workshop.skills.join(", ")}</p>
+            <p>{workshop.location}</p>
+            <a href={workshop.mapLink} target="_blank" rel="noreferrer">View Location</a>
+          </>
+        )} />
+      </OverviewSection>
+    </main>
+  );
 }
