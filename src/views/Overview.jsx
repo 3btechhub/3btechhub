@@ -1,11 +1,27 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../auth/Database.js";
+import { navigate } from "../lib/Route.js";
 import servicesList from "../data/services.js";
 import products from "../data/products.js";
 import technicians from "../data/technicians.js";
 import workshops from "../data/workshops.js";
 
 const collectionKeys = ["services"];
+const galleryCollections = ["images", "videos", "icons", "files"];
+
+function readPublicGallery() {
+  const region = localStorage.getItem("3btechhub:active-region") || "Global";
+  const language = localStorage.getItem("3btechhub:active-language") || "English";
+  return galleryCollections.flatMap(collection => {
+    try {
+      return JSON.parse(localStorage.getItem(`3btechhub:manager:${collection}`) || "[]")
+        .filter(item => item.visibility === "Public" &&
+          (!item.region || item.region === "Global" || region === "Global" || item.region === region) &&
+          (!item.language || item.language === language))
+        .map(item => ({ ...item, collection }));
+    } catch { return []; }
+  });
+}
 
 function readPublicServices() {
   try {
@@ -46,6 +62,7 @@ function RecordGrid({ records, renderRecord }) {
 
 export default function Overview() {
   const [services, setServices] = useState(readPublicServices);
+  const [gallery, setGallery] = useState(readPublicGallery);
 
   useEffect(() => {
     let active = true;
