@@ -34,6 +34,10 @@ class DocumentTitle extends HTMLElement {
         childList: true,
         characterData: true
       });
+      this.onRouteChanged = (event) => {
+        if (event.detail?.title) this.updateTitle(event.detail.title);
+      };
+      document.addEventListener("app-route-changed", this.onRouteChanged);
 
       document.dispatchEvent(new CustomEvent("app-component-ready", { detail: { element: this } }));
     } catch (error) {
@@ -44,11 +48,14 @@ class DocumentTitle extends HTMLElement {
 
   disconnectedCallback() {
     this.titleObserver?.disconnect();
+    if (this.onRouteChanged) {
+      document.removeEventListener("app-route-changed", this.onRouteChanged);
+    }
   }
 
-  updateTitle() {
+  updateTitle(activeTitle = document.title) {
     const heading = this.shadowRoot?.querySelector(".document-title");
-    if (heading) heading.textContent = document.title.trim() || "3B TECH HUB";
+    if (heading) heading.textContent = String(activeTitle).trim() || "Untitled";
   }
 }
 
