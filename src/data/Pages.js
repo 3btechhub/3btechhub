@@ -81,6 +81,26 @@ export const VIEW_RECORDS = [
     id: "slot-management", name: "Slot Management", component: "Slot-Management.jsx", parent: "settings.jsx",
     path: "/settings/slot-management", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
+  {
+    id: "content", name: "Content", component: "Content.jsx", parent: "content.jsx",
+    path: "/content", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "media", name: "Media", component: "Media.jsx", parent: "media.jsx",
+    path: "/media", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "preferences", name: "Preferences", component: "Preferences.jsx", parent: "preferences.jsx",
+    path: "/preferences", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "customization", name: "Customization", component: "Customization.jsx", parent: "customization.jsx",
+    path: "/customization", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "administration", name: "Administration", component: "Administration.jsx", parent: "administration.jsx",
+    path: "/administration", accessPermission: ["Owner", "Admin"],
+  },
 ];
 
 /**
@@ -108,6 +128,41 @@ export const PAGES = [
     url: "#/settings",
     icon: null,
     title: "Settings",
+  },
+  {
+    id: "content",
+    name: "Content",
+    url: "#/content",
+    icon: null,
+    title: "Content",
+  },
+  {
+    id: "media",
+    name: "Media",
+    url: "#/media",
+    icon: null,
+    title: "Media",
+  },
+  {
+    id: "preferences",
+    name: "Preferences",
+    url: "#/preferences",
+    icon: null,
+    title: "Preferences",
+  },
+  {
+    id: "customization",
+    name: "Customization",
+    url: "#/customization",
+    icon: null,
+    title: "Customization",
+  },
+  {
+    id: "administration",
+    name: "Administration",
+    url: "#/administration",
+    icon: null,
+    title: "Administration",
   },
 ];
 
