@@ -76,6 +76,8 @@ export function AuthProvider({ children }) {
           emailRedirectTo: window.location.origin,
         },
       }),
+    updateDisplayName: (displayName) =>
+      supabase.auth.updateUser({ data: { display_name: displayName } }),
     signOut: () => supabase.auth.signOut(),
   }), [session, role, loading, roleLoading]);
 
