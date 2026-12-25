@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { supabase } from "../auth/Database.js";
 import "./Management-Panel.css";
 
 const PREFIX = "3btechhub:manager:";
@@ -29,6 +30,17 @@ export default function ManagementPanel({
   const [query, setQuery] = useState("");
 
   useEffect(() => {
+    let active = true;
+    supabase.from("app_records").select("record_id,data").eq("collection", storageKey)
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (!error && data?.length) setRecords(data.map((row) => ({ ...row.data, id: row.record_id })));
+        else if (error) setMessage("Cloud records are unavailable. Browser storage is being used.");
+      });
+    return () => { active = false; };
+  }, [storageKey]);
+
+  useEffect(() => {
     try { localStorage.setItem(PREFIX + storageKey, JSON.stringify(records)); window.dispatchEvent(new Event("3btechhub:management-change")); }
     catch { setMessage("Browser storage is full or unavailable."); }
   }, [records, storageKey]);
@@ -39,15 +51,19 @@ export default function ManagementPanel({
 
   function resetForm() { setDraft({}); setEditingId(""); }
 
-  function save(event) {
+  async function save(event) {
     event.preventDefault();
     const missing = fields.find((field) => field.required && !String(draft[field.name] ?? "").trim());
     if (missing) { setMessage(`${missing.label} is required.`); return; }
     const record = { ...draft, id: editingId || makeId(), updatedAt: new Date().toISOString() };
+    const savedRecord = editingId ? record : { ...record, createdAt: new Date().toISOString() };
     setRecords((current) => editingId
-      ? current.map((item) => item.id === editingId ? record : item)
-      : [{ ...record, createdAt: new Date().toISOString() }, ...current]);
-    setMessage(editingId ? "Changes saved." : "Item created.");
+      ? current.map((item) => item.id === editingId ? savedRecord : item)
+      : [savedRecord, ...current]);
+    const { error } = await supabase.from("app_records").upsert({
+      collection: storageKey, record_id: savedRecord.id, data: savedRecord,
+    }, { onConflict: "collection,record_id" });
+    setMessage(error ? "Saved in this browser. Cloud save is unavailable for this account." : (editingId ? "Changes saved to the shared database." : "Item created in the shared database."));
     resetForm();
   }
 
@@ -57,11 +73,12 @@ export default function ManagementPanel({
     setMessage("");
   }
 
-  function remove(record) {
+  async function remove(record) {
     if (immutableNames.includes(record.name)) { setMessage("This default item is permanent and cannot be deleted."); return; }
     if (!window.confirm(`Delete "${record.name || record.title || "this item"}"?`)) return;
     setRecords((current) => current.filter((item) => item.id !== record.id));
-    setMessage("Item deleted.");
+    const { error } = await supabase.from("app_records").delete().eq("collection", storageKey).eq("record_id", record.id);
+    setMessage(error ? "Deleted from this browser. Cloud deletion is unavailable for this account." : "Item deleted from the shared database.");
     if (editingId === record.id) resetForm();
   }
 
