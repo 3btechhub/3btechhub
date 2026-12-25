@@ -1,5 +1,5 @@
 :root {
-  --app-border: var(--app-border, 1px solid currentColor);
+  --app-border: var(--app-border);
   background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
 }
 
@@ -44,7 +44,7 @@ app-footer-area { margin-top: auto; }
   width: 2.75rem;
   min-height: 2.75rem;
   padding: 0.4rem;
-  border: var(--app-border, 1px solid currentColor);
+  border: var(--app-border);
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -75,5 +75,5 @@ app-footer-area { margin-top: auto; }
   --component-border: var(--app-border);
   --content-border: var(--app-border);
 }
-#app-root { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); }
-#app-page-outlet { box-sizing: border-box; border: var(--app-border, 1px solid currentColor); }
+#app-root { box-sizing: border-box; border: var(--app-border); }
+#app-page-outlet { box-sizing: border-box; border: var(--app-border); }
