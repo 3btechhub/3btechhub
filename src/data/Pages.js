@@ -1,8 +1,9 @@
 /**
  * Page and View registry synchronized with the Notion "Page & View" database.
  * Paths are application routes; parent values preserve the database hierarchy.
- * Dashboard belongs to the structural Root Page. Home has exactly three Views:
- * Overview, List, and Detail.
+ * Dashboard belongs to the structural Root Page. Home contains Overview plus
+ * Service, Product, Technician, Workshop, and Gallery content Views. List and
+ * Detail are reusable content presentation configurations, not Views.
  */
 export const ACCESS_ROLES = ["Owner", "Admin", "Member", "Visitor"];
 
@@ -24,20 +25,24 @@ export const VIEW_RECORDS = [
     accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
   {
-    id: "list",
-    name: "List",
-    component: "List.jsx",
-    parent: "home.jsx",
-    path: "/home/list",
-    accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+    id: "home-service", name: "Service", component: "Home-Service.jsx", parent: "home.jsx",
+    path: "/home/service", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
   {
-    id: "detail",
-    name: "Detail",
-    component: "Detail.jsx",
-    parent: "home.jsx",
-    path: "/home/detail",
-    accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+    id: "home-product", name: "Product", component: "Home-Product.jsx", parent: "home.jsx",
+    path: "/home/product", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "home-technician", name: "Technician", component: "Home-Technician.jsx", parent: "home.jsx",
+    path: "/home/technician", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "home-workshop", name: "Workshop", component: "Home-Workshop.jsx", parent: "home.jsx",
+    path: "/home/workshop", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
+  },
+  {
+    id: "home-gallery", name: "Gallery", component: "Home-Gallery.jsx", parent: "home.jsx",
+    path: "/home/gallery", accessPermission: ["Owner", "Admin", "Member", "Visitor"],
   },
   {
     id: "sign-in",
