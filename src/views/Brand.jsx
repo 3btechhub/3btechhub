@@ -1,6 +1,94 @@
-import ManagementPanel from "../components/Management-Panel.jsx";
+import { useEffect, useState } from "react";
+import { supabase } from "../auth/Database.js";
+import "./Brand.css";
+
+const ITEMS = [
+  { id: "brand-logo", type: "Logo", title: "Brand Logo", field: "file", file: true },
+  { id: "brand-title", type: "Brand Title", title: "Brand Title", field: "value", file: false },
+  { id: "brand-favicon", type: "Favicon", title: "Brand Favicon", field: "file", file: true },
+];
+
+function BrandCard({ item, initial, onChanged }) {
+  const [value, setValue] = useState(initial?.[item.field] || "");
+  const [filePath, setFilePath] = useState(initial?.filePath || "");
+  const [fileName, setFileName] = useState(initial?.fileName || "");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  useEffect(() => { setValue(initial?.[item.field] || ""); setFilePath(initial?.filePath || ""); setFileName(initial?.fileName || ""); }, [initial, item.field]);
+  async function upload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 4000000) { setMessage("Choose an image smaller than 4 MB."); return; }
+    setBusy(true); setMessage("");
+    const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+    const { data, error } = await supabase.functions.invoke("admin-operations", { body: { action: "upload-media", collection: "brand-settings", fileName: file.name, dataUrl } });
+    setBusy(false);
+    if (error || data?.error) { setMessage(data?.error || error.message || "Upload failed."); return; }
+    setValue(data.url); setFilePath(data.path); setFileName(file.name); setMessage("Image uploaded. Save to apply this change.");
+  }
+  async function save() {
+    if (!value.trim()) { setMessage(item.file ? "Upload an image first." : "Enter a brand title."); return; }
+    setBusy(true); setMessage("");
+    const record = { type: item.type, [item.field]: value, filePath, fileName, updatedAt: new Date().toISOString() };
+    const { error } = await supabase.from("app_records").upsert({ collection: "brand-settings", record_id: item.id, data: record }, { onConflict: "collection,record_id" });
+    setBusy(false);
+    if (error) { setMessage(error.message || "Unable to save this item."); return; }
+    localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(onChanged(item.id, record)));
+    window.dispatchEvent(new Event("3btechhub:management-change"));
+    setMessage("Saved.");
+  }
+  async function remove() {
+    setBusy(true); setMessage("");
+    const { error } = await supabase.from("app_records").delete().eq("collection", "brand-settings").eq("record_id", item.id);
+    if (error) { setBusy(false); setMessage(error.message || "Unable to delete this item."); return; }
+    if (filePath) {
+      const { error: mediaError } = await supabase.functions.invoke("admin-operations", { body: { action: "delete-media", path: filePath } });
+      if (mediaError) { setBusy(false); setMessage("Record deleted, but its stored image could not be removed."); onChanged(item.id, null); return; }
+    }
+    setValue(""); setFilePath(""); setFileName(""); setBusy(false);
+    localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(onChanged(item.id, null)));
+    window.dispatchEvent(new Event("3btechhub:management-change"));
+    setMessage("Deleted.");
+  }
+  function cancel() { setValue(initial?.[item.field] || ""); setFilePath(initial?.filePath || ""); setFileName(initial?.fileName || ""); setMessage(""); }
+  return <section className="brand-card">
+    <h2>{item.title}</h2>
+    {item.file ? <>
+      <label className="brand-field">Upload image<input type="file" accept="image/*" onChange={upload} disabled={busy} /></label>
+      {value && <img className="brand-preview" src={value} alt={item.title + " preview"} />}
+      {fileName && <p className="brand-filename">{fileName}</p>}
+    </> : <label className="brand-field">Title<input type="text" value={value} onChange={(event) => setValue(event.target.value)} maxLength={100} /></label>}
+    <div className="brand-actions">
+      <button type="button" onClick={save} disabled={busy}>{busy ? "Please wait..." : "Save"}</button>
+      <button type="button" className="brand-secondary" onClick={cancel} disabled={busy}>Cancel</button>
+      <button type="button" className="brand-danger" onClick={remove} disabled={busy}>Delete</button>
+    </div>
+    {message && <p className="brand-message" role="status">{message}</p>}
+  </section>;
+}
+
 export default function Brand() {
-  return <ManagementPanel title="Brand" description="Manage the brand logo, brand title, and favicon assets." storageKey="brand-settings" fields={[
-    {name:"name",label:"Brand Item",required:true},{name:"value",label:"Brand Title or Asset Name"},{name:"file",label:"Upload Logo or Favicon",type:"file",accept:"image/*"},{name:"media",label:"Select Existing Image Assets",type:"references",sourceKey:"images"},{name:"type",label:"Asset Type",type:"select",options:["Logo","Brand Title","Favicon"]},{name:"status",label:"Status",type:"select",options:["Active","Draft"]}
-  ]} />;
+  const [records, setRecords] = useState([]);
+  useEffect(() => {
+    let active = true;
+    supabase.from("app_records").select("record_id,data").eq("collection", "brand-settings").then(({ data, error }) => {
+      if (active && !error && data) {
+        const next = data.map((row) => ({ ...row.data, id: row.record_id }));
+        setRecords(next); localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(next));
+      } else if (active) {
+        try { setRecords(JSON.parse(localStorage.getItem("3btechhub:manager:brand-settings") || "[]")); } catch { setRecords([]); }
+      }
+    });
+    return () => { active = false; };
+  }, []);
+  const changeRecord = (id, record) => {
+    const next = records.filter((entry) => entry.id !== id);
+    if (record) next.push({ ...record, id });
+    setRecords(next);
+    return next;
+  };
+  return <main className="brand-management">
+    <header><h1>Brand</h1><p>Manage each brand element independently.</p></header>
+    <div className="brand-grid">{ITEMS.map((item) => <BrandCard key={item.id} item={item} initial={records.find((record) => record.id === item.id) || records.find((record) => record.type === item.type)} onChanged={changeRecord} />)}</div>
+  </main>;
 }
