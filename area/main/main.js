@@ -1,3 +1,5 @@
+import "../../component/document-title/document-title.js";
+
 class AppMainArea extends HTMLElement {
   constructor() {
     super();
@@ -6,6 +8,8 @@ class AppMainArea extends HTMLElement {
 
   async connectedCallback() {
     if (this.shadowRoot.childNodes.length) return;
+
+    await customElements.whenDefined("document-title");
 
     const [markup, stylesheet] = await Promise.all([
       fetch(new URL("./main.html", import.meta.url)).then((response) => {
@@ -26,4 +30,6 @@ class AppMainArea extends HTMLElement {
   }
 }
 
-customElements.define("app-main-area", AppMainArea);
+if (!customElements.get("app-main-area")) {
+  customElements.define("app-main-area", AppMainArea);
+}
