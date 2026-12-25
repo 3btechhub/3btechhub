@@ -85,6 +85,11 @@
   box-sizing: border-box;
 }
 
+/* One border standard for every area, component, page and nested surface. */
+:where(*) {
+  border-radius: var(--app-radius);
+}
+
 :where(button, input:not([type="checkbox"]):not([type="radio"]), select) {
   min-height: var(--app-control-size);
   font: inherit;
