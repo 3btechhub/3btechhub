@@ -24,10 +24,10 @@ export default function Head() {
   }, []);
   return (
     <header className="area-header header-area" ref={headerRef}>
-      <Slot columns={`repeat(${Math.max(1, slotItems.length)}, minmax(0, 1fr))`} gap={8} className="area-slots">
-        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"}><SlotItem item={item} area="header" /></Slot.Cell>)}
+      <Slot columns="repeat(5, minmax(0, 1fr))" gap={8} className="area-slots">
+        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"} colSpan={item.builtin === "brand-title" ? 3 : undefined}><SlotItem item={item} area="header" /></Slot.Cell>)}
       </Slot>
-      {slotItems.some((item) => item.builtin === "notification") && notificationsOpen && (
+      {notificationsOpen && (
         <section className="header-notification-panel" role="dialog" aria-label="Notification panel">
           <h2>Notifications</h2><p className="header-no-notifications">No notification</p>
         </section>
