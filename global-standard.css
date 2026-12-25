@@ -89,3 +89,7 @@
   min-height: var(--app-control-size);
   font: inherit;
 }
+
+/* Keep scrolling functional without displaying platform scrollbars. */
+:where(html, body, *) { scrollbar-width: none; }
+:where(html, body, *)::-webkit-scrollbar { display: none; }
