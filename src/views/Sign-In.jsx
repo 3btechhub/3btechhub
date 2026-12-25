@@ -42,8 +42,8 @@ export default function SignIn() {
       return;
     }
 
-    // Route back only after AuthProvider observes the new session and loads its role.
-    window.location.hash = getReturnPath();
+    // AuthProvider observes the session, loads the role, then the effect above
+    // returns the user to the originally requested route.
   }
 
   if (user) return <p role="status">Opening your requested page...</p>;
