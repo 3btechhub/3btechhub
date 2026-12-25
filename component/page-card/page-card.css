@@ -13,7 +13,7 @@
 
 .page-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min-width, 9rem)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--page-card-min-width, var(--app-card-width-min))), 1fr));
   gap: var(--app-gap);
   min-width: 0;
   border: var(--app-border);
@@ -28,7 +28,7 @@
   gap: var(--app-gap);
   width: 100%;
   min-width: 0;
-  min-height: var(--page-card-min-height, 7rem);
+  min-height: var(--page-card-min-height, var(--app-card-height-standard));
   padding: var(--page-card-padding, var(--app-space-4));
   border: var(--app-border);
   border-radius: var(--app-radius);
