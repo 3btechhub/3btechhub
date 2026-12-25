@@ -68,6 +68,7 @@ app-footer-area { margin-top: auto; }
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  padding-inline: var(--app-page-gutter);
 }
 
 
