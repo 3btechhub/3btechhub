@@ -1,4 +1,4 @@
-import { useRoute } from "../lib/useRoute.js";
+import { useRoute } from "../lib/Route.js";
 import Account from "../pages/Account.jsx";
 import Home from "../pages/Home.jsx";
 import Dashboard from "../views/Dashboard.jsx";
