@@ -178,6 +178,12 @@ class PageCard extends HTMLElement {
       }
 
       outlet.replaceChildren(content);
+
+      for (const script of parsed.body.querySelectorAll('script[type="module"][src]')) {
+        const scriptUrl = new URL(script.getAttribute("src"), url).href;
+        await import(scriptUrl);
+      }
+
       document.title = options.title || parsed.title || document.title;
 
       if (options.history !== false) {
