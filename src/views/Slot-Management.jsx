@@ -35,7 +35,7 @@ function SlotSection({ area, title, items, onChange, onEdit }) {
             <button type="button" className="slot-manager-remove" onClick={() => onChange(items.filter((entry) => entry.id !== item.id))}>Remove</button>
           </div>
         </li>
-      ))}</ol> : <p className="slot-manager-empty">এই স্লটে কোনো আইটেম নেই।</p>}
+      ))}</ol> : <p className="slot-manager-empty">No items in this slot.</p>}
     </section>
   );
 }
@@ -75,33 +75,33 @@ export default function SlotManagement() {
   const handleUpload = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) { setError(true); setMessage("শুধু image ফাইল নির্বাচন করুন।"); return; }
-    if (file.size > 1500000) { setError(true); setMessage("ফাইলটি 1.5 MB-এর মধ্যে হতে হবে।"); return; }
+    if (!file.type.startsWith("image/")) { setError(true); setMessage("Select an image file only."); return; }
+    if (file.size > 1500000) { setError(true); setMessage("The file must be 1.5 MB or smaller."); return; }
     const reader = new FileReader();
     reader.onload = () => {
       const entry = { id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: file.name, mimeType: file.type, dataUrl: reader.result };
       const result = saveSlotMedia([...getSlotMedia(), entry]);
       setError(!result.success);
-      setMessage(result.success ? "মিডিয়া লাইব্রেরিতে ফাইল যোগ হয়েছে।" : result.error);
+      setMessage(result.success ? "File added to the media library." : result.error);
       if (result.success) setDraft((current) => ({ ...current, mediaId: entry.id }));
     };
-    reader.onerror = () => { setError(true); setMessage("ফাইলটি পড়া যায়নি।"); };
+    reader.onerror = () => { setError(true); setMessage("Unable to read the file."); };
     reader.readAsDataURL(file);
     setFileInputKey((key) => key + 1);
   };
 
   const saveItem = (event) => {
     event.preventDefault();
-    if (!draft.label.trim()) { setError(true); setMessage("আইটেমের নাম লিখুন।"); return; }
-    if (draft.type === "text" && !draft.value.trim()) { setError(true); setMessage("দেখানোর টেক্সট লিখুন।"); return; }
-    if ((draft.type === "icon" || draft.type === "image") && !draft.mediaId && !editingId) { setError(true); setMessage("মিডিয়া লাইব্রেরি থেকে ফাইল নির্বাচন বা আপলোড করুন।"); return; }
+    if (!draft.label.trim()) { setError(true); setMessage("Enter an item name."); return; }
+    if (draft.type === "text" && !draft.value.trim()) { setError(true); setMessage("Enter display text."); return; }
+    if ((draft.type === "icon" || draft.type === "image") && !draft.mediaId && !editingId) { setError(true); setMessage("Select or upload a file from the media library."); return; }
     const action = draft.actionType === "navigate" ? { type: "navigate", path: draft.path }
       : draft.actionType === "external-link" ? { type: "external-link", url: draft.url }
       : draft.actionType === "open-panel" ? { type: "open-panel", panel: draft.panel }
       : draft.actionType === "trigger" ? { type: "trigger", eventName: draft.eventName, payload: draft.payload }
       : { type: "none" };
-    if (action.type === "external-link" && !/^https?:\/\//i.test(action.url || "")) { setError(true); setMessage("সঠিক http বা https লিংক দিন।"); return; }
-    if (action.type === "trigger" && !action.eventName.trim()) { setError(true); setMessage("Trigger event-এর নাম লিখুন।"); return; }
+    if (action.type === "external-link" && !/^https?:\/\//i.test(action.url || "")) { setError(true); setMessage("Enter a valid HTTP or HTTPS URL."); return; }
+    if (action.type === "trigger" && !action.eventName.trim()) { setError(true); setMessage("Enter a trigger event name."); return; }
 
     const item = {
       id: editingId || `custom-${Date.now()}`, label: draft.label.trim(), type: draft.type,
@@ -129,36 +129,36 @@ export default function SlotManagement() {
     <main className="slot-manager">
       <header className="slot-manager-header">
         <h1>Slot Management</h1>
-        <p>Header ও Footer-এর জন্য নতুন আইটেম তৈরি, কনটেন্ট নির্বাচন এবং ট্যাপ অ্যাকশন নির্ধারণ করুন।</p>
+        <p>Create Header and Footer items, select content, and configure tap actions.</p>
       </header>
       <form className="slot-manager-editor" onSubmit={saveItem}>
-        <h2>{editingId ? "আইটেম সম্পাদনা" : "নতুন Slot Item তৈরি"}</h2>
-        <label>আইটেমের নাম<input value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} placeholder="যেমন: Help" /></label>
-        <label>কোন স্লটে যুক্ত হবে<select value={draft.area} onChange={(e) => setDraft({ ...draft, area: e.target.value })}><option value="header">Header Slot</option><option value="footer">Footer Slot</option></select></label>
-        <label>কী দেখাবে?<select value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value, mediaId: "", value: "" })}><option value="text">Text</option><option value="icon">Icon</option><option value="image">Image</option></select></label>
+        <h2>{editingId ? "Edit Slot Item" : "Create Slot Item"}</h2>
+        <label>Item Name<input value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} placeholder="Example: Help" /></label>
+        <label>Target Slot<select value={draft.area} onChange={(e) => setDraft({ ...draft, area: e.target.value })}><option value="header">Header Slot</option><option value="footer">Footer Slot</option></select></label>
+        <label>Display Type<select value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value, mediaId: "", value: "" })}><option value="text">Text</option><option value="icon">Icon</option><option value="image">Image</option></select></label>
         {draft.type === "text" ? (
-          <label>দেখানোর টেক্সট<textarea rows="2" value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="এখানে টেক্সট লিখুন" /></label>
+          <label>Display Text<textarea rows="2" value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="Enter text here" /></label>
         ) : <>
-          <label>মিডিয়া লাইব্রেরি থেকে নির্বাচন<select value={draft.mediaId} onChange={(e) => setDraft({ ...draft, mediaId: e.target.value })}><option value="">মিডিয়া নির্বাচন করুন</option>{media.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
-          <label>অথবা নতুন {draft.type === "icon" ? "আইকন" : "ইমেজ"} আপলোড<input key={fileInputKey} type="file" accept="image/*" onChange={handleUpload} /></label>
+          <label>Select from Media Library<select value={draft.mediaId} onChange={(e) => setDraft({ ...draft, mediaId: e.target.value })}><option value="">Select Media</option>{media.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
+          <label>Or upload a new {draft.type === "icon" ? "Icon" : "Image"} Upload<input key={fileInputKey} type="file" accept="image/*" onChange={handleUpload} /></label>
           {draft.mediaId && media.find((entry) => entry.id === draft.mediaId) && <img className="slot-manager-preview" src={media.find((entry) => entry.id === draft.mediaId).dataUrl} alt="Selected media preview" />}
         </>}
         <fieldset>
-          <legend>ট্যাপ করলে কী হবে?</legend>
+          <legend>On Tap</legend>
           <label>Action<select value={draft.actionType} onChange={(e) => setDraft({ ...draft, actionType: e.target.value })}>
             <option value="none">No Action</option><option value="navigate">Navigate to Page / View</option><option value="external-link">Open External Link</option><option value="open-panel">Open UI Panel</option><option value="trigger">Trigger Event</option>
           </select></label>
-          {draft.actionType === "navigate" && <label>কোন পেজ বা ভিউ?<select value={draft.path} onChange={(e) => setDraft({ ...draft, path: e.target.value })}>{DESTINATIONS.map((entry) => <option key={entry.path} value={entry.path}>{entry.label} — {entry.path}</option>)}</select></label>}
-          {draft.actionType === "external-link" && <label>লিংক URL<input type="url" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value })} placeholder="https://example.com" /></label>}
-          {draft.actionType === "open-panel" && <label>কোন Panel?<select value={draft.panel} onChange={(e) => setDraft({ ...draft, panel: e.target.value })}><option value="navigation">Navigation Menu</option><option value="notification">Notification Panel</option></select></label>}
-          {draft.actionType === "trigger" && <><label>Event Name<input value={draft.eventName} onChange={(e) => setDraft({ ...draft, eventName: e.target.value })} placeholder="যেমন: open-help" /></label><label>Payload (ঐচ্ছিক)<input value={draft.payload} onChange={(e) => setDraft({ ...draft, payload: e.target.value })} /></label></>}
+          {draft.actionType === "navigate" && <label>Destination Page or View<select value={draft.path} onChange={(e) => setDraft({ ...draft, path: e.target.value })}>{DESTINATIONS.map((entry) => <option key={entry.path} value={entry.path}>{entry.label} — {entry.path}</option>)}</select></label>}
+          {draft.actionType === "external-link" && <label>Link URL<input type="url" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value })} placeholder="https://example.com" /></label>}
+          {draft.actionType === "open-panel" && <label>Panel<select value={draft.panel} onChange={(e) => setDraft({ ...draft, panel: e.target.value })}><option value="navigation">Navigation Menu</option><option value="notification">Notification Panel</option></select></label>}
+          {draft.actionType === "trigger" && <><label>Event Name<input value={draft.eventName} onChange={(e) => setDraft({ ...draft, eventName: e.target.value })} placeholder="Example: open-help" /></label><label>Payload (optional)<input value={draft.payload} onChange={(e) => setDraft({ ...draft, payload: e.target.value })} /></label></>}
         </fieldset>
         <div className="slot-manager-form-actions"><button type="submit">{editingId ? "Save Changes" : "Create & Add to Slot"}</button>{editingId && <button type="button" className="slot-manager-secondary" onClick={cancelEdit}>Cancel</button>}</div>
       </form>
       <SlotSection area="header" title="Header Slot" items={config.header} onChange={(items) => updateArea("header", items)} onEdit={editItem} />
       <SlotSection area="footer" title="Footer Slot" items={config.footer} onChange={(items) => updateArea("footer", items)} onEdit={editItem} />
       <div className="slot-manager-footer"><button type="button" className="slot-manager-reset" onClick={reset}>Restore Defaults</button><p className={error ? "slot-manager-message is-error" : "slot-manager-message"} role="status">{message}</p></div>
-      <p className="slot-manager-note">সেটিংস ও আপলোড করা মিডিয়া এই ব্রাউজারের Local Storage-এ থাকে; অন্য ডিভাইসে সিঙ্ক হয় না। আপলোড সীমা প্রতি ফাইলে 1.5 MB।</p>
+      <p className="slot-manager-note">Settings and uploaded media are stored in this browser's Local Storage and do not sync across devices. Upload limit: 1.5 MB per file.</p>
     </main>
   );
 }
