@@ -1,0 +1,21 @@
+:root {
+  background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
+}
+
+body {
+  overflow: hidden;
+}
+
+app-main-area {
+  background: var(--main-surface-background, color-mix(in srgb, Canvas 96%, CanvasText 4%));
+}
