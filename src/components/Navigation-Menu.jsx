@@ -227,22 +227,48 @@ export default function NavigationMenu({ children, className = "", style = {}, l
       </section>
       <section className="navigation-menu-group navigation-menu-reference" aria-labelledby="navigation-reference-heading">
         <h2 id="navigation-reference-heading">Reference</h2>
-        <label className="navigation-menu-control">Region
-          <select value={activeRegion} onChange={(event) => chooseRegion(event.target.value)}>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select>
-        </label>
-        <label className="navigation-menu-control">Language
-          <select value={activeLanguage} onChange={(event) => chooseLanguage(event.target.value)}>{languages.map((value) => <option key={value} value={value}>{value}</option>)}</select>
-        </label>
-        <label className="navigation-menu-control">Theme
-          <select value={activeTheme} onChange={(event) => chooseTheme(event.target.value)}>{themes.map((value) => <option key={value} value={value}>{value}</option>)}</select>
-        </label>
-        <label className="navigation-menu-control">Color
-          <select value={colorMode} onChange={(event) => chooseColorMode(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-        </label>
+        <InlineDropdown label="Region" value={activeRegion} options={regions} onChange={chooseRegion} />
+        <InlineDropdown label="Language" value={activeLanguage} options={languages} onChange={chooseLanguage} />
+        <InlineDropdown label="Theme" value={activeTheme} options={themes} onChange={chooseTheme} />
+        <InlineDropdown label="Color" value={colorMode} options={["system", "light", "dark"]} optionLabels={{ system: "System", light: "Light", dark: "Dark" }} onChange={chooseColorMode} />
         <p className="navigation-menu-status" role="status" aria-live="polite">{referenceMessage}</p>
       </section>
     </div>}
   </nav>, document.body);
+}
+
+function InlineDropdown({ label, value, options, onChange, optionLabels = {} }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  return <div className={`navigation-menu-control navigation-menu-inline-dropdown${open ? " is-open" : ""}`} ref={rootRef}>
+    <span className="navigation-menu-control-label">{label}</span>
+    <div className="navigation-menu-dropdown">
+      <button className="navigation-menu-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
+        <span>{optionLabels[value] || value}</span><span className="navigation-menu-dropdown-chevron" aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      {open && <div className="navigation-menu-dropdown-options" role="listbox" aria-label={label}>
+        {options.map((option) => <button key={option} type="button" role="option" aria-selected={value === option} className={`navigation-menu-dropdown-option${value === option ? " is-selected" : ""}`} onClick={() => { onChange(option); setOpen(false); }}>
+          <span>{optionLabels[option] || option}</span>{value === option && <span aria-hidden="true">✓</span>}
+        </button>)}
+      </div>}
+    </div>
+  </div>;
 }
 
 function getResolvedColorMode(settings) {
