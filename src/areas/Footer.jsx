@@ -10,7 +10,7 @@ export default function Foot() {
   const slotItems = getSlotConfig().footer;
   return (
     <footer className="area-footer footer-area">
-      <Slot columns={`repeat(${Math.max(1, slotItems.length)}, minmax(0, 1fr))`} gap={8} className="area-slots">
+      <Slot columns="repeat(5, minmax(0, 1fr))" gap={8} className="area-slots">
         {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"}><SlotItem item={item} area="footer" /></Slot.Cell>)}
       </Slot>
       <NavigationMenu className="footer-navigation-panel" label="Navigation menu" />
