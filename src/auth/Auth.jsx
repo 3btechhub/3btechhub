@@ -65,8 +65,13 @@ export function AuthProvider({ children }) {
     user: session?.user ?? null,
     role,
     loading: loading || roleLoading,
-    signIn: ({ email, password }) =>
-      supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password }),
+    signIn: async ({ email, password }) => {
+      const result = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+      if (!result.error && result.data.user) {
+        await supabase.from("activity_events").insert({ user_id: result.data.user.id, user_email: result.data.user.email, action: "Sign In", route: "/account/signin" });
+      }
+      return result;
+    },
     signUp: ({ email, password, displayName }) =>
       supabase.auth.signUp({
         email,
@@ -78,7 +83,17 @@ export function AuthProvider({ children }) {
       }),
     updateDisplayName: (displayName) =>
       supabase.auth.updateUser({ data: { display_name: displayName } }),
-    signOut: () => supabase.auth.signOut(),
+    signOut: async () => {
+      if (session?.user?.id) {
+        await supabase.from("activity_events").insert({
+          user_id: session.user.id,
+          user_email: session.user.email,
+          action: "Sign Out",
+          route: window.location.hash.replace(/^#/, "") || "/",
+        });
+      }
+      return supabase.auth.signOut();
+    },
   }), [session, role, loading, roleLoading]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
