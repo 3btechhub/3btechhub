@@ -1,50 +1,23 @@
 import { createElement, useSyncExternalStore } from "react";
 import Dashboard from "../views/Dashboard.jsx";
 import Overview from "../views/Overview.jsx";
-import ListView from "../views/List-View.jsx";
-import DetailView from "../views/Detail-View.jsx";
-import SignIn from "../views/SignIn.jsx";
-import SignUp from "../views/SignUp.jsx";
+import ListView from "../views/List.jsx";
+import DetailView from "../views/Detail.jsx";
+import SignIn from "../views/Sign-In.jsx";
+import SignUp from "../views/Sign-Up.jsx";
 import Profile from "../views/Profile.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 
 const routes = {
-  "/": {
-    title: "Dashboard",
-    component: Dashboard,
-  },
-  "/home": {
-    title: "Overview",
-    component: Overview,
-  },
-  "/home/overview": {
-    title: "Overview",
-    component: Overview,
-  },
-  "/home/list": {
-    title: "List View",
-    component: ListView,
-  },
-  "/home/detail": {
-    title: "Detail View",
-    component: DetailView,
-  },
-  "/account": {
-    title: "Sign In",
-    component: SignIn,
-  },
-  "/account/signin": {
-    title: "Sign In",
-    component: SignIn,
-  },
-  "/account/signup": {
-    title: "Sign Up",
-    component: SignUp,
-  },
-  "/account/profile": {
-    title: "Profile",
-    component: Profile,
-  },
+  "/": { title: "Dashboard", component: Dashboard },
+  "/home": { title: "Overview", component: Overview },
+  "/home/overview": { title: "Overview", component: Overview },
+  "/home/list": { title: "List View", component: ListView },
+  "/home/detail": { title: "Detail View", component: DetailView },
+  "/account": { title: "Sign In", component: SignIn },
+  "/account/signin": { title: "Sign In", component: SignIn },
+  "/account/signup": { title: "Sign Up", component: SignUp },
+  "/account/profile": { title: "Profile", component: Profile },
 };
 
 function getRoute() {
@@ -67,14 +40,9 @@ export function navigate(path) {
   }
 }
 
-/**
- * Central route controller.
- * Selects the active page view directly from the current URL.
- */
 export default function Route() {
   const path = useRoute().replace(/\/+$/, "") || "/";
-  const activeRoute =
-    routes[path] ||
+  const activeRoute = routes[path] ||
     (path.startsWith("/account/") ? routes["/account"] : routes["/"]);
   const ActiveView = activeRoute.component;
 
