@@ -22,6 +22,7 @@ export default function HomeContentView({ viewKey }) {
   const selectedCollection = params.get("collection") || config.collection || "";
   const [records, setRecords] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const region = localStorage.getItem("3btechhub:active-region") || "Global";
   const language = localStorage.getItem("3btechhub:active-language") || "English";
@@ -79,19 +80,32 @@ export default function HomeContentView({ viewKey }) {
   }, [viewKey, region, language]);
 
   useEffect(() => {
-    if (!selectedId) { setSelected(null); return; }
+    if (!selectedId) {
+      setSelected(null);
+      setDetailLoading(false);
+      return;
+    }
     let active = true;
     const collection = selectedCollection || config.collection;
-    const local = localRecords(collection).find(item => item.id === selectedId);
+    setSelected(null);
+    setDetailLoading(true);
+    const local = localRecords(collection).find(item => String(item.id) === selectedId);
     if (local) setSelected({ ...local, collection });
     supabase.from("app_records").select("record_id,data").eq("collection", collection)
       .eq("record_id", selectedId).maybeSingle().then(({ data, error }) => {
         if (!active) return;
-        if (!error && data) setSelected({ ...data.data, id: data.record_id, collection });
-        else if (!local) setSelected(null);
+        const item = !error && data
+          ? { ...data.data, id: data.record_id, collection }
+          : local ? { ...local, collection } : null;
+        setSelected(item && matchesPreference(item, region, language) ? item : null);
+        setDetailLoading(false);
+      }).catch(() => {
+        if (!active) return;
+        setSelected(local && matchesPreference(local, region, language) ? { ...local, collection } : null);
+        setDetailLoading(false);
       });
     return () => { active = false; };
-  }, [selectedId, selectedCollection, viewKey]);
+  }, [selectedId, selectedCollection, viewKey, region, language]);
 
   const isDetail = Boolean(selectedId);
   const listConfig = CONTENT_CONFIGURATIONS.list;
@@ -102,7 +116,7 @@ export default function HomeContentView({ viewKey }) {
     navigate(`/home/${viewKey}?id=${encodeURIComponent(item.id)}&collection=${encodeURIComponent(collection)}`);
   }
 
-  function showList() { navigate(`/home/${viewKey}`); }
+  function showList() { navigate(`/home/${viewKey}`, { replace: true }); }
 
   if (loading && !isDetail) return <main style={{ padding: 24 }}><p role="status">Loading {config.name.toLowerCase()}...</p></main>;
 
@@ -111,7 +125,7 @@ export default function HomeContentView({ viewKey }) {
     return <main style={{ padding: 24 }}>
       <button type="button" onClick={showList}>Back to {config.name} List</button>
       <h1>{visible?.name || `${config.name} Details`}</h1>
-      {visible ? <>
+      {detailLoading ? <p role="status">Loading details...</p> : visible ? <>
         {visible.description && <p>{visible.description}</p>}
         <dl>{config.detailFields.filter(field => !["name", "description"].includes(field) && visible[field] != null && visible[field] !== "")
           .map(field => <div key={field} style={{ marginBottom: 12 }}>
