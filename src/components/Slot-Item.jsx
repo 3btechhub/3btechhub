@@ -48,9 +48,12 @@ export default function SlotItem({ item, area }) {
     window.addEventListener("storage", refresh);
     return () => { active = false; window.removeEventListener("3btechhub:management-change", refresh); window.removeEventListener("storage", refresh); };
   }, []);
-  const brandLogo = brandRecords.find((entry) => entry.type === "Logo")?.file || "";
+  const logoRecord = brandRecords.find((entry) => entry.type === "Logo");
+  const faviconRecord = brandRecords.find((entry) => entry.type === "Favicon");
+  const imageLibrary = (() => { try { return JSON.parse(localStorage.getItem("3btechhub:manager:images") || "[]"); } catch { return []; } })();
+  const brandLogo = logoRecord?.file || imageLibrary.find((entry) => entry.id === logoRecord?.media?.[0])?.file || "";
   const brandTitle = brandRecords.find((entry) => entry.type === "Brand Title")?.value || "";
-  const favicon = brandRecords.find((entry) => entry.type === "Favicon")?.file || "";
+  const favicon = faviconRecord?.file || imageLibrary.find((entry) => entry.id === faviconRecord?.media?.[0])?.file || "";
   useEffect(() => {
     if (!favicon) return;
     let link = document.querySelector("link[rel~='icon']");
