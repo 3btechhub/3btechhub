@@ -30,7 +30,7 @@
   width: var(--app-panel-width);
   max-height: var(--app-panel-max-height);
   overflow: auto;
-  padding: 1rem;
+  padding: var(--app-space-4);
   border: var(--app-border);
   border-radius: var(--app-radius);
   background: var(--app-surface-background);
