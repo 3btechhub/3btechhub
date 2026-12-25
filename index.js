@@ -1,3 +1,5 @@
+import { initializeRouter } from "./function/route/route.js";
+
 const areaHosts = {
   header: document.querySelector("app-header-area"),
   footer: document.querySelector("app-footer-area")
@@ -135,6 +137,7 @@ async function loadFooterContent(slotHost) {
 
 async function startApplication() {
   try {
+    initializeRouter({ outlet: "#app-page-outlet" });
     await loadAreas();
     const [headerSlots, footerSlots] = await Promise.all([
       createSlot(areaHosts.header, "header"),
