@@ -1,7 +1,0 @@
-:host(:not([data-ready])) { visibility:hidden; }
-:host { display:block; box-sizing:border-box; width:100%; min-width:0; padding:0; color:var(--app-surface-foreground); border:var(--app-border); background:transparent; }
-.slot-layout { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--app-gap); box-sizing:border-box; width:100%; min-width:0; }
-.slot-cell { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; min-width:0; min-height:var(--app-control-size-standard); padding:var(--app-space-1); border:var(--app-border); background:transparent; }
-.slot-cell[hidden] { display:none; }
-.slot-cell slot { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; min-width:0; min-height:var(--app-control-size-min); }
-@media(max-width:360px) { .slot-layout { gap:var(--app-gap); } .slot-cell { min-height:var(--app-control-size); padding:var(--app-space-1); } }
