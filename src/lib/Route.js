@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { createElement, useSyncExternalStore } from "react";
 import Dashboard from "../views/Dashboard.jsx";
 import Overview from "../views/Overview.jsx";
 import ListView from "../views/List-View.jsx";
@@ -78,10 +78,10 @@ export default function Route() {
     (path.startsWith("/account/") ? routes["/account"] : routes["/"]);
   const ActiveView = activeRoute.component;
 
-  return (
-    <>
-      <DocumentTitle viewName={activeRoute.title} />
-      <ActiveView />
-    </>
+  return createElement(
+    "div",
+    null,
+    createElement(DocumentTitle, { viewName: activeRoute.title }),
+    createElement(ActiveView)
   );
 }
