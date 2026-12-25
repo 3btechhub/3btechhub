@@ -1,3 +1,4 @@
+import { supabase } from "../auth/Database.js";
 export const DEFAULT_SLOT_CONFIG = {
   header: [
     { id: "brand-mark", builtin: "brand-mark", label: "Brand Logo", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home" } },
@@ -17,6 +18,22 @@ const STORAGE_KEY = "3btechhub:slot-config";
 const MEDIA_KEY = "3btechhub:slot-media";
 const CHANGE_EVENT = "3btechhub:slot-config-change";
 const legacyItems = Object.fromEntries([...DEFAULT_SLOT_CONFIG.header, ...DEFAULT_SLOT_CONFIG.footer].map((item) => [item.id, item]));
+
+if (typeof window !== "undefined") {
+  Promise.all([
+    supabase.from("app_records").select("data").eq("collection", "slot-config").eq("record_id", "global").maybeSingle(),
+    supabase.from("app_records").select("record_id,data").eq("collection", "slot-media"),
+  ]).then(([configResult, mediaResult]) => {
+    if (!configResult.error && configResult.data?.data) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(configResult.data.data));
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    }
+    if (!mediaResult.error && mediaResult.data) {
+      window.localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaResult.data.map((row) => ({ ...row.data, id: row.record_id }))));
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    }
+  });
+}
 
 function normalizeItem(item) {
   if (typeof item === "string") {
@@ -91,6 +108,7 @@ export function saveSlotConfig(nextConfig) {
   };
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safeConfig));
+    supabase.from("app_records").upsert({ collection: "slot-config", record_id: "global", data: safeConfig }, { onConflict: "collection,record_id" }).then(() => {});
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return { success: true };
   } catch {
@@ -111,6 +129,7 @@ export function getSlotMedia() {
 export function saveSlotMedia(media) {
   try {
     window.localStorage.setItem(MEDIA_KEY, JSON.stringify(media));
+    Promise.all(media.map((item) => supabase.from("app_records").upsert({ collection: "slot-media", record_id: item.id, data: item }, { onConflict: "collection,record_id" }))).then(() => {});
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return { success: true };
   } catch {
@@ -121,6 +140,7 @@ export function saveSlotMedia(media) {
 export function resetSlotConfig() {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
+    supabase.from("app_records").delete().eq("collection", "slot-config").eq("record_id", "global").then(() => {});
     window.dispatchEvent(new Event(CHANGE_EVENT));
     return { success: true };
   } catch {
