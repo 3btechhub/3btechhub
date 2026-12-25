@@ -23,19 +23,20 @@
 .page-card-button {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   gap: var(--app-gap);
   width: 100%;
   min-width: 0;
-  min-height: var(--page-card-min-height, var(--app-card-height-standard));\n  max-width: var(--app-card-width-max);
+  min-height: var(--page-card-min-height, var(--app-card-height-standard));
+  max-width: var(--app-card-width-max);
   padding: var(--page-card-padding, var(--app-space-4));
   border: var(--app-border);
   border-radius: var(--app-radius);
   background: var(--page-card-background, transparent);
   color: inherit;
   font: inherit;
-  text-align: start;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -58,8 +59,7 @@
 .page-card-url {
   display: block;
   max-width: 100%;
-  padding: var(--app-space-1);
-  border: var(--app-border);
+  padding: 0;
   overflow-wrap: anywhere;
 }
 
