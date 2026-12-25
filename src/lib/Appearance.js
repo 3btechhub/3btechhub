@@ -1,6 +1,22 @@
 import { supabase } from "../auth/Database.js";
 
 const root = document.documentElement;
+const COLOR_KEY = "3btechhub:color-settings";
+const colorMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyColors(colors = {}) {
+  const mode = colors.mode || "system";
+  const resolved = mode === "system" ? (colorMedia.matches ? "dark" : "light") : mode;
+  root.dataset.colorMode = resolved;
+  (colors[resolved] || []).forEach((token) => root.style.setProperty(token.key, token.value));
+}
+
+colorMedia.addEventListener?.("change", () => {
+  try {
+    const colors = JSON.parse(localStorage.getItem(COLOR_KEY) || "null");
+    if (colors?.mode === "system") applyColors(colors);
+  } catch {}
+});
 
 function apply(settings) {
   if (settings.theme) {
@@ -10,10 +26,7 @@ function apply(settings) {
 
   if (settings.colors) {
     localStorage.setItem("3btechhub:color-settings", JSON.stringify(settings.colors));
-    root.dataset.colorMode = settings.colors.mode || "light";
-    (settings.colors[settings.colors.mode] || []).forEach((token) => {
-      root.style.setProperty(token.key, token.value);
-    });
+    applyColors(settings.colors);
   }
 
   localStorage.setItem("3btechhub:appearance-settings", JSON.stringify(settings));
@@ -26,10 +39,7 @@ try {
 
   const saved = JSON.parse(localStorage.getItem("3btechhub:color-settings") || "null");
   if (saved) {
-    root.dataset.colorMode = saved.mode || "light";
-    (saved[saved.mode] || []).forEach((token) => {
-      root.style.setProperty(token.key, token.value);
-    });
+    applyColors(saved);
   }
 } catch {
   // The app can continue with its default appearance.
