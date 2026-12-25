@@ -6,8 +6,9 @@ export const DEFAULT_SLOT_CONFIG = {
   ],
   footer: [
     { id: "home", builtin: "home", label: "Home", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/home" } },
+    { id: "service", builtin: "service", label: "Services", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "services" } },
+    { id: "product", builtin: "product", label: "Products", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "products" } },
     { id: "account", builtin: "account", label: "Account", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/account" } },
-    { id: "root", builtin: "root", label: "Root", type: "icon", value: "", mediaId: "", action: { type: "navigate", path: "/" } },
     { id: "navigation", builtin: "navigation", label: "Navigation Menu", type: "icon", value: "", mediaId: "", action: { type: "open-panel", panel: "navigation" } },
   ],
 };
@@ -43,12 +44,20 @@ function readRawConfig() {
   }
 }
 
+function normalizeFooterItems(items) {
+  const existing = new Map((Array.isArray(items) ? items : []).map((item) => [typeof item === "string" ? item : item?.id, item]));
+  return DEFAULT_SLOT_CONFIG.footer.map((base) => {
+    const saved = normalizeItem(existing.get(base.id));
+    return saved ? { ...base, ...saved, action: saved.action || base.action } : normalizeItem(base);
+  });
+}
+
 export function getSlotConfig() {
   try {
     const parsed = JSON.parse(readRawConfig());
     return {
       header: (Array.isArray(parsed.header) ? parsed.header : DEFAULT_SLOT_CONFIG.header).map(normalizeItem).filter(Boolean),
-      footer: (Array.isArray(parsed.footer) ? parsed.footer : DEFAULT_SLOT_CONFIG.footer).map(normalizeItem).filter(Boolean),
+      footer: normalizeFooterItems(parsed.footer),
     };
   } catch {
     return {

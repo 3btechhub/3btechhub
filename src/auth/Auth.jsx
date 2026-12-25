@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
     role,
     loading: loading || roleLoading,
     signIn: ({ email, password }) =>
-      supabase.auth.signInWithPassword({ email, password }),
+      supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password }),
     signUp: ({ email, password, displayName }) =>
       supabase.auth.signUp({
         email,
