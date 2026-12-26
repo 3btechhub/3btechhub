@@ -1,0 +1,3 @@
+/* In-app loading indicator. */
+.loading{margin:auto;text-align:center;color:var(--muted-color)}
+.spinner{display:block;width:32px;height:32px;margin:auto;border:3px solid var(--border-color);border-top-color:var(--primary-color);border-radius:50%;animation:spin .8s linear infinite}
