@@ -40,12 +40,12 @@ export default function SignIn() {
       const { error: signInError } = await signIn({ email, password });
       if (signInError) {
         setError(signInError.message === "Invalid login credentials"
-          ? "No account is registered in this project yet. Create an account with Sign Up, then confirm your email if prompted."
+          ? "No matching account was found. Check your email and password, or create an account with Sign Up and confirm your email if prompted."
           : (signInError.message || "Unable to sign in."));
       }
     } catch (signInError) {
       setError(signInError.message === "Invalid login credentials"
-        ? "No account is registered in this project yet. Create an account with Sign Up, then confirm your email if prompted."
+        ? "No matching account was found. Check your email and password, or create an account with Sign Up and confirm your email if prompted."
         : (signInError.message || "Unable to sign in."));
     } finally {
       setSubmitting(false);
