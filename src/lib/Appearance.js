@@ -10,6 +10,9 @@ const LIGHT_DEFAULTS = [
   { key: "--text-color", value: "#172033" },
   { key: "--border-color", value: "#cbd5e1" },
   { key: "--muted-color", value: "#64748b" },
+  { key: "--icon-color", value: "#52627a" },
+  { key: "--icon-active-color", value: "#365f9d" },
+  { key: "--icon-disabled-color", value: "#a3adbb" },
 ];
 const DARK_DEFAULTS = [
   { key: "--app-background", value: "#111827" },
@@ -17,6 +20,9 @@ const DARK_DEFAULTS = [
   { key: "--text-color", value: "#f9fafb" },
   { key: "--border-color", value: "#475569" },
   { key: "--muted-color", value: "#cbd5e1" },
+  { key: "--icon-color", value: "#b6c4d8" },
+  { key: "--icon-active-color", value: "#9bbcff" },
+  { key: "--icon-disabled-color", value: "#64748b" },
 ];
 
 function normalizeColors(value) {
