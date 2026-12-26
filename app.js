@@ -2,15 +2,14 @@ import { renderDocumentTitle } from "./document-title.js";
 import { roles, pages, views, specs, STATIC } from "./app-data.js";
 import { icon, routeIcon } from "./app-icons.js";
 import { $, esc, get, set, go } from "./app-utils.js";
+import { createApi } from "./app-api.js";
+import { collection } from "./app-data.js";
 (()=>{"use strict";
 const BASE="https://sburxeuxkrilbfppxylm.supabase.co",KEY="sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT";
 
 
 let session=get("session",null),user=session&&session.user||null,role="Visitor",panel="",navOpen=false;
-async function api(path,opt){opt=opt||{};const r=await fetch(BASE+path,{method:opt.method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+(session&&session.access_token||KEY),"Content-Type":"application/json",Prefer:opt.prefer||""},body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>null);if(!r.ok)throw Error(d&& (d.message||d.msg)||"Request failed");return d}
 async function records(k){let a=get("manager:"+k,[]);try{const d=await api("/rest/v1/app_records?select=record_id,data&collection=eq."+encodeURIComponent(k));if(d&&d.length){a=d.map(x=>Object.assign({},x.data,{id:x.record_id})) ;set("manager:"+k,a)}}catch(e){}if(!a.length&&STATIC[k]){a=STATIC[k].map((x,i)=>Object.assign({},x,{id:"static-"+k+"-"+i,isStaticRecord:true}));set("manager:"+k,a)}return a}
-function collection(k){return ({service:"services",product:"products",technician:"technicians",workshop:"workshops",image:"images",video:"videos",file:"files",icon:"icons",region:"regions",language:"languages",theme:"themes",navigation:"navigation-items"})[k]||k}
-
 function cards(a){const styles={Home:"home",Account:"account",Settings:"settings",Content:"content",Media:"media",Preferences:"preferences",Customization:"customization",Administration:"administration"};const visible=a.filter(x=>x[1]!=="/"&&x[2]!=="Root");return '<nav class="page-card-grid card-grid" aria-label="Pages">'+visible.map(x=>{const style=styles[x[0]]||"general";return '<button type="button" class="page-card page-card--'+style+'" data-card-style="'+style+'" data-go="'+esc(x[1])+'" aria-label="Go to '+esc(x[0])+'"><span class="page-card__icon">'+icon(routeIcon(x[1]))+'</span><span class="page-card__name">'+esc(x[0])+'</span></button>'}).join("")+'</nav>'}
 
 let headerRotation=0,headerTitleMode="document",headerNotificationOpen=false,headerTimer=null,headerTitleTimer=null;
