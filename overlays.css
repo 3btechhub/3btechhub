@@ -1,0 +1,3 @@
+/* Overlay and floating-area layout. Shared colors and surfaces use standard tokens. */
+.overlay-backdrop{position:fixed;inset:0;z-index:20;background:#0008;display:flex;justify-content:flex-end}
+.quick-panel{width:min(420px,92vw);height:100%;overflow:auto;padding:20px;background:var(--surface-color);border-left:1px solid var(--border-color)}
