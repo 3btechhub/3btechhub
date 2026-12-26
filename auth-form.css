@@ -1,0 +1,6 @@
+/* Authentication form presentation. */
+.auth-card{width:min(420px,100%);margin:auto}
+.auth-card .brand-mark{margin:auto}
+.auth-card h1{text-align:center}
+.auth-card a{color:var(--primary-color)}
+.auth-card button:disabled{opacity:.65;cursor:wait}
