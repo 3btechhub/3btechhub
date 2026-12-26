@@ -92,10 +92,29 @@ export default function SlotItem({ item, area, user = null, displayMode }) {
   const selectedMediaUrl = selectedMedia?.dataUrl || selectedMedia?.url;
   const metadata = user?.user_metadata || {};
   const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || user?.email?.split("@")[0] || "";
-  const titleContent = displayMode === "user" && userName
+  const documentTitle = typeof document !== "undefined" ? document.title.trim() : "";
+  const availableTitleModes = [
+    ...((brandTitle || item.value) ? ["brand"] : []),
+    ...(documentTitle ? ["document"] : []),
+    ...((user && userName) ? ["user"] : []),
+  ];
+  const [automaticTitleMode, setAutomaticTitleMode] = useState("brand");
+  useEffect(() => {
+    const modes = availableTitleModes.length ? availableTitleModes : ["brand"];
+    let index = 0;
+    setAutomaticTitleMode(modes[0]);
+    if (modes.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      index = (index + 1) % modes.length;
+      setAutomaticTitleMode(modes[index]);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [brandTitle, item.value, documentTitle, user?.id, userName]);
+  const activeTitleMode = item.builtin === "brand-title" ? automaticTitleMode : displayMode;
+  const titleContent = activeTitleMode === "user" && userName
     ? userName
-    : displayMode === "document"
-      ? ((typeof document !== "undefined" ? document.title : "") || brandTitle || item.value || item.label)
+    : activeTitleMode === "document" && documentTitle
+      ? documentTitle
       : (brandTitle || item.value || item.label);
   const content = item.type === "text"
     ? <span className="slot-custom-text">{item.builtin === "brand-title" ? titleContent : (item.value || item.label)}</span>
