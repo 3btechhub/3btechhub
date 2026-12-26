@@ -1,21 +1,27 @@
 # 3B TECH HUB source architecture
 
-This is the first behavior-preserving migration step from root-level app.js and style.css.
+The source architecture separates **application structure** from **implementation elements**. These are different inventories and must never be mixed.
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — structural model: Root, Pages, Views, Routes, Areas, Slots, Layouts, and Workflows.
+- [ELEMENTS.md](./ELEMENTS.md) — implementation inventory: Components, Icons, Styles, Functions, Variables, Data Models, Services, Integrations, Assets, and Configuration.
 
 ## Runtime entry points
-- core/app.js: current application runtime, moved intact to preserve routing, rendering, authentication, Supabase calls, and interactions.
-- styles/main.css: current stylesheet, moved intact to preserve the existing visual system.
-- styles/theme.css, styles/components.css, and styles/responsive.css: extension layers for subsequent extraction.
+- `core/app.js`: current application runtime, retained as a compatibility unit to preserve existing routing, rendering, authentication, Supabase calls, and interactions.
+- `styles/main.css`: current main stylesheet.
+- `styles/theme.css`, `styles/components.css`, and `styles/responsive.css`: stylesheet layers for progressive extraction and refinement.
 
-## Module ownership
-- core/: bootstrap, router, shared state, events, lifecycle, constants.
-- services/: database, authentication, permissions, notifications, storage, API.
-- components/: reusable interface elements grouped by component.
-- pages/: Root, Home, and other page/view implementations.
-- modules/: business capabilities such as users, roles, content, media, preferences, and management.
-- data/: registries, routes, navigation definitions, and defaults.
-- utils/: helpers, validation, formatting, and device utilities.
-- assets/: images, icons, fonts, and media.
+## Source folder ownership
+- `core/`: bootstrap, router, shared state, events, lifecycle, and constants.
+- `pages/`: page and view entry points; keep Root separate from regular Pages.
+- `modules/`: business-feature boundaries.
+- `components/`: reusable UI component implementations.
+- `services/`: database, authentication, permissions, notifications, storage, and API adapters.
+- `styles/`: CSS rules, tokens, and theme layers.
+- `data/`: registries, route/navigation definitions, defaults, and data definitions.
+- `utils/`: helpers, validation, formatting, and device utilities.
+- `assets/`: images, icons, fonts, and media.
+
+Folder existence alone does not prove a module has been implemented. The current runtime remains concentrated in `core/app.js`; future extraction must be incremental and behavior-preserving.
 
 ## Migration policy
-Do not split tightly coupled runtime functions using simple text matching. Extract one responsibility at a time, preserve public behavior, and validate each step before removing compatibility code. The runtime remains a compatibility unit in this first migration commit; the directory layout is established without claiming all runtime modules have already been separated.
+Extract one responsibility at a time. Preserve public behavior and validate each step before removing compatibility code. Update the Elements registry when implementation ownership changes and the Architecture registry only when structural boundaries change.
