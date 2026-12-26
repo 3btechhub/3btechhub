@@ -39,10 +39,14 @@ export default function SignIn() {
     try {
       const { error: signInError } = await signIn({ email, password });
       if (signInError) {
-        setError(signInError.message || "Unable to sign in.");
+        setError(signInError.message === "Invalid login credentials"
+          ? "No account is registered in this project yet. Create an account with Sign Up, then confirm your email if prompted."
+          : (signInError.message || "Unable to sign in."));
       }
     } catch (signInError) {
-      setError(signInError.message || "Unable to sign in.");
+      setError(signInError.message === "Invalid login credentials"
+        ? "No account is registered in this project yet. Create an account with Sign Up, then confirm your email if prompted."
+        : (signInError.message || "Unable to sign in."));
     } finally {
       setSubmitting(false);
     }
