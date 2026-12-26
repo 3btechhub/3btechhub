@@ -1,0 +1,7 @@
+/* Shared button variants for forms and actions. */
+.primary,.panel-form button,.auth-card button{padding:11px 18px;border:0;border-radius:10px;background:var(--primary-color);color:white;font-weight:700}
+.danger{padding:8px 12px;border:1px solid var(--danger-color);border-radius:9px;color:var(--danger-color);background:transparent}
+.text-button{border:0;background:transparent;color:var(--primary-color);padding:8px 0;text-align:left}
+.primary,.panel-form button,.auth-card button,.form-actions button{border:1px solid transparent;border-radius:12px;background:var(--primary-color);color:#fff;box-shadow:0 2px 6px var(--primary-shadow-color);transition:filter 180ms ease,transform 180ms ease,box-shadow 180ms ease}
+.primary:hover,.panel-form button:hover,.auth-card button:hover,.form-actions button:hover{filter:brightness(1.06);box-shadow:0 5px 14px var(--primary-shadow-color-hover)}
+@media(prefers-reduced-motion:reduce){.primary,.panel-form button,.auth-card button{transition:none}}
