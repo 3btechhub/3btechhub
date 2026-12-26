@@ -86,7 +86,7 @@
 
 .header-user-avatar{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:cover;border:1px solid var(--border-color);border-radius:50%}
 
-.header-notification-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:6px;z-index:50;box-sizing:border-box;width:min(300px,calc(100vw - 32px));max-height:min(78dvh,720px);min-height:60px;overflow:auto;padding:8px;border:1px solid var(--border-color);border-radius:14px;background:linear-gradient(180deg,var(--surface-color) 0%,var(--app-background) 100%);box-shadow:0 12px 32px rgba(15,23,42,.16)}
+.header-notification-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:6px;z-index:50;box-sizing:border-box;width:min(300px,calc(100vw - 32px));max-height:min(78dvh,720px);min-height:60px;overflow:auto;padding:8px;border:1px solid var(--border-color);border-radius:14px;background:linear-gradient(180deg,var(--surface-color) 0%,var(--app-background) 100%);box-shadow:0 12px 32px var(--shadow-color-medium)}
 
 .header-notification-panel h2{margin:0;color:var(--text-color);font-size:12px;font-weight:700}
 
