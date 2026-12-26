@@ -75,7 +75,20 @@ body {
 }
 
 .area-content {
+  display: flex;
+  flex-direction: column;
   overflow: auto;
+}
+
+/* Short views share the available body height; long views grow naturally
+   and remain top-aligned while the Body area scrolls. */
+.area-content > .route-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  min-width: 0;
 }
 
 .document-title {
