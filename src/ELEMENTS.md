@@ -1,13 +1,20 @@
 # 3B TECH HUB — Elements Registry
 
 ## Purpose
-This document inventories implementation units used to build and operate the application. Elements are independent records; they are not pages, routes, areas, slots, or other structural containers. Structural placement is documented in [ARCHITECTURE.md](./ARCHITECTURE.md).
+This registry inventories implementation definitions: reusable components, icons, styles, functions, variables, data models, services, integrations, and assets. The recursive placement/composition of instances belongs in [STRUCTURE.md](./STRUCTURE.md).
+
+## Important distinction: implementation Element vs composition node
+The word **Element** has two related but different uses:
+1. **Composition role** — any child node is an Element relative to its Parent. A Slot can be an Element inside Header.
+2. **Implementation record** — a concrete reusable code unit, such as a component definition, icon, function, stylesheet, or service.
+
+A composition node may have both roles: for example, Search Slot is an Element relative to Header and a Structure for its children. Its implementation, if any, is separately linked through an `elementRef`. Do not create duplicate implementation records for each placement.
 
 ## Element categories
 | Category | Record individually |
 |---|---|
-| Component | Reusable UI component, with source path and public inputs/outputs. |
-| Icon | Icon asset or icon definition, including theme behavior where applicable. |
+| Component Definition | Reusable UI component implementation, source path, public inputs/outputs. |
+| Icon | Icon asset or definition, including theme behavior where applicable. |
 | Style File | Each stylesheet and its responsibility. |
 | CSS Selector | Significant reusable selector/rule, when separately tracked. |
 | CSS Variable | Theme/design token, with default and theme-specific values. |
@@ -20,38 +27,40 @@ This document inventories implementation units used to build and operate the app
 | Asset | Image, font, media, or other static resource. |
 | Configuration | Build, deployment, environment, or runtime configuration. |
 
+A component **instance** placed in a particular Slot is a composition node in Structure Registry. The reusable component **definition** is an implementation Element here. Multiple instances can reference one component definition.
+
 ## Current implementation inventory (verified from main)
 | Element | Source path | Current status / evidence |
 |---|---|---|
-| Application runtime unit | `src/core/app.js` | Implemented as one large compatibility unit; contains route/page configuration, state, API access, rendering, and interaction logic. Do not claim these concerns have already been extracted into separate modules. |
+| Application runtime unit | `src/core/app.js` | Implemented as one large compatibility unit; contains route/page configuration, state, API access, rendering, and interaction logic. Do not claim these concerns have already been extracted. |
 | Main stylesheet | `src/styles/main.css` | Implemented; contains global tokens, layout, component styling, and responsive-related rules. |
 | Component style layer | `src/styles/components.css` | Implemented; currently contains focus-visible styling. |
 | Theme style layer | `src/styles/theme.css` | File exists; inspect before treating it as a complete theme implementation. |
 | Responsive style layer | `src/styles/responsive.css` | File exists; inspect before treating it as a complete responsive implementation. |
-| Supabase API integration | `src/core/app.js` | API base URL and publishable key are currently defined in the runtime; move configuration to a dedicated safe config boundary in a later extraction. Never commit service-role secrets. |
+| Supabase API integration | `src/core/app.js` | API base URL and publishable key are currently defined in the runtime. Never commit service-role secrets. |
 | Browser persistence helpers | `src/core/app.js` | Local-storage get/set helpers and session state are implemented in the runtime. |
-| Page and view configuration | `src/core/app.js` | Structural configuration, not a reusable UI Element; tracked in ARCHITECTURE.md rather than duplicated as Element records. |
+| Page and view configuration | `src/core/app.js` | Structural configuration; tracked in Structure Registry, not duplicated as implementation Elements. |
 
 ## Element record standard
-Each separately tracked Element should document:
-- Exact name and category.
-- Exact repository file path (and symbol/selector/key where applicable).
+Each implementation Element should document:
+- Stable Element ID, exact name, and category.
+- Exact repository file path and symbol/selector/key where applicable.
 - Purpose and responsibility.
 - Inputs, outputs, important variables, defaults, and value constraints.
 - Dependencies and side effects.
-- Related Architecture records where it is used.
+- Related Structure node IDs where it is used.
 - Status: Implemented, Placeholder Only, Documentation Only, or External Dependency.
 
-## Separation and relationship rules
-1. An Element describes **what implements behavior or presentation and how it works**.
-2. A Page, View, Route, Area, Slot, or Layout describes **the application's structure** and belongs only in Architecture.
-3. A component placed in a Slot is recorded once as an Element; its placement is a relationship to the structural Slot.
-4. A function that resolves a Route is an Element; the Route itself is Architecture.
-5. A CSS selector styling an Area is an Element; the Area is Architecture.
-6. A data model used by a Page is an Element; the Page is Architecture.
-7. Reused Elements must have one canonical record and multiple relationships, not duplicate records.
+## Relationship rules
+1. Reusable implementation definitions are recorded once, even when used in many places.
+2. A Structure node may reference an implementation Element using `elementRef`.
+3. A component instance is not the same thing as its reusable component definition.
+4. A function that resolves a Route is an Element; the Route itself is a Structure record.
+5. A CSS selector styling an Area or Slot is an Element; the Area or Slot is a composition node.
+6. A data model used by a Page is an Element; the Page is a Structure record.
+7. Do not classify a Slot's implementation role from its name alone. Its composition role is defined by its parent/children in Structure Registry.
 8. Do not mark a folder or empty README as an implemented component/module.
 9. Only source-verified code is marked Implemented. Planned extractions remain Placeholder Only or Documentation Only.
 
 ## Extraction policy
-Extract one implementation responsibility at a time from `core/app.js`, preserving existing behavior and testing each change. When an extraction changes source ownership, update the Element's path and dependencies. Do not change application structure merely because an implementation file moves.
+Extract one implementation responsibility at a time from `src/core/app.js`, preserving behavior and testing each change. When an implementation moves, update its source path and dependencies here. Update Structure Registry only if the application's composition or structural boundaries change.
