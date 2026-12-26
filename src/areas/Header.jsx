@@ -18,15 +18,14 @@ export default function Head() {
   ];
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
-  const [logoDisplayMode, setLogoDisplayMode] = useState("brand");
+  const [rotationTick, setRotationTick] = useState(0);
+  const logoDisplayMode = rotationTick % 2 === 0 ? "brand" : "avatar";
   const { user } = useAuth();
   const headerRef = useRef(null);
 
-  // Rotate each header slot independently without changing its grid dimensions.
+  // Both header slots advance on the same five-second clock.
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setLogoDisplayMode((mode) => mode === "brand" ? "avatar" : "brand");
-    }, 5000);
+    const timer = window.setInterval(() => setRotationTick((tick) => tick + 1), 5000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -65,7 +64,7 @@ export default function Head() {
   return (
     <header className="area-header header-area" ref={headerRef}>
       <Slot columns="repeat(5, minmax(0, 1fr))" gap={8} className="area-slots">
-        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"} colSpan={item.builtin === "brand-title" ? 3 : undefined}><SlotItem item={item} area="header" user={user} displayMode={item.builtin === "brand-mark" ? logoDisplayMode : undefined} /></Slot.Cell>)}
+        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"} colSpan={item.builtin === "brand-title" ? 3 : undefined}><SlotItem item={item} area="header" user={user} displayMode={item.builtin === "brand-mark" ? logoDisplayMode : undefined} rotationTick={rotationTick} /></Slot.Cell>)}
       </Slot>
       {notificationsOpen && (
         <section className="header-notification-panel" role="dialog" aria-label="Notification panel">
