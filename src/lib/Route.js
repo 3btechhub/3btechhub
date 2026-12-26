@@ -222,7 +222,7 @@ export default function Route() {
 
   return createElement(
     "div",
-    null,
+    { className: "route-content" },
     createElement(DocumentTitle, { viewName: view.name }),
     createElement(ActiveView)
   );
