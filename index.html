@@ -50,6 +50,15 @@
         overflow: hidden;
       }
       .shell-mount { display: contents; }
+      /* Empty mount points act as visible frame areas until React fills them. */
+      .shell-mount:empty {
+        display: block;
+        min-width: 0;
+        min-height: 0;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--surface-color);
+      }
       #react-root { display: none; }
       .area-header, .area-content, .area-footer {
         min-width: 0;
