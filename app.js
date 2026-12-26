@@ -1,4 +1,4 @@
-import { renderDocumentTitle } from "../components/document-title.js";
+import { renderDocumentTitle } from "./document-title.js";
 (()=>{"use strict";
 const BASE="https://sburxeuxkrilbfppxylm.supabase.co",KEY="sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT";
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
