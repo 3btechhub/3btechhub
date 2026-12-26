@@ -31,5 +31,5 @@ async function loadHeaderNotifications(){const box=$("#header-notifications");if
 function setHeaderNotification(open){headerNotificationOpen=Boolean(open);renderHeader()}
 function startHeaderRotation(){if(headerTimer)clearInterval(headerTimer);if(headerTitleTimer)clearInterval(headerTitleTimer);headerTimer=setInterval(()=>{headerRotation++;renderHeader()},5000);headerTitleTimer=setInterval(()=>{headerTitleMode=headerTitleMode==="document"?"brand":"document";renderHeader()},5000)}
 function updateHeaderTitle(){headerTitleMode="document";renderHeader()}
-return { renderHeader, setHeaderNotification, startHeaderRotation, updateHeaderTitle };
+return { renderHeader, setHeaderNotification, startHeaderRotation, updateHeaderTitle, getHeaderSlots: headerSlots, loadHeaderNotifications, isNotificationOpen: () => headerNotificationOpen };
 }
