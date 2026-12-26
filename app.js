@@ -1,5 +1,5 @@
 import { renderDocumentTitle } from "./document-title.js";
-import { roles, pages, views, specs, STATIC } from "./app-data.js";
+import { roles, pages, views, specs, STATIC, collection } from "./app-data.js";
 import { icon, routeIcon } from "./app-icons.js";
 import { $, esc, get, set, go } from "./app-utils.js";
 import { createApi } from "./app-api.js";
@@ -7,7 +7,6 @@ import { createRecordRepository } from "./app-records.js";
 import { createHeaderModule } from "./app-header.js";
 import { createPageCards } from "./app-page-cards.js";
 import { createRecordCards } from "./app-record-cards.js";
-import { collection } from "./app-data.js";
 (()=>{"use strict";
 const BASE="https://sburxeuxkrilbfppxylm.supabase.co",KEY="sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szacT";
 
