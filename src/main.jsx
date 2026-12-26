@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { AuthProvider } from "./auth/Auth.jsx";
 import "./standard-style.css";
+import "./lib/Appearance.js";
 import { applySavedLocalization } from "./lib/Localization.js";
 
 // Mount the application shell immediately. Appearance, session, user, role,
