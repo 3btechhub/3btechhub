@@ -37,5 +37,57 @@ export function startApplication() {
   registerAppEvents({$,esc,get,set,go,api,header,records,collection,theme,auth,feedback,navigation,BASE,KEY,state,render:renderer.render,refreshShell:renderer.refreshShell});
   const { shell, enableFooterScroll } = shellModule;
   const { render, loadRemoteSettings } = renderer;
-(async function init(){ theme.applyColor(get("color-settings",{mode:"system"}).mode);document.documentElement.dataset.theme=get("active-theme","Classic").toLowerCase();if(state.session?.refresh_token&&!state.session.expires_at&&state.session.expires_in)state.session.expires_at=Math.floor(Date.now()/1000)+state.session.expires_in;if(state.session?.refresh_token&&state.session.expires_at&&state.session.expires_at*1000<Date.now()+60000)await auth.refreshAuthSession();if(state.session?.access_token){try{const r=await fetch(BASE+"/auth/v1/user",{headers:{apikey:KEY,Authorization:"Bearer "+state.session.access_token}});if(!r.ok)throw Error();state.user=await r.json();await auth.roleLoad();await auth.loadUserPreferences()}catch(e){state.session=null;state.user=null;set("session",null)}}await loadRemoteSettings();$("#app").innerHTML=shell();header.renderHeader();enableFooterScroll();header.startHeaderRotation();await render();matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(get("color-settings",{mode:"system"}).mode==="system")theme.applyColor("system")});setInterval(()=>{if(state.session?.expires_at&&state.session.expires_at*1000<Date.now()+90000)auth.refreshAuthSession()},30000)})();
+// Mount the application shell immediately; network checks must never block the UI.
+  theme.applyColor(get("color-settings",{mode:"system"}).mode);
+  document.documentElement.dataset.theme=get("active-theme","Classic").toLowerCase();
+  $("#app").innerHTML=shell();
+  header.renderHeader();
+  enableFooterScroll();
+
+  const withTimeout=(promise,ms=10000)=>Promise.race([
+    promise,
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error("Startup request timed out")),ms))
+  ]);
+
+  (async function init(){
+    try {
+      if(state.session?.refresh_token&&!state.session.expires_at&&state.session.expires_in)
+        state.session.expires_at=Math.floor(Date.now()/1000)+state.session.expires_in;
+
+      if(state.session?.refresh_token&&state.session.expires_at&&state.session.expires_at*1000<Date.now()+60000) {
+        await withTimeout(auth.refreshAuthSession());
+      }
+
+      if(state.session?.access_token) {
+        try {
+          const response=await withTimeout(fetch(BASE+"/auth/v1/user",{headers:{apikey:KEY,Authorization:"Bearer "+state.session.access_token}}));
+          if(!response.ok) throw new Error("Session validation failed");
+          state.user=await response.json();
+          await withTimeout(auth.roleLoad());
+          await withTimeout(auth.loadUserPreferences());
+        } catch(error) {
+          // Keep the shell usable when authentication services are temporarily unavailable.
+          if(error.message==="Session validation failed") {
+            state.session=null; state.user=null; set("session",null);
+          }
+        }
+      }
+
+      await withTimeout(loadRemoteSettings());
+    } catch(error) {
+      console.error("Application startup:",error);
+    } finally {
+      header.renderHeader();
+      enableFooterScroll();
+      header.startHeaderRotation();
+      await render();
+      matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{
+        if(get("color-settings",{mode:"system"}).mode==="system") theme.applyColor("system");
+      });
+      setInterval(()=>{
+        if(state.session?.expires_at&&state.session.expires_at*1000<Date.now()+90000)
+          auth.refreshAuthSession().catch(error=>console.warn("Session refresh failed:",error));
+      },30000);
+    }
+  })();
 }
