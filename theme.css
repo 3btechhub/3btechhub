@@ -1,0 +1,9 @@
+/* Theme-specific component adaptations. */
+:root[data-theme="modern"] .area-header,
+:root[data-theme="modern"] .area-content,
+:root[data-theme="modern"] .area-footer{border-radius:16px}
+:root[data-theme="future"] .area-header,
+:root[data-theme="future"] .area-content,
+:root[data-theme="future"] .area-footer{border-radius:22px;box-shadow:0 8px 28px rgba(15,23,42,.12)}
+:root[data-color-mode="dark"] .slot-custom-icon{filter:brightness(1.75) saturate(.72)}
+:root[data-color-mode="light"] .slot-custom-icon{filter:none}
