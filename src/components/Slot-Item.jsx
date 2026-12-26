@@ -92,7 +92,11 @@ export default function SlotItem({ item, area, user = null, displayMode }) {
   const selectedMediaUrl = selectedMedia?.dataUrl || selectedMedia?.url;
   const metadata = user?.user_metadata || {};
   const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || user?.email?.split("@")[0] || "";
-  const titleContent = displayMode === "user" && userName ? userName : (typeof document !== "undefined" ? document.title : "") || brandTitle || item.value || item.label;
+  const titleContent = displayMode === "user" && userName
+    ? userName
+    : displayMode === "document"
+      ? ((typeof document !== "undefined" ? document.title : "") || brandTitle || item.value || item.label)
+      : (brandTitle || item.value || item.label);
   const content = item.type === "text"
     ? <span className="slot-custom-text">{item.builtin === "brand-title" ? titleContent : (item.value || item.label)}</span>
     : item.type === "image" || item.type === "icon"
