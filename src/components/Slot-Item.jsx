@@ -42,7 +42,7 @@ function runAction(action) {
   if (action.type === "trigger" && action.eventName) window.dispatchEvent(new CustomEvent("3btechhub:slot-trigger", { detail: { name: action.eventName, payload: action.payload || "" } }));
 }
 
-export default function SlotItem({ item, area, user = null, displayMode }) {
+export default function SlotItem({ item, area, user = null, displayMode, rotationTick = 0 }) {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
   const [navigationOpen, setNavigationOpen] = useState(false);
   useEffect(() => { const update = (event) => setNavigationOpen(Boolean(event.detail?.open)); window.addEventListener(NAVIGATION_STATE_EVENT, update); return () => window.removeEventListener(NAVIGATION_STATE_EVENT, update); }, []);
@@ -92,25 +92,17 @@ export default function SlotItem({ item, area, user = null, displayMode }) {
   const selectedMediaUrl = selectedMedia?.dataUrl || selectedMedia?.url;
   const metadata = user?.user_metadata || {};
   const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || user?.email?.split("@")[0] || "";
-  const documentTitle = typeof document !== "undefined" ? document.title.trim() : "";
+  const rawDocumentTitle = typeof document !== "undefined" ? document.title.trim() : "";
+  const documentTitle = rawDocumentTitle.replace(/\\s*\\|\\s*3B TECH HUB\\s*$/i, "").trim();
   const availableTitleModes = [
     ...((brandTitle || item.value) ? ["brand"] : []),
     ...(documentTitle ? ["document"] : []),
     ...((user && userName) ? ["user"] : []),
   ];
-  const [automaticTitleMode, setAutomaticTitleMode] = useState("brand");
-  useEffect(() => {
-    const modes = availableTitleModes.length ? availableTitleModes : ["brand"];
-    let index = 0;
-    setAutomaticTitleMode(modes[0]);
-    if (modes.length < 2) return undefined;
-    const timer = window.setInterval(() => {
-      index = (index + 1) % modes.length;
-      setAutomaticTitleMode(modes[index]);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [brandTitle, item.value, documentTitle, user?.id, userName]);
-  const activeTitleMode = item.builtin === "brand-title" ? automaticTitleMode : displayMode;
+  const titleModes = availableTitleModes.length ? availableTitleModes : ["brand"];
+  const activeTitleMode = item.builtin === "brand-title"
+    ? titleModes[rotationTick % titleModes.length]
+    : displayMode;
   const titleContent = activeTitleMode === "user" && userName
     ? userName
     : activeTitleMode === "document" && documentTitle
