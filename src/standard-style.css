@@ -294,6 +294,9 @@ button:disabled svg, [aria-disabled="true"] svg, .disabled svg, .is-disabled svg
 
 /* Full-shell startup skeleton: keep the app frame hidden until auth initialization completes. */
 .app-startup-skeleton {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
   display: grid;
   grid-template-rows: 72px minmax(0,1fr) 72px;
   gap: 10px;
