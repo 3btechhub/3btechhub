@@ -49,6 +49,8 @@
         padding: 10px;
         overflow: hidden;
       }
+      .shell-mount { display: contents; }
+      #react-root { display: none; }
       .area-header, .area-content, .area-footer {
         min-width: 0;
         min-height: 0;
@@ -107,12 +109,13 @@
   </head>
   <body>
     <div id="app">
-      <div class="site-shell" aria-hidden="true">
-        <div class="area-header"></div>
-        <main class="area-content"></main>
-        <div class="area-footer"></div>
+      <div class="site-shell">
+        <div id="header-mount" class="shell-mount"></div>
+        <div id="body-mount" class="shell-mount"></div>
+        <div id="footer-mount" class="shell-mount"></div>
       </div>
     </div>
+    <div id="react-root" aria-hidden="true"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
