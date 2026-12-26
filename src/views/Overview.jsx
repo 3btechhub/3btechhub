@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../auth/Database.js";
 import { navigate } from "../lib/Route.js";
 import servicesList from "../data/services.js";
-import products from "../data/products.js";
+import productCatalog from "../data/products.js";
 import technicians from "../data/technicians.js";
 import workshops from "../data/workshops.js";
 
@@ -93,6 +93,7 @@ function GalleryItem({ item }) {
 export default function Overview() {
   const [services, setServices] = useState(readPublicServices);
   const [gallery, setGallery] = useState(readPublicGallery);
+  const [featuredProducts, setFeaturedProducts] = useState(() => productCatalog.map((item, index) => ({ ...item, id: `static-product-${index}` })));
 
   useEffect(() => {
     let active = true;
@@ -102,11 +103,20 @@ export default function Overview() {
       const { data, error } = await supabase
         .from("app_records")
         .select("collection,record_id,data")
-        .in("collection", [...collectionKeys, ...galleryCollections])
+        .in("collection", [...collectionKeys, "products", ...galleryCollections])
         .eq("visibility", "Public");
 
       if (!active) return;
       if (!error && data) {
+        const managedProducts = data.filter(row => row.collection === "products")
+          .map(row => ({ ...row.data, id: row.record_id, collection: "products" }));
+        const mergedProducts = new Map(productCatalog.map((item, index) => [`static-product-${index}`, { ...item, id: `static-product-${index}` }]));
+        managedProducts.forEach(item => mergedProducts.set(item.id, item));
+        setFeaturedProducts([...mergedProducts.values()].filter(item =>
+          (!item.region || item.region === "Global" || region === "Global" || item.region === region) &&
+          (!item.language || item.language === language) &&
+          (!item.visibility || item.visibility === "Public")
+        ));
         setGallery(data.filter(row => galleryCollections.includes(row.collection))
           .map(row => ({ ...row.data, id: row.record_id, collection: row.collection }))
           .filter(item => (!item.region || item.region === "Global" || region === "Global" || item.region === region) && (!item.language || item.language === language)));
@@ -121,6 +131,7 @@ export default function Overview() {
       } else {
         setServices(readPublicServices());
         setGallery(readPublicGallery());
+        setFeaturedProducts(productCatalog.map((item, index) => ({ ...item, id: `static-product-${index}` })));
       }
     };
 
@@ -156,6 +167,7 @@ export default function Overview() {
         .product-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,42%);gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
         .product-card{display:block;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;scroll-snap-align:start;min-width:0;overflow:hidden;border:1px solid var(--overview-line);border-radius:16px;background:var(--card-background,#fff)}
         .product-art{height:112px;display:grid;place-items:center;background:linear-gradient(135deg,#e0f2fe,#eef2ff);font-size:43px}
+        .product-art img{width:76px;height:76px;object-fit:contain;display:block}
         .product-info{padding:12px}
         .product-info strong{display:block;font-size:14px;line-height:1.35}
         .product-info small{display:block;margin-top:5px;color:var(--overview-muted);font-size:12px}
@@ -208,11 +220,11 @@ export default function Overview() {
 
       <section className="overview-section">
         <SectionHeading title="Featured Products" subtitle="Explore our product collection" path="/home/product" />
-        {products.length ? (
+        {featuredProducts.length ? (
           <div className="product-carousel">
-            {products.map((product, index) => (
+            {featuredProducts.map((product, index) => (
               <button type="button" className="product-card" key={product.id || product.name || index} onClick={() => navigate(`/home/product?id=${encodeURIComponent(product.id || `static-product-${index}`)}&collection=products`)}>
-                <div className="product-art" aria-hidden="true">{categoryIcons[product.category] || "▧"}</div>
+                <div className="product-art" aria-hidden="true">{product.icon ? <img src={product.icon} alt="" loading="lazy" /> : (categoryIcons[product.category] || "▧")}</div>
                 <div className="product-info">
                   <strong>{product.name}</strong>
                   {product.category && <small>{product.category}</small>}
