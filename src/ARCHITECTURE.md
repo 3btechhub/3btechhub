@@ -30,6 +30,11 @@ A node has one canonical identity. Record parent/child composition in Structure 
 
 Folder existence alone does not prove a module has been implemented. The current runtime remains concentrated in `core/app.js`; future extraction must be incremental and behavior-preserving.
 
+## Shared Document Title Component
+
+`components/document-title.js` exports one reusable Document Title Component. It receives the currently active View and displays only that View's name. It is independent of Areas: Header, Body, or another Area may consume the same definition, while placement remains a Structure/Area responsibility. The Component does not own placement, Page naming, Brand naming, routing, or browser-tab metadata.
+
+
 ## Migration policy
 Extract one responsibility at a time. Preserve public behavior and validate each step before removing compatibility code. Update Elements Registry when implementation ownership changes and Structure Registry only when composition or structural boundaries change.
 
