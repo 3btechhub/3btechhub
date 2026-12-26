@@ -1,20 +1,9 @@
 import ManagementPanel from "../components/Management-Panel.jsx";
-import productCatalog from "../data/products.js";
-
-const initialProducts = productCatalog.map((product, index) => ({
-  ...product,
-  id: `static-product-${index}`,
-  visibility: "Public",
-  region: "Global",
-  language: "English",
-}));
-
 export default function Product() {
   return <ManagementPanel
     title="Products"
     description="Manage product profiles and assign a unique custom SVG icon to each product. Existing category icons remain as automatic fallbacks."
     storageKey="products"
-    initialRecords={initialProducts}
     fields={[
       {name:"name",label:"Product Name",required:true},
       {name:"sku",label:"SKU"},
