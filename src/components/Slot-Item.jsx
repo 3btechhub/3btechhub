@@ -93,7 +93,7 @@ export default function SlotItem({ item, area, user = null, displayMode, rotatio
   const metadata = user?.user_metadata || {};
   const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || user?.email?.split("@")[0] || "";
   const rawDocumentTitle = typeof document !== "undefined" ? document.title.trim() : "";
-  const documentTitle = rawDocumentTitle.replace(/\\s*\\|\\s*3B TECH HUB\\s*$/i, "").trim();
+  const documentTitle = rawDocumentTitle.replace(/\s*\|\s*3B TECH HUB\s*$/i, "").trim();
   const availableTitleModes = [
     ...((brandTitle || item.value) ? ["brand"] : []),
     ...(documentTitle ? ["document"] : []),
