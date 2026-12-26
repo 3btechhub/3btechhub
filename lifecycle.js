@@ -1,8 +1,8 @@
 /* Application composition and startup lifecycle. */
-import { views, pages, STATIC, collection } from "./app-data.js";
+import { views, pages, STATIC, collection } from "./data.js";
 import { icon, routeIcon } from "./icons.js";
 import { $, esc, get, set, go } from "./utils.js";
-import { createApi } from "./app-api.js";
+import { createApi } from "./api.js";
 import { createRecordRepository } from "./records.js";
 import { createHeaderModule } from "./header.js";
 import { createPageCards } from "./page-cards.js";
@@ -10,7 +10,7 @@ import { createRecordCards } from "./record-cards.js";
 import { createNavigationModule } from "./navigation.js";
 import { createFeedbackModule } from "./feedback.js";
 import { createThemeManager } from "./theme.js";
-import { createAuthManager } from "./app-auth.js";
+import { createAuthManager } from "./auth.js";
 import { renderDocumentTitle } from "./document-title.js";
 import { createPageModule } from "./pages.js";
 import { createShellModule } from "./shell.js";
