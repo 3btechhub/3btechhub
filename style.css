@@ -27,7 +27,7 @@
 
 /* Visual system aligned with the with-react branch standard style. */
 :root{
-  --primary-color:var(--primary-color);
+  --primary-color:#2563eb;
   --card-background:var(--surface-color);
   --surface-secondary:var(--app-background);
   --standard-card-radius:14px;
@@ -245,4 +245,29 @@ button:hover svg,.nav-link:hover svg{color:var(--icon-active-color)}
 @media(prefers-reduced-motion:reduce){
   .page-card,.slot-cell{transition:none}
   .page-card:hover,.page-card:active{transform:none}
+}
+
+/* Override legacy generic .page-card span rules so each React Page Card
+   sub-element receives its own intended dimensions and surface. */
+.page-card .page-card__icon{
+  display:grid;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  place-items:center;
+  border:var(--standard-card-border);
+  border-radius:var(--standard-card-radius);
+  background:var(--standard-card-background);
+  color:var(--text-color);
+  box-shadow:var(--standard-card-shadow);
+}
+.page-card .page-card__name{
+  display:block;
+  width:auto;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text-color);
+  box-shadow:none;
 }
