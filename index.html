@@ -23,8 +23,49 @@
         }
       }
       * { box-sizing: border-box; }
-      html, body { width: 100%; min-height: 100%; margin: 0; background: var(--app-background); color: var(--text-color); }
-      #app { min-height: 100vh; min-height: 100dvh; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+        background: var(--app-background);
+        color: var(--text-color);
+      }
+      #app {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      /* Paint the real application frame before JavaScript and React start. */
+      .site-shell {
+        display: grid;
+        grid-template-rows: 72px minmax(0, 1fr) 72px;
+        gap: 10px;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 10px;
+        overflow: hidden;
+      }
+      .area-header, .area-content, .area-footer {
+        min-width: 0;
+        min-height: 0;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--surface-color);
+      }
+      .area-header, .area-footer {
+        display: flex;
+        align-items: center;
+        padding: 6px;
+      }
+      .area-content {
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+      }
     </style>
     <script>
       (() => {
@@ -66,6 +107,11 @@
   </head>
   <body>
     <div id="app">
+      <div class="site-shell" aria-hidden="true">
+        <div class="area-header"></div>
+        <main class="area-content"></main>
+        <div class="area-footer"></div>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
