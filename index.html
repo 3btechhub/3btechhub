@@ -10,12 +10,12 @@
 <script>
 (()=>{const r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="3btechhub:color-settings";let s={mode:"system"};try{s=JSON.parse(localStorage.getItem(k))||s}catch{}const d=s.mode==="dark"||(s.mode==="system"&&m.matches);r.dataset.colorMode=d?"dark":"light";r.style.colorScheme=d?"dark":"light";const t=localStorage.getItem("3btechhub:active-theme");if(t)r.dataset.theme=t.toLowerCase()})();
 </script>
-</head>
+<style>.startup-skeleton{width:min(1100px,100%);margin:auto;padding:clamp(18px,4vw,34px);color:var(--muted-color);}.skeleton-block{display:block;background:linear-gradient(90deg,var(--border-color),var(--surface-color),var(--border-color));background-size:200% 100%;animation:skeleton-shimmer 1.4s ease-in-out infinite;border-radius:12px;}.skeleton-top{display:flex;align-items:center;gap:14px;margin-bottom:26px}.skeleton-mark{width:48px;height:48px;border-radius:14px}.skeleton-title{height:17px;width:min(210px,45vw)}.skeleton-action{height:38px;width:38px;margin-left:auto;border-radius:50%}.skeleton-hero{padding:22px;border:1px solid var(--border-color);border-radius:20px;background:var(--surface-color)}.skeleton-line{height:18px;width:55%;margin:5px 0 12px}.skeleton-line.short{width:34%;height:12px}.skeleton-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}.skeleton-grid .skeleton-block{height:100px}.skeleton-caption{font-size:12px;text-align:center;margin-top:22px}@keyframes skeleton-shimmer{to{background-position:-200% 0}}@media(max-width:520px){.skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skeleton-grid .skeleton-block{height:78px}}@media(prefers-reduced-motion:reduce){.skeleton-block{animation:none}}</style></head>
 <body>
 <div id="app">
 <div class="site-shell">
 <header class="area-header"></header>
-<main class="area-content"><div class="loading"><span class="spinner"></span><p>Starting 3B TECH HUB...</p></div></main>
+<main class="area-content"><section class="startup-skeleton" aria-label="Loading application" aria-busy="true"><div class="skeleton-top"><span class="skeleton-block skeleton-mark"></span><span class="skeleton-block skeleton-title"></span><span class="skeleton-block skeleton-action"></span></div><div class="skeleton-hero"><span class="skeleton-block skeleton-line"></span><span class="skeleton-block skeleton-line short"></span><div class="skeleton-grid"><span class="skeleton-block"></span><span class="skeleton-block"></span><span class="skeleton-block"></span><span class="skeleton-block"></span></div></div><p class="skeleton-caption">Starting 3B TECH HUB...</p></section></main>
 <footer class="area-footer"></footer>
 </div>
 </div>
