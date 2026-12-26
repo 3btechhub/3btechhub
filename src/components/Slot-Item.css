@@ -7,11 +7,11 @@
 /* Header and footer icons use the active light/dark theme foreground color. */
 .header-icon-button,
 .footer-icon-button {
-  color: var(--text-color);
+  color: var(--icon-color, var(--muted-color));
 }
 
 .header-icon-button svg,
 .footer-icon-button svg {
-  color: var(--text-color);
+  color: var(--icon-color, var(--muted-color));
   stroke: currentColor;
 }
