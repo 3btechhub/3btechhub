@@ -31,7 +31,6 @@ import Role from "../views/Role.jsx";
 import Permission from "../views/Permission.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
-import RouteSkeleton from "../components/Route-Skeleton.jsx";
 import { ACCESS_ROLES, PAGES, getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
 import { supabase } from "../auth/Database.js";
@@ -105,11 +104,10 @@ export function navigate(path, { replace = false } = {}) {
   window.location.hash = normalizedPath;
 }
 
-export default function Route({ onReady }) {
+export default function Route() {
   const routeValue = useRoute();
   const path = routeValue.split("?")[0].replace(/\/+$/, "") || "/";
   const { user, role, loading } = useAuth();
-  const [readyRoute, setReadyRoute] = useState(routeValue);
   const [denied, setDenied] = useState(false);
   const [customPermission, setCustomPermission] = useState(false);
   const [permissionLoading, setPermissionLoading] = useState(false);
@@ -131,17 +129,6 @@ export default function Route({ onReady }) {
   const parentName = parentId === "Root" ? "Root" : (PAGES.find((page) => page.id === parentId)?.name || parentId);
   const isSignInRoute = view.path === SIGN_IN_PATH;
   const allowed = view.accessPermission.includes(role) || customPermission;
-  const startupReady = !loading && !permissionLoading &&
-    (Boolean(user) || allowed || isSignInRoute);
-
-  useEffect(() => {
-    onReady?.(startupReady);
-  }, [onReady, startupReady, routeValue]);
-
-  useEffect(() => {
-    setReadyRoute(routeValue);
-  }, [routeValue]);
-
   useEffect(() => {
     if (!user || ACCESS_ROLES.includes(role)) {
       setCustomPermission(false);
@@ -208,13 +195,8 @@ export default function Route({ onReady }) {
     setDenied(true);
   }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
-  if (readyRoute !== routeValue || loading || permissionLoading) {
-    if (readyRoute !== routeValue) return createElement(RouteSkeleton);
-    return createElement(RouteSkeleton);
-  }
-
-  if (!user && !allowed && !isSignInRoute) {
-    return createElement(RouteSkeleton);
+  if (loading || permissionLoading || (!user && !allowed && !isSignInRoute)) {
+    return null;
   }
 
   if (user && !allowed && !isSignInRoute) {
