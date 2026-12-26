@@ -196,7 +196,13 @@ export default function Route() {
   }, [path, user, loading, allowed, isSignInRoute, permissionLoading]);
 
   if (loading || permissionLoading || (!user && !allowed && !isSignInRoute)) {
-    return null;
+    // Keep the application layout mounted while authentication and access
+    // checks run. The protected view itself stays hidden until checks finish.
+    return createElement("div", {
+      className: "route-content",
+      "aria-busy": true,
+      "aria-hidden": true,
+    });
   }
 
   if (user && !allowed && !isSignInRoute) {
