@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7">
+<meta name="description" content="3B TECH HUB services, products and management workspace">
+<title>3B TECH HUB</title>
+<link rel="stylesheet" href="./style.css">
+<script>
+(()=>{const r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="3btechhub:color-settings";let s={mode:"system"};try{s=JSON.parse(localStorage.getItem(k))||s}catch{}const d=s.mode==="dark"||(s.mode==="system"&&m.matches);r.dataset.colorMode=d?"dark":"light";r.style.colorScheme=d?"dark":"light";const t=localStorage.getItem("3btechhub:active-theme");if(t)r.dataset.theme=t.toLowerCase()})();
+</script>
+</head>
+<body>
+<div id="app">
+<div class="site-shell">
+<header class="area-header"></header>
+<main class="area-content"><div class="loading"><span class="spinner"></span><p>Starting 3B TECH HUB...</p></div></main>
+<footer class="area-footer"></footer>
+</div>
+</div>
+<script defer src="./app.js"></script>
+</body>
+</html>
