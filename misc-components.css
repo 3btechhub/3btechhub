@@ -1,0 +1,25 @@
+/* misc-components.css — feature-specific styles; shared values come from standard-style.css. */
+/* ===== src/styles/main.css ===== */
+
+/* Header layout and identity slots */
+
+.user-avatar{display:block;width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid var(--border-color)}
+
+/* Visual system aligned with the with-react branch standard style. */
+
+/* Vanilla header parity with the configurable React header slots. */
+
+/* Exact Page Card and Slot visual parity with the with-react branch. */
+
+/* React Page-Card.css */
+
+/* React Slot.css: reusable grid and cell surface primitives. */
+
+/* Override legacy generic .page-card span rules so each React Page Card
+   sub-element receives its own intended dimensions and surface. */
+
+/* ===== src/styles/theme.css ===== */
+
+/* ===== src/styles/components.css ===== */
+
+/* ===== src/styles/responsive.css ===== */
