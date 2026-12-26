@@ -14,8 +14,30 @@ export default function Head() {
     : [...configuredHeaderItems, { id: "brand-title", builtin: "brand-title", label: "Brand Title", type: "text", value: "3B TECH HUB", mediaId: "", action: { type: "none" } }];
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
+  const [logoDisplayMode, setLogoDisplayMode] = useState("brand");
+  const [titleDisplayMode, setTitleDisplayMode] = useState("document");
   const { user } = useAuth();
   const headerRef = useRef(null);
+
+  // Rotate each header slot independently without changing its grid dimensions.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setLogoDisplayMode((mode) => mode === "brand" ? "avatar" : "brand");
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setTitleDisplayMode("document");
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setTitleDisplayMode((mode) => mode === "document" ? "user" : "document");
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [user?.id]);
+
   useEffect(() => {
     if (!notificationsOpen) return;
     const handlePointerDown = (event) => { if (!headerRef.current?.contains(event.target)) setNotificationsOpen(false); };
@@ -51,7 +73,7 @@ export default function Head() {
   return (
     <header className="area-header header-area" ref={headerRef}>
       <Slot columns="repeat(5, minmax(0, 1fr))" gap={8} className="area-slots">
-        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"} colSpan={item.builtin === "brand-title" ? 3 : undefined}><SlotItem item={item} area="header" /></Slot.Cell>)}
+        {slotItems.map((item) => <Slot.Cell key={item.id} type={item.type === "text" ? "title" : "icon"} colSpan={item.builtin === "brand-title" ? 3 : undefined}><SlotItem item={item} area="header" user={user} displayMode={item.builtin === "brand-mark" ? logoDisplayMode : item.builtin === "brand-title" ? titleDisplayMode : undefined} /></Slot.Cell>)}
       </Slot>
       {notificationsOpen && (
         <section className="header-notification-panel" role="dialog" aria-label="Notification panel">
