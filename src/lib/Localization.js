@@ -123,7 +123,7 @@ function renderText(node, original, rendered) {
   else if (previous) textRecords.set(node, { original, rendered: original });
 }
 async function processTextNode(node) {
-  if (!node || node.nodeType !== Node.TEXT_NODE) return;
+  if (activeLanguage === "English" || !node || node.nodeType !== Node.TEXT_NODE) return;
   const current = node.nodeValue || "";
   const existing = textRecords.get(node);
   if (existing && current === existing.rendered) return;
@@ -135,7 +135,7 @@ async function processTextNode(node) {
   renderText(node, original, translated);
 }
 async function processAttribute(element, attribute) {
-  if (!(element instanceof Element) || !element.hasAttribute(attribute)) return;
+  if (activeLanguage === "English" || !(element instanceof Element) || !element.hasAttribute(attribute)) return;
   let records = attributeRecords.get(element);
   if (!records) { records = new Map(); attributeRecords.set(element, records); }
   const current = element.getAttribute(attribute) || "";
