@@ -268,7 +268,7 @@ export default function HomeContentView({ viewKey }) {
       <h1>{selected?.name || `${config.name} Details`}</h1>
       {detailLoading ? <p role="status">Loading details...</p> : selected && matchesPreference(selected, region, language) ? <section className={`content-detail-card content-detail-${viewKey}`}>
         <div className="content-detail-hero">
-          <span className="content-detail-symbol">{viewKey === "service" ? (ICONS[selected.name] || "✦") : viewKey === "product" ? (ICONS[selected.category] || "▧") : viewKey === "technician" ? "👨‍🔧" : viewKey === "workshop" ? "⌖" : selected.collection === "videos" ? "▶" : "▧"}</span>
+          <span className="content-detail-symbol">{viewKey === "service" ? (ICONS[selected.name] || "✦") : viewKey === "product" ? (selected.icon ? <img src={selected.icon} alt="" /> : (ICONS[selected.category] || "▧")) : viewKey === "technician" ? "👨‍🔧" : viewKey === "workshop" ? "⌖" : selected.collection === "videos" ? "▶" : "▧"}</span>
           <div><p className="content-detail-kicker">{config.name} Details</p><h2>{selected.name || selected.title || "Untitled"}</h2>
           {viewKey === "product" && selected.category && <span className="content-detail-tag">{selected.category}</span>}
           {viewKey === "technician" && selected.specialty && <p className="content-detail-subtitle">{selected.specialty}</p>}
