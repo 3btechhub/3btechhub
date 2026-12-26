@@ -5,43 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f4f7" />
     <title>3BTechHub</title>
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const media = window.matchMedia("(prefers-color-scheme: dark)");
-        const light = {
-          "--app-background": "#f2f4f7", "--surface-color": "#ffffff",
-          "--text-color": "#172033", "--border-color": "#cbd5e1"
-        };
-        const dark = {
-          "--app-background": "#111827", "--surface-color": "#1f2937",
-          "--text-color": "#f9fafb", "--border-color": "#475569"
-        };
-        let mode = media.matches ? "dark" : "light";
-        try {
-          const saved = JSON.parse(localStorage.getItem("3btechhub:color-settings") || "null");
-          if (saved && ["light", "dark"].includes(saved.mode)) mode = saved.mode;
-          else if (saved && saved.mode === "system") mode = media.matches ? "dark" : "light";
-          const palette = saved && Array.isArray(saved[mode]) ? saved[mode] : null;
-          const defaults = mode === "dark" ? dark : light;
-          Object.entries(defaults).forEach(([key, value]) => root.style.setProperty(key, value));
-          if (palette) palette.forEach((token) => {
-            if (token && typeof token.key === "string" && typeof token.value === "string") {
-              root.style.setProperty(token.key, token.value);
-            }
-          });
-          const theme = localStorage.getItem("3btechhub:active-theme");
-          if (theme) root.dataset.theme = theme.toLowerCase();
-        } catch {
-          Object.entries(mode === "dark" ? dark : light)
-            .forEach(([key, value]) => root.style.setProperty(key, value));
-        }
-        root.dataset.colorMode = mode;
-        root.style.colorScheme = mode;
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = mode === "dark" ? "#111827" : "#f2f4f7";
-      })();
-    </script>
     <style>
       :root {
         color-scheme: light;
@@ -85,6 +48,43 @@
       @media (min-width:1000px) { .startup-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
       @media (prefers-reduced-motion:reduce) { .startup-shimmer::after { animation: none; } }
     </style>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const light = {
+          "--app-background": "#f2f4f7", "--surface-color": "#ffffff",
+          "--text-color": "#172033", "--border-color": "#cbd5e1"
+        };
+        const dark = {
+          "--app-background": "#111827", "--surface-color": "#1f2937",
+          "--text-color": "#f9fafb", "--border-color": "#475569"
+        };
+        let mode = media.matches ? "dark" : "light";
+        try {
+          const saved = JSON.parse(localStorage.getItem("3btechhub:color-settings") || "null");
+          if (saved && ["light", "dark"].includes(saved.mode)) mode = saved.mode;
+          else if (saved && saved.mode === "system") mode = media.matches ? "dark" : "light";
+          const palette = saved && Array.isArray(saved[mode]) ? saved[mode] : null;
+          const defaults = mode === "dark" ? dark : light;
+          Object.entries(defaults).forEach(([key, value]) => root.style.setProperty(key, value));
+          if (palette) palette.forEach((token) => {
+            if (token && typeof token.key === "string" && typeof token.value === "string") {
+              root.style.setProperty(token.key, token.value);
+            }
+          });
+          const theme = localStorage.getItem("3btechhub:active-theme");
+          if (theme) root.dataset.theme = theme.toLowerCase();
+        } catch {
+          Object.entries(mode === "dark" ? dark : light)
+            .forEach(([key, value]) => root.style.setProperty(key, value));
+        }
+        root.dataset.colorMode = mode;
+        root.style.colorScheme = mode;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = mode === "dark" ? "#111827" : "#f2f4f7";
+      })();
+    </script>
   </head>
   <body>
     <div id="app">
