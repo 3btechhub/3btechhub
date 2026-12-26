@@ -21,3 +21,5 @@
 .header-account svg{width:27px;height:27px}
 .text-button{border:0;background:transparent;color:var(--primary);padding:8px 0;text-align:left}
 .auth-card button:disabled{opacity:.65;cursor:wait}
+
+.nav-link{display:flex;align-items:center;gap:12px}.nav-icon{display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--app-background)}.nav-icon svg{width:18px;height:18px}
