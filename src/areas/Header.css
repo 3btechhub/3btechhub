@@ -58,7 +58,7 @@
 .header-notification-panel {
   position: absolute;
   top: calc(100% + 10px);
-  right: 6px;
+  inset-inline-end: 6px;
   z-index: 50;
   box-sizing: border-box;
   width: min(300px, calc(100vw - 32px));
@@ -83,7 +83,7 @@
   .header-notification-panel {
     width: min(290px, calc(100vw - 20px));
     max-height: 72dvh;
-    right: 4px;
+    inset-inline-end: 4px;
     padding: 6px;
   }
 }
