@@ -64,3 +64,27 @@ Each implementation Element should document:
 
 ## Extraction policy
 Extract one implementation responsibility at a time from `src/core/app.js`, preserving behavior and testing each change. When an implementation moves, update its source path and dependencies here. Update Structure Registry only if the application's composition or structural boundaries change.
+
+## Ownership principles for implementation Elements
+
+### Context — Own Place
+A Context defines the place and scope in which related state, configuration, and behavior operate. Document its parent scope, owned data, and any explicitly exposed interface. Context-local information should not become global or leak into sibling Contexts implicitly.
+
+### Component — Own Function
+A Component owns its specific responsibility and exposes a defined interface (inputs, outputs, events, or callbacks). Keep its internal behavior encapsulated. Other Components should communicate through documented interfaces rather than manipulating each other's private state or implementation.
+
+### Style — Own Visibility
+A Style definition owns an explicit **application scope**: where its visual rules are allowed to apply. This phrase refers to style scope/encapsulation, not whether a UI element is visible or hidden at runtime.
+
+| Style scope | Applies to |
+|---|---|
+| Global | Application-wide foundations and shared tokens |
+| Theme | Theme-dependent values, including Light/Dark variants |
+| Area | One named Area, such as Header or Footer |
+| Component | One reusable Component or its instances |
+
+Prefer the narrowest suitable scope. Avoid broad selectors and unintended cross-component styling. Theme changes may update colors and tokens without breaking component ownership or scope boundaries.
+
+### Record these ownership details
+For Context Elements, record parent scope, owned state/configuration, and exposed interfaces. For Component Definitions, record one primary responsibility and public inputs/outputs. For Style Elements, record scope, target selectors/tokens, theme variants, and affected structural node IDs.
+
