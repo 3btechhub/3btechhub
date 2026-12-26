@@ -5,15 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f4f7" />
     <title>3BTechHub</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const light = {
+          "--app-background": "#f2f4f7", "--surface-color": "#ffffff",
+          "--text-color": "#172033", "--border-color": "#cbd5e1"
+        };
+        const dark = {
+          "--app-background": "#111827", "--surface-color": "#1f2937",
+          "--text-color": "#f9fafb", "--border-color": "#475569"
+        };
+        let mode = media.matches ? "dark" : "light";
+        try {
+          const saved = JSON.parse(localStorage.getItem("3btechhub:color-settings") || "null");
+          if (saved && ["light", "dark"].includes(saved.mode)) mode = saved.mode;
+          else if (saved && saved.mode === "system") mode = media.matches ? "dark" : "light";
+          const palette = saved && Array.isArray(saved[mode]) ? saved[mode] : null;
+          const defaults = mode === "dark" ? dark : light;
+          Object.entries(defaults).forEach(([key, value]) => root.style.setProperty(key, value));
+          if (palette) palette.forEach((token) => {
+            if (token && typeof token.key === "string" && typeof token.value === "string") {
+              root.style.setProperty(token.key, token.value);
+            }
+          });
+          const theme = localStorage.getItem("3btechhub:active-theme");
+          if (theme) root.dataset.theme = theme.toLowerCase();
+        } catch {
+          Object.entries(mode === "dark" ? dark : light)
+            .forEach(([key, value]) => root.style.setProperty(key, value));
+        }
+        root.dataset.colorMode = mode;
+        root.style.colorScheme = mode;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = mode === "dark" ? "#111827" : "#f2f4f7";
+      })();
+    </script>
     <style>
-      :root { color-scheme: light; --startup-bg: #f2f4f7; --startup-surface: #fff; --startup-line: #d7dee8; }
+      :root {
+        color-scheme: light;
+        --app-background: #f2f4f7;
+        --surface-color: #ffffff;
+        --text-color: #172033;
+        --border-color: #cbd5e1;
+        --startup-bg: var(--app-background);
+        --startup-surface: var(--surface-color);
+        --startup-line: var(--border-color);
+      }
       @media (prefers-color-scheme: dark) {
-        :root { color-scheme: dark; --startup-bg: #111827; --startup-surface: #1f2937; --startup-line: #374151; }
+        :root:not([data-color-mode]) {
+          color-scheme: dark;
+          --app-background: #111827;
+          --surface-color: #1f2937;
+          --text-color: #f9fafb;
+          --border-color: #475569;
+        }
       }
       * { box-sizing: border-box; }
-      html, body { width: 100%; min-height: 100%; margin: 0; background: var(--startup-bg); }
+      html, body { width: 100%; min-height: 100%; margin: 0; background: var(--startup-bg); color: var(--text-color); }
       #app { min-height: 100vh; min-height: 100dvh; }
-      .startup-skeleton { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 72px minmax(0,1fr) 72px; gap: 10px; padding: 10px; }
+      .startup-skeleton { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 72px minmax(0,1fr) 72px; gap: 10px; padding: 10px; background: var(--startup-bg); }
       .startup-panel { min-width: 0; border: 1px solid var(--startup-line); border-radius: 8px; background: var(--startup-surface); padding: 16px; }
       .startup-header, .startup-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       .startup-pill { width: 42px; height: 42px; border-radius: 13px; background: var(--startup-line); }
