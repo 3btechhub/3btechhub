@@ -7,9 +7,7 @@ import "./standard-style.css";
 import "./lib/Appearance.js";
 import { applySavedLocalization } from "./lib/Localization.js";
 
-// Apply locally saved language, then synchronously replace the static HTML
-// startup skeleton with the React shell. This prevents an empty #app frame
-// between the HTML splash and the first React paint.
+// Apply the locally saved language before the React application renders.
 applySavedLocalization();
 
 const root = createRoot(document.getElementById("app"));
