@@ -8,9 +8,19 @@ const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
 const NOTIFICATION_EVENT = "3btechhub:notification-toggle";
 const NAVIGATION_STATE_EVENT = "3btechhub:navigation-menu-state";
 
-function BuiltinIcon({ name, brandLogo, navigationOpen }) {
+function DefaultAvatar() {
+  return <svg className="header-user-avatar-fallback" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor" opacity=".12" /><circle cx="18" cy="13" r="6" fill="currentColor" /><path d="M6.5 31c.8-6.1 5.2-9.5 11.5-9.5s10.7 3.4 11.5 9.5" fill="currentColor" /></svg>;
+}
+function UserAvatar({ user }) {
+  const metadata = user?.user_metadata || {};
+  const avatarUrl = metadata.avatar_url || metadata.picture || metadata.profile_picture || metadata.photo_url || user?.identities?.[0]?.identity_data?.avatar_url || "";
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [avatarUrl]);
+  return avatarUrl && !failed ? <img className="header-user-avatar" src={avatarUrl} alt="" onError={() => setFailed(true)} /> : <DefaultAvatar />;
+}
+function BuiltinIcon({ name, brandLogo, navigationOpen, user, displayMode }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
-  if (name === "brand-mark") return brandLogo ? <img className="header-brand-mark-image" src={brandLogo} alt="" /> : <span className="header-brand-mark" aria-hidden="true">3B</span>;
+  if (name === "brand-mark") return displayMode === "avatar" ? <UserAvatar user={user} /> : brandLogo ? <img className="header-brand-mark-image" src={brandLogo} alt="" /> : <span className="header-brand-mark" aria-hidden="true">3B</span>;
   if (name === "notification") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>;
   if (name === "home") return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>;
   if (name === "account") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle {...common} cx="12" cy="8" r="4" /><path {...common} d="M4 21a8 8 0 0 1 16 0" /></svg>;
@@ -20,7 +30,6 @@ function BuiltinIcon({ name, brandLogo, navigationOpen }) {
   if (name === "navigation") return navigationOpen ? <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="m6 6 12 12M18 6 6 18" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M4 6h16M4 12h16M4 18h16" /></svg>;
   return null;
 }
-
 function runAction(action) {
   if (!action || action.type === "none") return;
   if (action.type === "navigate" && action.path) navigate(action.path);
@@ -30,12 +39,10 @@ function runAction(action) {
     if (action.panel === "notification") window.dispatchEvent(new Event(NOTIFICATION_EVENT));
     if (action.panel === "services" || action.panel === "products") window.dispatchEvent(new CustomEvent("3btechhub:footer-list-toggle", { detail: { panel: action.panel } }));
   }
-  if (action.type === "trigger" && action.eventName) {
-    window.dispatchEvent(new CustomEvent("3btechhub:slot-trigger", { detail: { name: action.eventName, payload: action.payload || "" } }));
-  }
+  if (action.type === "trigger" && action.eventName) window.dispatchEvent(new CustomEvent("3btechhub:slot-trigger", { detail: { name: action.eventName, payload: action.payload || "" } }));
 }
 
-export default function SlotItem({ item, area }) {
+export default function SlotItem({ item, area, user = null, displayMode }) {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
   const [navigationOpen, setNavigationOpen] = useState(false);
   useEffect(() => { const update = (event) => setNavigationOpen(Boolean(event.detail?.open)); window.addEventListener(NAVIGATION_STATE_EVENT, update); return () => window.removeEventListener(NAVIGATION_STATE_EVENT, update); }, []);
@@ -53,9 +60,7 @@ export default function SlotItem({ item, area }) {
         localStorage.setItem("3btechhub:manager:brand-settings", JSON.stringify(nextRecords));
         setBrandRecords(nextRecords);
       }
-      if (!imageResult.error && imageResult.data) {
-        localStorage.setItem("3btechhub:manager:images", JSON.stringify(imageResult.data.map((row) => ({ ...row.data, id: row.record_id }))));
-      }
+      if (!imageResult.error && imageResult.data) localStorage.setItem("3btechhub:manager:images", JSON.stringify(imageResult.data.map((row) => ({ ...row.data, id: row.record_id }))));
     });
     window.addEventListener("3btechhub:management-change", refresh);
     window.addEventListener("storage", refresh);
@@ -85,16 +90,17 @@ export default function SlotItem({ item, area }) {
   }, [favicon]);
   const selectedMedia = getSlotMedia().find((entry) => entry.id === item.mediaId);
   const selectedMediaUrl = selectedMedia?.dataUrl || selectedMedia?.url;
+  const metadata = user?.user_metadata || {};
+  const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || "";
+  const titleContent = displayMode === "user" && userName ? userName : (typeof document !== "undefined" ? document.title : "") || brandTitle || item.value || item.label;
   const content = item.type === "text"
-    ? <span className="slot-custom-text">{item.builtin === "brand-title" ? (brandTitle || item.value || item.label) : (item.value || item.label)}</span>
+    ? <span className="slot-custom-text">{item.builtin === "brand-title" ? titleContent : (item.value || item.label)}</span>
     : item.type === "image" || item.type === "icon"
       ? selectedMediaUrl
         ? <img className={item.type === "icon" ? "slot-custom-icon" : "slot-custom-image"} src={selectedMediaUrl} alt={item.label} />
-        : item.builtin ? <BuiltinIcon name={item.builtin} brandLogo={brandLogo} navigationOpen={navigationOpen} /> : <span className="slot-missing-media" aria-hidden="true">＋</span>
+        : item.builtin ? <BuiltinIcon name={item.builtin} brandLogo={brandLogo} navigationOpen={navigationOpen} user={user} displayMode={displayMode} /> : <span className="slot-missing-media" aria-hidden="true">＋</span>
       : null;
   const className = area === "footer" ? "footer-icon-button" : "header-icon-button";
-  if (item.action?.type && item.action.type !== "none") {
-    return <button className={className} type="button" aria-label={item.builtin === "navigation" && navigationOpen ? "Close navigation menu" : item.label} aria-expanded={item.builtin === "navigation" ? navigationOpen : undefined} data-navigation-trigger={item.builtin === "navigation" ? "" : undefined} onClick={() => runAction(item.action)}>{content}</button>;
-  }
-  return <span className={`slot-item-static ${className}`} aria-label={item.label}>{content}</span>;
+  if (item.action?.type && item.action.type !== "none") return <button className={className} type="button" aria-label={item.builtin === "navigation" && navigationOpen ? "Close navigation menu" : item.label} aria-expanded={item.builtin === "navigation" ? navigationOpen : undefined} data-navigation-trigger={item.builtin === "navigation" ? "" : undefined} onClick={() => runAction(item.action)}>{content}</button>;
+  return <span className={"slot-item-static " + className} aria-label={item.label}>{content}</span>;
 }
