@@ -6,6 +6,9 @@
   --text-color: #172033;
   --border-color: #cbd5e1;
   --muted-color: #64748b;
+  --icon-color: #52627a;
+  --icon-active-color: #365f9d;
+  --icon-disabled-color: #a3adbb;
   --card-background: var(--surface-color);
   --surface-secondary: var(--app-background);
   --primary-color: #2563eb;
@@ -20,6 +23,9 @@
 }
 :root[data-color-mode="dark"] {
   color-scheme: dark;
+  --icon-color: #b6c4d8;
+  --icon-active-color: #9bbcff;
+  --icon-disabled-color: #64748b;
 }
 
 * {
@@ -200,3 +206,9 @@ input[type="reset"]:disabled {
     transform: none;
   }
 }
+
+
+/* Application-wide theme-aware icon palette. SVG icons inherit these semantic colors. */
+svg { color: var(--icon-color, var(--muted-color)); }
+button:hover:not(:disabled) svg, a:hover svg, [aria-current="page"] svg, [aria-pressed="true"] svg, .active svg, .is-active svg { color: var(--icon-active-color, var(--primary-color)); }
+button:disabled svg, [aria-disabled="true"] svg, .disabled svg, .is-disabled svg { color: var(--icon-disabled-color, var(--muted-color)); }
