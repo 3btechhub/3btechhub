@@ -125,7 +125,7 @@ export default function Route() {
   const view = getViewByPath(path) ??
     getViewByPath(pageDefaultPaths[path] || "/");
   const ActiveView = components[view.component];
-  const parentId = String(view.parent || "").replace(/\\.jsx$/i, "");
+  const parentId = String(view.parent || "").replace(/\.jsx$/i, "");
   const parentName = parentId === "Root" ? "Root" : (PAGES.find((page) => page.id === parentId)?.name || parentId);
   const isSignInRoute = view.path === SIGN_IN_PATH;
   const allowed = view.accessPermission.includes(role) || customPermission;
