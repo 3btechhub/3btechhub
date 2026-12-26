@@ -1,10 +1,15 @@
 import { useEffect } from "react";
 
-/** Keeps the browser tab title synchronized without rendering a duplicate page heading. */
-export default function DocumentTitle({ viewName }) {
+const DOCUMENT_TITLE_EVENT = "3btechhub:document-title-change";
+
+/** Sets the browser tab title to its parent Page and child View hierarchy. */
+export default function DocumentTitle({ parentName, viewName }) {
   useEffect(() => {
-    if (viewName) document.title = `${viewName} | 3B TECH HUB`;
-  }, [viewName]);
+    if (!parentName || !viewName) return;
+    const title = `${parentName} | ${viewName}`;
+    document.title = title;
+    window.dispatchEvent(new CustomEvent(DOCUMENT_TITLE_EVENT, { detail: { title } }));
+  }, [parentName, viewName]);
 
   return null;
 }
