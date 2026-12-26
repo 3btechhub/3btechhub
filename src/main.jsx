@@ -10,7 +10,7 @@ import { applySavedLocalization } from "./lib/Localization.js";
 // Apply the locally saved language before the React application renders.
 applySavedLocalization();
 
-const root = createRoot(document.getElementById("app"));
+const root = createRoot(document.getElementById("react-root"));
 flushSync(() => {
   root.render(
     <React.StrictMode>
