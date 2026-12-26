@@ -35,4 +35,4 @@ jobs:
       - name: Validate Page and View module coverage
         run: |
           test "$(find . -maxdepth 1 -name 'page-*.js' ! -name 'page-registry.js' ! -name 'page-cards.js' | wc -l)" -eq 8
-          test "$(find . -maxdepth 1 -name 'view-*.js' | wc -l)" -eq 30
+          test "$(find . -maxdepth 1 -name 'view-*.js' ! -name 'view-registry.js' | wc -l)" -eq 30
