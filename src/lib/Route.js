@@ -105,7 +105,7 @@ export function navigate(path, { replace = false } = {}) {
   window.location.hash = normalizedPath;
 }
 
-export default function Route() {
+export default function Route({ onReady }) {
   const routeValue = useRoute();
   const path = routeValue.split("?")[0].replace(/\/+$/, "") || "/";
   const { user, role, loading } = useAuth();
@@ -131,6 +131,12 @@ export default function Route() {
   const parentName = parentId === "Root" ? "Root" : (PAGES.find((page) => page.id === parentId)?.name || parentId);
   const isSignInRoute = view.path === SIGN_IN_PATH;
   const allowed = view.accessPermission.includes(role) || customPermission;
+  const startupReady = !loading && !permissionLoading &&
+    (Boolean(user) || allowed || isSignInRoute);
+
+  useEffect(() => {
+    onReady?.(startupReady);
+  }, [onReady, startupReady, routeValue]);
 
   useEffect(() => {
     setReadyRoute(routeValue);
