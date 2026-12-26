@@ -7,6 +7,7 @@ import "./Slot-Item.css";
 const NAVIGATION_MENU_EVENT = "3btechhub:navigation-menu-toggle";
 const NOTIFICATION_EVENT = "3btechhub:notification-toggle";
 const NAVIGATION_STATE_EVENT = "3btechhub:navigation-menu-state";
+const DOCUMENT_TITLE_EVENT = "3btechhub:document-title-change";
 
 function DefaultAvatar() {
   return <svg className="header-user-avatar-fallback" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor" opacity=".12" /><circle cx="18" cy="13" r="6" fill="currentColor" /><path d="M6.5 31c.8-6.1 5.2-9.5 11.5-9.5s10.7 3.4 11.5 9.5" fill="currentColor" /></svg>;
@@ -45,6 +46,12 @@ function runAction(action) {
 export default function SlotItem({ item, area, user = null, displayMode, rotationTick = 0 }) {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
   const [navigationOpen, setNavigationOpen] = useState(false);
+  const [currentDocumentTitle, setCurrentDocumentTitle] = useState(() => typeof document !== "undefined" ? document.title.trim() : "");
+  useEffect(() => {
+    const updateTitle = (event) => setCurrentDocumentTitle(String(event.detail?.title || document.title).trim());
+    window.addEventListener(DOCUMENT_TITLE_EVENT, updateTitle);
+    return () => window.removeEventListener(DOCUMENT_TITLE_EVENT, updateTitle);
+  }, []);
   useEffect(() => { const update = (event) => setNavigationOpen(Boolean(event.detail?.open)); window.addEventListener(NAVIGATION_STATE_EVENT, update); return () => window.removeEventListener(NAVIGATION_STATE_EVENT, update); }, []);
   const [brandRecords, setBrandRecords] = useState(() => { try { return JSON.parse(localStorage.getItem("3btechhub:manager:brand-settings") || "[]"); } catch { return []; } });
   useEffect(() => {
