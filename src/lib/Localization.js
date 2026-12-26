@@ -1,3 +1,5 @@
+import { supabase } from "../auth/Database.js";
+
 const LANGUAGE_KEY = "3btechhub:active-language";
 const REGION_KEY = "3btechhub:active-region";
 
@@ -56,108 +58,159 @@ const translations = {
   }
 };
 
+
 let activeLanguage = "English";
 let observer;
+const textRecords = new Map();
+const attributeRecords = new Map();
+const translationCache = new Map();
+const pendingTranslations = new Map();
 
-function translateText(value) {
-  const dictionary = translations[activeLanguage];
-  if (!dictionary || !value.trim()) return value;
-  const leading = value.match(/^\s*/)?.[0] || "";
-  const trailing = value.match(/\s*$/)?.[0] || "";
-  const key = value.trim();
-  return Object.prototype.hasOwnProperty.call(dictionary, key)
-    ? leading + dictionary[key] + trailing
-    : value;
+function detectSourceLanguage(value) {
+  if (/[\u0600-\u06FF]/.test(value)) return "ar";
+  if (/[\u0980-\u09FF]/.test(value)) return "bn";
+  return "en";
 }
-
-function translateElement(element) {
+function languageCode(language) {
+  return language === "Bengali" ? "bn" : language === "Arabic" ? "ar" : "en";
+}
+function preserveSpace(source, translated) {
+  const leading = source.match(/^\s*/)?.[0] || "";
+  const trailing = source.match(/\s*$/)?.[0] || "";
+  return leading + translated + trailing;
+}
+async function liveTranslate(source, sourceLanguage, targetLanguage) {
+  const key = sourceLanguage + "|" + targetLanguage + "|" + source;
+  if (translationCache.has(key)) return translationCache.get(key);
+  if (pendingTranslations.has(key)) return pendingTranslations.get(key);
+  const request = (async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke("live-translate", {
+        body: { sourceText: source, sourceLanguage, targetLanguage },
+      });
+      if (error || !data?.translatedText || typeof data.translatedText !== "string") return null;
+      const translated = data.translatedText.trim();
+      if (!translated || translated.toLowerCase() === source.trim().toLowerCase()) return null;
+      translationCache.set(key, translated);
+      return translated;
+    } catch (error) {
+      console.warn("Live translation unavailable:", error);
+      return null;
+    } finally {
+      pendingTranslations.delete(key);
+    }
+  })();
+  pendingTranslations.set(key, request);
+  return request;
+}
+async function translateValue(sourceValue, targetLanguage) {
+  const source = sourceValue.trim();
+  if (!source || targetLanguage === "English") return sourceValue;
+  const dictionary = translations[targetLanguage];
+  if (dictionary && Object.prototype.hasOwnProperty.call(dictionary, source)) {
+    return preserveSpace(sourceValue, dictionary[source]);
+  }
+  const sourceLanguage = detectSourceLanguage(source);
+  if (sourceLanguage === languageCode(targetLanguage)) return sourceValue;
+  const translated = await liveTranslate(source, sourceLanguage, languageCode(targetLanguage));
+  return translated ? preserveSpace(sourceValue, translated) : sourceValue;
+}
+function renderText(node, original, rendered) {
+  if (!node.isConnected || (node.nodeValue || "") !== original) return;
+  const previous = textRecords.get(node);
+  textRecords.set(node, { original, rendered });
+  if (rendered !== original) node.nodeValue = rendered;
+  else if (previous) textRecords.set(node, { original, rendered: original });
+}
+async function processTextNode(node) {
+  if (!node || node.nodeType !== Node.TEXT_NODE) return;
+  const current = node.nodeValue || "";
+  const existing = textRecords.get(node);
+  if (existing && current === existing.rendered) return;
+  const original = current;
+  if (!original.trim()) return;
+  const target = activeLanguage;
+  const translated = await translateValue(original, target);
+  if (target !== activeLanguage) return;
+  renderText(node, original, translated);
+}
+async function processAttribute(element, attribute) {
+  if (!(element instanceof Element) || !element.hasAttribute(attribute)) return;
+  let records = attributeRecords.get(element);
+  if (!records) { records = new Map(); attributeRecords.set(element, records); }
+  const current = element.getAttribute(attribute) || "";
+  const existing = records.get(attribute);
+  if (existing && current === existing.rendered) return;
+  const original = current;
+  if (!original.trim()) return;
+  const target = activeLanguage;
+  const translated = await translateValue(original, target);
+  if (target !== activeLanguage || !element.isConnected ||
+      (element.getAttribute(attribute) || "") !== original) return;
+  records.set(attribute, { original, rendered: translated });
+  if (translated !== original) element.setAttribute(attribute, translated);
+}
+function processElement(element) {
   if (!(element instanceof Element)) return;
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
-  for (const node of nodes) {
-    const translated = translateText(node.nodeValue || "");
-    if (translated !== node.nodeValue) node.nodeValue = translated;
-  }
+  nodes.forEach((node) => { void processTextNode(node); });
   const elements = [element, ...element.querySelectorAll("*")];
-  for (const currentElement of elements) {
+  for (const current of elements) {
     for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
-      if (currentElement.hasAttribute(attribute)) {
-        const value = currentElement.getAttribute(attribute);
-        const translated = translateText(value);
-        if (translated !== value) currentElement.setAttribute(attribute, translated);
-      }
+      void processAttribute(current, attribute);
     }
   }
 }
-
-function restoreEnglish(element) {
-  const previous = translations[activeLanguage];
-  if (!previous || !(element instanceof Element)) return;
-  const reverse = new Map(Object.entries(previous).map(([english, translated]) => [translated, english]));
-  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  for (const node of nodes) {
-    const value = node.nodeValue || "";
-    const leading = value.match(/^\\s*/)?.[0] || "";
-    const trailing = value.match(/\\s*$/)?.[0] || "";
-    const restored = reverse.get(value.trim());
-    if (restored) node.nodeValue = leading + restored + trailing;
+function restoreOriginalContent() {
+  for (const [node, record] of textRecords) {
+    if (node.isConnected && node.nodeValue === record.rendered) node.nodeValue = record.original;
   }
-  const elements = [element, ...element.querySelectorAll("*")];
-  for (const currentElement of elements) {
-    for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
-      if (currentElement.hasAttribute(attribute)) {
-        const value = currentElement.getAttribute(attribute);
-        if (reverse.has(value)) currentElement.setAttribute(attribute, reverse.get(value));
-      }
+  textRecords.clear();
+  for (const [element, records] of attributeRecords) {
+    if (!element.isConnected) continue;
+    for (const [attribute, record] of records) {
+      if (element.getAttribute(attribute) === record.rendered) element.setAttribute(attribute, record.original);
     }
   }
+  attributeRecords.clear();
 }
-
 export function applyLanguage(language) {
   if (observer) observer.disconnect();
-  restoreEnglish(document.body);
+  restoreOriginalContent();
   activeLanguage = ["Bengali", "Arabic"].includes(language) ? language : "English";
-  document.documentElement.lang = activeLanguage === "Bengali" ? "bn" : activeLanguage === "Arabic" ? "ar" : "en";
+  document.documentElement.lang = languageCode(activeLanguage);
   document.documentElement.dir = activeLanguage === "Arabic" ? "rtl" : "ltr";
   document.documentElement.dataset.language = activeLanguage.toLowerCase();
-  window.dispatchEvent(new CustomEvent("3btechhub:localization-change", { detail: { language: activeLanguage } }));
-  if (observer) observer.disconnect();
-  translateElement(document.body);
+  localStorage.setItem(LANGUAGE_KEY, activeLanguage);
+  window.dispatchEvent(new CustomEvent("3btechhub:localization-change", {
+    detail: { language: activeLanguage },
+  }));
+  if (activeLanguage !== "English") processElement(document.body);
   observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      if (mutation.type === "characterData") {
-        const translated = translateText(mutation.target.nodeValue || "");
-        if (translated !== mutation.target.nodeValue) mutation.target.nodeValue = translated;
-      }
+      if (mutation.type === "characterData") void processTextNode(mutation.target);
+      if (mutation.type === "attributes") void processAttribute(mutation.target, mutation.attributeName);
       mutation.addedNodes?.forEach((node) => {
-        if (node.nodeType === Node.TEXT_NODE) {
-          const translated = translateText(node.nodeValue || "");
-          if (translated !== node.nodeValue) node.nodeValue = translated;
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-          translateElement(node);
-        }
+        if (node.nodeType === Node.TEXT_NODE) void processTextNode(node);
+        else if (node.nodeType === Node.ELEMENT_NODE) processElement(node);
       });
-      if (mutation.type === "attributes") translateElement(mutation.target);
     }
   });
-  observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "alt"] });
-  localStorage.setItem(LANGUAGE_KEY, activeLanguage);
+  observer.observe(document.body, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ["placeholder", "title", "aria-label", "alt"],
+  });
 }
-
-export function getActiveLanguage() {
-  return activeLanguage;
-}
-
+export function getActiveLanguage() { return activeLanguage; }
 export function defaultLanguageForRegion(region) {
   if (region === "Bangladesh") return "Bengali";
   if (region === "Saudi Arabia") return "Arabic";
   return "English";
 }
-
 export function applySavedLocalization() {
-  const language = localStorage.getItem(LANGUAGE_KEY) || defaultLanguageForRegion(localStorage.getItem(REGION_KEY) || "Global");
+  const language = localStorage.getItem(LANGUAGE_KEY) ||
+    defaultLanguageForRegion(localStorage.getItem(REGION_KEY) || "Global");
   applyLanguage(language);
 }
