@@ -204,13 +204,7 @@ export default function Route() {
 
   if (readyRoute !== routeValue || loading || permissionLoading) {
     if (readyRoute !== routeValue) return createElement(RouteSkeleton);
-    return createElement("div", {
-      role: "status",
-      "aria-label": "Checking access",
-      "aria-live": "polite",
-      "aria-busy": "true",
-      style: { position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 },
-    });
+    return createElement(RouteSkeleton);
   }
 
   if (!user && !allowed && !isSignInRoute) {
