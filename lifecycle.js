@@ -33,7 +33,7 @@ export function startApplication() {
   const navigation=createNavigationModule({$,get,api,esc,icon,routeIcon,pages,views,getRole:()=>state.role,getUser:()=>state.user,getPanel:()=>state.panel,getNavOpen:()=>state.navOpen});
   const pageModule=createPageModule({$,esc,get,set,api,records,collection,STATIC,cards,rowCards,state});
   const shellModule=createShellModule({$,icon,state});
-  renderer=createRenderer({views,$,api,go,feedback,esc,state,navigation,header,theme,get,set,shell:shellModule.shell,enableFooterScroll:shellModule.enableFooterScroll,page:pageModule.page});
+  renderer=createRenderer({views,$,api,go,feedback,esc,state,records,navigation,header,theme,get,set,shell:shellModule.shell,enableFooterScroll:shellModule.enableFooterScroll,page:pageModule.page});
   registerAppEvents({$,esc,get,set,go,api,header,records,collection,theme,auth,feedback,navigation,BASE,KEY,state,render:renderer.render,refreshShell:renderer.refreshShell});
   const { shell, enableFooterScroll } = shellModule;
   const { render, loadRemoteSettings } = renderer;
