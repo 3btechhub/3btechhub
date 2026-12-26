@@ -125,7 +125,7 @@ export default function ManagementPanel({
     if (field?.accept === "image/svg+xml" && (file.type !== "image/svg+xml" || !file.name.toLowerCase().endsWith(".svg"))) {
       setMessage("Only valid SVG files are accepted for product icons."); event.target.value = ""; return;
     }
-    const maxSize = field?.maxSize || 1000000;
+    const maxSize = field?.maxSize || 4000000;
     if (file.size > maxSize) { setMessage(`Choose a file smaller than ${Math.round(maxSize / 1000000)} MB.`); event.target.value = ""; return; }
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
