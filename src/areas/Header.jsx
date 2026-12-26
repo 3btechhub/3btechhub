@@ -9,9 +9,13 @@ import "./Header.css";
 export default function Head() {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => JSON.stringify(DEFAULT_SLOT_CONFIG));
   const configuredHeaderItems = getSlotConfig().header;
-  const slotItems = configuredHeaderItems.some((item) => item.builtin === "brand-title")
-    ? configuredHeaderItems
-    : [...configuredHeaderItems, { id: "brand-title", builtin: "brand-title", label: "Brand Title", type: "text", value: "3B TECH HUB", mediaId: "", action: { type: "none" } }];
+  const hasBrandTitle = configuredHeaderItems.some((item) => item.builtin === "brand-title");
+  const slotItems = [
+    ...configuredHeaderItems.filter((item, index, items) =>
+      item.builtin !== "brand-title" || items.findIndex((entry) => entry.builtin === "brand-title") === index
+    ),
+    ...(!hasBrandTitle ? [{ id: "brand-title", builtin: "brand-title", label: "Brand Title", type: "text", value: "3B TECH HUB", mediaId: "", action: { type: "none" } }] : []),
+  ];
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [logoDisplayMode, setLogoDisplayMode] = useState("brand");
