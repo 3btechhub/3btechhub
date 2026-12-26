@@ -138,7 +138,7 @@ export default function HomeContentView({ viewKey }) {
     setDetailLoading(true);
     const local = localRecords(collection).find(item => String(item.id) === selectedId);
     const staticItem = staticRecords(viewKey, collection).find(item => item.id === selectedId);
-    if (staticItem) {
+    if (staticItem && viewKey !== "product") {
       setSelected(staticItem);
       setDetailLoading(false);
       return () => { active = false; };
