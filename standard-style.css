@@ -1,6 +1,6 @@
 /* Global Design Token Map: shared design values only. */
 :root {
-  color-scheme: light;
+
   --app-background: #f2f4f7;
   --surface-color: #ffffff;
   --text-color: #172033;
@@ -20,7 +20,7 @@
   --standard-card-transition: border-color 180ms ease,box-shadow 180ms ease,transform 180ms ease;
 }
 :root[data-color-mode="dark"] {
-  color-scheme: dark;
+
   --app-background: #111827;
   --surface-color: #1f2937;
   --text-color: #f9fafb;
