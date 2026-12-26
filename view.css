@@ -1,0 +1,56 @@
+/* view.css — feature-specific styles; shared values come from standard-style.css. */
+.view{width:min(1100px,100%);margin:auto;padding:clamp(18px,4vw,34px);min-height:100%;}
+
+.view h1{font-size:clamp(25px,4vw,34px);margin:0 0 10px;letter-spacing:-.03em}
+
+.view h2{margin:28px 0 14px;font-size:20px}
+
+.muted,.view small{color:var(--muted-color)}
+
+.panel,.panel-form,.auth-card,.detail-card{padding:20px;border:1px solid var(--border-color);border-radius:16px;background:var(--surface-color);margin:18px 0}
+
+.auth-view{display:grid;place-items:center}
+
+.detail-card{max-width:850px;margin:20px auto}
+
+.overlay-backdrop{position:fixed;inset:0;z-index:20;background:#0008;display:flex;justify-content:flex-end}
+
+.back{border:0;background:transparent;color:var(--primary-color);padding:8px 0}
+
+@media(max-width:480px){
+.view{padding:18px 14px}
+}
+
+.overview-section{margin:24px 0}
+
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+
+.section-heading h2{margin:0;font-size:19px}
+
+.section-heading button{border:0;background:transparent;color:var(--icon-active-color);font-weight:700;padding:8px}
+
+.view pre{max-width:100%;overflow:auto;padding:14px;border-radius:10px;background:var(--app-background);color:var(--text-color)}
+
+.view input[type=color]{width:60px;height:40px;padding:2px}
+
+.view textarea{width:100%;padding:10px;border:1px solid var(--border-color);border-radius:9px;background:var(--surface-color);color:var(--text-color)}
+
+.view select{padding:10px;border:1px solid var(--border-color);border-radius:9px;background:var(--surface-color);color:var(--text-color)}
+
+.detail-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border-color)}
+
+.detail-row span{color:var(--muted-color)}
+
+.detail-row strong{overflow-wrap:anywhere;text-align:right}
+
+.back{margin-bottom:12px}
+
+.brand-preview{display:block;max-width:180px;max-height:110px;object-fit:contain;margin:10px 0;border:1px solid var(--border-color);border-radius:10px;padding:6px}
+
+.favicon-preview{width:48px;height:48px}
+
+.panel,.panel-form,.auth-card,.detail-card{padding:20px}
+
+@media(max-width:360px){
+.view{min-width:0}
+}
