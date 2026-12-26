@@ -8,7 +8,10 @@ import "./Header.css";
 
 export default function Head() {
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => JSON.stringify(DEFAULT_SLOT_CONFIG));
-  const slotItems = getSlotConfig().header;
+  const configuredHeaderItems = getSlotConfig().header;
+  const slotItems = configuredHeaderItems.some((item) => item.builtin === "brand-title")
+    ? configuredHeaderItems
+    : [...configuredHeaderItems, { id: "brand-title", builtin: "brand-title", label: "Brand Title", type: "text", value: "3B TECH HUB", mediaId: "", action: { type: "none" } }];
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const { user } = useAuth();
