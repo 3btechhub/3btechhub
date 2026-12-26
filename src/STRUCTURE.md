@@ -107,3 +107,40 @@ Folder ownership is a source-code organization rule, not a list of runtime pages
 
 ## Change policy
 Update this registry when pages, views, routes, areas, slots, layouts, or composition relationships change. Update [ELEMENTS.md](./ELEMENTS.md) when reusable implementation units change. Cross-reference using stable IDs; do not duplicate the same node or component definition across registries.
+
+## Separation of ownership: Context, Component, and Style
+
+The composition model also follows three independent ownership rules:
+
+- **Context — Own Place:** each Context has a defined place and scope in the application hierarchy. A child Context belongs to its declared parent; its state and configuration should not leak into unrelated Contexts by default.
+- **Component — Own Function:** each Component owns a clearly defined responsibility. It exposes deliberate inputs and outputs and should not reach into another Component's internal implementation to control its work.
+- **Style — Own Visibility:** each Style definition has an explicit application scope that determines where its visual rules apply. This means style visibility/scope, not whether a UI element is shown or hidden.
+
+Example:
+```text
+Application Context
+└── Header Context
+    ├── Logo Context
+    ├── Search Context
+    └── Account Context
+```
+
+| Concern | Ownership rule | Practical meaning |
+|---|---|---|
+| Context | Own Place | Declare where it belongs and the boundary of its scope. |
+| Component | Own Function | Keep one clear responsibility and a defined interface. |
+| Style | Own Visibility | Scope visual rules to Global, Area, Component, or Theme. |
+| Structure | Own Composition | Define parent/child placement and ordering. |
+| Element | Own Identity | Maintain one canonical identity for each implementation definition. |
+
+These are complementary concerns, not competing classifications. A Component instance can be placed by Structure, operate within a Context, and receive scoped Styles without those responsibilities being merged into one record.
+
+### Context and style scope rules
+1. Context placement must be explicit through parent/child relationships or a documented application-level scope.
+2. Context-local state/configuration is private to that scope unless intentionally exposed through an interface.
+3. Component behavior belongs to the Component; composition decides where the instance is placed.
+4. Style scope must be explicit: Global, Theme, Area, or Component. Prefer the narrowest scope that satisfies the design.
+5. Component- or Area-scoped styles must not unintentionally affect unrelated components or areas.
+6. Theme styles may alter tokens and visual values for Light/Dark modes while preserving the same scope boundaries.
+7. Do not confuse Style scope with runtime UI visibility controls such as display, hidden, or conditional rendering.
+
