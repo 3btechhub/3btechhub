@@ -47,8 +47,12 @@ export default function SlotItem({ item, area, user = null, displayMode, rotatio
   useSyncExternalStore(subscribeSlotConfig, getSlotConfigSnapshot, () => "server");
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [currentDocumentTitle, setCurrentDocumentTitle] = useState(() => typeof document !== "undefined" ? document.title.trim() : "");
+  const [titleDisplayMode, setTitleDisplayMode] = useState("document");
   useEffect(() => {
-    const updateTitle = (event) => setCurrentDocumentTitle(String(event.detail?.title || document.title).trim());
+    const updateTitle = (event) => {
+      setCurrentDocumentTitle(String(event.detail?.title || document.title).trim());
+      setTitleDisplayMode("document");
+    };
     window.addEventListener(DOCUMENT_TITLE_EVENT, updateTitle);
     return () => window.removeEventListener(DOCUMENT_TITLE_EVENT, updateTitle);
   }, []);
@@ -100,20 +104,29 @@ export default function SlotItem({ item, area, user = null, displayMode, rotatio
   const metadata = user?.user_metadata || {};
   const userName = metadata.display_name || metadata.full_name || metadata.name || metadata.user_name || user?.email?.split("@")[0] || "";
   const documentTitle = currentDocumentTitle;
-  const availableTitleModes = [
-    ...((brandTitle || item.value) ? ["brand"] : []),
-    ...(documentTitle ? ["document"] : []),
-    ...((user && userName) ? ["user"] : []),
-  ];
-  const titleModes = availableTitleModes.length ? availableTitleModes : ["brand"];
-  const activeTitleMode = item.builtin === "brand-title"
-    ? titleModes[rotationTick % titleModes.length]
-    : displayMode;
-  const titleContent = activeTitleMode === "user" && userName
-    ? userName
-    : activeTitleMode === "document" && documentTitle
-      ? documentTitle
-      : (brandTitle || item.value || item.label);
+  const hasBrandTitle = Boolean(brandTitle || item.value);
+  const hasDocumentTitle = Boolean(documentTitle);
+
+  // A route change always gives the Document Title immediate priority.
+  // During an unchanged route, Document Title and Brand Title alternate in five-second turns.
+  useEffect(() => {
+    if (item.builtin !== "brand-title") return;
+    if (!hasDocumentTitle && hasBrandTitle) {
+      setTitleDisplayMode("brand");
+      return;
+    }
+    if (hasDocumentTitle) {
+      const timer = window.setTimeout(() => {
+        setTitleDisplayMode((mode) => mode === "document" && hasBrandTitle ? "brand" : "document");
+      }, 5000);
+      return () => window.clearTimeout(timer);
+    }
+  }, [item.builtin, hasBrandTitle, hasDocumentTitle, titleDisplayMode]);
+
+  const activeTitleMode = item.builtin === "brand-title" ? titleDisplayMode : displayMode;
+  const titleContent = activeTitleMode === "document" && documentTitle
+    ? documentTitle
+    : (brandTitle || item.value || item.label);
   const content = item.type === "text"
     ? <span className="slot-custom-text">{item.builtin === "brand-title" ? titleContent : (item.value || item.label)}</span>
     : item.type === "image" || item.type === "icon"
