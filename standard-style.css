@@ -10,6 +10,17 @@
   --icon-active-color: #365f9d;
   --icon-disabled-color: #a3adbb;
   --primary-color: #2563eb;
+  --on-primary-color: #ffffff;
+  --danger-color: #dc2626;
+  --danger-text-color: #991b1b;
+  --danger-background: #fee2e2;
+  --success-color: #16a34a;
+  --overlay-backdrop-color: rgba(0, 0, 0, 0.53);
+  --shadow-color-soft: rgba(0, 0, 0, 0.12);
+  --shadow-color-medium: rgba(0, 0, 0, 0.2);
+  --primary-shadow-color: rgba(37, 99, 235, 0.18);
+  --primary-shadow-color-hover: rgba(37, 99, 235, 0.22);
+  --focus-color: var(--icon-active-color);
   --card-background: var(--surface-color);
   --surface-secondary: var(--app-background);
   --standard-card-radius: 14px;
