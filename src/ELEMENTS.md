@@ -41,6 +41,24 @@ A component **instance** placed in a particular Slot is a composition node in St
 | Browser persistence helpers | `src/core/app.js` | Local-storage get/set helpers and session state are implemented in the runtime. |
 | Page and view configuration | `src/core/app.js` | Structural configuration; tracked in Structure Registry, not duplicated as implementation Elements. |
 
+## Document Title Component
+
+| Field | Definition |
+|---|---|
+| Element ID | `component.document-title` |
+| Name | Document Title |
+| Category | Component Definition |
+| Source | `src/components/document-title.js` |
+| Status | Implemented |
+| Responsibility | Display only the name of the currently active View. |
+| Input | The active View record (the runtime supplies the resolved View). |
+| Output | An escaped `<span class="document-title">` containing the View name. |
+| Ownership | The Component owns title presentation only; it does not own an Area, route, placement, or layout. |
+| Current consumer | Header Area, through the shared Header title slot. |
+| Reuse | Any Area, including Header or Body, may consume the same Component definition. Do not create Area-specific copies. |
+
+The Document Title Component is independent of Areas. An Area chooses whether and where to place its output; it cannot change the Component's responsibility. The Component does not display the Page name, Brand name, or a combined Page/View title. Browser-tab metadata remains a separate document-level concern.
+
 ## Element record standard
 Each implementation Element should document:
 - Stable Element ID, exact name, and category.
