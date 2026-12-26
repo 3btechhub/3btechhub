@@ -1,5 +1,5 @@
 /* page-card.css — feature-specific styles; shared values come from standard-style.css. */
-.page-card,.record-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;min-height:112px;text-align:left;border:1px solid var(--border-color);border-radius:16px;background:var(--surface-color);color:var(--text-color);box-shadow:0 2px 8px #0000000b}
+.page-card,.record-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;min-height:112px;text-align:left;border:1px solid var(--border-color);border-radius:16px;background:var(--surface-color);color:var(--text-color);box-shadow:0 2px 8px var(--shadow-color-soft)}
 
 .page-card:hover,.record-card:hover{border-color:var(--icon-active-color);transform:translateY(-2px)}
 
@@ -49,7 +49,7 @@
 
 .page-card:active{transform:scale(.98)}
 
-.page-card:focus-visible{outline:3px solid var(--primary-color,#64748b);outline-offset:4px}
+.page-card:focus-visible{outline:3px solid var(--primary-color,var(--muted-color));outline-offset:4px}
 
 .page-card__icon{
   display:grid;
