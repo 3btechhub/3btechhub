@@ -80,6 +80,15 @@ The current runtime remains concentrated in `src/core/app.js`. Its `pages` and `
 | Root Dashboard | Root route entry in `views` | Separate from Home and its views. |
 | Areas and Slots | Not yet extracted into a dedicated composition model | The recursive model above is the approved design rule, not a claim that runtime nodes already exist. |
 
+## Shared Document Title Component reference
+
+- Canonical implementation reference: `component.document-title` in [ELEMENTS.md](./ELEMENTS.md).
+- The Document Title Component is an independent reusable implementation; it is not a child of Header, Body, or any other Area.
+- The active View supplies its current View record to the shared Component. The Component displays only that View's name.
+- Areas may create placement instances that reference the same `elementRef: component.document-title`. Header currently consumes it through the shared Header title slot. Body and other Areas may consume the same definition when their composition is configured; that does not create a new component or change its behavior.
+- The active View is runtime input, not ownership: all Views resolve to the same Component definition. No View implements or overrides the Document Title logic.
+
+
 ## Structural invariants
 1. Root Page is separate from regular Pages and excluded from PageCard listings.
 2. Dashboard belongs to the Root Page; it is not a Home Page View.
