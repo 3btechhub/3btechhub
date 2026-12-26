@@ -38,9 +38,11 @@ export default function ManagementPanel({
     supabase.from("app_records").select("record_id,data").eq("collection", storageKey)
       .then(({ data, error }) => {
         if (!active) return;
-        if (!error && data?.length) setRecords(data.map((row) => ({ ...row.data, id: row.record_id })));
-        else if (!error) setRecords(initialRecords);
-        else setMessage("Cloud records are unavailable. Browser storage is being used.");
+        if (!error) {
+          const merged = new Map(initialRecords.map((record) => [record.id, record]));
+          (data || []).forEach((row) => merged.set(row.record_id, { ...row.data, id: row.record_id }));
+          setRecords([...merged.values()]);
+        } else setMessage("Cloud records are unavailable. Browser storage is being used.");
       });
     return () => { active = false; };
   }, [storageKey]);
@@ -72,6 +74,7 @@ export default function ManagementPanel({
     const missing = fields.find((field) => field.required && !String(draft[field.name] ?? "").trim());
     if (missing) { setMessage(`${missing.label} is required.`); return; }
     const record = { ...draft, id: editingId || makeId(), updatedAt: new Date().toISOString() };
+    const previousRecord = editingId ? records.find((item) => item.id === editingId) : null;
     const savedRecord = editingId ? record : { ...record, createdAt: new Date().toISOString() };
     setRecords((current) => editingId
       ? current.map((item) => item.id === editingId ? savedRecord : item)
@@ -79,7 +82,14 @@ export default function ManagementPanel({
     const { error } = await supabase.from("app_records").upsert({
       collection: storageKey, record_id: savedRecord.id, data: savedRecord,
     }, { onConflict: "collection,record_id" });
-    setMessage(error ? "Saved in this browser. Cloud save is unavailable for this account." : (editingId ? "Changes saved to the shared database." : "Item created in the shared database."));
+    if (!error && previousRecord?.filePath && previousRecord.filePath !== savedRecord.filePath) {
+      const { error: cleanupError } = await supabase.functions.invoke("admin-operations", {
+        body: { action: "delete-media", path: previousRecord.filePath },
+      });
+      if (cleanupError) setMessage("Changes saved, but the previous icon file could not be removed.");
+    }
+    if (!error) setMessage(editingId ? "Changes saved to the shared database." : "Item created in the shared database.");
+    else setMessage("Saved in this browser. Cloud save is unavailable for this account.");
     if (!error && user?.id) {
       await supabase.from("activity_events").insert({ user_id: user.id, user_email: user.email, action: editingId ? "Update" : "Create", route: window.location.hash.replace(/^#/, "") || "/", });
     }
@@ -87,7 +97,7 @@ export default function ManagementPanel({
   }
 
   function edit(record) {
-    setDraft({ ...Object.fromEntries(fields.map((field) => [field.name, record[field.name] ?? ""])), filePath: record.filePath || "", fileName: record.fileName || "" });
+    setDraft({ ...Object.fromEntries(fields.map((field) => [field.name, record[field.name] ?? ""])), filePath: record.filePath || "", fileName: record.fileName || "", iconName: record.iconName || record.fileName || "" });
     setEditingId(record.id);
     setMessage("");
   }
@@ -111,7 +121,12 @@ export default function ManagementPanel({
   async function upload(event, fieldName) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (file.size > 4000000) { setMessage("Choose a file smaller than 4 MB for this upload form."); return; }
+    const field = fields.find((item) => item.name === fieldName);
+    if (field?.accept === "image/svg+xml" && (file.type !== "image/svg+xml" || !file.name.toLowerCase().endsWith(".svg"))) {
+      setMessage("Only valid SVG files are accepted for product icons."); event.target.value = ""; return;
+    }
+    const maxSize = field?.maxSize || 1000000;
+    if (file.size > maxSize) { setMessage(`Choose a file smaller than ${Math.round(maxSize / 1000000)} MB.`); event.target.value = ""; return; }
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
@@ -182,6 +197,7 @@ export default function ManagementPanel({
         {filtered.length ? <ul>{filtered.map((record) => (
           <li key={record.id}>
             <div className="management-panel__record">
+              {record.icon && <img className="management-panel__record-icon" src={record.icon} alt="" loading="lazy" />}
               <strong>{record.name || record.title || record.key || "Untitled"}</strong>
               <span>{fields.filter((field) => field.name !== "name" && field.name !== "title").map((field) => record[field.name]).filter(Boolean).join(" · ")}</span>
               {record.description && <p>{record.description}</p>}
