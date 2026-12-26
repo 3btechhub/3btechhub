@@ -110,11 +110,7 @@ export default function HomeContentView({ viewKey }) {
         ? data.map(row => ({ ...row.data, id: row.record_id, collection }))
         : localRecords(collection).map(row => ({ ...row, collection }));
       const publicManaged = managed.filter(item => matchesPreference(item, region, language));
-      if (viewKey === "product") {
-        const merged = new Map(staticRecords(viewKey, collection).map(item => [item.id, item]));
-        publicManaged.forEach(item => merged.set(item.id, item));
-        return [...merged.values()];
-      }
+      if (viewKey === "product") return !error ? publicManaged : [...staticRecords(viewKey, collection), ...publicManaged];
       return [...staticRecords(viewKey, collection), ...publicManaged];
     };
     load().then(items => {
