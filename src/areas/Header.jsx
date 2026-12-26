@@ -15,7 +15,7 @@ export default function Head() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [logoDisplayMode, setLogoDisplayMode] = useState("brand");
-  const [titleDisplayMode, setTitleDisplayMode] = useState("document");
+  const [titleDisplayMode, setTitleDisplayMode] = useState("brand");
   const { user } = useAuth();
   const headerRef = useRef(null);
 
@@ -28,12 +28,12 @@ export default function Head() {
   }, []);
 
   useEffect(() => {
-    if (!user) {
-      setTitleDisplayMode("document");
-      return undefined;
-    }
+    const modes = user ? ["brand", "document", "user"] : ["brand", "document"];
+    setTitleDisplayMode(modes[0]);
+    let index = 0;
     const timer = window.setInterval(() => {
-      setTitleDisplayMode((mode) => mode === "document" ? "user" : "document");
+      index = (index + 1) % modes.length;
+      setTitleDisplayMode(modes[index]);
     }, 5000);
     return () => window.clearInterval(timer);
   }, [user?.id]);
