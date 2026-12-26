@@ -29,7 +29,7 @@ import Color from "../views/Color.jsx";
 import User from "../views/User.jsx";
 import Role from "../views/Role.jsx";
 import Permission from "../views/Permission.jsx";
-import DocumentTitle from "../components/Document-Title.jsx";
+import { setDocumentTitle } from "../vanilla/document-title.js";
 import Toast from "../components/Toast.jsx";
 import { ACCESS_ROLES, PAGES, getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
@@ -125,6 +125,7 @@ export default function Route() {
   const view = getViewByPath(path) ??
     getViewByPath(pageDefaultPaths[path] || "/");
   const ActiveView = components[view.component];
+  setDocumentTitle((String(view.parent || "").replace(/\.jsx$/i, "") === "Root" ? "Root" : (PAGES.find((page) => page.id === String(view.parent || "").replace(/\.jsx$/i, ""))?.name || String(view.parent || "").replace(/\.jsx$/i, ""))), view.name);
   const parentId = String(view.parent || "").replace(/\.jsx$/i, "");
   const parentName = parentId === "Root" ? "Root" : (PAGES.find((page) => page.id === parentId)?.name || parentId);
   const isSignInRoute = view.path === SIGN_IN_PATH;
@@ -220,7 +221,6 @@ export default function Route() {
   return createElement(
     "div",
     { className: "route-content" },
-    createElement(DocumentTitle, { parentName, viewName: view.name }),
     createElement(ActiveView)
   );
 }
