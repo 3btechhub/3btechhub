@@ -32,3 +32,21 @@ Folder existence alone does not prove a module has been implemented. The current
 
 ## Migration policy
 Extract one responsibility at a time. Preserve public behavior and validate each step before removing compatibility code. Update Elements Registry when implementation ownership changes and Structure Registry only when composition or structural boundaries change.
+
+## Five complementary ownership principles
+
+The architecture separates five concerns so that one layer does not take over another layer's responsibility:
+
+| Principle | Owns | Rule |
+|---|---|---|
+| Context — Own Place | Scope and placement | Every Context has a defined place in the context hierarchy and a bounded scope. |
+| Component — Own Function | Behavior and responsibility | Every Component owns its function and communicates through explicit interfaces. |
+| Style — Own Visibility | Visual application scope | Every Style has a declared scope (Global, Theme, Area, or Component); this is not runtime show/hide behavior. |
+| Structure — Own Composition | Arrangement | Parent/child relationships and ordering determine how instances are composed. |
+| Element — Own Identity | Implementation identity | Reusable implementation definitions have one canonical record, referenced by instances. |
+
+### Example
+A Search Component instance is placed inside the Header's Search Slot by Structure. It belongs to the Search Context for its state and scope. The Component owns search behavior and exposes its interface. Its styles are scoped to Search, while shared design tokens may come from Global or Theme styles. None of these concerns needs to be duplicated inside another registry.
+
+These principles are independent but connected through stable references. Context does not arrange children (Structure does); Structure does not implement component behavior (Component does); Component does not own unrelated visual rules (Style does); and a placement instance does not create a duplicate reusable Element definition.
+
