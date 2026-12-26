@@ -3,7 +3,7 @@
 
 .panel-form input,.auth-card input,.navigation-menu select{width:100%;padding:11px;border:1px solid var(--border-color);border-radius:10px;background:var(--app-background)}
 
-.navigation-menu{width:min(420px,92vw);height:100%;overflow:auto;padding:20px;background:var(--surface-color);border-left:1px solid var(--border-color);box-shadow:0 0 35px #0002}
+.navigation-menu{width:min(420px,92vw);height:100%;overflow:auto;padding:20px;background:var(--surface-color);border-left:1px solid var(--border-color);box-shadow:0 0 35px var(--shadow-color-soft)}
 
 .overlay-heading{display:flex;justify-content:space-between;align-items:center}
 
