@@ -51,6 +51,13 @@ function readPublicServices() {
   }
 }
 
+function ProductArtwork({ product, fallback }) {
+  const [failed, setFailed] = useState(false);
+  return product.icon && !failed
+    ? <img src={product.icon} alt="" loading="lazy" onError={() => setFailed(true)} />
+    : fallback;
+}
+
 function SectionHeading({ title, subtitle, path }) {
   return (
     <div className="overview-heading">
@@ -222,7 +229,7 @@ export default function Overview() {
           <div className="product-carousel">
             {featuredProducts.map((product, index) => (
               <button type="button" className="product-card" key={product.id || product.name || index} onClick={() => navigate(`/home/product?id=${encodeURIComponent(product.id || `static-product-${index}`)}&collection=products`)}>
-                <div className="product-art" aria-hidden="true">{product.icon ? <img src={product.icon} alt="" loading="lazy" /> : (categoryIcons[product.category] || "▧")}</div>
+                <div className="product-art" aria-hidden="true"><ProductArtwork product={product} fallback={categoryIcons[product.category] || "▧"} /></div>
                 <div className="product-info">
                   <strong>{product.name}</strong>
                   {product.category && <small>{product.category}</small>}
