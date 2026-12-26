@@ -31,7 +31,7 @@ import Role from "../views/Role.jsx";
 import Permission from "../views/Permission.jsx";
 import DocumentTitle from "../components/Document-Title.jsx";
 import Toast from "../components/Toast.jsx";
-import { ACCESS_ROLES, getViewByPath } from "../data/Pages.js";
+import { ACCESS_ROLES, PAGES, getViewByPath } from "../data/Pages.js";
 import { useAuth } from "../auth/Auth.jsx";
 import { supabase } from "../auth/Database.js";
 
@@ -125,6 +125,8 @@ export default function Route() {
   const view = getViewByPath(path) ??
     getViewByPath(pageDefaultPaths[path] || "/");
   const ActiveView = components[view.component];
+  const parentId = String(view.parent || "").replace(/\\.jsx$/i, "");
+  const parentName = parentId === "Root" ? "Root" : (PAGES.find((page) => page.id === parentId)?.name || parentId);
   const isSignInRoute = view.path === SIGN_IN_PATH;
   const allowed = view.accessPermission.includes(role) || customPermission;
 
@@ -223,7 +225,7 @@ export default function Route() {
   return createElement(
     "div",
     { className: "route-content" },
-    createElement(DocumentTitle, { viewName: view.name }),
+    createElement(DocumentTitle, { parentName, viewName: view.name }),
     createElement(ActiveView)
   );
 }
