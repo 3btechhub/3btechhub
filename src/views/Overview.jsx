@@ -110,9 +110,7 @@ export default function Overview() {
       if (!error && data) {
         const managedProducts = data.filter(row => row.collection === "products")
           .map(row => ({ ...row.data, id: row.record_id, collection: "products" }));
-        const mergedProducts = new Map(productCatalog.map((item, index) => [`static-product-${index}`, { ...item, id: `static-product-${index}` }]));
-        managedProducts.forEach(item => mergedProducts.set(item.id, item));
-        setFeaturedProducts([...mergedProducts.values()].filter(item =>
+        setFeaturedProducts(managedProducts.filter(item =>
           (!item.region || item.region === "Global" || region === "Global" || item.region === region) &&
           (!item.language || item.language === language) &&
           (!item.visibility || item.visibility === "Public")
