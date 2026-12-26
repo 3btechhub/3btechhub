@@ -5,9 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f4f7" />
     <title>3BTechHub</title>
+    <style>
+      :root { color-scheme: light; --startup-bg: #f2f4f7; --startup-surface: #fff; --startup-line: #d7dee8; }
+      @media (prefers-color-scheme: dark) {
+        :root { color-scheme: dark; --startup-bg: #111827; --startup-surface: #1f2937; --startup-line: #374151; }
+      }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-height: 100%; margin: 0; background: var(--startup-bg); }
+      #app { min-height: 100vh; min-height: 100dvh; }
+      .startup-skeleton { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 72px minmax(0,1fr) 72px; gap: 10px; padding: 10px; }
+      .startup-panel { min-width: 0; border: 1px solid var(--startup-line); border-radius: 8px; background: var(--startup-surface); padding: 16px; }
+      .startup-header, .startup-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .startup-pill { width: 42px; height: 42px; border-radius: 13px; background: var(--startup-line); }
+      .startup-title { width: 132px; height: 15px; border-radius: 7px; background: var(--startup-line); }
+      .startup-content { display: flex; flex-direction: column; gap: 22px; }
+      .startup-heading { width: min(48%,230px); height: 25px; border-radius: 7px; background: var(--startup-line); }
+      .startup-subheading { width: min(72%,340px); height: 12px; border-radius: 7px; background: var(--startup-line); }
+      .startup-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+      .startup-card { min-height: 142px; display: grid; align-content: start; gap: 11px; padding: 14px; border: 1px solid var(--startup-line); border-radius: 14px; background: var(--startup-surface); }
+      .startup-block { width: 48px; height: 48px; border-radius: 13px; background: var(--startup-line); }
+      .startup-bar { height: 11px; width: 82%; border-radius: 7px; background: var(--startup-line); }
+      .startup-bar.short { width: 54%; }
+      .startup-shimmer { position: relative; overflow: hidden; opacity: .72; }
+      .startup-shimmer::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent); animation: startup-shimmer 1.35s ease-in-out infinite; }
+      @keyframes startup-shimmer { to { transform: translateX(100%); } }
+      @media (min-width:680px) { .startup-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+      @media (min-width:1000px) { .startup-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+      @media (prefers-reduced-motion:reduce) { .startup-shimmer::after { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="startup-skeleton" role="status" aria-label="Loading application" aria-live="polite" aria-busy="true">
+        <header class="startup-panel startup-header" aria-hidden="true">
+          <span class="startup-pill startup-shimmer"></span>
+          <span class="startup-title startup-shimmer"></span>
+          <span class="startup-pill startup-shimmer"></span>
+        </header>
+        <main class="startup-panel startup-content" aria-hidden="true">
+          <span class="startup-heading startup-shimmer"></span>
+          <span class="startup-subheading startup-shimmer"></span>
+          <section class="startup-grid">
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+            <div class="startup-card"><span class="startup-block startup-shimmer"></span><span class="startup-bar startup-shimmer"></span><span class="startup-bar short startup-shimmer"></span></div>
+          </section>
+        </main>
+        <footer class="startup-panel startup-footer" aria-hidden="true">
+          <span class="startup-pill startup-shimmer"></span>
+          <span class="startup-pill startup-shimmer"></span>
+          <span class="startup-pill startup-shimmer"></span>
+          <span class="startup-pill startup-shimmer"></span>
+          <span class="startup-pill startup-shimmer"></span>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
