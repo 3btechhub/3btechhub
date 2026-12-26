@@ -1,0 +1,38 @@
+name: Validate Individual Modules
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "refactor/individual-elements-pages-views-styles"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax and local imports
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { spawnSync } from "node:child_process";
+          const files = fs.readdirSync(".").filter(name => name.endsWith(".js"));
+          for (const file of files) {
+            const source = fs.readFileSync(file, "utf8");
+            const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
+            if (check.status !== 0) throw new Error(`Syntax error in ${file}: ${check.stderr}`);
+            for (const match of source.matchAll(/(?:from|import)\\s*["'](\\.\\/[^"']+\\.js)["']/g)) {
+              const target = path.resolve(path.dirname(file), match[1]);
+              if (!fs.existsSync(target)) throw new Error(`Missing import in ${file}: ${match[1]}`);
+            }
+          }
+          console.log(`Validated ${files.length} JavaScript files.`);
+          NODE
+      - name: Validate Page and View module coverage
+        run: |
+          test "$(find . -maxdepth 1 -name 'page-*.js' | wc -l)" -eq 8
+          test "$(find . -maxdepth 1 -name 'view-*.js' | wc -l)" -eq 30
