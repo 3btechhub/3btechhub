@@ -19,6 +19,13 @@ const ICONS = {
   Television: "📺", Phone: "📱", Satellite: "🛰️"
 };
 
+function ProductIcon({ item, fallback }) {
+  const [failed, setFailed] = useState(false);
+  return item.icon && !failed
+    ? <img src={item.icon} alt="" loading="lazy" onError={() => setFailed(true)} />
+    : fallback;
+}
+
 function localRecords(collection) {
   try { return JSON.parse(localStorage.getItem(`3btechhub:manager:${collection}`) || "[]"); }
   catch { return []; }
@@ -182,7 +189,7 @@ export default function HomeContentView({ viewKey }) {
       {item.description && <small>{item.description}</small>}
     </button>;
     if (viewKey === "product") return <button className="content-product-card" key={item.id || index} onClick={open}>
-      <span className="content-product-art">{item.icon ? <img src={item.icon} alt="" loading="lazy" /> : (ICONS[item.category] || "▧")}</span>
+      <span className="content-product-art"><ProductIcon item={item} fallback={ICONS[item.category] || "▧"} /></span>
       <span className="content-card-copy"><strong>{item.name || item.title}</strong><small>{item.category || item.sku || "Product"}</small></span>
     </button>;
     if (viewKey === "technician") return <button className="content-technician-card" key={item.id || index} onClick={open}>
@@ -268,7 +275,7 @@ export default function HomeContentView({ viewKey }) {
       <h1>{selected?.name || `${config.name} Details`}</h1>
       {detailLoading ? <p role="status">Loading details...</p> : selected && matchesPreference(selected, region, language) ? <section className={`content-detail-card content-detail-${viewKey}`}>
         <div className="content-detail-hero">
-          <span className="content-detail-symbol">{viewKey === "service" ? (ICONS[selected.name] || "✦") : viewKey === "product" ? (selected.icon ? <img src={selected.icon} alt="" /> : (ICONS[selected.category] || "▧")) : viewKey === "technician" ? "👨‍🔧" : viewKey === "workshop" ? "⌖" : selected.collection === "videos" ? "▶" : "▧"}</span>
+          <span className="content-detail-symbol">{viewKey === "service" ? (ICONS[selected.name] || "✦") : viewKey === "product" ? <ProductIcon item={selected} fallback={ICONS[selected.category] || "▧"} /> : viewKey === "technician" ? "👨‍🔧" : viewKey === "workshop" ? "⌖" : selected.collection === "videos" ? "▶" : "▧"}</span>
           <div><p className="content-detail-kicker">{config.name} Details</p><h2>{selected.name || selected.title || "Untitled"}</h2>
           {viewKey === "product" && selected.category && <span className="content-detail-tag">{selected.category}</span>}
           {viewKey === "technician" && selected.specialty && <p className="content-detail-subtitle">{selected.specialty}</p>}
