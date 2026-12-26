@@ -199,7 +199,7 @@ export default function ManagementPanel({
             <div className="management-panel__record">
               {record.icon && <img className="management-panel__record-icon" src={record.icon} alt="" loading="lazy" />}
               <strong>{record.name || record.title || record.key || "Untitled"}</strong>
-              <span>{fields.filter((field) => field.name !== "name" && field.name !== "title").map((field) => record[field.name]).filter(Boolean).join(" · ")}</span>
+              <span>{fields.filter((field) => !["name", "title"].includes(field.name) && field.type !== "file").map((field) => record[field.name]).filter(Boolean).join(" · ")}</span>
               {record.description && <p>{record.description}</p>}
             </div>
             <div className="management-panel__record-actions">
