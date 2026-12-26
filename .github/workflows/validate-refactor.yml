@@ -16,3 +16,10 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Validate application module graph
+        run: node --input-type=module -e "import('./lifecycle.js')"
+      - name: Validate stylesheet references
+        run: |
+          for file in $(grep -oE 'href="\./[^"]+\.css"' index.html | cut -d '"' -f 2 | sed 's#^\./##'); do
+            test -f "$file" || { echo "Missing stylesheet: $file"; exit 1; }
+          done
