@@ -110,6 +110,11 @@ export default function HomeContentView({ viewKey }) {
         ? data.map(row => ({ ...row.data, id: row.record_id, collection }))
         : localRecords(collection).map(row => ({ ...row, collection }));
       const publicManaged = managed.filter(item => matchesPreference(item, region, language));
+      if (viewKey === "product") {
+        const merged = new Map(staticRecords(viewKey, collection).map(item => [item.id, item]));
+        publicManaged.forEach(item => merged.set(item.id, item));
+        return [...merged.values()];
+      }
       return [...staticRecords(viewKey, collection), ...publicManaged];
     };
     load().then(items => {
@@ -181,7 +186,7 @@ export default function HomeContentView({ viewKey }) {
       {item.description && <small>{item.description}</small>}
     </button>;
     if (viewKey === "product") return <button className="content-product-card" key={item.id || index} onClick={open}>
-      <span className="content-product-art">{ICONS[item.category] || "▧"}</span>
+      <span className="content-product-art">{item.icon ? <img src={item.icon} alt="" loading="lazy" /> : (ICONS[item.category] || "▧")}</span>
       <span className="content-card-copy"><strong>{item.name || item.title}</strong><small>{item.category || item.sku || "Product"}</small></span>
     </button>;
     if (viewKey === "technician") return <button className="content-technician-card" key={item.id || index} onClick={open}>
@@ -212,6 +217,7 @@ export default function HomeContentView({ viewKey }) {
       .content-service-tile small,.content-card-copy small{display:block;color:var(--content-muted);font-size:12px;margin-top:5px}
       .content-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .content-product-card{padding:0;overflow:hidden;border:1px solid var(--content-line);border-radius:15px;background:var(--card-background,#fff);color:inherit;text-align:left;cursor:pointer}
+      .content-product-art img,.content-detail-symbol img{width:72%;height:72%;object-fit:contain;display:block}
       .content-product-art{height:116px;display:grid;place-items:center;background:linear-gradient(135deg,#e0f2fe,#eef2ff);font-size:42px}
       .content-card-copy{display:block;padding:12px;min-width:0}
       .content-technician-list{display:grid;gap:12px}
