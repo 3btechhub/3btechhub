@@ -135,6 +135,12 @@ export default function SlotItem({ item, area, user = null, displayMode, rotatio
         : item.builtin ? <BuiltinIcon name={item.builtin} brandLogo={brandLogo} navigationOpen={navigationOpen} user={user} displayMode={displayMode} /> : <span className="slot-missing-media" aria-hidden="true">＋</span>
       : null;
   const className = area === "footer" ? "footer-icon-button" : "header-icon-button";
-  if (item.action?.type && item.action.type !== "none") return <button className={className} type="button" aria-label={item.builtin === "navigation" && navigationOpen ? "Close navigation menu" : item.label} aria-expanded={item.builtin === "navigation" ? navigationOpen : undefined} data-navigation-trigger={item.builtin === "navigation" ? "" : undefined} onClick={() => runAction(item.action)}>{content}</button>;
+  const slotAction = item.builtin === "brand-mark"
+    ? { type: "navigate", path: displayMode === "avatar" ? "/account" : "/home" }
+    : item.action;
+  const slotLabel = item.builtin === "brand-mark"
+    ? (displayMode === "avatar" ? "Account" : "Home")
+    : item.builtin === "navigation" && navigationOpen ? "Close navigation menu" : item.label;
+  if (slotAction?.type && slotAction.type !== "none") return <button className={className} type="button" aria-label={slotLabel} aria-expanded={item.builtin === "navigation" ? navigationOpen : undefined} data-navigation-trigger={item.builtin === "navigation" ? "" : undefined} onClick={() => runAction(slotAction)}>{content}</button>;
   return <span className={"slot-item-static " + className} aria-label={item.label}>{content}</span>;
 }
