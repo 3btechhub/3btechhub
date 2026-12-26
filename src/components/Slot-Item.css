@@ -15,3 +15,12 @@
   color: var(--icon-color, var(--muted-color));
   stroke: currentColor;
 }
+
+
+/* Product SVGs are loaded as image files, so parent SVG color inheritance cannot reach them. Apply a theme filter to keep their strokes visible in Dark Mode. */
+:root[data-color-mode="dark"] .slot-custom-icon {
+  filter: brightness(1.75) saturate(0.72);
+}
+:root[data-color-mode="light"] .slot-custom-icon {
+  filter: none;
+}
