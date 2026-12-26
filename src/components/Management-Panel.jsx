@@ -118,6 +118,24 @@ export default function ManagementPanel({
     if (editingId === record.id) resetForm();
   }
 
+  async function clearFile(fieldName) {
+    const previousPath = editingId ? records.find((item) => item.id === editingId)?.filePath : "";
+    if (draft.filePath && draft.filePath !== previousPath) {
+      const { error } = await supabase.functions.invoke("admin-operations", {
+        body: { action: "delete-media", path: draft.filePath },
+      });
+      if (error) { setMessage("Unable to remove the uploaded file."); return; }
+    }
+    setDraft((current) => ({
+      ...current,
+      [fieldName]: "",
+      [fieldName + "Name"]: "",
+      filePath: "",
+      fileName: "",
+    }));
+    setMessage("Custom icon removed. The default fallback will be used after saving.");
+  }
+
   async function upload(event, fieldName) {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -176,7 +194,9 @@ export default function ManagementPanel({
               ) : field.type === "file" ? (
                 <><input type="file" accept={field.accept || "*/*"} onChange={(event) => upload(event, field.name)} />
                   {draft[field.name + "Name"] && <span>{draft[field.name + "Name"]}</span>}
-                  {field.accept?.includes("image") && draft[field.name] && <img className="management-panel__preview" src={draft[field.name]} alt="Upload preview" />}{field.accept?.includes("video") && draft[field.name] && <video className="management-panel__preview" src={draft[field.name]} controls /> }
+                  {field.accept?.includes("image") && draft[field.name] && <img className="management-panel__preview" src={draft[field.name]} alt="Upload preview" />}
+                  {field.accept?.includes("video") && draft[field.name] && <video className="management-panel__preview" src={draft[field.name]} controls />}
+                  {draft[field.name] && <button type="button" className="management-panel__secondary" onClick={() => clearFile(field.name)}>Remove File</button>}
                 </>
               ) : (
                 <input type={field.type || "text"} value={draft[field.name] ?? ""} required={field.required}
