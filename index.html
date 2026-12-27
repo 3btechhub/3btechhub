@@ -23,6 +23,9 @@
   </div>
   <script>
     const pages = [
+      {id:"4436156ae4b380d08646f9514953e66b",name:"Root",slug:"root",file:"/page/root/",views:[
+        {id:"4436156ae4b380479a6be5d8b5a924d7",name:"Dashboard",slug:"dashboard",order:1,file:"/root/dashboard"}
+      ]},
       {id:"4426156ae4b381d68d7ee7c5aef0b823",name:"Home",slug:"home",file:"/page/home/",views:[
         {id:"4426156ae4b381e8ba11c6eb309f8e35",name:"Overview",slug:"overview",order:1,file:"/home/overview"},
         {id:"4426156ae4b381719bdfc51cb6f3a5a9",name:"Service",slug:"service",order:2,file:"/home/service"},
@@ -80,9 +83,12 @@
     const footerShell = document.getElementById("footer-shell");
     const BASE = new URL(".", window.location.href).pathname.replace(/\/$/, "");
     const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const home = pages.find(page => page.slug === "home");
+    const rootPage = pages.find(page => page.slug === "root");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
     const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
+    if (!window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(rootPage, defaultView(rootPage)));
+    }
     const navIcon = '<img src="' + BASE + '/icon/navigation/navigation.svg" alt="" aria-hidden="true">';
 
     function renderHeader() {
@@ -115,12 +121,12 @@
     }
     function currentRoute() {
       const route = decodeURIComponent(window.location.hash.slice(1) || "/");
-      if (route === "/" || route === "") return {root:true};
+      if (route === "/" || route === "") return {page:rootPage,view:defaultView(rootPage)};
       for (const page of pages) {
         const view = page.views.find(item => "/" + page.slug + "/" + item.slug === route);
         if (view) return {page,view};
       }
-      return {root:true};
+      return {page:rootPage,view:defaultView(rootPage)};
     }
     function setEntityStyles(page,view) {
       let pageLink = document.getElementById("active-page-style");
@@ -150,24 +156,13 @@
     }
     function renderBody() {
       const state = currentRoute();
-      if (state.root) {
-        document.getElementById("active-page-style")?.remove();
-        document.getElementById("active-view-style")?.remove();
-        document.title = "3B TECH HUB";
-        bodyShell.innerHTML =
-          '<section class="view-content" data-page="Root Page" aria-label="Root Page">' +
-          '<div class="view-heading"><p class="eyebrow">3B TECH HUB</p><h1>3B TECH HUB</h1></div>' +
-          '<div class="view-stage" aria-label="Root Page content area"></div></section>' +
-          navigationMarkup();
-        return;
-      }
       const page = state.page;
       const view = state.view;
       setEntityStyles(page,view);
       document.title = page.name + " / " + view.name + " | 3B TECH HUB";
       bodyShell.innerHTML =
         '<section class="view-content" data-page="' + esc(page.name) + '" data-view="' + esc(view.name) + '">' +
-        '<div class="view-heading"><p class="eyebrow">' + esc(page.name) + '</p><h1>' + esc(view.name) + '</h1></div>' +
+        '<div class="view-heading component--document-title" data-component="Document Title"><p class="eyebrow">' + esc(page.name) + '</p><h1>' + esc(view.name) + '</h1></div>' +
         '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
         navigationMarkup();
     }
