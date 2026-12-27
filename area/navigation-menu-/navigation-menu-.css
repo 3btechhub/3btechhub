@@ -27,7 +27,7 @@
 .nav-view:hover { background: var(--color-brand-primary); color: var(--color-text-inverse); }
 .nav-view:focus-visible, .navigation-close:focus-visible { outline: var(--border-width-strong) solid var(--color-brand-primary); outline-offset: 2px; }
 @media (max-width: 520px) {
-  .shell--body { width: calc(100% - 1rem); padding: var(--space-4); }
+  .shell--body { width: min(calc(100% - 2rem), var(--container-xl)); padding: var(--space-4); }
   .navigation-menu { padding: var(--space-3); }
   .nav-view-list { grid-template-columns: 1fr; }
 }
