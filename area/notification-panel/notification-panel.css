@@ -1,0 +1,24 @@
+/* Area entity: Notification Panel. Content and placement are local to this Area. */
+.notification-panel {
+  position: absolute;
+  z-index: 21;
+  top: var(--space-4);
+  right: var(--space-4);
+  box-sizing: border-box;
+  width: 50vw;
+  height: 50vh;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-raised);
+  box-shadow: 0 1.25rem 3rem rgba(15, 23, 42, 0.18);
+}
+.notification-panel[hidden] { display: none; }
+.notification-panel p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
