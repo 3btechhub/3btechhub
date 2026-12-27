@@ -115,12 +115,12 @@
     }
     function currentRoute() {
       const route = decodeURIComponent(window.location.hash.slice(1) || "/");
-      if (route === "/" || route === "") return {page:home,view:defaultView(home)};
+      if (route === "/" || route === "") return {root:true};
       for (const page of pages) {
         const view = page.views.find(item => "/" + page.slug + "/" + item.slug === route);
         if (view) return {page,view};
       }
-      return {page:home,view:defaultView(home)};
+      return {root:true};
     }
     function setEntityStyles(page,view) {
       let pageLink = document.getElementById("active-page-style");
@@ -150,6 +150,17 @@
     }
     function renderBody() {
       const state = currentRoute();
+      if (state.root) {
+        document.getElementById("active-page-style")?.remove();
+        document.getElementById("active-view-style")?.remove();
+        document.title = "3B TECH HUB";
+        bodyShell.innerHTML =
+          '<section class="view-content" data-page="Root Page" aria-label="Root Page">' +
+          '<div class="view-heading"><p class="eyebrow">3B TECH HUB</p><h1>3B TECH HUB</h1></div>' +
+          '<div class="view-stage" aria-label="Root Page content area"></div></section>' +
+          navigationMarkup();
+        return;
+      }
       const page = state.page;
       const view = state.view;
       setEntityStyles(page,view);
