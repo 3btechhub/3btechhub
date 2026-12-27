@@ -83,7 +83,7 @@
     const home = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
     const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
-    const navIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    const navIcon = '<img src="' + BASE + '/icon/navigation/navigation.svg" alt="" aria-hidden="true">';
 
     function renderHeader() {
       headerShell.innerHTML = '<div class="header-slot-grid">' + headerSlots.map(name => '<div class="header-slot" data-slot="' + esc(name) + '" aria-hidden="true"></div>').join("") + '</div>';

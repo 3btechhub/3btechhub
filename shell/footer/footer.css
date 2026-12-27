@@ -1,4 +1,4 @@
-/* Shell: Footer. Four empty slots; Slot 5 opens the Navigation Menu. */
+/* Shell: Footer. Four empty slots; Slot 5 opens Navigation Menu. */
 .shell--footer {
   position: fixed;
   z-index: 30;
@@ -25,6 +25,6 @@
   color: var(--color-text-inverse);
   cursor: pointer;
 }
-.footer-slot--action svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.footer-slot--action img { display: block; width: 1.5rem; height: 1.5rem; }
 .footer-slot--action:hover { background: var(--color-brand-primary-hover); }
 .footer-slot--action:active { background: var(--color-brand-primary-active); }
