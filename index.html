@@ -103,21 +103,16 @@
       }).join("") + '</div>';
     }
     function navigationMarkup() {
-      const pageLinks = pages.map(page => {
-        const first = defaultView(page);
-        return '<a class="nav-page" href="' + hrefFor(page,first) + '">' + esc(page.name) + '</a>';
-      }).join("");
       const viewGroups = pages.map(page => {
         const links = page.views.slice().sort((a,b) => a.order-b.order).map(view =>
-          '<a class="nav-view" href="' + hrefFor(page,view) + '"><span>' + esc(view.name) + '</span><small>' + view.order + '</small></a>'
+          '<a class="nav-view" href="' + hrefFor(page,view) + '">' + esc(view.name) + '</a>'
         ).join("");
         return '<section class="nav-group"><h3>' + esc(page.name) + '</h3><div class="nav-view-list">' + links + '</div></section>';
       }).join("");
       return '<aside id="navigation-menu" class="navigation-menu area--navigation-menu" aria-label="Navigation Menu" hidden>' +
         '<div class="navigation-heading"><div><p class="eyebrow">3B TECH HUB</p><h2>Navigation Menu</h2></div>' +
         '<button class="navigation-close" type="button" data-navigation-close aria-label="Close Navigation Menu">×</button></div>' +
-        '<section class="nav-pages"><h3>Pages</h3>' + pageLinks + '</section>' +
-        '<section class="nav-views"><h3>Views</h3>' + viewGroups + '</section></aside>';
+        '<section class="nav-views">' + viewGroups + '</section></aside>';
     }
     function currentRoute() {
       const route = decodeURIComponent(window.location.hash.slice(1) || "/");
@@ -159,10 +154,10 @@
       const page = state.page;
       const view = state.view;
       setEntityStyles(page,view);
-      document.title = page.name + " / " + view.name + " | 3B TECH HUB";
+      document.title = view.name + " | 3B TECH HUB";
       bodyShell.innerHTML =
         '<section class="view-content" data-page="' + esc(page.name) + '" data-view="' + esc(view.name) + '">' +
-        '<div class="view-heading component--document-title" data-component="Document Title"><p class="eyebrow">' + esc(page.name) + '</p><h1>' + esc(view.name) + '</h1></div>' +
+        '<div class="view-heading component--document-title" data-component="Document Title"><h1>' + esc(view.name) + '</h1></div>' +
         '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
         navigationMarkup();
     }
