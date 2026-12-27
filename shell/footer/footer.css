@@ -26,6 +26,6 @@
   color: var(--color-text-inverse);
   cursor: pointer;
 }
-.footer-slot--action img { display: block; width: 1.5rem; height: 1.5rem; }
+.footer-slot--action .navigation-icon { display: block; width: 1.5rem; height: 1.5rem; }
 .footer-slot--action:hover { background: var(--color-brand-primary-hover); }
 .footer-slot--action:active { background: var(--color-brand-primary-active); }
