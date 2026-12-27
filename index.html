@@ -76,11 +76,11 @@
     ];
     const headerSlots = [
       {name:"Slot 1"},{name:"Slot 2"},{name:"Slot 3"},{name:"Slot 4"},
-      {name:"Slot 5",contained:"Navigation",action:"Open Navigation Menu"}
+      {name:"Slot 5",contained:"Notification",action:"Open Notification Panel"}
     ];
     const footerSlots = [
       {name:"Slot 1"},{name:"Slot 2"},{name:"Slot 3"},{name:"Slot 4"},
-      {name:"Slot 5",contained:"Notification",action:"Open Notification Panel"}
+      {name:"Slot 5",contained:"Navigation",action:"Open Navigation Menu"}
     ];
     const headerShell = document.getElementById("header-shell");
     const bodyShell = document.getElementById("body-shell");
@@ -98,16 +98,16 @@
 
     function renderHeader() {
       headerShell.innerHTML = '<div class="header-slot-grid">' + headerSlots.map(slot => {
-        if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
-          return '<button class="header-slot header-slot--action" type="button" data-navigation-toggle aria-label="Open Navigation Menu" aria-expanded="false">' + navIcon + '</button>';
+        if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
+          return '<button class="header-slot header-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
         }
         return '<div class="header-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
       }).join("") + '</div>';
     }
     function renderFooter() {
       footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
-        if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
-          return '<button class="footer-slot footer-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
+        if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
+          return '<button class="footer-slot footer-slot--action" type="button" data-navigation-toggle aria-label="Open Navigation Menu" aria-expanded="false">' + navIcon + '</button>';
         }
         return '<div class="footer-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
       }).join("") + '</div>';
