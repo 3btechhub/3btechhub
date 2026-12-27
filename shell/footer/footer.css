@@ -1,4 +1,4 @@
-/* Shell: Footer. Four empty slots; Slot 5 opens Navigation Menu. */
+/* Shell: Footer. Four empty slots; Slot 5 opens Notification Panel. */
 .shell--footer {
   box-sizing: border-box;
   position: fixed;
@@ -26,6 +26,12 @@
   color: var(--color-text-inverse);
   cursor: pointer;
 }
-.footer-slot--action .navigation-icon { display: block; width: 1.5rem; height: 1.5rem; }
+.footer-slot--action .notification-icon { display: block; width: 1.5rem; height: 1.5rem; }
+.footer-slot--action:hover .notification-icon { animation: notification-shake 0.55s ease-in-out; }
+@keyframes notification-shake {
+  0%, 100% { transform: rotate(0); }
+  15%, 45%, 75% { transform: rotate(-12deg); }
+  30%, 60%, 90% { transform: rotate(12deg); }
+}
 .footer-slot--action:hover { background: var(--color-brand-primary-hover); }
 .footer-slot--action:active { background: var(--color-brand-primary-active); }
