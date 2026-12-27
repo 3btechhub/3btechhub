@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="3B TECH HUB">
   <title>3B TECH HUB</title>
+  <link rel="stylesheet" href="./standard.css">
   <link rel="stylesheet" href="./shell/header/header.css">
   <link rel="stylesheet" href="./shell/body/body.css">
   <link rel="stylesheet" href="./shell/footer/footer.css">
@@ -12,11 +14,12 @@
 </head>
 <body>
   <div id="app" class="app">
-    <header id="header-shell" class="shell shell--header" aria-label="Header slot"></header>
-    <main id="body-shell" class="shell shell--body" aria-live="polite">
+    <header id="header-shell" class="shell shell--header" aria-label="Header Shell" data-shell="Header"></header>
+    <main id="body-shell" class="shell shell--body" aria-live="polite" data-shell="Body">
       <div class="loading">3B TECH HUB</div>
     </main>
-    <footer id="footer-shell" class="shell shell--footer" aria-label="Footer slot"></footer>
+    <footer id="footer-shell" class="shell shell--footer" aria-label="Footer Shell" data-shell="Footer"></footer>
   </div>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

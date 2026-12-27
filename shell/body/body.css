@@ -1,1 +1,18 @@
-.shell--body{width:min(calc(100% - 2rem),var(--container-xl));min-height:calc(100vh - 128px);margin:104px auto 88px;padding:var(--space-6) 0}.loading{padding:4rem;text-align:center;color:var(--color-text-muted)}
+/* Body Shell is the sole location for Page and View content. */
+.shell--body{position:relative;width:min(calc(100% - 2rem),var(--container-xl));min-height:calc(100vh - 2rem);margin:0 auto;padding:calc(104px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom))}
+.loading{padding:4rem;text-align:center;color:var(--color-text-muted)}
+.navigation-menu{position:absolute;z-index:25;top:var(--space-4);right:0;width:min(420px,100%);max-height:calc(100vh - 220px);overflow:auto;padding:var(--space-5);border:1px solid var(--color-border);border-radius:var(--radius-xl);background:var(--color-surface-raised);box-shadow:0 20px 50px rgba(15,23,42,.16)}
+.navigation-menu[hidden]{display:none}
+.navigation-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4)}
+.navigation-heading h2{margin:0;font-size:var(--font-size-xl)}
+.navigation-close{width:36px;height:36px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font-size:24px;line-height:1}
+.eyebrow{margin:0 0 var(--space-1);color:var(--color-text-muted);font-size:var(--font-size-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nav-pages,.nav-views{padding-top:var(--space-3);border-top:1px solid var(--color-border)}
+.nav-pages h3,.nav-views h3,.nav-group h3{margin:var(--space-2) 0;color:var(--color-text-secondary);font-size:var(--font-size-sm)}
+.nav-page{display:inline-block;margin:0 var(--space-2) var(--space-2) 0;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text-primary);text-decoration:none}
+.nav-group{padding:var(--space-2) 0;border-top:1px solid var(--color-border)}
+.nav-view-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.nav-view{display:flex;justify-content:space-between;gap:var(--space-2);padding:var(--space-2);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text-secondary);font-size:var(--font-size-sm);text-decoration:none}
+.nav-view small{white-space:nowrap;color:var(--color-text-muted)}
+.nav-page:hover,.nav-view:hover{color:var(--color-brand-primary);background:#DBEAFE}
+@media(max-width:520px){.shell--body{width:calc(100% - 1.25rem)}.navigation-menu{left:0;right:0;width:100%;padding:var(--space-3)}.nav-view-list{grid-template-columns:1fr}}
