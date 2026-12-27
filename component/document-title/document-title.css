@@ -1,1 +1,4 @@
-/* Component entity: Document Title. Its content and behavior remain independently defined. */
+/* Component entity: Document Title. Shows only the active View name, centered horizontally. */
+.component--document-title {
+  text-align: center;
+}
