@@ -110,9 +110,9 @@
         return '<section class="nav-group"><h3>' + esc(page.name) + '</h3><div class="nav-view-list">' + links + '</div></section>';
       }).join("");
       return '<aside id="navigation-menu" class="navigation-menu area--navigation-menu" aria-label="Navigation Menu" hidden>' +
-        '<div class="navigation-heading"><div><p class="eyebrow">3B TECH HUB</p><h2>Navigation Menu</h2></div>' +
-        '<button class="navigation-close" type="button" data-navigation-close aria-label="Close Navigation Menu">×</button></div>' +
-        '<section class="nav-views">' + viewGroups + '</section></aside>';
+        '<header class="navigation-heading"><h2>Navigation Menu</h2></header>' +
+        '<section class="navigation-links" aria-label="Links">' + viewGroups + '</section>' +
+        '<section class="navigation-preferences" aria-label="Preferences"></section></aside>';
     }
     function currentRoute() {
       const route = decodeURIComponent(window.location.hash.slice(1) || "/");
@@ -163,7 +163,6 @@
     }
     document.addEventListener("click", event => {
       if (event.target.closest("[data-navigation-toggle]")) { toggleNavigation(); return; }
-      if (event.target.closest("[data-navigation-close]")) { toggleNavigation(false); return; }
       if (event.target.closest("#navigation-menu a")) { toggleNavigation(false); }
     });
     document.addEventListener("keydown", event => {
