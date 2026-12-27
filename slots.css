@@ -1,0 +1,60 @@
+/* slots.css — feature-specific styles; shared values come from standard-style.css. */
+.slot-custom-icon{display:block;width:26px;height:26px;object-fit:contain}
+
+.slot-custom-image{display:block;max-width:100%;max-height:40px;object-fit:contain}
+
+.slot-missing-media{font-size:20px;color:var(--muted-color)}
+
+.slot-grid{
+  display:grid;
+  width:100%;
+  min-width:0;
+  align-items:center;
+}
+
+.slot-cell{
+  display:flex;
+  width:100%;
+  height:52px;
+  min-width:0;
+  min-height:52px;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  box-sizing:border-box;
+  border:var(--standard-card-border);
+  border-radius:var(--standard-card-radius);
+  background:var(--standard-card-background);
+  box-shadow:var(--standard-card-shadow);
+  color:var(--text-color);
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+}
+
+.slot-cell--icon{
+  width:52px;
+  height:52px;
+  min-height:52px;
+  justify-self:center;
+  padding:8px;
+}
+
+.slot-cell--title{
+  width:100%;
+  height:52px;
+  min-width:0;
+  min-height:52px;
+  padding:8px;
+}
+
+.slot-custom-icon{display:block;width:26px;height:26px;object-fit:contain}
+
+.slot-custom-image{display:block;max-width:100%;max-height:40px;object-fit:contain}
+
+.slot-custom-text{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-size:13px;font-weight:600}
+
+.slot-missing-media{font-size:20px;color:var(--muted-color)}
+
+.slot-item-static{cursor:default}
