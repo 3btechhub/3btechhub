@@ -1,5 +1,6 @@
 /* Shell: Header. Five empty placement slots; no predefined content. */
 .shell--header {
+  box-sizing: border-box;
   position: fixed;
   z-index: 30;
   top: var(--space-4);
