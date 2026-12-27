@@ -2,8 +2,10 @@
 .shell--body {
   position: fixed;
   z-index: 10;
-  top: 5.75rem;
-  bottom: 6rem;
+  /* Header height + its outer offset + one standard gap. */
+  top: calc(4rem + (3 * var(--space-4)) + (2 * var(--border-width)));
+  /* Footer height + its outer offset + one standard gap. */
+  bottom: calc(3.75rem + (3 * var(--space-4)) + (2 * var(--border-width)));
   left: 50%;
   transform: translateX(-50%);
   width: min(calc(100% - 2rem), var(--container-xl));
