@@ -31,3 +31,8 @@
   .navigation-menu { padding: var(--space-3); }
   .nav-view-list { grid-template-columns: 1fr; }
 }
+/* Keep Body outer width identical to Header and Footer at every viewport. */
+#body-shell.shell--body {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), var(--container-xl));
+}
