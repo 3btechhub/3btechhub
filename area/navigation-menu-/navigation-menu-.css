@@ -2,8 +2,8 @@
 .navigation-menu {
   position: absolute;
   z-index: 25;
-  top: var(--space-4);
   right: var(--space-4);
+  bottom: var(--space-4);
   box-sizing: border-box;
   width: 50vw;
   height: 50vh;
