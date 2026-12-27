@@ -26,6 +26,9 @@
   color: var(--color-text-inverse);
   cursor: pointer;
 }
-.footer-slot--action .navigation-icon { display: block; width: 1.5rem; height: 1.5rem; }
+.footer-slot--action .navigation-icon,
+.footer-slot--action .footer-icon { display: block; width: 1.5rem; height: 1.5rem; }
+.footer-slot--action { text-decoration: none; }
 .footer-slot--action:hover { background: var(--color-brand-primary-hover); }
+.footer-slot--action:focus-visible { outline: var(--border-width-strong) solid var(--color-text-inverse); outline-offset: 2px; }
 .footer-slot--action:active { background: var(--color-brand-primary-active); }
