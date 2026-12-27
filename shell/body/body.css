@@ -1,4 +1,4 @@
-/* Shell: Body. The sole content display region for Root Page, Pages, and Views. */
+/* Shell: Body. A neutral placement/container area for whichever content is assigned to it. */
 .shell--body {
   box-sizing: border-box;
   position: fixed;
