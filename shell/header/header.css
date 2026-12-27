@@ -22,7 +22,7 @@
 }
 .header-slot { min-width: 0; min-height: 2.5rem; border-radius: var(--radius-md); }
 
-/* Slot 5: Navigation action from the Header Slot database. */
+/* Slot 5: Notification action from the Header Slot database. */
 .header-slot--action {
   display: grid;
   place-items: center;
@@ -31,10 +31,16 @@
   color: var(--color-text-primary);
   cursor: pointer;
 }
-.header-slot--action .navigation-icon {
+.header-slot--action .notification-icon {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
+}
+.header-slot--action:hover .notification-icon { animation: notification-shake 0.55s ease-in-out; }
+@keyframes notification-shake {
+  0%, 100% { transform: rotate(0); }
+  15%, 45%, 75% { transform: rotate(-12deg); }
+  30%, 60%, 90% { transform: rotate(12deg); }
 }
 .header-slot--action:hover { background: var(--color-border); }
 .header-slot--action:active { background: var(--color-border-strong); }
