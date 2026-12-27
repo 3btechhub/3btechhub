@@ -89,7 +89,7 @@
     if (!window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(rootPage, defaultView(rootPage)));
     }
-    const navIcon = '<img src="' + BASE + '/icon/navigation/navigation.svg" alt="" aria-hidden="true">';
+    const navIcon = '<svg class="navigation-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/navigation/navigation.svg#menu"></use></svg>';
 
     function renderHeader() {
       headerShell.innerHTML = '<div class="header-slot-grid">' + headerSlots.map(name => '<div class="header-slot" data-slot="' + esc(name) + '" aria-hidden="true"></div>').join("") + '</div>';
@@ -147,7 +147,12 @@
       const open = typeof force === "boolean" ? force : menu.hidden;
       menu.hidden = !open;
       const trigger = document.querySelector("[data-navigation-toggle]");
-      if (trigger) trigger.setAttribute("aria-expanded", String(open));
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", String(open));
+        trigger.setAttribute("aria-label", open ? "Close Navigation Menu" : "Open Navigation Menu");
+        const icon = trigger.querySelector("use");
+        if (icon) icon.setAttribute("href", BASE + "/icon/navigation/navigation.svg#" + (open ? "close" : "menu"));
+      }
     }
     function renderBody() {
       const state = currentRoute();
