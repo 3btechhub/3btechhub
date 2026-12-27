@@ -163,7 +163,9 @@
     }
     document.addEventListener("click", event => {
       if (event.target.closest("[data-navigation-toggle]")) { toggleNavigation(); return; }
-      if (event.target.closest("#navigation-menu a")) { toggleNavigation(false); }
+      const menu = document.getElementById("navigation-menu");
+      if (menu && !menu.hidden && !menu.contains(event.target)) toggleNavigation(false);
+      if (event.target.closest("#navigation-menu a")) toggleNavigation(false);
     });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") toggleNavigation(false);
