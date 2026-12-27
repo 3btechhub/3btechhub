@@ -4,8 +4,9 @@
   z-index: 25;
   top: var(--space-4);
   right: var(--space-4);
-  width: min(32rem, calc(100% - 2rem));
-  max-height: calc(100% - 2rem);
+  box-sizing: border-box;
+  width: 50vw;
+  height: 50vh;
   overflow: auto;
   padding: var(--space-5);
   border: var(--border-width) solid var(--color-border);
@@ -27,6 +28,6 @@
 .nav-view:focus-visible, .navigation-close:focus-visible { outline: var(--border-width-strong) solid var(--color-brand-primary); outline-offset: 2px; }
 @media (max-width: 520px) {
   .shell--body { width: calc(100% - 1rem); padding: var(--space-4); }
-  .navigation-menu { left: var(--space-2); right: var(--space-2); width: auto; padding: var(--space-3); }
+  .navigation-menu { padding: var(--space-3); }
   .nav-view-list { grid-template-columns: 1fr; }
 }
