@@ -37,3 +37,10 @@
 .navigation-preferences h3 { margin: var(--space-2) 0; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .preference-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-surface); }
 .preference-label { color: var(--color-text-primary); font-size: var(--font-size-sm); }
+
+
+/* Keep the Body shell outer width aligned with Header and Footer. */
+#body-shell.shell--body {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), var(--container-xl));
+}
