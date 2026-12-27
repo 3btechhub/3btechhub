@@ -1,5 +1,9 @@
 /* Area entity: Navigation Menu. Section styles are local to this Area. */
 .navigation-menu {
+  position: absolute;
+  z-index: 20;
+  right: var(--space-4);
+  bottom: var(--space-4);
   box-sizing: border-box;
   width: 50vw;
   height: 50vh;
