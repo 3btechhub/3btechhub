@@ -30,3 +30,10 @@
   .navigation-menu { padding: var(--space-3); }
   .nav-view-list { grid-template-columns: 1fr; }
 }
+
+
+/* Preference section and the Color Mode component switch. */
+.navigation-preferences { margin-top: var(--space-3); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }
+.navigation-preferences h3 { margin: var(--space-2) 0; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.preference-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-surface); }
+.preference-label { color: var(--color-text-primary); font-size: var(--font-size-sm); }
