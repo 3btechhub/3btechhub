@@ -1,5 +1,6 @@
 /* Shell: Body. The sole content display region for Root Page, Pages, and Views. */
 .shell--body {
+  box-sizing: border-box;
   position: fixed;
   z-index: 10;
   /* Header height + its outer offset + one standard gap. */
