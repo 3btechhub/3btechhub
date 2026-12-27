@@ -1,5 +1,6 @@
 /* Shell: Footer. Four empty slots; Slot 5 opens Navigation Menu. */
 .shell--footer {
+  box-sizing: border-box;
   position: fixed;
   z-index: 30;
   bottom: max(var(--space-4), env(safe-area-inset-bottom));
