@@ -11,9 +11,12 @@ function normalize(items, kind, errors) {
       return null;
     }
     if (!item.name || !String(item.name).trim()) errors.push(kind + "[" + index + "] has no name");
-    const slug = item.slug ? String(item.slug) : uniqueSlug(item.name || kind, used);
-    if (used.has(slug)) errors.push(kind + " has duplicate slug: " + slug);
-    used.add(slug);
+    const explicitSlug = item.slug !== undefined && item.slug !== null && String(item.slug).trim() !== "";
+    const slug = explicitSlug ? String(item.slug) : uniqueSlug(item.name || kind, used);
+    if (explicitSlug) {
+      if (used.has(slug)) errors.push(kind + " has duplicate slug: " + slug);
+      used.add(slug);
+    }
     return Object.freeze({ ...item, id: String(item.id || kind + ":" + slug), slug, kind });
   }).filter(Boolean);
 }
@@ -56,12 +59,6 @@ export function createArchitecture(input = {}) {
     }
     if (path && paths.has(path)) errors.push("Duplicate file path: " + path);
     if (path) paths.set(path, entity.id);
-  }
-
-  const slots = [...entities.headerSlot, ...entities.footerSlot];
-  for (const slot of slots) {
-    if (!slot.name) errors.push("Every slot needs a name");
-    // Slots are neutral placement points; contentRef may reference any entity type.
   }
 
   return Object.freeze({
