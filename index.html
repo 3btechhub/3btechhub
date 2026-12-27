@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="3B TECH HUB">
   <title>3B TECH HUB</title>
   <link rel="stylesheet" href="./standard.css">
   <link rel="stylesheet" href="./shell/header/header.css">
   <link rel="stylesheet" href="./shell/body/body.css">
   <link rel="stylesheet" href="./shell/footer/footer.css">
-  <link rel="stylesheet" href="./view/view.css">
+  <link rel="stylesheet" href="./component/document-title/document-title.css">
+  <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
 </head>
 <body>
   <div id="app" class="app">
@@ -20,6 +21,157 @@
     </main>
     <footer id="footer-shell" class="shell shell--footer" aria-label="Footer Shell" data-shell="Footer"></footer>
   </div>
-  <script type="module" src="./app.js"></script>
+  <script>
+    const pages = [
+      {id:"4426156ae4b381d68d7ee7c5aef0b823",name:"Home",slug:"home",file:"/page/home/",views:[
+        {id:"4426156ae4b381e8ba11c6eb309f8e35",name:"Overview",slug:"overview",order:1,file:"/home/overview"},
+        {id:"4426156ae4b381719bdfc51cb6f3a5a9",name:"Service",slug:"service",order:2,file:"/home/service"},
+        {id:"4426156ae4b38103b0e2cd1c6ad182de",name:"Product",slug:"product",order:3,file:"/home/product"},
+        {id:"4426156ae4b38198bbb4eb6bcd564675",name:"Technician",slug:"technician",order:4,file:"/home/technician"},
+        {id:"4426156ae4b38104a0a8ebb828de2d1b",name:"Workshop",slug:"workshop",order:5,file:"/home/workshop"},
+        {id:"4426156ae4b3819c8befd1e0b8e1c8ce",name:"Gallery",slug:"gallery",order:6,file:"/home/gallery"}
+      ]},
+      {id:"4426156ae4b381d7a26efb1c7a98ea37",name:"Content",slug:"content",file:"/page/content/",views:[
+        {id:"4426156ae4b381af8d16ea30c9c1d8a5",name:"Service",slug:"service",order:1,file:"/content/service"},
+        {id:"4426156ae4b38168993bff9eb92fb12c",name:"Product",slug:"product",order:2,file:"/content/product"},
+        {id:"4426156ae4b381f0acf5f9b059579199",name:"Technician",slug:"technician",order:3,file:"/content/technician"},
+        {id:"4426156ae4b381d484a5d4e16b4d62f0",name:"Workshop",slug:"workshop",order:4,file:"/content/workshop"}
+      ]},
+      {id:"4426156ae4b38174acadfb89458842f1",name:"Account",slug:"account",file:"/page/account/",views:[
+        {id:"4426156ae4b381788f8fe3588e540fc9",name:"Sign-In",slug:"sign-in",order:1,file:"/account/sign-in"},
+        {id:"4426156ae4b38142b375fa9db4b18866",name:"Sign Up",slug:"sign-up",order:2,file:"/account/sign-up"},
+        {id:"4426156ae4b381a693e6ef3c679ef4a0",name:"Profile",slug:"profile",order:3,file:"/account/profile"}
+      ]},
+      {id:"4426156ae4b3811ca120f9a0d69cd348",name:"Administration",slug:"administration",file:"/page/administration/",views:[
+        {id:"4426156ae4b381adafeee35e66b2e479",name:"User",slug:"user",order:1,file:"/administration/user"},
+        {id:"4426156ae4b381b09cb1de97d7976785",name:"Role",slug:"role",order:2,file:"/administration/role"},
+        {id:"4426156ae4b3816a8594c00cd93df41d",name:"Permission",slug:"permission",order:3,file:"/administration/permission"}
+      ]},
+      {id:"4426156ae4b3811798cee00584e48ca0",name:"Customization",slug:"customization",file:"/page/customization/",views:[
+        {id:"4426156ae4b381d6a07ed1f90ac2b21a",name:"Color",slug:"color",order:1,file:"/customization/color"}
+      ]},
+      {id:"4426156ae4b3818c961df185cb3e00af",name:"Preferences",slug:"preferences",file:"/page/preferences/",views:[
+        {id:"4426156ae4b3819eb241c3a82a37b8c9",name:"Region",slug:"region",order:1,file:"/preferences/region"},
+        {id:"4426156ae4b3816e9978e9b4d1b7f0e9",name:"Language",slug:"language",order:2,file:"/preferences/language"},
+        {id:"4426156ae4b381f3af89debfc21ffe24",name:"Theme",slug:"theme",order:3,file:"/preferences/theme"}
+      ]},
+      {id:"4426156ae4b38196a5b2decb4a20ce2f",name:"Settings",slug:"settings",file:"/page/settings/",views:[
+        {id:"4426156ae4b3810ab6e0c6ac3ae4817c",name:"Brand",slug:"brand",order:1,file:"/settings/brand"},
+        {id:"4426156ae4b381a0b4abcca3015895bf",name:"Navigation",slug:"navigation",order:2,file:"/settings/navigation"},
+        {id:"4426156ae4b381b39067d78bb4463a60",name:"Notification",slug:"notification",order:3,file:"/settings/notification"},
+        {id:"4426156ae4b38154b820d4c23b1d3909",name:"Header",slug:"header",order:4,file:"/settings/header"},
+        {id:"4426156ae4b3805f9467fb091e0d0acf",name:"Footer",slug:"footer",order:5,file:"/settings/footer"},
+        {id:"4426156ae4b3817884a0fffd79eedc6b",name:"Activity",slug:"activity",order:6,file:"/settings/activity"}
+      ]},
+      {id:"4426156ae4b3814c9f30fba3e1b36d94",name:"Media",slug:"media",file:"/page/media/",views:[
+        {id:"4426156ae4b3810a924fdf6181ca8456",name:"Image",slug:"image",order:1,file:"/media/image"},
+        {id:"4426156ae4b381e0933fe18b19d48902",name:"Video",slug:"video",order:2,file:"/media/video"},
+        {id:"4426156ae4b38186b16fcd7061f645d1",name:"Icon",slug:"icon",order:3,file:"/media/icon"},
+        {id:"4426156ae4b381acac0bd229d59ec853",name:"File",slug:"file",order:4,file:"/media/file"}
+      ]}
+    ];
+    const headerSlots = ["Slot 1","Slot 2","Slot 3","Slot 4","Slot 5"];
+    const footerSlots = [
+      {name:"Slot 1"},{name:"Slot 2"},{name:"Slot 3"},{name:"Slot 4"},
+      {name:"Slot 5",contained:"Navigation",action:"Open Navigation Menu"}
+    ];
+    const headerShell = document.getElementById("header-shell");
+    const bodyShell = document.getElementById("body-shell");
+    const footerShell = document.getElementById("footer-shell");
+    const BASE = new URL(".", window.location.href).pathname.replace(/\/$/, "");
+    const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const home = pages.find(page => page.slug === "home");
+    const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
+    const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
+    const navIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+
+    function renderHeader() {
+      headerShell.innerHTML = '<div class="header-slot-grid">' + headerSlots.map(name => '<div class="header-slot" data-slot="' + esc(name) + '" aria-hidden="true"></div>').join("") + '</div>';
+    }
+    function renderFooter() {
+      footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
+        if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
+          return '<button class="footer-slot footer-slot--action" type="button" data-navigation-toggle aria-label="Open Navigation Menu" aria-expanded="false">' + navIcon + '</button>';
+        }
+        return '<div class="footer-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
+      }).join("") + '</div>';
+    }
+    function navigationMarkup() {
+      const pageLinks = pages.map(page => {
+        const first = defaultView(page);
+        return '<a class="nav-page" href="' + hrefFor(page,first) + '">' + esc(page.name) + '</a>';
+      }).join("");
+      const viewGroups = pages.map(page => {
+        const links = page.views.slice().sort((a,b) => a.order-b.order).map(view =>
+          '<a class="nav-view" href="' + hrefFor(page,view) + '"><span>' + esc(view.name) + '</span><small>' + view.order + '</small></a>'
+        ).join("");
+        return '<section class="nav-group"><h3>' + esc(page.name) + '</h3><div class="nav-view-list">' + links + '</div></section>';
+      }).join("");
+      return '<aside id="navigation-menu" class="navigation-menu area--navigation-menu" aria-label="Navigation Menu" hidden>' +
+        '<div class="navigation-heading"><div><p class="eyebrow">3B TECH HUB</p><h2>Navigation Menu</h2></div>' +
+        '<button class="navigation-close" type="button" data-navigation-close aria-label="Close Navigation Menu">×</button></div>' +
+        '<section class="nav-pages"><h3>Pages</h3>' + pageLinks + '</section>' +
+        '<section class="nav-views"><h3>Views</h3>' + viewGroups + '</section></aside>';
+    }
+    function currentRoute() {
+      const route = decodeURIComponent(window.location.hash.slice(1) || "/");
+      if (route === "/" || route === "") return {page:home,view:defaultView(home)};
+      for (const page of pages) {
+        const view = page.views.find(item => "/" + page.slug + "/" + item.slug === route);
+        if (view) return {page,view};
+      }
+      return {page:home,view:defaultView(home)};
+    }
+    function setEntityStyles(page,view) {
+      let pageLink = document.getElementById("active-page-style");
+      if (!pageLink) {
+        pageLink = document.createElement("link");
+        pageLink.id = "active-page-style";
+        pageLink.rel = "stylesheet";
+        document.head.appendChild(pageLink);
+      }
+      pageLink.href = BASE + page.file + page.slug + ".css";
+      let viewLink = document.getElementById("active-view-style");
+      if (!viewLink) {
+        viewLink = document.createElement("link");
+        viewLink.id = "active-view-style";
+        viewLink.rel = "stylesheet";
+        document.head.appendChild(viewLink);
+      }
+      viewLink.href = BASE + view.file + "/" + view.slug + ".css";
+    }
+    function toggleNavigation(force) {
+      const menu = document.getElementById("navigation-menu");
+      if (!menu) return;
+      const open = typeof force === "boolean" ? force : menu.hidden;
+      menu.hidden = !open;
+      const trigger = document.querySelector("[data-navigation-toggle]");
+      if (trigger) trigger.setAttribute("aria-expanded", String(open));
+    }
+    function renderBody() {
+      const state = currentRoute();
+      const page = state.page;
+      const view = state.view;
+      setEntityStyles(page,view);
+      document.title = page.name + " / " + view.name + " | 3B TECH HUB";
+      bodyShell.innerHTML =
+        '<section class="view-content" data-page="' + esc(page.name) + '" data-view="' + esc(view.name) + '">' +
+        '<div class="view-heading"><p class="eyebrow">' + esc(page.name) + '</p><h1>' + esc(view.name) + '</h1></div>' +
+        '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
+        navigationMarkup();
+    }
+    document.addEventListener("click", event => {
+      if (event.target.closest("[data-navigation-toggle]")) { toggleNavigation(); return; }
+      if (event.target.closest("[data-navigation-close]")) { toggleNavigation(false); return; }
+      if (event.target.closest("#navigation-menu a")) { toggleNavigation(false); }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") toggleNavigation(false);
+    });
+    window.addEventListener("hashchange", () => { renderBody(); });
+    renderHeader();
+    renderFooter();
+    renderBody();
+  </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Shared design tokens mirrored from Notion standard.css (55 records; current status: Draft). */
+/* Standard CSS tokens: synchronized from the Notion standard.css database. */
 :root {
   --line-height-relaxed: 1.75;
   --font-size-4xl: 2.25rem;
@@ -55,41 +55,4 @@
   --space-3: 0.75rem;
   --color-accent: #7C3AED;
   --color-danger: #DC2626;
-
-  /* Compatibility aliases retained for the existing application modules. */
-  --app-background: var(--color-background);
-  --surface-color: var(--color-surface-raised);
-  --text-color: var(--color-text-primary);
-  --border-color: var(--color-border-strong);
-  --muted-color: var(--color-text-muted);
-  --icon-color: var(--color-text-secondary);
-  --icon-active-color: var(--color-brand-primary);
-  --icon-disabled-color: var(--color-disabled);
-  --primary-color: var(--color-brand-primary);
-  --on-primary-color: var(--color-text-inverse);
-  --danger-color: var(--color-danger);
-  --danger-text-color: #991B1B;
-  --danger-background: #FEE2E2;
-  --success-color: var(--color-success);
-  --overlay-backdrop-color: rgba(0,0,0,.53);
-  --shadow-color-soft: rgba(0,0,0,.12);
-  --shadow-color-medium: rgba(0,0,0,.20);
-  --primary-shadow-color: rgba(37,99,235,.18);
-  --primary-shadow-color-hover: rgba(37,99,235,.22);
-  --focus-color: var(--color-brand-primary);
-  --surface-secondary: var(--color-surface);
-}
-:root[data-color-mode="dark"] {
-  --color-background: #111827;
-  --color-surface: #1F2937;
-  --color-surface-raised: #1F2937;
-  --color-text-primary: #F9FAFB;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #CBD5E1;
-  --color-border: #475569;
-  --color-border-strong: #475569;
-  --color-text-inverse: #111827;
-  --icon-color: #B6C4D8;
-  --icon-active-color: #9BBCFF;
-  --icon-disabled-color: #64748B;
 }

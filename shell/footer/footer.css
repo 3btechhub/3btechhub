@@ -1,7 +1,30 @@
-/* Footer Shell: five neutral slots; Slot 5 opens Navigation Menu. */
-.shell--footer{position:fixed;z-index:30;bottom:max(var(--space-3),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 2rem),var(--container-xl));border:1px solid var(--color-border);border-radius:var(--radius-xl);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(15,23,42,.08)}
-.footer-slot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2);min-height:60px;padding:var(--space-2)}
-.footer-slot{display:grid;place-items:center;min-width:0;min-height:44px;border-radius:var(--radius-md)}
-.footer-slot--action{border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-primary);cursor:pointer}
-.footer-slot--action svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.footer-slot--action:hover{background:#DBEAFE;color:var(--color-brand-primary)}
+/* Shell: Footer. Four empty slots; Slot 5 opens the Navigation Menu. */
+.shell--footer {
+  position: fixed;
+  z-index: 30;
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 2rem), var(--container-xl));
+  border: var(--border-width) solid var(--color-brand-primary);
+  border-radius: var(--radius-xl);
+  background: var(--color-brand-primary);
+  box-shadow: 0 0.5rem 1.75rem rgba(15, 23, 42, 0.16);
+}
+.footer-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-height: 3.75rem;
+  padding: var(--space-2);
+}
+.footer-slot { display: grid; place-items: center; min-width: 0; min-height: 2.75rem; border-radius: var(--radius-md); }
+.footer-slot--action {
+  border: var(--border-width) solid rgba(255,255,255,.35);
+  background: transparent;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+.footer-slot--action svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.footer-slot--action:hover { background: var(--color-brand-primary-hover); }
+.footer-slot--action:active { background: var(--color-brand-primary-active); }
