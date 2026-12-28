@@ -1,0 +1,7 @@
+/* Component entity: Brand Title. Presents the application's configured name. */
+.component--brand-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+}
