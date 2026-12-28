@@ -25,13 +25,20 @@
   background: transparent;
   color: var(--color-text-inverse);
   cursor: pointer;
+  text-decoration: none;
 }
+/* Apply the active mode token to both the SVG host and the external symbol instance. */
 .footer-slot--action .navigation-icon,
-.footer-slot--action .footer-icon { display: block; width: 1.5rem; height: 1.5rem; }
-/* Apply the active mode's inverse text token directly to each SVG. The external SVG symbols use stroke="currentColor". */
-.footer-slot--action .navigation-icon,
-.footer-slot--action .footer-icon { color: var(--color-text-inverse); }
-.footer-slot--action { text-decoration: none; }
+.footer-slot--action .footer-icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text-inverse);
+}
+.footer-slot--action .navigation-icon use,
+.footer-slot--action .footer-icon use {
+  color: var(--color-text-inverse);
+}
 .footer-slot--action:hover { background: var(--color-brand-primary-hover); }
 .footer-slot--action:focus-visible { outline: var(--border-width-strong) solid var(--color-text-inverse); outline-offset: 2px; }
 .footer-slot--action:active { background: var(--color-brand-primary-active); }
