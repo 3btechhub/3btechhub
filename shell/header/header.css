@@ -1,4 +1,4 @@
-/* Shell: Header. Five empty placement slots; no predefined content. */
+/* Shell: Header. Five placement slots; content is supplied by slot records. */
 .shell--header {
   box-sizing: border-box;
   position: fixed;
@@ -22,7 +22,37 @@
 }
 .header-slot { min-width: 0; min-height: 2.5rem; border-radius: var(--radius-md); }
 
-/* Slot 5: Notification action. The SVG and its external symbol both inherit the active mode token. */
+/* Slot 1: Brand Logo component; its action redirects to the Home default view. */
+.header-slot--brand {
+  display: grid;
+  place-items: center;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+.header-slot--brand .component--brand-logo {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.header-slot--brand:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Slot 2: Brand Title component; its configured action is Nothing. */
+.header-slot--brand-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.header-slot--brand-title .component--brand-title {
+  overflow: hidden;
+  font-size: clamp(var(--font-size-xs), 2.5vw, var(--font-size-xl));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Slot 5: Notification action. The SVG and its external symbol inherit the active mode token. */
 .header-slot--action {
   display: grid;
   place-items: center;
@@ -37,9 +67,7 @@
   height: 1.5rem;
   color: var(--color-text-primary);
 }
-.header-slot--action .notification-icon use {
-  color: var(--color-text-primary);
-}
+.header-slot--action .notification-icon use { color: var(--color-text-primary); }
 .header-slot--action:hover .notification-icon { animation: notification-shake 0.55s ease-in-out; }
 @keyframes notification-shake {
   0%, 100% { transform: rotate(0); }
