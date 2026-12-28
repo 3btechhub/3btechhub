@@ -40,3 +40,14 @@
   outline: var(--border-width-strong) solid var(--color-brand-primary);
   outline-offset: 2px;
 }
+
+.create-form__empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
