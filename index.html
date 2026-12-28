@@ -111,10 +111,16 @@
       use.setAttribute("href", BASE + "/icon/brand-logo/brand-logo.svg#brand-logo");
       fallback.appendChild(use);
 
-      let image = null;
+      const image = document.createElement("img");
+      image.className = "component--brand-logo__image";
+      image.alt = alt;
+      image.hidden = true;
+      root.append(image, fallback);
+
+      let requestId = 0;
       const showFallback = () => {
         root.dataset.logoState = "fallback";
-        if (image) image.hidden = true;
+        image.hidden = true;
         fallback.hidden = false;
       };
       const showImage = () => {
@@ -122,25 +128,29 @@
         image.hidden = false;
         fallback.hidden = true;
       };
-
-      if (!imageUrl) {
-        root.appendChild(fallback);
+      const updateImage = imageUrl => {
+        const currentRequest = ++requestId;
+        image.onload = () => {
+          if (currentRequest === requestId) showImage();
+        };
+        image.onerror = () => {
+          if (currentRequest === requestId) showFallback();
+        };
+        if (!imageUrl) {
+          image.removeAttribute("src");
+          showFallback();
+          return;
+        }
         showFallback();
-        return root;
-      }
+        image.src = imageUrl;
+        if (image.complete) {
+          if (image.naturalWidth > 0) showImage();
+          else showFallback();
+        }
+      };
 
-      image = document.createElement("img");
-      image.className = "component--brand-logo__image";
-      image.alt = alt;
-      image.hidden = true;
-      root.append(image, fallback);
-      image.addEventListener("load", showImage, { once: true });
-      image.addEventListener("error", showFallback, { once: true });
-      image.src = imageUrl;
-      if (image.complete) {
-        if (image.naturalWidth > 0) showImage();
-        else showFallback();
-      }
+      root.updateImage = updateImage;
+      updateImage(imageUrl);
       return root;
     }
 
@@ -176,6 +186,12 @@
         return '<div class="header-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
       }).join("") + '</div>';
     }
+    window.addEventListener("brand-logo:update", event => {
+      const logo = document.querySelector("[data-brand-logo]");
+      if (logo && typeof logo.updateImage === "function") {
+        logo.updateImage(event.detail && event.detail.imageUrl);
+      }
+    });
     function renderFooter() {
       footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
         if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
