@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./component/document-title/document-title.css">
   <link rel="stylesheet" href="./component/brand-title/brand-title.css">
   <link rel="stylesheet" href="./component/brand-logo/brand-logo.css">
+  <link rel="stylesheet" href="./component/create-form/create-form.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
   <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
   <link rel="stylesheet" href="./area/notification-panel/notification-panel.css">
@@ -153,6 +154,101 @@
       updateImage(imageUrl);
       return root;
     }
+
+    // Generic Create Form component. Field definitions and behavior are supplied by each use case.
+    window.createForm = function (configuration = {}) {
+      const config = configuration || {};
+      const form = document.createElement("form");
+      form.className = ["component--create-form", config.className || ""].filter(Boolean).join(" ");
+      form.noValidate = Boolean(config.noValidate);
+      const fields = Array.isArray(config.fields) ? config.fields : [];
+
+      fields.forEach((fieldConfig, index) => {
+        const field = fieldConfig || {};
+        const name = String(field.name || "field-" + (index + 1));
+        const type = String(field.type || "text").toLowerCase();
+        const wrapper = document.createElement("div");
+        wrapper.className = "create-form__field";
+        wrapper.dataset.field = name;
+
+        if (field.label) {
+          const label = document.createElement("label");
+          label.className = "create-form__label";
+          label.htmlFor = "create-form-" + index;
+          label.textContent = String(field.label);
+          wrapper.appendChild(label);
+        }
+
+        let control;
+        if (type === "textarea") {
+          control = document.createElement("textarea");
+          control.rows = Number(field.rows) > 0 ? Number(field.rows) : 3;
+        } else if (type === "select") {
+          control = document.createElement("select");
+          (Array.isArray(field.options) ? field.options : []).forEach(optionConfig => {
+            const option = document.createElement("option");
+            const optionValue = typeof optionConfig === "object" ? optionConfig.value : optionConfig;
+            option.value = String(optionValue == null ? "" : optionValue);
+            option.textContent = String(typeof optionConfig === "object" ? (optionConfig.label ?? optionValue) : optionConfig);
+            control.appendChild(option);
+          });
+        } else {
+          control = document.createElement("input");
+          control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
+        }
+
+        control.id = "create-form-" + index;
+        control.name = name;
+        control.className = "create-form__control";
+        if (field.placeholder) control.placeholder = String(field.placeholder);
+        if (field.required) control.required = true;
+        if (field.disabled) control.disabled = true;
+        if (field.readOnly) control.readOnly = true;
+        if (field.value !== undefined && type !== "file") {
+          if (type === "checkbox") control.checked = Boolean(field.value);
+          else control.value = String(field.value);
+        }
+        if (field.min !== undefined) control.min = String(field.min);
+        if (field.max !== undefined) control.max = String(field.max);
+        if (field.step !== undefined) control.step = String(field.step);
+        if (typeof field.onInput === "function") control.addEventListener("input", event => field.onInput(event, form));
+        if (typeof field.onChange === "function") control.addEventListener("change", event => field.onChange(event, form));
+        wrapper.appendChild(control);
+
+        if (field.helpText) {
+          const help = document.createElement("small");
+          help.className = "create-form__help";
+          help.textContent = String(field.helpText);
+          wrapper.appendChild(help);
+        }
+        form.appendChild(wrapper);
+      });
+
+      if (config.submitLabel) {
+        const actions = document.createElement("div");
+        actions.className = "create-form__actions";
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.className = "create-form__submit";
+        submit.textContent = String(config.submitLabel);
+        actions.appendChild(submit);
+        form.appendChild(actions);
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = {};
+        fields.forEach((fieldConfig, index) => {
+          const field = fieldConfig || {};
+          const control = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
+          if (control) values[control.name] = control.type === "checkbox" ? control.checked : control.value;
+        });
+        if (typeof config.onSubmit === "function") config.onSubmit(values, event, form);
+        form.dispatchEvent(new CustomEvent("createform:submit", { bubbles: true, detail: { values } }));
+      });
+      return form;
+    };
 
     const rootPage = pages.find(page => page.slug === "root");
     const homePage = pages.find(page => page.slug === "home");
