@@ -78,7 +78,9 @@
       ]}
     ];
     const headerSlots = [
-      {name:"Slot 1"},{name:"Slot 2"},{name:"Slot 3"},{name:"Slot 4"},
+      {name:"Slot 1",contained:"Brand Logo",action:"Redirect to Home",pageSlug:"home",viewSlug:"overview"},
+      {name:"Slot 2",contained:"Brand Title",action:"Nothing"},
+      {name:"Slot 3"},{name:"Slot 4"},
       {name:"Slot 5",contained:"Notification",action:"Open Notification Panel"}
     ];
     const footerSlots = [
@@ -141,7 +143,9 @@
       }
       return root;
     }
+
     const rootPage = pages.find(page => page.slug === "root");
+    const homePage = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
     const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
     if (!window.location.hash) {
@@ -158,6 +162,14 @@
 
     function renderHeader() {
       headerShell.innerHTML = '<div class="header-slot-grid">' + headerSlots.map(slot => {
+        if (slot.contained === "Brand Logo" && slot.action === "Redirect to Home") {
+          const logoUrl = "";
+          const logo = createBrandLogo(logoUrl || null);
+          return '<a class="header-slot header-slot--brand" href="' + hrefFor(homePage, defaultView(homePage)) + '" aria-label="Home" title="Home">' + logo.outerHTML + '</a>';
+        }
+        if (slot.contained === "Brand Title" && slot.action === "Nothing") {
+          return '<div class="header-slot header-slot--brand-title"><span class="component--brand-title">3B TECH HUB</span></div>';
+        }
         if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
           return '<button class="header-slot header-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
         }
