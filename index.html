@@ -109,6 +109,7 @@
       use.setAttribute("href", BASE + "/icon/brand-logo/brand-logo.svg#brand-logo");
       fallback.appendChild(use);
 
+      let image = null;
       const showFallback = () => {
         root.dataset.logoState = "fallback";
         if (image) image.hidden = true;
@@ -126,7 +127,7 @@
         return root;
       }
 
-      const image = document.createElement("img");
+      image = document.createElement("img");
       image.className = "component--brand-logo__image";
       image.alt = alt;
       image.hidden = true;
