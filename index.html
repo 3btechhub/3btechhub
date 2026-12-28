@@ -192,6 +192,14 @@
             option.textContent = String(typeof optionConfig === "object" ? (optionConfig.label ?? optionValue) : optionConfig);
             control.appendChild(option);
           });
+        } else if (type === "checklist") {
+          control = document.createElement("select");
+          control.multiple = true;
+          control.setAttribute("aria-label", String(field.label || name));
+          const option = document.createElement("option");
+          option.disabled = true;
+          option.textContent = "Options not configured";
+          control.appendChild(option);
         } else {
           control = document.createElement("input");
           control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
@@ -249,7 +257,9 @@
         fields.forEach((fieldConfig, index) => {
           const field = fieldConfig || {};
           const control = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
-          if (control) values[control.name] = control.type === "checkbox" ? control.checked : control.value;
+          if (control) values[control.name] = control.multiple
+            ? Array.from(control.selectedOptions).map(option => option.value)
+            : control.type === "checkbox" ? control.checked : control.value;
         });
         if (typeof config.onSubmit === "function") config.onSubmit(values, event, form);
         form.dispatchEvent(new CustomEvent("createform:submit", { bubbles: true, detail: { values } }));
@@ -429,8 +439,13 @@
           view.id === "4426156ae4b381af8d16ea30c9c1d8a5") {
         const stage = bodyShell.querySelector(".view-stage");
         const form = window.createForm({
-          fields: [],
-          emptyMessage: "No fields configured yet. Form fields can be added for this use case."
+          fields: [
+            { name: "Name", label: "Name", type: "text" },
+            { name: "Description", label: "Description", type: "textarea" },
+            { name: "Slug", label: "Slug", type: "text" },
+            { name: "Region", label: "Region", type: "checklist" },
+            { name: "Role", label: "Role", type: "checklist" }
+          ]
         });
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
