@@ -224,6 +224,13 @@
         form.appendChild(wrapper);
       });
 
+      if (fields.length === 0 && config.emptyMessage) {
+        const empty = document.createElement("p");
+        empty.className = "create-form__empty";
+        empty.textContent = String(config.emptyMessage);
+        form.appendChild(empty);
+      }
+
       if (config.submitLabel) {
         const actions = document.createElement("div");
         actions.className = "create-form__actions";
@@ -416,6 +423,20 @@
         '<div class="view-heading component--document-title" data-component="Document Title"><h1>' + esc(view.name) + '</h1></div>' +
         '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
         navigationMarkup() + notificationMarkup();
+
+      // Content / Service includes the Create Form component assigned in Notion.
+      if (page.id === "4426156ae4b381d7a26efb1c7a98ea37" &&
+          view.id === "4426156ae4b381af8d16ea30c9c1d8a5") {
+        const stage = bodyShell.querySelector(".view-stage");
+        const form = window.createForm({
+          fields: [],
+          emptyMessage: "No fields configured yet. Form fields can be added for this use case."
+        });
+        form.setAttribute("aria-label", "Create Form");
+        form.dataset.component = "Create Form";
+        stage.appendChild(form);
+      }
+
       applyColorMode(activeColorMode());
     }
     document.addEventListener("click", event => {
