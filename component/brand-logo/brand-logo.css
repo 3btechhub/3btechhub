@@ -15,5 +15,5 @@
   object-fit: contain;
 }
 .component--brand-logo__fallback { color: inherit; }
-.component--brand-logo[ data-logo-state="fallback"] .component--brand-logo__image { display: none; }
+.component--brand-logo[data-logo-state="fallback"] .component--brand-logo__image { display: none; }
 .component--brand-logo[ data-logo-state="image"] .component--brand-logo__fallback { display: none; }
