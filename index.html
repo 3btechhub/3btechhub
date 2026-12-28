@@ -197,7 +197,7 @@
         }
 
         const spanStyle = spanCount > 1 ? ' style="grid-column: span ' + spanCount + ';"' : "";
-        renderedSlots.push(markup.replace('class="header-slot', 'class="header-slot' + spanStyle));
+        renderedSlots.push(markup.replace(/class="([^"]+)"/, 'class="$1"' + spanStyle));
       });
 
       headerShell.innerHTML = '<div class="header-slot-grid">' + renderedSlots.join("") + '</div>';
