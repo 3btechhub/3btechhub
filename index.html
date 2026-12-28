@@ -93,6 +93,53 @@
     const footerShell = document.getElementById("footer-shell");
     const BASE = new URL(".", window.location.href).pathname.replace(/\/$/, "");
     const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function createBrandLogo(imageUrl, alt = "Brand Logo") {
+      const root = document.createElement("span");
+      root.className = "component--brand-logo";
+      root.dataset.brandLogo = "";
+      root.setAttribute("role", "img");
+      root.setAttribute("aria-label", alt);
+
+      const fallback = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      fallback.classList.add("component--brand-logo__fallback");
+      fallback.setAttribute("viewBox", "0 0 24 24");
+      fallback.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", BASE + "/icon/brand-logo/brand-logo.svg#brand-logo");
+      fallback.appendChild(use);
+
+      const showFallback = () => {
+        root.dataset.logoState = "fallback";
+        if (image) image.hidden = true;
+        fallback.hidden = false;
+      };
+      const showImage = () => {
+        root.dataset.logoState = "image";
+        image.hidden = false;
+        fallback.hidden = true;
+      };
+
+      if (!imageUrl) {
+        root.appendChild(fallback);
+        showFallback();
+        return root;
+      }
+
+      const image = document.createElement("img");
+      image.className = "component--brand-logo__image";
+      image.alt = alt;
+      image.hidden = true;
+      root.append(image, fallback);
+      image.addEventListener("load", showImage, { once: true });
+      image.addEventListener("error", showFallback, { once: true });
+      image.src = imageUrl;
+      if (image.complete) {
+        if (image.naturalWidth > 0) showImage();
+        else showFallback();
+      }
+      return root;
+    }
     const rootPage = pages.find(page => page.slug === "root");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
     const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
