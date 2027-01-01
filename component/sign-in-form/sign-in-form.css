@@ -1,0 +1,6 @@
+/* Component: Sign In Form. Field structure is supplied by the component. */
+.component--sign-in-form {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
