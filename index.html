@@ -275,7 +275,7 @@
           };
           (Array.isArray(field.options) ? field.options : []).forEach(addChecklistOption);
 
-          if (field.allowCustomOptions !== false) {
+          if (field.allowCustomOptions === true) {
             const addRow = document.createElement("div");
             addRow.className = "checklist__add";
             const optionInput = document.createElement("input");
