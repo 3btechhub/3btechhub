@@ -18,10 +18,18 @@ alter table public.region enable row level security;
 revoke all on table public.service, public.role, public.region from anon, authenticated;
 grant select, insert, update, delete on table public.service, public.role, public.region to authenticated;
 
-drop policy if exists "Owner full access to service" on public.service;
-drop policy if exists "Visitor read service" on public.service;
-drop policy if exists "Owner full access to role" on public.role;
-drop policy if exists "Owner full access to region" on public.region;
+do $$
+declare p record;
+begin
+  for p in
+    select schemaname, tablename, policyname
+    from pg_policies
+    where schemaname = 'public'
+      and tablename in ('service','role','region')
+  loop
+    execute format('drop policy if exists %I on %I.%I', p.policyname, p.schemaname, p.tablename);
+  end loop;
+end $$;
 
 create policy "Owner full access to service"
 on public.service for all to authenticated
