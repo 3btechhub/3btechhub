@@ -93,7 +93,7 @@ async function renderServiceAdmin(stage) {
       e.preventDefault();status.textContent="Saving…";
       const values={name:name.value.trim(),slug:slugify(slug.value),description:form.elements.description.value.trim()};
       if(!values.name||!values.slug){status.textContent="Name and Slug are required.";return;}
-      const {error}=await supabase.from("services").insert(values);
+      const {error}=await supabase.from("service").insert(values);
       if(error){status.textContent=error.message;return;}
       status.textContent="Service created in Supabase.";await renderStage();
     });
@@ -102,7 +102,7 @@ async function renderServiceAdmin(stage) {
     root.append(el("p",{class:"data-crud__muted"},"Sign in to create, update or delete services. Public visitors can read service records."));
   }
   const list=el("div",{class:"data-crud__records"});
-  const {data,error}=await supabase.from("services").select("id,name,description,slug").order("created_at",{ascending:false});
+  const {data,error}=await supabase.from("service").select("id,name,description,slug").order("created_at",{ascending:false});
   if(error)throw error;
   (data||[]).forEach(record=>{
     const card=el("article",{class:"data-crud__record"});
@@ -119,7 +119,7 @@ async function renderServiceAdmin(stage) {
         grid.append(field("Name","name","text",record.name),field("Slug","slug","text",record.slug),field("Description","description","textarea",record.description));
         form.addEventListener("submit",async e=>{
           e.preventDefault();
-          const {error}=await supabase.from("services").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);
+          const {error}=await supabase.from("service").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);
           if(error){status.textContent=error.message;return;}
           await renderStage();
         });
@@ -128,7 +128,7 @@ async function renderServiceAdmin(stage) {
       });
       del.addEventListener("click",async()=>{
         if(!confirm("Delete this service record?"))return;
-        const {error}=await supabase.from("services").delete().eq("id",record.id);
+        const {error}=await supabase.from("service").delete().eq("id",record.id);
         if(error){status.textContent=error.message;return;}
         await renderStage();
       });
@@ -173,7 +173,7 @@ async function renderSimpleCrud(stage,table,title,extraField) {
 }
 async function renderPublicServices(stage) {
   const root=el("div",{class:"data-crud"});root.append(el("h2",{},"Services"));
-  const {data,error}=await supabase.from("services").select("id,name,description,slug").order("name");
+  const {data,error}=await supabase.from("service").select("id,name,description,slug").order("name");
   if(error)throw error;
   const list=el("div",{class:"data-crud__records"});
   (data||[]).forEach(row=>{const card=el("article",{class:"data-crud__record"});card.append(el("h3",{},escapeHtml(row.name)),el("p",{},escapeHtml(row.description)),el("small",{},"Slug: "+escapeHtml(row.slug)));list.append(card);});
