@@ -115,7 +115,7 @@ async function render() {
       }));
     });
     if(!records?.length)list.append(node("p","data-crud__muted","No Service records yet."));
-    if(session?.user) {
+    if(session?.user && records?.length) {
       [...list.children].forEach((card,index)=>{
         const record=records[index];
         const actions=node("div","create-form__actions");
