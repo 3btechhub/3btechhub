@@ -56,8 +56,8 @@ async function getOptions(table) {
 function serviceFields(lookups,record={}) {
   return [
     {name:"name",label:"Name",type:"text",required:true,value:record.name||""},
-    {name:"slug",label:"Slug",type:"slug",sourceField:"name",required:true,value:record.slug||""},
     {name:"description",label:"Description",type:"textarea",value:record.description||""},
+    {name:"slug",label:"Slug",type:"slug",sourceField:"name",required:true,value:record.slug||""},
     {name:"region",label:"Region",type:"checklist",options:lookups.regions,value:record.region||[],allowAddOption:true},
     {name:"role",label:"Role",type:"checklist",options:lookups.roles,value:record.role||[],allowAddOption:true}
   ];
