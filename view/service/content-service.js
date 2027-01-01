@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createForm, slugify } from "../../component/create-form/create-form.js";
-import { createDisplayCard } from "../../component/display-card/display-card.js";
+import { createListCard } from "../../component/list-card/list-card.js";
 
 export const view = Object.freeze({"id":"4426156ae4b381af8d16ea30c9c1d8a5","name":"Service","slug":"service","order":1,"type":"Page View","parentPageId":"4426156ae4b381d7a26efb1c7a98ea37","components":["4426156ae4b380b7b997f434788f4f59","4446156ae4b38134a8f0cd08c53a5fad","4486156ae4b380259988ce13a378d88e"],"accessRoles":["4486156ae4b380ff9f84c5ff9191e665"],"file":"/view/service/"});
 
@@ -104,10 +104,9 @@ async function render() {
 
     const {data:records,error}=await supabase.from("service").select("*").order("created_at",{ascending:false});
     if(error)throw error;
-    const list=node("div","service-list");
-    (records||[]).forEach(record=>{
-      list.append(createDisplayCard({
-        className:"service-list__card",
+    const list=createListCard({
+      className:"service-list",
+      items:(records||[]).map(record=>({
         title:record.name,
         content:record.description,
         fields:[
@@ -115,7 +114,7 @@ async function render() {
           {label:"Region",value:record.region||[]},
           {label:"Role",value:record.role||[]}
         ]
-      }));
+      }))
     });
     if(!records?.length)list.append(node("p","data-crud__muted","No Service records yet."));
     if(isOwner && records?.length) {
