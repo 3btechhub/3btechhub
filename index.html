@@ -193,13 +193,10 @@
             control.appendChild(option);
           });
         } else if (type === "checklist") {
-          control = document.createElement("select");
-          control.multiple = true;
-          control.setAttribute("aria-label", String(field.label || name));
-          const option = document.createElement("option");
-          option.disabled = true;
-          option.textContent = "Options not configured";
-          control.appendChild(option);
+          control = document.createElement("input");
+          control.type = "text";
+          control.dataset.checklist = "true";
+          control.autocomplete = "off";
         } else {
           control = document.createElement("input");
           control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
@@ -257,9 +254,11 @@
         fields.forEach((fieldConfig, index) => {
           const field = fieldConfig || {};
           const control = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
-          if (control) values[control.name] = control.multiple
-            ? Array.from(control.selectedOptions).map(option => option.value)
-            : control.type === "checkbox" ? control.checked : control.value;
+          if (control) values[control.name] = control.dataset.checklist === "true"
+            ? control.value.split(",").map(value => value.trim()).filter(Boolean)
+            : control.multiple
+              ? Array.from(control.selectedOptions).map(option => option.value)
+              : control.type === "checkbox" ? control.checked : control.value;
         });
         if (typeof config.onSubmit === "function") config.onSubmit(values, event, form);
         form.dispatchEvent(new CustomEvent("createform:submit", { bubbles: true, detail: { values } }));
@@ -317,9 +316,29 @@
     }
     window.addEventListener("brand-logo:update", event => {
       const logo = document.querySelector("[data-brand-logo]");
-      if (logo && typeof logo.updateImage === "function") {
-        logo.updateImage(event.detail && event.detail.imageUrl);
+      if (!logo) return;
+      const image = logo.querySelector("img");
+      const fallback = logo.querySelector("svg");
+      if (!image || !fallback) return;
+      const imageUrl = event.detail && event.detail.imageUrl;
+      const showFallback = () => {
+        logo.dataset.logoState = "fallback";
+        image.hidden = true;
+        fallback.hidden = false;
+      };
+      if (!imageUrl) {
+        image.removeAttribute("src");
+        showFallback();
+        return;
       }
+      showFallback();
+      image.onload = () => {
+        logo.dataset.logoState = "image";
+        image.hidden = false;
+        fallback.hidden = true;
+      };
+      image.onerror = showFallback;
+      image.src = String(imageUrl);
     });
     function renderFooter() {
       footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
@@ -422,6 +441,89 @@
         trigger.setAttribute("aria-label", open ? "Close Notification Panel" : "Open Notification Panel");
       }
     }
+    // Data Flow: Create Service writes the existing Service schema fields to browser storage.
+    // The Notion Database registry defines the schema; it is not a hosted record store.
+    let inMemoryServices = [];
+    function readServiceRecords() {
+      try {
+        const saved = window.localStorage.getItem("3btechhub-services");
+        if (saved === null) return inMemoryServices;
+        const records = JSON.parse(saved);
+        return Array.isArray(records) ? records : [];
+      } catch (_) {
+        return inMemoryServices;
+      }
+    }
+    function writeServiceRecords(records) {
+      inMemoryServices = records;
+      try { window.localStorage.setItem("3btechhub-services", JSON.stringify(records)); }
+      catch (_) {}
+    }
+    function renderServiceList(stage) {
+      const records = readServiceRecords();
+      const list = document.createElement("div");
+      list.className = "service-list";
+      list.setAttribute("aria-live", "polite");
+      if (records.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "service-list__empty";
+        empty.textContent = "No service records yet.";
+        list.appendChild(empty);
+      }
+      records.forEach(record => {
+        const card = document.createElement("article");
+        card.className = "service-card";
+        const title = document.createElement("h2");
+        title.textContent = String(record.Name || "");
+        card.appendChild(title);
+        if (record.Description) {
+          const description = document.createElement("p");
+          description.className = "service-card__description";
+          description.textContent = String(record.Description);
+          card.appendChild(description);
+        }
+        if (record.Slug) {
+          const slug = document.createElement("p");
+          slug.className = "service-card__slug";
+          slug.textContent = String(record.Slug);
+          card.appendChild(slug);
+        }
+        [["Region", record.Region], ["Role", record.Role]].forEach(([label, values]) => {
+          const items = Array.isArray(values) ? values : [];
+          if (items.length === 0) return;
+          const row = document.createElement("p");
+          row.className = "service-card__meta";
+          const name = document.createElement("strong");
+          name.textContent = label + ": ";
+          row.appendChild(name);
+          row.appendChild(document.createTextNode(items.join(", ")));
+          card.appendChild(row);
+        });
+        list.appendChild(card);
+      });
+      stage.appendChild(list);
+    }
+    function renderHomeSections(stage) {
+      const sections = [
+        { name: "Service", order: 1 },
+        { name: "Product", order: 2 },
+        { name: "Technician", order: 3 },
+        { name: "Workshop", order: 4 },
+        { name: "Gallery", order: 5 }
+      ];
+      const grid = document.createElement("div");
+      grid.className = "home-sections";
+      sections.sort((a, b) => a.order - b.order).forEach(section => {
+        const view = homePage.views.find(item => item.name === section.name);
+        if (!view) return;
+        const card = document.createElement("a");
+        card.className = "home-section";
+        card.href = hrefFor(homePage, view);
+        card.textContent = section.name;
+        grid.appendChild(card);
+      });
+      stage.appendChild(grid);
+    }
     function renderBody() {
       const state = currentRoute();
       const page = state.page;
@@ -434,22 +536,53 @@
         '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
         navigationMarkup() + notificationMarkup();
 
-      // Content / Service includes the Create Form component assigned in Notion.
+      const stage = bodyShell.querySelector(".view-stage");
+
+      // Home Page Section records: all five sections remain visible on Home / Overview.
+      if (page.id === "4426156ae4b381d68d7ee7c5aef0b823" &&
+          view.id === "4426156ae4b381e8ba11c6eb309f8e35") {
+        renderHomeSections(stage);
+      }
+
+      // Data Flow: Create Service. Uses only the five fields in the existing Service schema.
       if (page.id === "4426156ae4b381d7a26efb1c7a98ea37" &&
           view.id === "4426156ae4b381af8d16ea30c9c1d8a5") {
-        const stage = bodyShell.querySelector(".view-stage");
+        const status = document.createElement("p");
+        status.className = "service-form__status";
+        status.setAttribute("role", "status");
         const form = window.createForm({
           fields: [
             { name: "Name", label: "Name", type: "text" },
             { name: "Description", label: "Description", type: "textarea" },
             { name: "Slug", label: "Slug", type: "text" },
-            { name: "Region", label: "Region", type: "checklist" },
-            { name: "Role", label: "Role", type: "checklist" }
-          ]
+            { name: "Region", label: "Region", type: "checklist", placeholder: "Separate multiple values with commas" },
+            { name: "Role", label: "Role", type: "checklist", placeholder: "Separate multiple values with commas" }
+          ],
+          submitLabel: "Create Service",
+          onSubmit: values => {
+            const records = readServiceRecords();
+            records.push({
+              Name: values.Name || "",
+              Description: values.Description || "",
+              Slug: values.Slug || "",
+              Region: Array.isArray(values.Region) ? values.Region : [],
+              Role: Array.isArray(values.Role) ? values.Role : []
+            });
+            writeServiceRecords(records);
+            status.textContent = "Service saved on this device.";
+            form.reset();
+          }
         });
+        form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
-        stage.appendChild(form);
+        stage.append(form, status);
+      }
+
+      // Data Flow: Display Services reads the same Service fields on Home / Service.
+      if (page.id === "4426156ae4b381d68d7ee7c5aef0b823" &&
+          view.id === "4426156ae4b381719bdfc51cb6f3a5a9") {
+        renderServiceList(stage);
       }
 
       applyColorMode(activeColorMode());
