@@ -688,7 +688,7 @@
       // Data Flow: Create Service. Uses only the five fields in the existing Service schema.
       if (routeKey === "content/service") {
         const status = document.createElement("p");
-        status.className = "service-form__status";
+        status.className = "create-form__status";
         status.setAttribute("role", "status");
         let listCard = createDataListCard(readServiceRecords(), ["Slug", "Region", "Role"]);
         const form = window.createForm({
@@ -717,7 +717,6 @@
             form.reset();
           }
         });
-        form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
         stage.append(form, status, listCard);
@@ -727,7 +726,7 @@
       // whose input types are explicitly defined in the Notion Fields database.
       else if (routeKey === "administration/role") {
         const status = document.createElement("p");
-        status.className = "service-form__status";
+        status.className = "create-form__status";
         status.setAttribute("role", "status");
         let listCard = createDataListCard(readRoleRecords(), ["Assigned Permission"]);
         const form = window.createForm({
@@ -752,7 +751,6 @@
             form.reset();
           }
         });
-        form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
         stage.append(form, status, listCard);
@@ -761,7 +759,7 @@
       // Data Flow: Create Region writes the defined fields to the existing Region table.
       else if (routeKey === "preferences/region") {
         const status = document.createElement("p");
-        status.className = "service-form__status";
+        status.className = "create-form__status";
         status.setAttribute("role", "status");
         let listCard = createDataListCard(readReferenceRecords("Region"));
         const form = window.createForm({
@@ -784,7 +782,6 @@
             form.reset();
           }
         });
-        form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
         stage.append(form, status, listCard);
