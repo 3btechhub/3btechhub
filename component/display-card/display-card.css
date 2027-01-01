@@ -1,0 +1,35 @@
+/* Component: Display Card. Content, fields and layout are configured by each use case. */
+.component--display-card {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+.display-card__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+.display-card__content {
+  min-width: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.display-card__field {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+.display-card__label { color: var(--color-text-secondary); }
+.display-card__footer {
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+}
