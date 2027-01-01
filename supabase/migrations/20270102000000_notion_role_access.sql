@@ -17,6 +17,7 @@ alter table public.region enable row level security;
 
 revoke all on table public.service, public.role, public.region from anon, authenticated;
 grant select, insert, update, delete on table public.service, public.role, public.region to authenticated;
+grant select on table public.service to anon;
 
 do $$
 declare p record;
@@ -37,8 +38,11 @@ using ((select auth.jwt()->'app_metadata'->>'role') = 'Owner')
 with check ((select auth.jwt()->'app_metadata'->>'role') = 'Owner');
 
 create policy "Visitor read service"
-on public.service for select to authenticated
-using ((select auth.jwt()->'app_metadata'->>'role') = 'Visitor');
+on public.service for select to anon, authenticated
+using (
+  (select auth.role()) = 'anon'
+  or (select auth.jwt()->'app_metadata'->>'role') = 'Visitor'
+);
 
 create policy "Owner full access to role"
 on public.role for all to authenticated
