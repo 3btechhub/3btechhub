@@ -1,36 +1,7 @@
-/* View entity: Home / Service. Displays records read by the Display Services Data Flow. */
+/* View entity: Home / Service. Owns only the list arrangement. */
 .service-list {
   display: grid;
   gap: var(--space-4);
-}
-.service-list__empty {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-.service-card {
+  width: 100%;
   min-width: 0;
-  padding: var(--space-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }
-.service-card h2 {
-  margin: 0 0 var(--space-2);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-xl);
-}
-.service-card__description {
-  margin: 0 0 var(--space-3);
-  color: var(--color-text-secondary);
-  line-height: var(--line-height-relaxed);
-  white-space: pre-wrap;
-}
-.service-card__slug,
-.service-card__meta {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  overflow-wrap: anywhere;
-}
-.service-card__meta strong { color: var(--color-text-secondary); }
