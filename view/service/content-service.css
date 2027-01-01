@@ -1,6 +1,9 @@
 /* View entity: Content / Service. Create Form is assigned to this View in Notion. */
 .service-create-form {
-  max-width: 48rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
   padding: var(--space-5);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
