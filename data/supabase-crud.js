@@ -190,8 +190,8 @@ async function renderStage() {
   try {
     if(route==="content/service")await renderServiceAdmin(stage);
     else if(route==="home/service")await renderPublicServices(stage);
-    else if(route==="administration/role")await renderSimpleCrud(stage,"roles","Role records",true);
-    else if(route==="preferences/region")await renderSimpleCrud(stage,"regions","Region records",false);
+    else if(route==="administration/role")await renderSimpleCrud(stage,"role","Role records",true);
+    else if(route==="preferences/region")await renderSimpleCrud(stage,"region","Region records",false);
   } catch(error) {
     stage.replaceChildren(el("p",{class:"data-crud__status","role":"alert"},"Supabase error: "+escapeHtml(error.message)));
   }
