@@ -684,8 +684,8 @@
       const routeKey = page.slug + "/" + view.slug;
       stage.dataset.route = routeKey;
 
-      // Data Flow: Create Service. Uses only the five fields in the existing Service schema.
-      if (routeKey === "content/service") {
+      // Data Flow handlers are independent operations. Views reference them by relation.
+      function renderCreateServiceFlow(stage) {
         const status = document.createElement("p");
         status.className = "create-form__status";
         status.setAttribute("role", "status");
@@ -721,9 +721,7 @@
         stage.append(form, status, listCard);
       }
 
-      // Data Flow: Create Role. Uses the existing Role table and only fields
-      // whose input types are explicitly defined in the Notion Fields database.
-      else if (routeKey === "administration/role") {
+      function renderCreateRoleFlow(stage) {
         const status = document.createElement("p");
         status.className = "create-form__status";
         status.setAttribute("role", "status");
@@ -755,8 +753,7 @@
         stage.append(form, status, listCard);
       }
 
-      // Data Flow: Create Region writes the defined fields to the existing Region table.
-      else if (routeKey === "preferences/region") {
+      function renderCreateRegionFlow(stage) {
         const status = document.createElement("p");
         status.className = "create-form__status";
         status.setAttribute("role", "status");
@@ -786,10 +783,58 @@
         stage.append(form, status, listCard);
       }
 
-      // Data Flow: Display Services reads the same Service fields on Home / Service.
-      else if (routeKey === "home/service") {
-        renderServiceList(stage);
+      // These identifiers and relations mirror the Notion Data Flow records.
+      const dataFlowDefinitions = {
+        "4486156ae4b3814e98a5d5ad70f5d183": {
+          name: "Create Service",
+          componentIds: ["4446156ae4b38134a8f0cd08c53a5fad", "4486156ae4b38152a410cd13e4c0902e", "4486156ae4b381b58417c90c6d600801"],
+          dataSourceId: "4446156ae4b380f39c56c03d0e87b37a",
+          operation: "Create",
+          trigger: "Form Submit",
+          render: renderCreateServiceFlow
+        },
+        "4486156ae4b380fda664d670e754683e": {
+          name: "Create Role",
+          componentIds: ["4446156ae4b38134a8f0cd08c53a5fad"],
+          dataSourceId: "4486156ae4b380e8905ec3eb7087a81b",
+          operation: "Create",
+          trigger: "Form Submit",
+          render: renderCreateRoleFlow
+        },
+        "4486156ae4b3801081f7ed7de607bb25": {
+          name: "Create Region",
+          componentIds: ["4446156ae4b38134a8f0cd08c53a5fad"],
+          dataSourceId: "4486156ae4b38011bf55c938029a0e28",
+          operation: "Create",
+          trigger: "Form Submit",
+          render: renderCreateRegionFlow
+        },
+        "4486156ae4b3810386f1ed6388033cf4": {
+          name: "Display Services",
+          componentIds: ["4486156ae4b38166b884ff175b2bb084"],
+          dataSourceId: "4446156ae4b380f39c56c03d0e87b37a",
+          operation: "Read",
+          trigger: "Data Request",
+          render: renderServiceList
+        }
+      };
+
+      const viewDataFlows = {
+        "4426156ae4b381af8d16ea30c9c1d8a5": ["4486156ae4b3814e98a5d5ad70f5d183"],
+        "4426156ae4b381b09cb1de97d7976785": ["4486156ae4b380fda664d670e754683e"],
+        "4426156ae4b3819eb241c3a82a37b8c9": ["4486156ae4b3801081f7ed7de607bb25"],
+        "4426156ae4b381719bdfc51cb6f3a5a9": ["4486156ae4b3810386f1ed6388033cf4"]
+      };
+
+      function renderViewDataFlows(view, stage) {
+        const flowIds = viewDataFlows[view.id] || [];
+        flowIds.forEach(flowId => {
+          const flow = dataFlowDefinitions[flowId];
+          if (flow && typeof flow.render === "function") flow.render(stage);
+        });
       }
+
+      renderViewDataFlows(view, stage);
 
       applyColorMode(activeColorMode());
     }
