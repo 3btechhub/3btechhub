@@ -28,7 +28,14 @@
     </main>
     <footer id="footer-shell" class="shell shell--footer" aria-label="Footer Shell" data-shell="Footer"></footer>
   </div>
-  <script>
+  <script type="module">
+    import { createBrandLogo } from "./component/brand-logo/brand-logo.js";
+    import { createBrandTitle } from "./component/brand-title/brand-title.js";
+    import { createDocumentTitle } from "./component/document-title/document-title.js";
+    import { activeColorMode, applyColorMode, toggleColorMode } from "./component/color-mode/color-mode.js";
+    import { navigationMarkup, toggleNavigation } from "./area/navigation-menu/navigation-menu.js";
+    import { notificationMarkup, toggleNotification } from "./area/notification-panel/notification-panel.js";
+
     const pages = [
       {id:"4436156ae4b380d08646f9514953e66b",name:"Root",slug:"root",file:"/page/root/",views:[
         {id:"4436156ae4b380479a6be5d8b5a924d7",name:"Dashboard",slug:"dashboard",order:1,file:"/view/dashboard/"}
@@ -99,64 +106,6 @@
     const BASE = new URL(".", window.location.href).pathname.replace(/\/$/, "");
     const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-    function createBrandLogo(imageUrl, alt = "Brand Logo") {
-      const root = document.createElement("span");
-      root.className = "component--brand-logo";
-      root.dataset.brandLogo = "";
-      root.setAttribute("role", "img");
-      root.setAttribute("aria-label", alt);
-
-      const fallback = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      fallback.classList.add("component--brand-logo__fallback");
-      fallback.setAttribute("viewBox", "0 0 24 24");
-      fallback.setAttribute("aria-hidden", "true");
-      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-      use.setAttribute("href", BASE + "/icon/brand-logo/brand-logo.svg#brand-logo");
-      fallback.appendChild(use);
-
-      const image = document.createElement("img");
-      image.className = "component--brand-logo__image";
-      image.alt = alt;
-      image.hidden = true;
-      root.append(image, fallback);
-
-      let requestId = 0;
-      const showFallback = () => {
-        root.dataset.logoState = "fallback";
-        image.hidden = true;
-        fallback.hidden = false;
-      };
-      const showImage = () => {
-        root.dataset.logoState = "image";
-        image.hidden = false;
-        fallback.hidden = true;
-      };
-      const updateImage = imageUrl => {
-        const currentRequest = ++requestId;
-        image.onload = () => {
-          if (currentRequest === requestId) showImage();
-        };
-        image.onerror = () => {
-          if (currentRequest === requestId) showFallback();
-        };
-        if (!imageUrl) {
-          image.removeAttribute("src");
-          showFallback();
-          return;
-        }
-        showFallback();
-        image.src = imageUrl;
-        if (image.complete) {
-          if (image.naturalWidth > 0) showImage();
-          else showFallback();
-        }
-      };
-
-      root.updateImage = updateImage;
-      updateImage(imageUrl);
-      return root;
-    }
-
     const rootPage = pages.find(page => page.slug === "root");
     const homePage = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
@@ -192,7 +141,7 @@
           const logo = createBrandLogo(logoUrl || null);
           markup = '<a class="header-slot header-slot--brand" href="' + hrefFor(homePage, defaultView(homePage)) + '" aria-label="Home" title="Home">' + logo.outerHTML + '</a>';
         } else if (slot.contained === "Brand Title" && slot.action === "Nothing") {
-          markup = '<div class="header-slot header-slot--brand-title"><span class="component--brand-title">3B TECH HUB</span></div>';
+          markup = '<div class="header-slot header-slot--brand-title">${createBrandTitle().outerHTML}</div>';
         } else if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
           markup = '<button class="header-slot header-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
         } else {
@@ -258,26 +207,6 @@
     ];
     const navigationPreferenceItems = ["Color Mode"];
 
-    function navigationMarkup() {
-      const menuPages = navigationPageOrder.map(id => pages.find(page => page.id === id)).filter(Boolean);
-      const viewGroups = menuPages.map(page => {
-        const pageLink = '<a class="nav-page-link" href="' + hrefFor(page,defaultView(page)) + '">' + esc(page.name) + '</a>';
-        const links = page.views.slice().sort((a,b) => a.order-b.order).map(view =>
-          '<a class="nav-view" href="' + hrefFor(page,view) + '">' + esc(view.name) + '</a>'
-        ).join("");
-        return '<section class="nav-group"><h3>' + pageLink + '</h3><div class="nav-view-list">' + links + '</div></section>';
-      }).join("");
-      const preferences = navigationPreferenceItems.includes("Color Mode")
-        ? '<section class="navigation-preferences" aria-label="Preferences"><h3>Preferences</h3><div class="preference-item"><span class="preference-label">Color Mode</span><button class="color-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" data-color-mode-toggle><span class="color-mode-switch__track" aria-hidden="true"><span class="color-mode-switch__thumb"></span></span><span class="color-mode-switch__value">Light</span></button></div></section>'
-        : "";
-      return '<aside id="navigation-menu" class="navigation-menu area--navigation-menu" aria-label="Navigation Menu" hidden>' +
-        '<header class="navigation-heading"><h2>Navigation Menu</h2></header>' +
-        '<section class="navigation-links" aria-label="Links">' + viewGroups + '</section>' +
-        preferences + '</aside>';
-    }
-    function notificationMarkup() {
-      return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden><p>No Notification</p></aside>';
-    }
     function currentRoute() {
       let route = decodeURIComponent(window.location.hash.slice(1) || "/");
       route = "/" + route.replace(/^\/+|\/+$/g, "");
@@ -306,52 +235,6 @@
       }
       viewLink.href = BASE + view.file + page.slug + "-" + view.slug + ".css";
     }
-    function activeColorMode() {
-      const current = document.documentElement.getAttribute("data-color-mode");
-      if (current === "light" || current === "dark") return current;
-      try { return window.localStorage.getItem("3btechhub-color-mode") === "dark" ? "dark" : "light"; }
-      catch (_) { return "light"; }
-    }
-    function applyColorMode(mode) {
-      const active = mode === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-color-mode", active);
-      const toggle = document.querySelector("[data-color-mode-toggle]");
-      if (!toggle) return;
-      const dark = active === "dark";
-      toggle.setAttribute("aria-checked", String(dark));
-      toggle.setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " mode");
-      const value = toggle.querySelector(".color-mode-switch__value");
-      if (value) value.textContent = dark ? "Dark" : "Light";
-    }
-    function toggleColorMode() {
-      const next = activeColorMode() === "dark" ? "light" : "dark";
-      try { window.localStorage.setItem("3btechhub-color-mode", next); } catch (_) {}
-      applyColorMode(next);
-    }
-    function toggleNavigation(force) {
-      const menu = document.getElementById("navigation-menu");
-      if (!menu) return;
-      const open = typeof force === "boolean" ? force : menu.hidden;
-      menu.hidden = !open;
-      const trigger = document.querySelector("[data-navigation-toggle]");
-      if (trigger) {
-        trigger.setAttribute("aria-expanded", String(open));
-        trigger.setAttribute("aria-label", open ? "Close Navigation Menu" : "Open Navigation Menu");
-        const icon = trigger.querySelector("use");
-        if (icon) icon.setAttribute("href", BASE + "/icon/navigation/navigation.svg#" + (open ? "close" : "menu"));
-      }
-    }
-    function toggleNotification(force) {
-      const panel = document.getElementById("notification-panel");
-      if (!panel) return;
-      const open = typeof force === "boolean" ? force : panel.hidden;
-      panel.hidden = !open;
-      const trigger = document.querySelector("[data-notification-toggle]");
-      if (trigger) {
-        trigger.setAttribute("aria-expanded", String(open));
-        trigger.setAttribute("aria-label", open ? "Close Notification Panel" : "Open Notification Panel");
-      }
-    }
     function renderBody() {
       const state = currentRoute();
       const page = state.page;
@@ -360,9 +243,9 @@
       document.title = view.name + " | 3B TECH HUB";
       bodyShell.innerHTML =
         '<section class="view-content" data-page="' + esc(page.name) + '" data-view="' + esc(view.name) + '">' +
-        '<div class="view-heading component--document-title" data-component="Document Title"><h1>' + esc(view.name) + '</h1></div>' +
+        createDocumentTitle(view.name).outerHTML +
         '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
-        navigationMarkup() + notificationMarkup();
+        navigationMarkup({pages,pageOrder:navigationPageOrder,preferences:navigationPreferenceItems,hrefFor,esc}) + notificationMarkup();
 
       const stage = bodyShell.querySelector(".view-stage");
       const routeKey = page.slug + "/" + view.slug;
