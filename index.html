@@ -14,10 +14,8 @@
   <link rel="stylesheet" href="./component/brand-title/brand-title.css">
   <link rel="stylesheet" href="./component/brand-logo/brand-logo.css">
   <link rel="stylesheet" href="./component/create-form/create-form.css">
-  <link rel="stylesheet" href="./component/checklist/checklist.css">
   <link rel="stylesheet" href="./component/display-card/display-card.css">
   <link rel="stylesheet" href="./component/list-card/list-card.css">
-  <link rel="stylesheet" href="./component/slug/slug.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
   <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
   <link rel="stylesheet" href="./area/notification-panel/notification-panel.css">
@@ -159,285 +157,6 @@
       return root;
     }
 
-    // Shared Slug component behaviour, matching the Notion Slug formula.
-    window.slugify = function (value) {
-      return String(value == null ? "" : value)
-        .toLowerCase()
-        .replaceAll(" ", "-")
-        .replace(/[^a-z0-9-]/g, "");
-    };
-
-    // Checklist options are loaded from their respective existing Notion data sources.
-    // Role and Region use their own existing tables; no duplicate tables are created.
-    function referenceStorageKey(source) {
-      const name = String(source || "").toLowerCase();
-      if (name === "role") return "3btechhub-role-records";
-      if (name === "administration") return "3btechhub-administration-records";
-      if (name === "region") return "3btechhub-region-records";
-      return "3btechhub-" + name + "-records";
-    }
-    function readReferenceRecords(source) {
-      const key = referenceStorageKey(source);
-      try {
-        const records = JSON.parse(window.localStorage.getItem(key) || "[]");
-        return Array.isArray(records) ? records : [];
-      } catch (_) {
-        return [];
-      }
-    }
-    function writeReferenceRecords(source, records) {
-      try { window.localStorage.setItem(referenceStorageKey(source), JSON.stringify(records)); }
-      catch (_) {}
-    }
-    function referenceOptions(source) {
-      return readReferenceRecords(source).map(record => {
-        const name = typeof record === "string" ? record : record && (record.Name ?? record.name);
-        return name == null || String(name).trim() === "" ? null : { value: String(name), label: String(name) };
-      }).filter(Boolean);
-    }
-
-    // Generic Create Form component. Field definitions and behavior are supplied by each use case.
-    window.createForm = function (configuration = {}) {
-      const config = configuration || {};
-      const form = document.createElement("form");
-      form.className = ["component--create-form", config.className || ""].filter(Boolean).join(" ");
-      form.noValidate = Boolean(config.noValidate);
-      const fields = Array.isArray(config.fields) ? config.fields : [];
-      const orderedFields = fields.map((fieldConfig, index) => ({ fieldConfig, index }))
-        .sort((a, b) => {
-          const sourceIndex = item => item.fieldConfig && String(item.fieldConfig.type).toLowerCase() === "slug"
-            ? fields.findIndex(field => field && field.name === item.fieldConfig.sourceField)
-            : item.index;
-          const rank = item => {
-            const source = sourceIndex(item);
-            return String(item.fieldConfig && item.fieldConfig.type).toLowerCase() === "slug" && source >= 0
-              ? source - 0.5
-              : item.index;
-          };
-          return rank(a) - rank(b);
-        });
-
-      orderedFields.forEach(({ fieldConfig, index }) => {
-        const field = fieldConfig || {};
-        const name = String(field.name || "field-" + (index + 1));
-        const type = String(field.type || "text").toLowerCase();
-        const wrapper = document.createElement("div");
-        wrapper.className = "create-form__field";
-        wrapper.dataset.field = name;
-
-        if (field.label) {
-          const label = document.createElement("label");
-          label.className = "create-form__label";
-          label.htmlFor = "create-form-" + index;
-          label.textContent = String(field.label);
-          wrapper.appendChild(label);
-        }
-
-        let control;
-        if (type === "textarea") {
-          control = document.createElement("textarea");
-          control.rows = Number(field.rows) > 0 ? Number(field.rows) : 3;
-        } else if (type === "select") {
-          control = document.createElement("select");
-          (Array.isArray(field.options) ? field.options : []).forEach(optionConfig => {
-            const option = document.createElement("option");
-            const optionValue = typeof optionConfig === "object" ? optionConfig.value : optionConfig;
-            option.value = String(optionValue == null ? "" : optionValue);
-            option.textContent = String(typeof optionConfig === "object" ? (optionConfig.label ?? optionValue) : optionConfig);
-            control.appendChild(option);
-          });
-        } else if (type === "checklist") {
-          control = document.createElement("div");
-          control.dataset.checklist = "true";
-          control.setAttribute("role", "group");
-          control.setAttribute("aria-label", String(field.label || name));
-        } else {
-          control = document.createElement("input");
-          control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
-          if (type === "slug") {
-            control.dataset.slug = "true";
-            wrapper.classList.add("component--slug");
-          }
-        }
-
-        control.id = "create-form-" + index;
-        control.name = name;
-        control.className = type === "checklist" ? "component--checklist" : "create-form__control";
-        if (field.placeholder) control.placeholder = String(field.placeholder);
-        if (field.required) control.required = true;
-        if (field.disabled) control.disabled = true;
-        if (field.readOnly) control.readOnly = true;
-        if (field.value !== undefined && type !== "file" && type !== "checklist") {
-          if (type === "checkbox") control.checked = Boolean(field.value);
-          else control.value = String(field.value);
-        }
-        if (field.min !== undefined) control.min = String(field.min);
-        if (field.max !== undefined) control.max = String(field.max);
-        if (field.step !== undefined) control.step = String(field.step);
-        if (typeof field.onInput === "function") control.addEventListener("input", event => field.onInput(event, form));
-        if (typeof field.onChange === "function") control.addEventListener("change", event => field.onChange(event, form));
-        wrapper.appendChild(control);
-
-        if (type === "checklist") {
-          const selectedValues = Array.isArray(field.value) ? field.value.map(String) : [];
-          const addChecklistOption = optionConfig => {
-            const option = optionConfig && typeof optionConfig === "object"
-              ? optionConfig
-              : { value: optionConfig, label: optionConfig };
-            const value = String(option.value == null ? "" : option.value);
-            if (!value) return;
-            const row = document.createElement("label");
-            row.className = "checklist__option";
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.className = "checklist__checkbox";
-            checkbox.value = value;
-            checkbox.checked = Boolean(option.checked) || selectedValues.includes(value);
-            checkbox.dataset.checklistOption = "true";
-            const text = document.createElement("span");
-            text.className = "checklist__text";
-            text.textContent = String(option.label == null ? value : option.label);
-            row.append(checkbox, text);
-            control.appendChild(row);
-          };
-          const options = field.dataSource
-            ? referenceOptions(field.dataSource)
-            : (Array.isArray(field.options) ? field.options : []);
-          options.forEach(addChecklistOption);
-        }
-
-        if (field.helpText) {
-          const help = document.createElement("small");
-          help.className = "create-form__help";
-          help.textContent = String(field.helpText);
-          wrapper.appendChild(help);
-        }
-        form.appendChild(wrapper);
-      });
-
-      // Slug fields stay above their source Title/Name field and share one behaviour.
-      fields.forEach((fieldConfig, index) => {
-        const field = fieldConfig || {};
-        if (String(field.type || "").toLowerCase() !== "slug" || !field.sourceField) return;
-        const slugControl = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
-        const sourceControl = form.elements.namedItem(String(field.sourceField));
-        if (!slugControl || !sourceControl) return;
-        let manuallyEdited = Boolean(slugControl.value);
-        const updateFromSource = () => {
-          if (!manuallyEdited) slugControl.value = window.slugify(sourceControl.value);
-        };
-        if (!manuallyEdited) updateFromSource();
-        sourceControl.addEventListener("input", updateFromSource);
-        slugControl.addEventListener("input", () => {
-          manuallyEdited = true;
-          const normalized = window.slugify(slugControl.value);
-          if (slugControl.value !== normalized) {
-            const cursor = slugControl.selectionStart;
-            slugControl.value = normalized;
-            if (typeof cursor === "number") {
-              const nextCursor = Math.min(normalized.length, cursor);
-              slugControl.setSelectionRange(nextCursor, nextCursor);
-            }
-          }
-        });
-      });
-
-      if (fields.length === 0 && config.emptyMessage) {
-        const empty = document.createElement("p");
-        empty.className = "create-form__empty";
-        empty.textContent = String(config.emptyMessage);
-        form.appendChild(empty);
-      }
-
-      if (config.submitLabel) {
-        const actions = document.createElement("div");
-        actions.className = "create-form__actions";
-        const submit = document.createElement("button");
-        submit.type = "submit";
-        submit.className = "create-form__submit";
-        submit.textContent = String(config.submitLabel);
-        actions.appendChild(submit);
-        form.appendChild(actions);
-      }
-
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
-        const values = {};
-        fields.forEach((fieldConfig, index) => {
-          const field = fieldConfig || {};
-          const fieldName = String(field.name || "field-" + (index + 1));
-          const fieldWrapper = Array.from(form.querySelectorAll("[data-field]"))
-            .find(wrapper => wrapper.dataset.field === fieldName);
-          const checklistControl = fieldWrapper && fieldWrapper.querySelector("[data-checklist='true']");
-          const control = checklistControl || form.elements.namedItem(fieldName);
-          if (control) values[fieldName] = control.dataset.slug === "true"
-            ? window.slugify(control.value)
-            : control.dataset.checklist === "true"
-              ? Array.from(control.querySelectorAll("[data-checklist-option]:checked")).map(option => option.value)
-              : control.multiple
-                ? Array.from(control.selectedOptions).map(option => option.value)
-                : control.type === "checkbox" ? control.checked : control.value;
-        });
-        if (typeof config.onSubmit === "function") config.onSubmit(values, event, form);
-        form.dispatchEvent(new CustomEvent("createform:submit", { bubbles: true, detail: { values } }));
-      });
-      return form;
-    };
-
-    // Generic Display Card component. Content and fields are supplied by each use case.
-    window.createDisplayCard = function (configuration = {}) {
-      const config = configuration || {};
-      const card = document.createElement(config.element || "article");
-      card.className = ["component--display-card", config.className || ""].filter(Boolean).join(" ");
-      if (config.title !== undefined && config.title !== null && config.title !== "") {
-        const heading = document.createElement(config.headingLevel || "h2");
-        heading.className = "display-card__title";
-        heading.textContent = String(config.title);
-        card.appendChild(heading);
-      }
-      if (config.content !== undefined && config.content !== null && config.content !== "") {
-        const content = document.createElement("div");
-        content.className = "display-card__content";
-        if (typeof config.content === "string") content.textContent = config.content;
-        else if (config.content instanceof Node) content.appendChild(config.content);
-        card.appendChild(content);
-      }
-      (Array.isArray(config.fields) ? config.fields : []).forEach(item => {
-        if (!item || item.value === undefined || item.value === null || item.value === "") return;
-        const row = document.createElement("p");
-        row.className = "display-card__field";
-        if (item.label) {
-          const label = document.createElement("strong");
-          label.className = "display-card__label";
-          label.textContent = String(item.label) + ": ";
-          row.appendChild(label);
-        }
-        row.appendChild(document.createTextNode(Array.isArray(item.value) ? item.value.join(", ") : String(item.value)));
-        card.appendChild(row);
-      });
-      if (config.footer !== undefined && config.footer !== null && config.footer !== "") {
-        const footer = document.createElement("footer");
-        footer.className = "display-card__footer";
-        if (typeof config.footer === "string") footer.textContent = config.footer;
-        else if (config.footer instanceof Node) footer.appendChild(config.footer);
-        card.appendChild(footer);
-      }
-      return card;
-    };
-
-    // Generic List Card component. Each existing record is presented with the shared Display Card.
-    window.createListCard = function (configuration = {}) {
-      const config = configuration || {};
-      const list = document.createElement(config.element || "div");
-      list.className = ["component--list-card", config.className || ""].filter(Boolean).join(" ");
-      (Array.isArray(config.items) ? config.items : []).forEach(item => {
-        const cardConfig = typeof item === "string" ? { title: item } : (item || {});
-        list.appendChild(window.createDisplayCard(cardConfig));
-      });
-      return list;
-    };
-
     const rootPage = pages.find(page => page.slug === "root");
     const homePage = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
@@ -525,20 +244,39 @@
         return '<div class="footer-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
       }).join("") + '</div>';
     }
+    // Navigation Menu Items snapshot from the Notion Navigation Menu Items database.
+    const navigationPageOrder = [
+      "4436156ae4b380d08646f9514953e66b",
+      "4426156ae4b381d68d7ee7c5aef0b823",
+      "4426156ae4b381d7a26efb1c7a98ea37",
+      "4426156ae4b38174acadfb89458842f1",
+      "4426156ae4b3811ca120f9a0d69cd348",
+      "4426156ae4b3811798cee00584e48ca0",
+      "4426156ae4b3818c961df185cb3e00af",
+      "4426156ae4b38196a5b2decb4a20ce2f",
+      "4426156ae4b3814c9f30fba3e1b36d94"
+    ];
+    const navigationPreferenceItems = ["Color Mode"];
+
     function navigationMarkup() {
-      const viewGroups = pages.map(page => {
+      const menuPages = navigationPageOrder.map(id => pages.find(page => page.id === id)).filter(Boolean);
+      const viewGroups = menuPages.map(page => {
+        const pageLink = '<a class="nav-page-link" href="' + hrefFor(page,defaultView(page)) + '">' + esc(page.name) + '</a>';
         const links = page.views.slice().sort((a,b) => a.order-b.order).map(view =>
           '<a class="nav-view" href="' + hrefFor(page,view) + '">' + esc(view.name) + '</a>'
         ).join("");
-        return '<section class="nav-group"><h3>' + esc(page.name) + '</h3><div class="nav-view-list">' + links + '</div></section>';
+        return '<section class="nav-group"><h3>' + pageLink + '</h3><div class="nav-view-list">' + links + '</div></section>';
       }).join("");
+      const preferences = navigationPreferenceItems.includes("Color Mode")
+        ? '<section class="navigation-preferences" aria-label="Preferences"><h3>Preferences</h3><div class="preference-item"><span class="preference-label">Color Mode</span><button class="color-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" data-color-mode-toggle><span class="color-mode-switch__track" aria-hidden="true"><span class="color-mode-switch__thumb"></span></span><span class="color-mode-switch__value">Light</span></button></div></section>'
+        : "";
       return '<aside id="navigation-menu" class="navigation-menu area--navigation-menu" aria-label="Navigation Menu" hidden>' +
         '<header class="navigation-heading"><h2>Navigation Menu</h2></header>' +
         '<section class="navigation-links" aria-label="Links">' + viewGroups + '</section>' +
-        '<section class="navigation-preferences" aria-label="Preferences"><h3>Preferences</h3><div class="preference-item"><span class="preference-label">Color Mode</span><button class="color-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" data-color-mode-toggle><span class="color-mode-switch__track" aria-hidden="true"><span class="color-mode-switch__thumb"></span></span><span class="color-mode-switch__value">Light</span></button></div></section></aside>';
+        preferences + '</aside>';
     }
     function notificationMarkup() {
-      return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden></aside>';
+      return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden><p>No Notification</p></aside>';
     }
     function currentRoute() {
       let route = decodeURIComponent(window.location.hash.slice(1) || "/");
@@ -614,60 +352,6 @@
         trigger.setAttribute("aria-label", open ? "Close Notification Panel" : "Open Notification Panel");
       }
     }
-    // Data Flow: Create Service writes the existing Service schema fields to browser storage.
-    // The Notion Database registry defines the schema; it is not a hosted record store.
-    let inMemoryServices = [];
-    function readServiceRecords() {
-      try {
-        const saved = window.localStorage.getItem("3btechhub-services");
-        if (saved === null) return inMemoryServices;
-        const records = JSON.parse(saved);
-        return Array.isArray(records) ? records : [];
-      } catch (_) {
-        return inMemoryServices;
-      }
-    }
-    function writeServiceRecords(records) {
-      inMemoryServices = records;
-      try { window.localStorage.setItem("3btechhub-services", JSON.stringify(records)); }
-      catch (_) {}
-    }
-    // Data Flow: Create Role writes only the defined fields to the existing Role table.
-    function readRoleRecords() {
-      return readReferenceRecords("Role");
-    }
-    function writeRoleRecords(records) {
-      writeReferenceRecords("Role", records);
-    }
-    function renderServiceList(stage) {
-      const records = readServiceRecords();
-      const list = document.createElement("div");
-      list.className = "service-list";
-      list.setAttribute("aria-live", "polite");
-      records.forEach(record => {
-        const card = window.createDisplayCard({
-          title: record.Name || "",
-          content: record.Description || "",
-          fields: [
-            { label: "Slug", value: record.Slug },
-            { label: "Region", value: record.Region },
-            { label: "Role", value: record.Role }
-          ]
-        });
-        list.appendChild(card);
-      });
-      stage.appendChild(list);
-    }
-    function createDataListCard(records, extraFields = []) {
-      return window.createListCard({
-        className: "entity-record-list",
-        items: records.map(record => ({
-          title: record.Name || "",
-          content: record.Description || "",
-          fields: extraFields.map(name => ({ label: name, value: record[name] }))
-        }))
-      });
-    }
     function renderBody() {
       const state = currentRoute();
       const page = state.page;
@@ -723,6 +407,9 @@
     renderFooter();
     renderBody();
   </script>
-  <script type="module" src="./data/supabase-crud.js"></script>
+  <script type="module" src="./view/service/content-service.js"></script>
+  <script type="module" src="./view/service/home-service.js"></script>
+  <script type="module" src="./view/role/administration-role.js"></script>
+  <script type="module" src="./view/region/preferences-region.js"></script>
 </body>
 </html>
