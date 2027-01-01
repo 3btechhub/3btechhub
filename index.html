@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./component/brand-logo/brand-logo.css">
   <link rel="stylesheet" href="./component/create-form/create-form.css">
   <link rel="stylesheet" href="./component/display-card/display-card.css">
+  <link rel="stylesheet" href="./component/slug/slug.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
   <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
   <link rel="stylesheet" href="./area/notification-panel/notification-panel.css">
@@ -156,6 +157,17 @@
       return root;
     }
 
+    // Shared Slug component behaviour: lowercase and replace whitespace with hyphens.
+    window.slugify = function (value) {
+      return String(value == null ? "" : value)
+        .normalize("NFKC")
+        .toLowerCase()
+        .trim()
+        .replace(/\\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    };
+
     // Generic Create Form component. Field definitions and behavior are supplied by each use case.
     window.createForm = function (configuration = {}) {
       const config = configuration || {};
@@ -163,8 +175,21 @@
       form.className = ["component--create-form", config.className || ""].filter(Boolean).join(" ");
       form.noValidate = Boolean(config.noValidate);
       const fields = Array.isArray(config.fields) ? config.fields : [];
+      const orderedFields = fields.map((fieldConfig, index) => ({ fieldConfig, index }))
+        .sort((a, b) => {
+          const sourceIndex = item => item.fieldConfig && String(item.fieldConfig.type).toLowerCase() === "slug"
+            ? fields.findIndex(field => field && field.name === item.fieldConfig.sourceField)
+            : item.index;
+          const rank = item => {
+            const source = sourceIndex(item);
+            return String(item.fieldConfig && item.fieldConfig.type).toLowerCase() === "slug" && source >= 0
+              ? source - 0.5
+              : item.index;
+          };
+          return rank(a) - rank(b);
+        });
 
-      fields.forEach((fieldConfig, index) => {
+      orderedFields.forEach(({ fieldConfig, index }) => {
         const field = fieldConfig || {};
         const name = String(field.name || "field-" + (index + 1));
         const type = String(field.type || "text").toLowerCase();
@@ -201,6 +226,10 @@
         } else {
           control = document.createElement("input");
           control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
+          if (type === "slug") {
+            control.dataset.slug = "true";
+            wrapper.classList.add("component--slug");
+          }
         }
 
         control.id = "create-form-" + index;
@@ -230,6 +259,33 @@
         form.appendChild(wrapper);
       });
 
+      // Slug fields stay above their source Title/Name field and share one behaviour.
+      fields.forEach((fieldConfig, index) => {
+        const field = fieldConfig || {};
+        if (String(field.type || "").toLowerCase() !== "slug" || !field.sourceField) return;
+        const slugControl = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
+        const sourceControl = form.elements.namedItem(String(field.sourceField));
+        if (!slugControl || !sourceControl) return;
+        let manuallyEdited = Boolean(slugControl.value);
+        const updateFromSource = () => {
+          if (!manuallyEdited) slugControl.value = window.slugify(sourceControl.value);
+        };
+        if (!manuallyEdited) updateFromSource();
+        sourceControl.addEventListener("input", updateFromSource);
+        slugControl.addEventListener("input", () => {
+          manuallyEdited = true;
+          const normalized = window.slugify(slugControl.value);
+          if (slugControl.value !== normalized) {
+            const cursor = slugControl.selectionStart;
+            slugControl.value = normalized;
+            if (typeof cursor === "number") {
+              const nextCursor = Math.min(normalized.length, cursor);
+              slugControl.setSelectionRange(nextCursor, nextCursor);
+            }
+          }
+        });
+      });
+
       if (fields.length === 0 && config.emptyMessage) {
         const empty = document.createElement("p");
         empty.className = "create-form__empty";
@@ -255,9 +311,11 @@
         fields.forEach((fieldConfig, index) => {
           const field = fieldConfig || {};
           const control = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
-          if (control) values[control.name] = control.dataset.checklist === "true"
-            ? control.value.split(",").map(value => value.trim()).filter(Boolean)
-            : control.multiple
+          if (control) values[control.name] = control.dataset.slug === "true"
+            ? window.slugify(control.value)
+            : control.dataset.checklist === "true"
+              ? control.value.split(",").map(value => value.trim()).filter(Boolean)
+              : control.multiple
               ? Array.from(control.selectedOptions).map(option => option.value)
               : control.type === "checkbox" ? control.checked : control.value;
         });
@@ -576,9 +634,9 @@
         status.setAttribute("role", "status");
         const form = window.createForm({
           fields: [
+            { name: "Slug", label: "Slug", type: "slug", sourceField: "Name" },
             { name: "Name", label: "Name", type: "text" },
             { name: "Description", label: "Description", type: "textarea" },
-            { name: "Slug", label: "Slug", type: "text" },
             { name: "Region", label: "Region", type: "checklist", placeholder: "Separate multiple values with commas" },
             { name: "Role", label: "Role", type: "checklist", placeholder: "Separate multiple values with commas" }
           ],
