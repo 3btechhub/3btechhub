@@ -12,7 +12,8 @@
   box-sizing: border-box;
   width: 50vw;
   height: 50vh;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: var(--space-5);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -48,4 +49,16 @@
 #body-shell.shell--body {
   box-sizing: border-box;
   width: min(calc(100% - 2rem), var(--container-xl));
+}
+
+.nav-page-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+.nav-page-link:hover {
+  color: var(--color-brand-primary);
+}
+.nav-page-link:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-brand-primary);
+  outline-offset: 2px;
 }
