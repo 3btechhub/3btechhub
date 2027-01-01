@@ -1,1 +1,14 @@
-/* View entity: Content / Service. No view-specific content design is prescribed. */
+/* View entity: Content / Service. Create Form is assigned to this View in Notion. */
+.service-create-form {
+  max-width: 48rem;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.service-form__status {
+  min-height: 1.5em;
+  margin: var(--space-3) 0 0;
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}
