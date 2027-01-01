@@ -1,6 +1,10 @@
 /* Component: Create Form. Structure and fields are supplied by each use case. */
 .component--create-form {
   display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
   gap: clamp(var(--space-3), 2.5vw, var(--space-4));
   width: 100%;
   max-width: 100%;
@@ -9,6 +13,7 @@
 }
 .create-form__field {
   display: grid;
+  box-sizing: border-box;
   gap: var(--space-1);
   width: 100%;
   max-width: 100%;
@@ -17,6 +22,9 @@
 .create-form__label { color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: 600; }
 .create-form__control {
   box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: block;
   width: 100%;
   max-width: 100%;
