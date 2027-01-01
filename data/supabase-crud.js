@@ -76,72 +76,15 @@ function field(label,name,type="text",value="") {
   if(type==="textarea") input=el("textarea",{name}); else input=el("input",{name,type});
   input.value=value??""; wrap.append(input); return wrap;
 }
-async function readLookups() {
-  const [regions,roles]=await Promise.all([
-    supabase.from("regions").select("id,name").order("name"),
-    supabase.from("roles").select("id,name").order("name")
-  ]);
-  if(regions.error) throw regions.error;
-  if(roles.error) throw roles.error;
-  return {regions:regions.data||[],roles:roles.data||[]};
-}
-function checkField(label,name,items,selected=[]) {
-  const box=el("fieldset"); box.style.border="0"; box.style.padding="0"; box.style.margin="0";
-  const legend=el("legend",{},escapeHtml(label)); box.append(legend);
-  const checks=el("div",{class:"data-crud__checks"});
-  items.forEach(item=>{
-    const l=el("label");
-    const input=el("input",{type:"checkbox",name,value:item.id});
-    input.checked=selected.includes(item.id);
-    l.append(input,document.createTextNode(item.name)); checks.append(l);
-  });
-  box.append(checks); return box;
-}
-function selectedIds(form,name) {
-  return [...form.querySelectorAll('input[name="'+name+'"]:checked')].map(n=>n.value);
-}
-async function relationNames(joinTable,foreignKey,ids,lookupTable) {
-  if(!ids?.length) return [];
-  const {data,error}=await supabase.from(joinTable).select(lookupTable+"(name)").in(foreignKey,ids);
-  if(error) throw error;
-  return (data||[]).map(row=>row[lookupTable]?.name).filter(Boolean);
-}
-async function loadServices() {
-  const {data,error}=await supabase.from("services").select("id,name,description,slug,service_regions(region_id),service_roles(role_id)").order("created_at",{ascending:false});
-  if(error) throw error;
-  return Promise.all((data||[]).map(async row=>{
-    const regionIds=(row.service_regions||[]).map(x=>x.region_id);
-    const roleIds=(row.service_roles||[]).map(x=>x.role_id);
-    const [regions,roles]=await Promise.all([
-      regionIds.length?supabase.from("regions").select("name").in("id",regionIds):{data:[]},
-      roleIds.length?supabase.from("roles").select("name").in("id",roleIds):{data:[]}
-    ]);
-    return {...row,regions:(regions.data||[]).map(x=>x.name),roles:(roles.data||[]).map(x=>x.name),regionIds,roleIds};
-  }));
-}
-async function replaceRelations(serviceId,regions,roles) {
-  const del=await Promise.all([
-    supabase.from("service_regions").delete().eq("service_id",serviceId),
-    supabase.from("service_roles").delete().eq("service_id",serviceId)
-  ]);
-  if(del.some(x=>x.error)) throw del.find(x=>x.error).error;
-  const inserts=[];
-  if(regions.length) inserts.push(supabase.from("service_regions").insert(regions.map(region_id=>({service_id:serviceId,region_id}))));
-  if(roles.length) inserts.push(supabase.from("service_roles").insert(roles.map(role_id=>({service_id:serviceId,role_id}))));
-  const results=await Promise.all(inserts);
-  const failure=results.find(x=>x.error); if(failure) throw failure.error;
-}
 async function renderServiceAdmin(stage) {
   const root=el("div",{class:"data-crud"});
-  const title=el("h2",{},"Service records");
-  root.append(title);
+  root.append(el("h2",{},"Service records"));
   const status=statusNode(root);
-  const lookup=await readLookups();
   if(currentUser) {
     const form=el("form",{class:"data-crud__form"});
     form.innerHTML='<div class="data-crud__form-grid"></div><div class="data-crud__actions"><button class="primary" type="submit">Create Service</button><button type="reset">Clear</button></div>';
     const grid=form.querySelector(".data-crud__form-grid");
-    grid.append(field("Name","name"),field("Slug","slug"),field("Description","description","textarea"),checkField("Region","regions",lookup.regions),checkField("Role","roles",lookup.roles));
+    grid.append(field("Name","name"),field("Slug","slug"),field("Description","description","textarea"));
     const name=form.elements.name,slug=form.elements.slug;
     name.addEventListener("input",()=>{if(!slug.dataset.manual)slug.value=slugify(name.value);});
     slug.addEventListener("input",()=>{slug.dataset.manual="1";slug.value=slugify(slug.value);});
@@ -150,44 +93,52 @@ async function renderServiceAdmin(stage) {
       e.preventDefault();status.textContent="Saving…";
       const values={name:name.value.trim(),slug:slugify(slug.value),description:form.elements.description.value.trim()};
       if(!values.name||!values.slug){status.textContent="Name and Slug are required.";return;}
-      try{
-        const {data,error}=await supabase.from("services").insert(values).select("id").single();if(error)throw error;
-        await replaceRelations(data.id,selectedIds(form,"regions"),selectedIds(form,"roles"));
-        status.textContent="Service created in Supabase.";await renderStage();
-      }catch(err){status.textContent=err.message;}
+      const {error}=await supabase.from("services").insert(values);
+      if(error){status.textContent=error.message;return;}
+      status.textContent="Service created in Supabase.";await renderStage();
     });
     root.append(form);
   } else {
     root.append(el("p",{class:"data-crud__muted"},"Sign in to create, update or delete services. Public visitors can read service records."));
   }
   const list=el("div",{class:"data-crud__records"});
-  const records=await loadServices();
-  records.forEach(record=>{
+  const {data,error}=await supabase.from("services").select("id,name,description,slug").order("created_at",{ascending:false});
+  if(error)throw error;
+  (data||[]).forEach(record=>{
     const card=el("article",{class:"data-crud__record"});
     card.append(el("h3",{},escapeHtml(record.name)));
     card.append(el("p",{},escapeHtml(record.description)));
-    card.append(el("small",{},"Slug: "+escapeHtml(record.slug)+" · Regions: "+escapeHtml(record.regions.join(", ")||"—")+" · Roles: "+escapeHtml(record.roles.join(", ")||"—")));
+    card.append(el("small",{},"Slug: "+escapeHtml(record.slug)));
     if(currentUser){
       const actions=el("div",{class:"data-crud__actions"});
       const edit=el("button",{},"Edit"),del=el("button",{},"Delete");
-      edit.addEventListener("click",()=>editService(card,record,lookup,stage));
-      del.addEventListener("click",async()=>{if(!confirm("Delete this service record?"))return;const {error}=await supabase.from("services").delete().eq("id",record.id);if(error){status.textContent=error.message;return;}await renderStage();});
+      edit.addEventListener("click",()=>{
+        const form=el("form",{class:"data-crud__form"});
+        form.innerHTML='<div class="data-crud__form-grid"></div><div class="data-crud__actions"><button class="primary" type="submit">Save changes</button><button type="button" data-cancel>Cancel</button></div>';
+        const grid=form.querySelector(".data-crud__form-grid");
+        grid.append(field("Name","name","text",record.name),field("Slug","slug","text",record.slug),field("Description","description","textarea",record.description));
+        form.addEventListener("submit",async e=>{
+          e.preventDefault();
+          const {error}=await supabase.from("services").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);
+          if(error){status.textContent=error.message;return;}
+          await renderStage();
+        });
+        form.querySelector("[data-cancel]").addEventListener("click",()=>renderStage());
+        card.replaceChildren(form);
+      });
+      del.addEventListener("click",async()=>{
+        if(!confirm("Delete this service record?"))return;
+        const {error}=await supabase.from("services").delete().eq("id",record.id);
+        if(error){status.textContent=error.message;return;}
+        await renderStage();
+      });
       actions.append(edit,del);card.append(actions);
     }
     list.append(card);
   });
-  if(!records.length)list.append(el("p",{class:"data-crud__muted"},"No service records yet."));
+  if(!data?.length)list.append(el("p",{class:"data-crud__muted"},"No service records yet."));
   root.append(el("h2",{},"Saved services"),list);
   stage.replaceChildren(root);
-}
-async function editService(card,record,lookup,stage) {
-  const form=el("form",{class:"data-crud__form"});
-  form.innerHTML='<div class="data-crud__form-grid"></div><div class="data-crud__actions"><button class="primary" type="submit">Save changes</button><button type="button" data-cancel>Cancel</button></div>';
-  const grid=form.querySelector(".data-crud__form-grid");
-  grid.append(field("Name","name", "text",record.name),field("Slug","slug","text",record.slug),field("Description","description","textarea",record.description),checkField("Region","regions",lookup.regions,record.regionIds),checkField("Role","roles",lookup.roles,record.roleIds));
-  form.addEventListener("submit",async e=>{e.preventDefault();const {error}=await supabase.from("services").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);if(error){alert(error.message);return;}try{await replaceRelations(record.id,selectedIds(form,"regions"),selectedIds(form,"roles"));await renderStage();}catch(err){alert(err.message);}});
-  form.querySelector("[data-cancel]").addEventListener("click",()=>renderStage());
-  card.replaceChildren(form);
 }
 async function renderSimpleCrud(stage,table,title,extraField) {
   const root=el("div",{class:"data-crud"});root.append(el("h2",{},title));
