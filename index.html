@@ -170,8 +170,8 @@
         .replace(/^-+|-+$/g, "");
     };
 
-    // Checklist options are loaded from the data stores configured by the existing Notion data flows.
-    // Role records are stored in the existing Administration table; no separate Role table is created.
+    // Checklist options are loaded from their respective existing Notion data sources.
+    // Role and Region use their own existing tables; no duplicate tables are created.
     function referenceStorageKey(source) {
       const name = String(source || "").toLowerCase();
       if (name === "role") return "3btechhub-role-records";
