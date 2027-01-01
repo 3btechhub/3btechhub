@@ -237,7 +237,7 @@ async function renderStage() {
   await refreshUser();
   authPanel; // Auth panel is rendered within the relevant CRUD views below.
   try {
-    if(route==="content/service")await renderStage();
+    if(route==="content/service")await renderServiceAdmin(stage);
     else if(route==="home/service")await renderPublicServices(stage);
     else if(route==="administration/role")await renderSimpleCrud(stage,"roles","Role records",true);
     else if(route==="preferences/region")await renderSimpleCrud(stage,"regions","Region records",false);
