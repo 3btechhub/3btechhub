@@ -4,6 +4,7 @@ import { createListCard } from "../../component/list-card/list-card.js";
 
 const supabase = createClient("https://sburxeuxkrilbfppxylm.supabase.co","sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
 let activeStage = null;
+let lookups = {regions:[],roles:[]};
 
 const node = (tag, className, text) => {
   const element = document.createElement(tag);
