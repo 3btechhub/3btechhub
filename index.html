@@ -774,6 +774,35 @@
         stage.append(form, status);
       }
 
+      // Data Flow: Create Region writes the defined fields to the existing Region table.
+      if (page.id === "4426156ae4b3818c961df185cb3e00af" &&
+          view.id === "4426156ae4b3819eb241c3a82a37b8c9") {
+        const status = document.createElement("p");
+        status.className = "service-form__status";
+        status.setAttribute("role", "status");
+        const form = window.createForm({
+          fields: [
+            { name: "Name", label: "Name", type: "text", required: true },
+            { name: "Description", label: "Description", type: "textarea" }
+          ],
+          submitLabel: "Create Region",
+          onSubmit: values => {
+            const records = readReferenceRecords("Region");
+            records.push({
+              Name: values.Name || "",
+              Description: values.Description || ""
+            });
+            writeReferenceRecords("Region", records);
+            status.textContent = "Region saved on this device.";
+            form.reset();
+          }
+        });
+        form.classList.add("service-create-form");
+        form.setAttribute("aria-label", "Create Form");
+        form.dataset.component = "Create Form";
+        stage.append(form, status);
+      }
+
       // Data Flow: Display Services reads the same Service fields on Home / Service.
       if (page.id === "4426156ae4b381d68d7ee7c5aef0b823" &&
           view.id === "4426156ae4b381719bdfc51cb6f3a5a9") {
