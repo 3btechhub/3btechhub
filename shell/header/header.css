@@ -47,7 +47,7 @@
 }
 .header-slot--brand-title .component--brand-title {
   overflow: hidden;
-  font-size: clamp(var(--font-size-md), 4vw, var(--font-size-2xl));
+  font-size: var(--font-size-2xl);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
