@@ -159,15 +159,12 @@
       return root;
     }
 
-    // Shared Slug component behaviour: lowercase and replace whitespace with hyphens.
+    // Shared Slug component behaviour, matching the Notion Slug formula.
     window.slugify = function (value) {
       return String(value == null ? "" : value)
-        .normalize("NFKC")
         .toLowerCase()
-        .trim()
-        .replace(/\s+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-+|-+$/g, "");
+        .replaceAll(" ", "-")
+        .replace(/[^a-z0-9-]/g, "");
     };
 
     // Checklist options are loaded from their respective existing Notion data sources.
@@ -541,7 +538,7 @@
         '<section class="navigation-preferences" aria-label="Preferences"><h3>Preferences</h3><div class="preference-item"><span class="preference-label">Color Mode</span><button class="color-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" data-color-mode-toggle><span class="color-mode-switch__track" aria-hidden="true"><span class="color-mode-switch__thumb"></span></span><span class="color-mode-switch__value">Light</span></button></div></section></aside>';
     }
     function notificationMarkup() {
-      return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden><p>No Notification</p></aside>';
+      return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden></aside>';
     }
     function currentRoute() {
       const route = decodeURIComponent(window.location.hash.slice(1) || "/");
@@ -646,12 +643,6 @@
       const list = document.createElement("div");
       list.className = "service-list";
       list.setAttribute("aria-live", "polite");
-      if (records.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "service-list__empty";
-        empty.textContent = "No service records yet.";
-        list.appendChild(empty);
-      }
       records.forEach(record => {
         const card = window.createDisplayCard({
           className: "service-card",
@@ -667,26 +658,15 @@
       });
       stage.appendChild(list);
     }
-    function renderHomeSections(stage) {
-      const sections = [
-        { name: "Service", order: 1 },
-        { name: "Product", order: 2 },
-        { name: "Technician", order: 3 },
-        { name: "Workshop", order: 4 },
-        { name: "Gallery", order: 5 }
-      ];
-      const grid = document.createElement("div");
-      grid.className = "home-sections";
-      sections.sort((a, b) => a.order - b.order).forEach(section => {
-        const view = homePage.views.find(item => item.name === section.name);
-        if (!view) return;
-        const card = document.createElement("a");
-        card.className = "home-section";
-        card.href = hrefFor(homePage, view);
-        card.textContent = section.name;
-        grid.appendChild(card);
+    function createDataListCard(records, extraFields = []) {
+      return window.createListCard({
+        className: "entity-record-list",
+        items: records.map(record => ({
+          title: record.Name || "",
+          content: record.Description || "",
+          fields: extraFields.map(name => ({ label: name, value: record[name] }))
+        }))
       });
-      stage.appendChild(grid);
     }
     function renderBody() {
       const state = currentRoute();
@@ -702,18 +682,13 @@
 
       const stage = bodyShell.querySelector(".view-stage");
 
-      // Home Page Section records: all five sections remain visible on Home / Overview.
-      if (page.id === "4426156ae4b381d68d7ee7c5aef0b823" &&
-          view.id === "4426156ae4b381e8ba11c6eb309f8e35") {
-        renderHomeSections(stage);
-      }
-
       // Data Flow: Create Service. Uses only the five fields in the existing Service schema.
       if (page.id === "4426156ae4b381d7a26efb1c7a98ea37" &&
           view.id === "4426156ae4b381af8d16ea30c9c1d8a5") {
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
+        let listCard = createDataListCard(readServiceRecords(), ["Slug", "Region", "Role"]);
         const form = window.createForm({
           fields: [
             { name: "Slug", label: "Slug", type: "slug", sourceField: "Name" },
@@ -734,13 +709,14 @@
             });
             writeServiceRecords(records);
             status.textContent = "Service saved on this device.";
+            listCard.replaceWith(createDataListCard(records, ["Slug", "Region", "Role"]));
             form.reset();
           }
         });
         form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
-        stage.append(form, status);
+        stage.append(form, status, listCard);
       }
 
       // Data Flow: Create Role. Uses the existing Role table and only fields
@@ -750,27 +726,31 @@
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
+        let listCard = createDataListCard(readRoleRecords(), ["Assigned Permission"]);
         const form = window.createForm({
           fields: [
             { name: "Name", label: "Name", type: "text" },
-            { name: "Description", label: "Description", type: "textarea" }
+            { name: "Description", label: "Description", type: "textarea" },
+            { name: "Assigned Permission", label: "Assigned Permission" }
           ],
           submitLabel: "Create Role",
           onSubmit: values => {
             const records = readRoleRecords();
             records.push({
               Name: values.Name || "",
-              Description: values.Description || ""
+              Description: values.Description || "",
+              "Assigned Permission": values["Assigned Permission"] || ""
             });
             writeRoleRecords(records);
             status.textContent = "Role saved on this device.";
+            listCard.replaceWith(createDataListCard(records, ["Assigned Permission"]));
             form.reset();
           }
         });
         form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
-        stage.append(form, status);
+        stage.append(form, status, listCard);
       }
 
       // Data Flow: Create Region writes the defined fields to the existing Region table.
@@ -779,9 +759,10 @@
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
+        let listCard = createDataListCard(readReferenceRecords("Region"));
         const form = window.createForm({
           fields: [
-            { name: "Name", label: "Name", type: "text", required: true },
+            { name: "Name", label: "Name", type: "text" },
             { name: "Description", label: "Description", type: "textarea" }
           ],
           submitLabel: "Create Region",
@@ -793,13 +774,14 @@
             });
             writeReferenceRecords("Region", records);
             status.textContent = "Region saved on this device.";
+            listCard.replaceWith(createDataListCard(records));
             form.reset();
           }
         });
         form.classList.add("service-create-form");
         form.setAttribute("aria-label", "Create Form");
         form.dataset.component = "Create Form";
-        stage.append(form, status);
+        stage.append(form, status, listCard);
       }
 
       // Data Flow: Display Services reads the same Service fields on Home / Service.
