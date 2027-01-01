@@ -92,3 +92,17 @@
     flex: 1 1 100%;
   }
 }
+
+/* The Create Form owns its own container presentation in every context. */
+.component--create-form {
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.create-form__status {
+  min-height: 1.5em;
+  margin: var(--space-3) 0 0;
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}
