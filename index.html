@@ -32,10 +32,10 @@
     import { createBrandLogo } from "./component/brand-logo/brand-logo.js";
     import { createBrandTitle } from "./component/brand-title/brand-title.js";
     import { activeColorMode, applyColorMode, toggleColorMode } from "./component/color-mode/color-mode.js";
-    import { navigationMarkup, toggleNavigation } from "./area/navigation-menu/navigation-menu.js";
+    import { navigationMarkup, toggleNavigation, navigationPageOrder, navigationPreferenceItems } from "./area/navigation-menu/navigation-menu.js";
     import { notificationMarkup, toggleNotification } from "./area/notification-panel/notification-panel.js";
-    import { renderHeader } from "./shell/header/header.js";
-    import { renderFooter } from "./shell/footer/footer.js";
+    import { renderHeader, headerSlots } from "./shell/header/header.js";
+    import { renderFooter, footerSlots } from "./shell/footer/footer.js";
     import { renderBody } from "./shell/body/body.js";
     import { page as rootPageRecord } from "./page/root/root.js";
     import { page as homePageRecord } from "./page/home/home.js";
@@ -58,19 +58,6 @@
       settingsPageRecord,
       mediaPageRecord
     ];
-    const headerSlots = [
-      {name:"Slot 1",contained:"Brand Logo",action:"Redirect to Home",pageSlug:"home",viewSlug:"overview"},
-      {name:"Slot 2",contained:"Brand Title",action:"Nothing",spanTo:["Slot 3","Slot 4"]},
-      {name:"Slot 3"},{name:"Slot 4"},
-      {name:"Slot 5",contained:"Notification",action:"Open Notification Panel"}
-    ];
-    const footerSlots = [
-      {name:"Slot 1",contained:"Home",pageSlug:"home",viewSlug:"overview"},
-      {name:"Slot 2",contained:"Service",pageSlug:"home",viewSlug:"service"},
-      {name:"Slot 3",contained:"Product",pageSlug:"home",viewSlug:"product"},
-      {name:"Slot 4",contained:"Account",pageSlug:"account",viewSlug:"sign-in"},
-      {name:"Slot 5",contained:"Navigation",action:"Open Navigation Menu"}
-    ];
     const headerShell = document.getElementById("header-shell");
     const bodyShell = document.getElementById("body-shell");
     const footerShell = document.getElementById("footer-shell");
@@ -84,20 +71,6 @@
     if (!window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(rootPage, defaultView(rootPage)));
     }
-    // Navigation Menu Items snapshot from the Notion Navigation Menu Items database.
-    const navigationPageOrder = [
-      "4436156ae4b380d08646f9514953e66b",
-      "4426156ae4b381d68d7ee7c5aef0b823",
-      "4426156ae4b381d7a26efb1c7a98ea37",
-      "4426156ae4b38174acadfb89458842f1",
-      "4426156ae4b3811ca120f9a0d69cd348",
-      "4426156ae4b3811798cee00584e48ca0",
-      "4426156ae4b3818c961df185cb3e00af",
-      "4426156ae4b38196a5b2decb4a20ce2f",
-      "4426156ae4b3814c9f30fba3e1b36d94"
-    ];
-    const navigationPreferenceItems = ["Color Mode"];
-
     function currentRoute() {
       let route = decodeURIComponent(window.location.hash.slice(1) || "/");
       route = "/" + route.replace(/^\/+|\/+$/g, "");
