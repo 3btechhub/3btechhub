@@ -1,3 +1,4 @@
+import { createDocumentTitle } from "../../component/document-title/document-title.js";
 // Body Shell: provides the active View's document title, content stage and Areas.
 export function renderBody({bodyShell,currentRoute,setEntityStyles,navigationMarkup,notificationMarkup,applyColorMode,activeColorMode,esc,navigationPageOrder,navigationPreferenceItems,hrefFor,pages}) {
   const state=currentRoute();
@@ -7,7 +8,7 @@ export function renderBody({bodyShell,currentRoute,setEntityStyles,navigationMar
   document.title=view.name+" | 3B TECH HUB";
   bodyShell.innerHTML=
     '<section class="view-content" data-page="'+esc(page.name)+'" data-view="'+esc(view.name)+'">'+
-    '<div class="view-heading component--document-title" data-component="Document Title"><h1>'+esc(view.name)+'</h1></div>'+
+    createDocumentTitle(view.name).outerHTML+
     '<div class="view-stage" aria-label="'+esc(view.name)+' content area"></div></section>'+
     navigationMarkup({pages,pageOrder:navigationPageOrder,preferences:navigationPreferenceItems,hrefFor,esc})+
     notificationMarkup();
