@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./component/brand-title/brand-title.css">
   <link rel="stylesheet" href="./component/brand-logo/brand-logo.css">
   <link rel="stylesheet" href="./component/create-form/create-form.css">
+  <link rel="stylesheet" href="./component/checklist/checklist.css">
   <link rel="stylesheet" href="./component/display-card/display-card.css">
   <link rel="stylesheet" href="./component/slug/slug.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
@@ -219,10 +220,10 @@
             control.appendChild(option);
           });
         } else if (type === "checklist") {
-          control = document.createElement("input");
-          control.type = "text";
+          control = document.createElement("div");
           control.dataset.checklist = "true";
-          control.autocomplete = "off";
+          control.setAttribute("role", "group");
+          control.setAttribute("aria-label", String(field.label || name));
         } else {
           control = document.createElement("input");
           control.type = ["text","email","password","number","tel","url","date","time","datetime-local","search","checkbox","file","color"].includes(type) ? type : "text";
@@ -234,12 +235,12 @@
 
         control.id = "create-form-" + index;
         control.name = name;
-        control.className = "create-form__control";
+        control.className = type === "checklist" ? "component--checklist" : "create-form__control";
         if (field.placeholder) control.placeholder = String(field.placeholder);
         if (field.required) control.required = true;
         if (field.disabled) control.disabled = true;
         if (field.readOnly) control.readOnly = true;
-        if (field.value !== undefined && type !== "file") {
+        if (field.value !== undefined && type !== "file" && type !== "checklist") {
           if (type === "checkbox") control.checked = Boolean(field.value);
           else control.value = String(field.value);
         }
@@ -249,6 +250,63 @@
         if (typeof field.onInput === "function") control.addEventListener("input", event => field.onInput(event, form));
         if (typeof field.onChange === "function") control.addEventListener("change", event => field.onChange(event, form));
         wrapper.appendChild(control);
+
+        if (type === "checklist") {
+          const selectedValues = Array.isArray(field.value) ? field.value.map(String) : [];
+          const addChecklistOption = optionConfig => {
+            const option = optionConfig && typeof optionConfig === "object"
+              ? optionConfig
+              : { value: optionConfig, label: optionConfig };
+            const value = String(option.value == null ? "" : option.value);
+            if (!value) return;
+            const row = document.createElement("label");
+            row.className = "checklist__option";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "checklist__checkbox";
+            checkbox.value = value;
+            checkbox.checked = Boolean(option.checked) || selectedValues.includes(value);
+            checkbox.dataset.checklistOption = "true";
+            const text = document.createElement("span");
+            text.className = "checklist__text";
+            text.textContent = String(option.label == null ? value : option.label);
+            row.append(checkbox, text);
+            control.appendChild(row);
+          };
+          (Array.isArray(field.options) ? field.options : []).forEach(addChecklistOption);
+
+          if (field.allowCustomOptions !== false) {
+            const addRow = document.createElement("div");
+            addRow.className = "checklist__add";
+            const optionInput = document.createElement("input");
+            optionInput.type = "text";
+            optionInput.className = "checklist__new-option";
+            optionInput.placeholder = String(field.optionPlaceholder || "Add option");
+            optionInput.setAttribute("aria-label", "New " + name + " option");
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.className = "checklist__add-button";
+            addButton.textContent = String(field.addOptionLabel || "Add");
+            const addCurrentOption = () => {
+              const value = optionInput.value.trim();
+              if (!value) return;
+              const exists = Array.from(control.querySelectorAll("[data-checklist-option]"))
+                .some(item => item.value === value);
+              if (exists) return;
+              addChecklistOption({ value, label: value });
+              optionInput.value = "";
+            };
+            addButton.addEventListener("click", addCurrentOption);
+            optionInput.addEventListener("keydown", event => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                addCurrentOption();
+              }
+            });
+            addRow.append(optionInput, addButton);
+            control.appendChild(addRow);
+          }
+        }
 
         if (field.helpText) {
           const help = document.createElement("small");
@@ -310,14 +368,18 @@
         const values = {};
         fields.forEach((fieldConfig, index) => {
           const field = fieldConfig || {};
-          const control = form.elements.namedItem(String(field.name || "field-" + (index + 1)));
-          if (control) values[control.name] = control.dataset.slug === "true"
+          const fieldName = String(field.name || "field-" + (index + 1));
+          const fieldWrapper = Array.from(form.querySelectorAll("[data-field]"))
+            .find(wrapper => wrapper.dataset.field === fieldName);
+          const checklistControl = fieldWrapper && fieldWrapper.querySelector("[data-checklist='true']");
+          const control = checklistControl || form.elements.namedItem(fieldName);
+          if (control) values[fieldName] = control.dataset.slug === "true"
             ? window.slugify(control.value)
             : control.dataset.checklist === "true"
-              ? control.value.split(",").map(value => value.trim()).filter(Boolean)
+              ? Array.from(control.querySelectorAll("[data-checklist-option]:checked")).map(option => option.value)
               : control.multiple
-              ? Array.from(control.selectedOptions).map(option => option.value)
-              : control.type === "checkbox" ? control.checked : control.value;
+                ? Array.from(control.selectedOptions).map(option => option.value)
+                : control.type === "checkbox" ? control.checked : control.value;
         });
         if (typeof config.onSubmit === "function") config.onSubmit(values, event, form);
         form.dispatchEvent(new CustomEvent("createform:submit", { bubbles: true, detail: { values } }));
