@@ -1,3 +1,10 @@
+export const headerSlots = [
+  {name:"Slot 1",contained:"Brand Logo",action:"Redirect to Home",pageSlug:"home",viewSlug:"overview"},
+  {name:"Slot 2",contained:"Brand Title",action:"Nothing",spanTo:["Slot 3","Slot 4"]},
+  {name:"Slot 3"},{name:"Slot 4"},
+  {name:"Slot 5",contained:"Notification",action:"Open Notification Panel"}
+];
+
 // Header Shell: renders only the slots and actions supplied by its slot records.
 export function renderHeader({headerShell,headerSlots,pages,homePage,defaultView,hrefFor,esc,BASE,createBrandLogo,createBrandTitle}) {
   const navIcon='<svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="'+BASE+'/icon/notification/notification.svg#bell"></use></svg>';
