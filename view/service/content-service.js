@@ -75,31 +75,29 @@ async function render() {
   root.append(status);
   try {
     const {data:{session}}=await supabase.auth.getSession();
-    if(session?.user) {
-      const [regions,roles]=await Promise.all([getOptions("region"),getOptions("role")]);
-      lookups={regions,roles};
-      const form=createForm({
-        fields:serviceFields(lookups),
-        submitLabel:"Create Service",
-        resetLabel:"Clear",
-        onSubmit:async values=>{
-          const record={
-            name:String(values.name||"").trim(),
-            slug:slugify(values.slug),
-            description:String(values.description||"").trim(),
-            region:values.region||[],
-            role:values.role||[]
-          };
-          if(!record.name || !record.slug)throw new Error("Name and Slug are required.");
-          const {error}=await supabase.from("service").insert(record);
-          if(error)throw error;
-          await render();
-        }
-      });
-      root.append(form);
-    } else {
-      root.append(node("p","data-crud__muted","Sign in to create, edit or delete Service records."));
-    }
+    const [regions,roles]=await Promise.all([getOptions("region"),getOptions("role")]);
+    lookups={regions,roles};
+    const form=createForm({
+      fields:serviceFields(lookups),
+      submitLabel:"Create Service",
+      resetLabel:"Clear",
+      onSubmit:async values=>{
+        const {data:{session:activeSession}}=await supabase.auth.getSession();
+        if(!activeSession?.user)throw new Error("Sign in before creating a Service record.");
+        const record={
+          name:String(values.name||"").trim(),
+          slug:slugify(values.slug),
+          description:String(values.description||"").trim(),
+          region:values.region||[],
+          role:values.role||[]
+        };
+        if(!record.name || !record.slug)throw new Error("Name and Slug are required.");
+        const {error}=await supabase.from("service").insert(record);
+        if(error)throw error;
+        await render();
+      }
+    });
+    root.append(form);
 
     const {data:records,error}=await supabase.from("service").select("*").order("created_at",{ascending:false});
     if(error)throw error;
