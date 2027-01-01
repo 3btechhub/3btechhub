@@ -141,7 +141,7 @@
           const logo = createBrandLogo(logoUrl || null);
           markup = '<a class="header-slot header-slot--brand" href="' + hrefFor(homePage, defaultView(homePage)) + '" aria-label="Home" title="Home">' + logo.outerHTML + '</a>';
         } else if (slot.contained === "Brand Title" && slot.action === "Nothing") {
-          markup = '<div class="header-slot header-slot--brand-title">${createBrandTitle().outerHTML}</div>';
+          markup = '<div class="header-slot header-slot--brand-title">' + createBrandTitle().outerHTML + '</div>';
         } else if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
           markup = '<button class="header-slot header-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
         } else {
@@ -154,32 +154,6 @@
 
       headerShell.innerHTML = '<div class="header-slot-grid">' + renderedSlots.join("") + '</div>';
     }
-    window.addEventListener("brand-logo:update", event => {
-      const logo = document.querySelector("[data-brand-logo]");
-      if (!logo) return;
-      const image = logo.querySelector("img");
-      const fallback = logo.querySelector("svg");
-      if (!image || !fallback) return;
-      const imageUrl = event.detail && event.detail.imageUrl;
-      const showFallback = () => {
-        logo.dataset.logoState = "fallback";
-        image.hidden = true;
-        fallback.hidden = false;
-      };
-      if (!imageUrl) {
-        image.removeAttribute("src");
-        showFallback();
-        return;
-      }
-      showFallback();
-      image.onload = () => {
-        logo.dataset.logoState = "image";
-        image.hidden = false;
-        fallback.hidden = true;
-      };
-      image.onerror = showFallback;
-      image.src = String(imageUrl);
-    });
     function renderFooter() {
       footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
         if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
