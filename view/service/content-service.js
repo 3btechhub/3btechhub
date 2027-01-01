@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createForm, slugify } from "../../component/create-form/create-form.js";
 import { createDisplayCard } from "../../component/display-card/display-card.js";
 
-export const view = Object.freeze({"id":"4426156ae4b381af8d16ea30c9c1d8a5","name":"Service","slug":"service","order":1,"type":"Page View","parentPageId":"4426156ae4b381d7a26efb1c7a98ea37","components":["4426156ae4b380b7b997f434788f4f59"],"accessRoles":["4486156ae4b380ff9f84c5ff9191e665"],"file":"/view/service/"});
+export const view = Object.freeze({"id":"4426156ae4b381af8d16ea30c9c1d8a5","name":"Service","slug":"service","order":1,"type":"Page View","parentPageId":"4426156ae4b381d7a26efb1c7a98ea37","components":["4426156ae4b380b7b997f434788f4f59"],"accessRoles":["4486156ae4b380ff9f84c5ff9191e665","4486156ae4b380ef9b46e9dccda26fe9"],"file":"/view/service/"});
 
 const supabase = createClient("https://sburxeuxkrilbfppxylm.supabase.co","sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
 let activeStage = null;
@@ -75,29 +75,32 @@ async function render() {
   root.append(status);
   try {
     const {data:{session}}=await supabase.auth.getSession();
-    const [regions,roles]=await Promise.all([getOptions("region"),getOptions("role")]);
-    lookups={regions,roles};
-    const form=createForm({
-      fields:serviceFields(lookups),
-      submitLabel:"Create Service",
-      resetLabel:"Clear",
-      onSubmit:async values=>{
-        const {data:{session:activeSession}}=await supabase.auth.getSession();
-        if(!activeSession?.user)throw new Error("Sign in before creating a Service record.");
-        const record={
-          name:String(values.name||"").trim(),
-          slug:slugify(values.slug),
-          description:String(values.description||"").trim(),
-          region:values.region||[],
-          role:values.role||[]
-        };
-        if(!record.name || !record.slug)throw new Error("Name and Slug are required.");
-        const {error}=await supabase.from("service").insert(record);
-        if(error)throw error;
-        await render();
-      }
-    });
-    root.append(form);
+    const isOwner=session?.user?.app_metadata?.role==="Owner";
+    if(isOwner) {
+      const [regions,roles]=await Promise.all([getOptions("region"),getOptions("role")]);
+      lookups={regions,roles};
+      const form=createForm({
+        fields:serviceFields(lookups),
+        submitLabel:"Create Service",
+        resetLabel:"Clear",
+        onSubmit:async values=>{
+          const {data:{session:activeSession}}=await supabase.auth.getSession();
+          if(activeSession?.user?.app_metadata?.role!=="Owner")throw new Error("Owner permission is required to create a Service record.");
+          const record={
+            name:String(values.name||"").trim(),
+            slug:slugify(values.slug),
+            description:String(values.description||"").trim(),
+            region:values.region||[],
+            role:values.role||[]
+          };
+          if(!record.name || !record.slug)throw new Error("Name and Slug are required.");
+          const {error}=await supabase.from("service").insert(record);
+          if(error)throw error;
+          await render();
+        }
+      });
+      root.append(form);
+    }
 
     const {data:records,error}=await supabase.from("service").select("*").order("created_at",{ascending:false});
     if(error)throw error;
@@ -115,7 +118,7 @@ async function render() {
       }));
     });
     if(!records?.length)list.append(node("p","data-crud__muted","No Service records yet."));
-    if(session?.user && records?.length) {
+    if(isOwner && records?.length) {
       [...list.children].forEach((card,index)=>{
         const record=records[index];
         const actions=node("div","create-form__actions");

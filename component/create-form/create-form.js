@@ -1,8 +1,10 @@
 // Create Form Component: field definitions and actions are supplied by each View.
 export function slugify(value) {
-  return String(value ?? "").toLowerCase()
-    .replaceAll(" ", "-")
-    .replace(/[^a-z0-9-]/g, "");
+  return String(value ?? "").trim().toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 export function createForm(configuration = {}) {
