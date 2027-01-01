@@ -170,6 +170,6 @@ async function editService(card,record,lookups) {
   card.replaceChildren(form);
 }
 
-document.addEventListener("3btechhub:view-rendered",render);
+window.addEventListener("3btechhub:view-rendered",render);
 supabase.auth.onAuthStateChange(()=>{if(activeStage)render();});
 render();
