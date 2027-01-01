@@ -2,6 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createForm } from "../../component/create-form/create-form.js";
 import { createListCard } from "../../component/list-card/list-card.js";
 
+export const view = Object.freeze({"id":"4426156ae4b3819eb241c3a82a37b8c9","name":"Region","slug":"region","order":1,"type":"Page View","parentPageId":"4426156ae4b3818c961df185cb3e00af","components":["4426156ae4b380b7b997f434788f4f59","4446156ae4b38134a8f0cd08c53a5fad","4486156ae4b380259988ce13a378d88e"],"file":"/view/region/"});
+
 const supabase=createClient("https://sburxeuxkrilbfppxylm.supabase.co","sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
 let activeStage=null;
 const node=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=String(text);return e;};
