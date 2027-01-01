@@ -14,14 +14,8 @@ export function createForm(configuration = {}) {
   status.className = "create-form__status";
   status.setAttribute("role", "status");
 
-  const ordered = fields.map((field, index) => ({field: field || {}, index})).sort((a,b) => {
-    const rank = item => item.field.type === "slug"
-      ? Math.max(0, fields.findIndex(f => f && f.name === item.field.sourceField)) - 0.5
-      : item.index;
-    return rank(a) - rank(b);
-  });
-
-  ordered.forEach(({field, index}) => {
+  fields.forEach((fieldConfig, index) => {
+    const field = fieldConfig || {};
     const name = String(field.name || "field-" + (index + 1));
     const type = String(field.type || "text").toLowerCase();
     const wrapper = document.createElement("div");
