@@ -1,17 +1,4 @@
-/* View entity: Content / Service. Create Form is assigned to this View in Notion. */
-.service-create-form {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  padding: var(--space-5);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-.service-form__status {
-  min-height: 1.5em;
-  margin: var(--space-3) 0 0;
-  color: var(--color-success);
-  font-size: var(--font-size-sm);
-}
+/* View entity: Content / Service.
+   This file contains only styles owned by this View.
+   Component presentation is defined by each Component's own stylesheet.
+*/
