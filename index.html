@@ -174,7 +174,8 @@
     // Role records are stored in the existing Administration table; no separate Role table is created.
     function referenceStorageKey(source) {
       const name = String(source || "").toLowerCase();
-      if (name === "role" || name === "administration") return "3btechhub-administration-records";
+      if (name === "role") return "3btechhub-role-records";
+      if (name === "administration") return "3btechhub-administration-records";
       if (name === "region") return "3btechhub-region-records";
       return "3btechhub-" + name + "-records";
     }
@@ -633,12 +634,12 @@
       try { window.localStorage.setItem("3btechhub-services", JSON.stringify(records)); }
       catch (_) {}
     }
-    // Data Flow: Create Role writes the defined Administration fields to the existing Administration table.
-    function readAdministrationRecords() {
-      return readReferenceRecords("Administration");
+    // Data Flow: Create Role writes only the defined fields to the existing Role table.
+    function readRoleRecords() {
+      return readReferenceRecords("Role");
     }
-    function writeAdministrationRecords(records) {
-      writeReferenceRecords("Administration", records);
+    function writeRoleRecords(records) {
+      writeReferenceRecords("Role", records);
     }
     function renderServiceList(stage) {
       const records = readServiceRecords();
@@ -742,7 +743,7 @@
         stage.append(form, status);
       }
 
-      // Data Flow: Create Role. Uses the existing Administration table and only fields
+      // Data Flow: Create Role. Uses the existing Role table and only fields
       // whose input types are explicitly defined in the Notion Fields database.
       if (page.id === "4426156ae4b3811ca120f9a0d69cd348" &&
           view.id === "4426156ae4b381b09cb1de97d7976785") {
@@ -751,19 +752,17 @@
         status.setAttribute("role", "status");
         const form = window.createForm({
           fields: [
-            { name: "Slug", label: "Slug", type: "slug", sourceField: "Name" },
             { name: "Name", label: "Name", type: "text" },
             { name: "Description", label: "Description", type: "textarea" }
           ],
           submitLabel: "Create Role",
           onSubmit: values => {
-            const records = readAdministrationRecords();
+            const records = readRoleRecords();
             records.push({
               Name: values.Name || "",
-              Description: values.Description || "",
-              Slug: values.Slug || ""
+              Description: values.Description || ""
             });
-            writeAdministrationRecords(records);
+            writeRoleRecords(records);
             status.textContent = "Role saved on this device.";
             form.reset();
           }
