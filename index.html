@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./component/create-form/create-form.css">
   <link rel="stylesheet" href="./component/checklist/checklist.css">
   <link rel="stylesheet" href="./component/display-card/display-card.css">
+  <link rel="stylesheet" href="./component/list-card/list-card.css">
   <link rel="stylesheet" href="./component/slug/slug.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
   <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
@@ -169,6 +170,24 @@
         .replace(/^-+|-+$/g, "");
     };
 
+    // Role and Region checklist options come only from their existing record collections.
+    // These are the same collections managed by the corresponding Role and Region views.
+    function readReferenceRecords(source) {
+      const key = "3btechhub-" + String(source || "").toLowerCase() + "-records";
+      try {
+        const records = JSON.parse(window.localStorage.getItem(key) || "[]");
+        return Array.isArray(records) ? records : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    function referenceOptions(source) {
+      return readReferenceRecords(source).map(record => {
+        const name = typeof record === "string" ? record : record && (record.Name ?? record.name);
+        return name == null || String(name).trim() === "" ? null : { value: String(name), label: String(name) };
+      }).filter(Boolean);
+    }
+
     // Generic Create Form component. Field definitions and behavior are supplied by each use case.
     window.createForm = function (configuration = {}) {
       const config = configuration || {};
@@ -273,39 +292,10 @@
             row.append(checkbox, text);
             control.appendChild(row);
           };
-          (Array.isArray(field.options) ? field.options : []).forEach(addChecklistOption);
-
-          if (field.allowCustomOptions === true) {
-            const addRow = document.createElement("div");
-            addRow.className = "checklist__add";
-            const optionInput = document.createElement("input");
-            optionInput.type = "text";
-            optionInput.className = "checklist__new-option";
-            optionInput.placeholder = String(field.optionPlaceholder || "Add option");
-            optionInput.setAttribute("aria-label", "New " + name + " option");
-            const addButton = document.createElement("button");
-            addButton.type = "button";
-            addButton.className = "checklist__add-button";
-            addButton.textContent = String(field.addOptionLabel || "Add");
-            const addCurrentOption = () => {
-              const value = optionInput.value.trim();
-              if (!value) return;
-              const exists = Array.from(control.querySelectorAll("[data-checklist-option]"))
-                .some(item => item.value === value);
-              if (exists) return;
-              addChecklistOption({ value, label: value });
-              optionInput.value = "";
-            };
-            addButton.addEventListener("click", addCurrentOption);
-            optionInput.addEventListener("keydown", event => {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                addCurrentOption();
-              }
-            });
-            addRow.append(optionInput, addButton);
-            control.appendChild(addRow);
-          }
+          const options = field.dataSource
+            ? referenceOptions(field.dataSource)
+            : (Array.isArray(field.options) ? field.options : []);
+          options.forEach(addChecklistOption);
         }
 
         if (field.helpText) {
@@ -426,6 +416,18 @@
         card.appendChild(footer);
       }
       return card;
+    };
+
+    // Generic List Card component. Each existing record is presented with the shared Display Card.
+    window.createListCard = function (configuration = {}) {
+      const config = configuration || {};
+      const list = document.createElement(config.element || "div");
+      list.className = ["component--list-card", config.className || ""].filter(Boolean).join(" ");
+      (Array.isArray(config.items) ? config.items : []).forEach(item => {
+        const cardConfig = typeof item === "string" ? { title: item } : (item || {});
+        list.appendChild(window.createDisplayCard(cardConfig));
+      });
+      return list;
     };
 
     const rootPage = pages.find(page => page.slug === "root");
@@ -699,8 +701,8 @@
             { name: "Slug", label: "Slug", type: "slug", sourceField: "Name" },
             { name: "Name", label: "Name", type: "text" },
             { name: "Description", label: "Description", type: "textarea" },
-            { name: "Region", label: "Region", type: "checklist", placeholder: "Separate multiple values with commas" },
-            { name: "Role", label: "Role", type: "checklist", placeholder: "Separate multiple values with commas" }
+            { name: "Region", label: "Region", type: "checklist", dataSource: "Region" },
+            { name: "Role", label: "Role", type: "checklist", dataSource: "Role" }
           ],
           submitLabel: "Create Service",
           onSubmit: values => {
