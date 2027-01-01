@@ -1,0 +1,6 @@
+/* Component: List Card. Displays existing records as a configurable card list. */
+.component--list-card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
