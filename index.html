@@ -32,6 +32,7 @@
     <footer id="footer-shell" class="shell shell--footer" aria-label="Footer Shell" data-shell="Footer"></footer>
   </div>
   <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     import { createBrandLogo } from "./component/brand-logo/brand-logo.js";
     import { createBrandTitle } from "./component/brand-title/brand-title.js";
     import { activeColorMode, applyColorMode, toggleColorMode } from "./component/color-mode/color-mode.js";
@@ -62,6 +63,7 @@
       administrationPageRecord,
       settingsPageRecord
     ];
+    const supabase = createClient("https://sburxeuxkrilbfppxylm.supabase.co", "sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
     const headerShell = document.getElementById("header-shell");
     const bodyShell = document.getElementById("body-shell");
     const footerShell = document.getElementById("footer-shell");
@@ -72,9 +74,6 @@
     const homePage = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
     const hrefFor = (page,view) => "#/" + page.slug + "/" + view.slug;
-    if (!window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(rootPage, defaultView(rootPage)));
-    }
     function currentRoute() {
       let route = decodeURIComponent(window.location.hash.slice(1) || "/");
       route = "/" + route.replace(/^\/+|\/+$/g, "");
@@ -103,11 +102,46 @@
       }
       viewLink.href = BASE + view.file + page.slug + "-" + view.slug + ".css";
     }
-    const renderActiveBody = () => renderBody({
-      bodyShell,currentRoute,setEntityStyles,navigationMarkup,notificationMarkup,
-      applyColorMode,activeColorMode,esc,navigationPageOrder,
-      navigationPreferenceItems,hrefFor,pages
-    });
+    let renderVersion = 0;
+    const renderActiveBody = async () => {
+      const version = ++renderVersion;
+      const {data:{session}} = await supabase.auth.getSession();
+      if (version !== renderVersion) return;
+      const role = session?.user?.app_metadata?.role || (session ? null : "Visitor");
+      if (!window.location.hash) {
+        const landingPage = role === "Owner" ? rootPage : homePage;
+        window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(landingPage, defaultView(landingPage)));
+      }
+      const state = currentRoute();
+      const allowedRoles = Array.isArray(state.view.accessRoles) ? state.view.accessRoles : [];
+      if (!role || !allowedRoles.includes(role)) {
+        document.title = "Access Restricted | 3B TECH HUB";
+        bodyShell.replaceChildren();
+        const notice = document.createElement("section");
+        notice.className = "view-content access-restricted";
+        const heading = document.createElement("h2");
+        heading.textContent = "Access Restricted";
+        const message = document.createElement("p");
+        message.textContent = role
+          ? "Your current role does not have access to this View."
+          : "No role is assigned to this signed-in account. Access must be granted through the configured account role.";
+        notice.append(heading, message);
+        if (!session) {
+          const signIn = document.createElement("a");
+          signIn.href = "#/account/sign-in";
+          signIn.textContent = "Sign In";
+          notice.append(signIn);
+        }
+        bodyShell.append(notice);
+        return;
+      }
+      renderBody({
+        bodyShell,currentRoute,setEntityStyles,navigationMarkup,notificationMarkup,
+        applyColorMode,activeColorMode,esc,navigationPageOrder,
+        navigationPreferenceItems,hrefFor,pages
+      });
+    };
+    supabase.auth.onAuthStateChange(() => { renderActiveBody(); });
     document.addEventListener("click", event => {
       if (event.target.closest("[data-color-mode-toggle]")) {
         toggleColorMode();
