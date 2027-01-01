@@ -1,25 +1,79 @@
-/* Shell: Body. A neutral placement/container area for whichever content is assigned to it. */
+/* Shell: Body. Neutral content area with vertical-only scrolling and responsive width. */
 .shell--body {
   box-sizing: border-box;
   position: fixed;
   z-index: 10;
-  /* Header height + its outer offset + one standard gap. */
   top: calc(4rem + (3 * var(--space-4)) + (2 * var(--border-width)));
-  /* Footer height + its outer offset + one standard gap. */
   bottom: calc(3.75rem + (3 * var(--space-4)) + (2 * var(--border-width)));
   left: 50%;
   transform: translateX(-50%);
   width: min(calc(100% - 2rem), var(--container-xl));
-  overflow: auto;
-  padding: var(--space-6);
+  min-width: 0;
+  padding: clamp(var(--space-3), 3vw, var(--space-6));
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-background);
   box-shadow: 0 0.5rem 1.75rem rgba(15, 23, 42, 0.06);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
+
+/* Keep every content layer within the Body's available horizontal space. */
+.shell--body,
+.shell--body *,
+.shell--body *::before,
+.shell--body *::after {
+  box-sizing: border-box;
+}
+
+.shell--body .view-content,
+.shell--body .view-stage {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.shell--body .view-stage > *,
+.shell--body .view-content > * {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shell--body img,
+.shell--body video,
+.shell--body canvas,
+.shell--body iframe,
+.shell--body svg {
+  max-width: 100%;
+}
+
+.shell--body input,
+.shell--body select,
+.shell--body textarea,
+.shell--body button {
+  max-width: 100%;
+}
+
+.shell--body table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+
 .view-content { min-height: 100%; }
 .view-heading { margin: 0 0 var(--space-6); }
-.view-heading h1 { margin: 0; color: var(--color-text-primary); font-size: var(--font-size-3xl); line-height: var(--line-height-tight); }
+.view-heading h1 { margin: 0; color: var(--color-text-primary); font-size: clamp(var(--font-size-xl), 5vw, var(--font-size-3xl)); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
 .eyebrow { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .view-stage { min-height: 12rem; }
 .loading { padding: var(--space-12); color: var(--color-text-muted); text-align: center; }
+
+@media (max-width: 520px) {
+  .shell--body {
+    width: calc(100% - 1rem);
+    padding: var(--space-3);
+  }
+}
