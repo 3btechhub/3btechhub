@@ -1,0 +1,12 @@
+/* Component: Slug. Shared editable auto-generated slug field. */
+.component--slug {
+  order: -1;
+}
+.component--slug .create-form__control {
+  text-transform: lowercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+.component--slug .create-form__help {
+  line-height: var(--line-height-normal);
+}
