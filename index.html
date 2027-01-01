@@ -709,7 +709,9 @@
             });
             writeServiceRecords(records);
             status.textContent = "Service saved on this device.";
-            listCard.replaceWith(createDataListCard(records, ["Slug", "Region", "Role"]));
+            const updatedListCard = createDataListCard(records, ["Slug", "Region", "Role"]);
+            listCard.replaceWith(updatedListCard);
+            listCard = updatedListCard;
             form.reset();
           }
         });
@@ -743,7 +745,9 @@
             });
             writeRoleRecords(records);
             status.textContent = "Role saved on this device.";
-            listCard.replaceWith(createDataListCard(records, ["Assigned Permission"]));
+            const updatedListCard = createDataListCard(records, ["Assigned Permission"]);
+            listCard.replaceWith(updatedListCard);
+            listCard = updatedListCard;
             form.reset();
           }
         });
@@ -774,7 +778,9 @@
             });
             writeReferenceRecords("Region", records);
             status.textContent = "Region saved on this device.";
-            listCard.replaceWith(createDataListCard(records));
+            const updatedListCard = createDataListCard(records);
+            listCard.replaceWith(updatedListCard);
+            listCard = updatedListCard;
             form.reset();
           }
         });
