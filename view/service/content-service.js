@@ -75,7 +75,7 @@ async function render() {
     const {data:{session}}=await supabase.auth.getSession();
     if(session?.user) {
       const [regions,roles]=await Promise.all([getOptions("region"),getOptions("role")]);
-      const lookups={regions,roles};
+      lookups={regions,roles};
       const form=createForm({
         fields:serviceFields(lookups),
         submitLabel:"Create Service",
