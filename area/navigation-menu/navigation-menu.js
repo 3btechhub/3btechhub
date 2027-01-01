@@ -1,3 +1,16 @@
+export const navigationPageOrder = [
+  "4436156ae4b380d08646f9514953e66b",
+  "4426156ae4b381d68d7ee7c5aef0b823",
+  "4426156ae4b381d7a26efb1c7a98ea37",
+  "4426156ae4b38174acadfb89458842f1",
+  "4426156ae4b3811ca120f9a0d69cd348",
+  "4426156ae4b3811798cee00584e48ca0",
+  "4426156ae4b3818c961df185cb3e00af",
+  "4426156ae4b38196a5b2decb4a20ce2f",
+  "4426156ae4b3814c9f30fba3e1b36d94"
+];
+export const navigationPreferenceItems = ["Color Mode"];
+
 // Navigation Menu Area: renders the Page/View links and its configured preference switch.
 export function navigationMarkup({pages,pageOrder,preferences,hrefFor,esc}) {
   const menuPages=(pageOrder||[]).map(id=>pages.find(page=>page.id===id)).filter(Boolean);
