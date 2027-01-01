@@ -1,6 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createDisplayCard } from "../../component/display-card/display-card.js";
 
+export const view = Object.freeze({"id":"4426156ae4b381719bdfc51cb6f3a5a9","name":"Service","slug":"service","order":2,"type":"Page View","parentPageId":"4426156ae4b381d68d7ee7c5aef0b823","components":["4426156ae4b380b7b997f434788f4f59","4486156ae4b38166b884ff175b2bb084"],"file":"/view/service/"});
+
 const supabase=createClient("https://sburxeuxkrilbfppxylm.supabase.co","sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
 const node=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=String(text);return e;};
 
