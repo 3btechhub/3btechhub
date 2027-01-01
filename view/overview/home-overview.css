@@ -1,1 +1,27 @@
-/* View entity: Home / Overview. No view-specific content design is prescribed. */
+/* View entity: Home / Overview. Displays the ordered Home Page Sections. */
+.home-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-4);
+}
+.home-section {
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-section:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-surface-raised);
+}
+.home-section:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
