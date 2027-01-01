@@ -1,3 +1,11 @@
+export const footerSlots = [
+  {name:"Slot 1",contained:"Home",pageSlug:"home",viewSlug:"overview"},
+  {name:"Slot 2",contained:"Service",pageSlug:"home",viewSlug:"service"},
+  {name:"Slot 3",contained:"Product",pageSlug:"home",viewSlug:"product"},
+  {name:"Slot 4",contained:"Account",pageSlug:"account",viewSlug:"sign-in"},
+  {name:"Slot 5",contained:"Navigation",action:"Open Navigation Menu"}
+];
+
 // Footer Shell: renders the configured slots without prescribing their content.
 export function renderFooter({footerShell,footerSlots,pages,hrefFor,esc,BASE}) {
   const icons={
