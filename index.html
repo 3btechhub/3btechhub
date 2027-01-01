@@ -835,6 +835,7 @@
       }
 
       renderViewDataFlows(view, stage);
+      window.dispatchEvent(new CustomEvent("3btechhub:view-rendered"));
 
       applyColorMode(activeColorMode());
     }
@@ -872,5 +873,6 @@
     renderFooter();
     renderBody();
   </script>
+  <script type="module" src="./data/supabase-crud.js"></script>
 </body>
 </html>
