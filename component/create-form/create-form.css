@@ -106,3 +106,41 @@
   color: var(--color-success);
   font-size: var(--font-size-sm);
 }
+
+/* Checklist and Slug are configurable Fields inside Create Form, not separate Components. */
+.create-form__checklist {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+.create-form__check-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+.create-form__check-control {
+  flex: 0 0 auto;
+  width: 1rem;
+  min-height: 1rem;
+  accent-color: var(--color-brand-primary);
+}
+.create-form__add-option,
+.create-form__reset {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.create-form__slug .create-form__control {
+  text-transform: lowercase;
+}
