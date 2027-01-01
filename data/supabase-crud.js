@@ -153,7 +153,7 @@ async function renderServiceAdmin(stage) {
       try{
         const {data,error}=await supabase.from("services").insert(values).select("id").single();if(error)throw error;
         await replaceRelations(data.id,selectedIds(form,"regions"),selectedIds(form,"roles"));
-        status.textContent="Service created in Supabase.";await renderServiceAdmin(stage);
+        status.textContent="Service created in Supabase.";await renderStage();
       }catch(err){status.textContent=err.message;}
     });
     root.append(form);
@@ -171,7 +171,7 @@ async function renderServiceAdmin(stage) {
       const actions=el("div",{class:"data-crud__actions"});
       const edit=el("button",{},"Edit"),del=el("button",{},"Delete");
       edit.addEventListener("click",()=>editService(card,record,lookup,stage));
-      del.addEventListener("click",async()=>{if(!confirm("Delete this service record?"))return;const {error}=await supabase.from("services").delete().eq("id",record.id);if(error){status.textContent=error.message;return;}await renderServiceAdmin(stage);});
+      del.addEventListener("click",async()=>{if(!confirm("Delete this service record?"))return;const {error}=await supabase.from("services").delete().eq("id",record.id);if(error){status.textContent=error.message;return;}await renderStage();});
       actions.append(edit,del);card.append(actions);
     }
     list.append(card);
@@ -185,8 +185,8 @@ async function editService(card,record,lookup,stage) {
   form.innerHTML='<div class="data-crud__form-grid"></div><div class="data-crud__actions"><button class="primary" type="submit">Save changes</button><button type="button" data-cancel>Cancel</button></div>';
   const grid=form.querySelector(".data-crud__form-grid");
   grid.append(field("Name","name", "text",record.name),field("Slug","slug","text",record.slug),field("Description","description","textarea",record.description),checkField("Region","regions",lookup.regions,record.regionIds),checkField("Role","roles",lookup.roles,record.roleIds));
-  form.addEventListener("submit",async e=>{e.preventDefault();const {error}=await supabase.from("services").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);if(error){alert(error.message);return;}try{await replaceRelations(record.id,selectedIds(form,"regions"),selectedIds(form,"roles"));await renderServiceAdmin(stage);}catch(err){alert(err.message);}});
-  form.querySelector("[data-cancel]").addEventListener("click",()=>renderServiceAdmin(stage));
+  form.addEventListener("submit",async e=>{e.preventDefault();const {error}=await supabase.from("services").update({name:form.elements.name.value.trim(),slug:slugify(form.elements.slug.value),description:form.elements.description.value.trim()}).eq("id",record.id);if(error){alert(error.message);return;}try{await replaceRelations(record.id,selectedIds(form,"regions"),selectedIds(form,"roles"));await renderStage();}catch(err){alert(err.message);}});
+  form.querySelector("[data-cancel]").addEventListener("click",()=>renderStage());
   card.replaceChildren(form);
 }
 async function renderSimpleCrud(stage,table,title,extraField) {
@@ -198,7 +198,7 @@ async function renderSimpleCrud(stage,table,title,extraField) {
     const grid=form.querySelector(".data-crud__form-grid");
     grid.append(field("Name","name"),field("Description","description","textarea"));
     if(extraField)grid.append(field("Assigned Permission (comma-separated)","assigned_permissions","text"));
-    form.addEventListener("submit",async e=>{e.preventDefault();const value={name:form.elements.name.value.trim(),description:form.elements.description.value.trim()};if(extraField)value.assigned_permissions=form.elements.assigned_permissions.value.split(",").map(x=>x.trim()).filter(Boolean);const {error}=await supabase.from(table).insert(value);if(error){status.textContent=error.message;return;}await renderSimpleCrud(stage,table,title,extraField);});
+    form.addEventListener("submit",async e=>{e.preventDefault();const value={name:form.elements.name.value.trim(),description:form.elements.description.value.trim()};if(extraField)value.assigned_permissions=form.elements.assigned_permissions.value.split(",").map(x=>x.trim()).filter(Boolean);const {error}=await supabase.from(table).insert(value);if(error){status.textContent=error.message;return;}await renderStage();});
     root.append(form);
   } else root.append(el("p",{class:"data-crud__muted"},"Sign in to create, update or delete records."));
   const list=el("div",{class:"data-crud__records"});
@@ -211,8 +211,8 @@ async function renderSimpleCrud(stage,table,title,extraField) {
     if(currentUser){
       const actions=el("div",{class:"data-crud__actions"});
       const edit=el("button",{},"Edit"),del=el("button",{},"Delete");
-      edit.addEventListener("click",()=>{const form=el("form",{class:"data-crud__form"});form.append(field("Name","name","text",row.name),field("Description","description","textarea",row.description));if(extraField)form.append(field("Assigned Permission (comma-separated)","assigned_permissions","text",(row.assigned_permissions||[]).join(", ")));const save=el("button",{type:"submit",class:"primary"},"Save changes");form.append(save);form.addEventListener("submit",async e=>{e.preventDefault();const value={name:form.elements.name.value.trim(),description:form.elements.description.value.trim()};if(extraField)value.assigned_permissions=form.elements.assigned_permissions.value.split(",").map(x=>x.trim()).filter(Boolean);const {error}=await supabase.from(table).update(value).eq("id",row.id);if(error){status.textContent=error.message;return;}await renderSimpleCrud(stage,table,title,extraField);});card.replaceChildren(form);});
-      del.addEventListener("click",async()=>{if(!confirm("Delete this record?"))return;const {error}=await supabase.from(table).delete().eq("id",row.id);if(error){status.textContent=error.message;return;}await renderSimpleCrud(stage,table,title,extraField);});
+      edit.addEventListener("click",()=>{const form=el("form",{class:"data-crud__form"});form.append(field("Name","name","text",row.name),field("Description","description","textarea",row.description));if(extraField)form.append(field("Assigned Permission (comma-separated)","assigned_permissions","text",(row.assigned_permissions||[]).join(", ")));const save=el("button",{type:"submit",class:"primary"},"Save changes");form.append(save);form.addEventListener("submit",async e=>{e.preventDefault();const value={name:form.elements.name.value.trim(),description:form.elements.description.value.trim()};if(extraField)value.assigned_permissions=form.elements.assigned_permissions.value.split(",").map(x=>x.trim()).filter(Boolean);const {error}=await supabase.from(table).update(value).eq("id",row.id);if(error){status.textContent=error.message;return;}await renderStage();});card.replaceChildren(form);});
+      del.addEventListener("click",async()=>{if(!confirm("Delete this record?"))return;const {error}=await supabase.from(table).delete().eq("id",row.id);if(error){status.textContent=error.message;return;}await renderStage();});
       actions.append(edit,del);card.append(actions);
     }
     list.append(card);
@@ -237,7 +237,7 @@ async function renderStage() {
   await refreshUser();
   authPanel; // Auth panel is rendered within the relevant CRUD views below.
   try {
-    if(route==="content/service")await renderServiceAdmin(stage);
+    if(route==="content/service")await renderStage();
     else if(route==="home/service")await renderPublicServices(stage);
     else if(route==="administration/role")await renderSimpleCrud(stage,"roles","Role records",true);
     else if(route==="preferences/region")await renderSimpleCrud(stage,"regions","Region records",false);
