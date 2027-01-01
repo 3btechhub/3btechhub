@@ -541,7 +541,8 @@
       return '<aside id="notification-panel" class="notification-panel area--notification-panel" aria-label="Notification Panel" hidden></aside>';
     }
     function currentRoute() {
-      const route = decodeURIComponent(window.location.hash.slice(1) || "/");
+      let route = decodeURIComponent(window.location.hash.slice(1) || "/");
+      route = "/" + route.replace(/^\/+|\/+$/g, "");
       if (route === "/" || route === "") return {page:rootPage,view:defaultView(rootPage)};
       for (const page of pages) {
         const view = page.views.find(item => "/" + page.slug + "/" + item.slug === route);
@@ -681,10 +682,11 @@
         navigationMarkup() + notificationMarkup();
 
       const stage = bodyShell.querySelector(".view-stage");
+      const routeKey = page.slug + "/" + view.slug;
+      stage.dataset.route = routeKey;
 
       // Data Flow: Create Service. Uses only the five fields in the existing Service schema.
-      if (page.id === "4426156ae4b381d7a26efb1c7a98ea37" &&
-          view.id === "4426156ae4b381af8d16ea30c9c1d8a5") {
+      if (routeKey === "content/service") {
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
@@ -723,8 +725,7 @@
 
       // Data Flow: Create Role. Uses the existing Role table and only fields
       // whose input types are explicitly defined in the Notion Fields database.
-      if (page.id === "4426156ae4b3811ca120f9a0d69cd348" &&
-          view.id === "4426156ae4b381b09cb1de97d7976785") {
+      else if (routeKey === "administration/role") {
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
@@ -758,8 +759,7 @@
       }
 
       // Data Flow: Create Region writes the defined fields to the existing Region table.
-      if (page.id === "4426156ae4b3818c961df185cb3e00af" &&
-          view.id === "4426156ae4b3819eb241c3a82a37b8c9") {
+      else if (routeKey === "preferences/region") {
         const status = document.createElement("p");
         status.className = "service-form__status";
         status.setAttribute("role", "status");
@@ -791,8 +791,7 @@
       }
 
       // Data Flow: Display Services reads the same Service fields on Home / Service.
-      if (page.id === "4426156ae4b381d68d7ee7c5aef0b823" &&
-          view.id === "4426156ae4b381719bdfc51cb6f3a5a9") {
+      else if (routeKey === "home/service") {
         renderServiceList(stage);
       }
 
