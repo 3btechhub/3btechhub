@@ -38,3 +38,18 @@ export function createBrandLogo(imageUrl, alt = "Brand Logo") {
   updateImage(imageUrl);
   return root;
 }
+
+window.addEventListener("brand-logo:update", event => {
+  const logo=document.querySelector("[data-brand-logo]");
+  if(!logo)return;
+  const image=logo.querySelector("img");
+  const fallback=logo.querySelector("svg");
+  if(!image||!fallback)return;
+  const imageUrl=event.detail?.imageUrl;
+  const showFallback=()=>{logo.dataset.logoState="fallback";image.hidden=true;fallback.hidden=false;};
+  if(!imageUrl){image.removeAttribute("src");showFallback();return;}
+  showFallback();
+  image.onload=()=>{logo.dataset.logoState="image";image.hidden=false;fallback.hidden=true;};
+  image.onerror=showFallback;
+  image.src=String(imageUrl);
+});
