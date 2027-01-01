@@ -47,16 +47,17 @@
     import { page as settingsPageRecord } from "./page/settings/settings.js";
     import { page as mediaPageRecord } from "./page/media/media.js";
 
+    // Page order follows the Notion Page database's Order property.
     const pages = [
       rootPageRecord,
       homePageRecord,
-      contentPageRecord,
       accountPageRecord,
-      administrationPageRecord,
+      contentPageRecord,
+      mediaPageRecord,
       customizationPageRecord,
       preferencesPageRecord,
-      settingsPageRecord,
-      mediaPageRecord
+      administrationPageRecord,
+      settingsPageRecord
     ];
     const headerShell = document.getElementById("header-shell");
     const bodyShell = document.getElementById("body-shell");
