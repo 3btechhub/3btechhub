@@ -1,6 +1,11 @@
 /* Area entity: Navigation Menu. Section styles are local to this Area. */
 .navigation-menu {
   position: absolute;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 20;
   right: var(--space-4);
   bottom: var(--space-4);
