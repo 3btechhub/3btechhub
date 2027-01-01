@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./component/brand-title/brand-title.css">
   <link rel="stylesheet" href="./component/brand-logo/brand-logo.css">
   <link rel="stylesheet" href="./component/create-form/create-form.css">
+  <link rel="stylesheet" href="./component/display-card/display-card.css">
   <link rel="stylesheet" href="./component/color-mode/color-mode.css">
   <link rel="stylesheet" href="./area/navigation-menu/navigation-menu.css">
   <link rel="stylesheet" href="./area/notification-panel/notification-panel.css">
@@ -266,6 +267,47 @@
       return form;
     };
 
+    // Generic Display Card component. Content and fields are supplied by each use case.
+    window.createDisplayCard = function (configuration = {}) {
+      const config = configuration || {};
+      const card = document.createElement(config.element || "article");
+      card.className = ["component--display-card", config.className || ""].filter(Boolean).join(" ");
+      if (config.title !== undefined && config.title !== null && config.title !== "") {
+        const heading = document.createElement(config.headingLevel || "h2");
+        heading.className = "display-card__title";
+        heading.textContent = String(config.title);
+        card.appendChild(heading);
+      }
+      if (config.content !== undefined && config.content !== null && config.content !== "") {
+        const content = document.createElement("div");
+        content.className = "display-card__content";
+        if (typeof config.content === "string") content.textContent = config.content;
+        else if (config.content instanceof Node) content.appendChild(config.content);
+        card.appendChild(content);
+      }
+      (Array.isArray(config.fields) ? config.fields : []).forEach(item => {
+        if (!item || item.value === undefined || item.value === null || item.value === "") return;
+        const row = document.createElement("p");
+        row.className = "display-card__field";
+        if (item.label) {
+          const label = document.createElement("strong");
+          label.className = "display-card__label";
+          label.textContent = String(item.label) + ": ";
+          row.appendChild(label);
+        }
+        row.appendChild(document.createTextNode(Array.isArray(item.value) ? item.value.join(", ") : String(item.value)));
+        card.appendChild(row);
+      });
+      if (config.footer !== undefined && config.footer !== null && config.footer !== "") {
+        const footer = document.createElement("footer");
+        footer.className = "display-card__footer";
+        if (typeof config.footer === "string") footer.textContent = config.footer;
+        else if (config.footer instanceof Node) footer.appendChild(config.footer);
+        card.appendChild(footer);
+      }
+      return card;
+    };
+
     const rootPage = pages.find(page => page.slug === "root");
     const homePage = pages.find(page => page.slug === "home");
     const defaultView = page => page.views.slice().sort((a,b) => a.order-b.order)[0];
@@ -471,33 +513,15 @@
         list.appendChild(empty);
       }
       records.forEach(record => {
-        const card = document.createElement("article");
-        card.className = "service-card";
-        const title = document.createElement("h2");
-        title.textContent = String(record.Name || "");
-        card.appendChild(title);
-        if (record.Description) {
-          const description = document.createElement("p");
-          description.className = "service-card__description";
-          description.textContent = String(record.Description);
-          card.appendChild(description);
-        }
-        if (record.Slug) {
-          const slug = document.createElement("p");
-          slug.className = "service-card__slug";
-          slug.textContent = String(record.Slug);
-          card.appendChild(slug);
-        }
-        [["Region", record.Region], ["Role", record.Role]].forEach(([label, values]) => {
-          const items = Array.isArray(values) ? values : [];
-          if (items.length === 0) return;
-          const row = document.createElement("p");
-          row.className = "service-card__meta";
-          const name = document.createElement("strong");
-          name.textContent = label + ": ";
-          row.appendChild(name);
-          row.appendChild(document.createTextNode(items.join(", ")));
-          card.appendChild(row);
+        const card = window.createDisplayCard({
+          className: "service-card",
+          title: record.Name || "",
+          content: record.Description || "",
+          fields: [
+            { label: "Slug", value: record.Slug },
+            { label: "Region", value: record.Region },
+            { label: "Role", value: record.Role }
+          ]
         });
         list.appendChild(card);
       });
