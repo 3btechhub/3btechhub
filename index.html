@@ -109,7 +109,7 @@
       if (version !== renderVersion) return;
       const role = session?.user?.app_metadata?.role || (session ? null : "Visitor");
       if (!window.location.hash) {
-        const landingPage = role === "Owner" ? rootPage : homePage;
+        const landingPage = rootPage; // Notion: every visitor enters through the Root Page.
         window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(landingPage, defaultView(landingPage)));
       }
       const state = currentRoute();
