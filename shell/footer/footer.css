@@ -1,4 +1,4 @@
-/* Shell: Footer. Four empty slots; Slot 5 opens Navigation Menu. */
+/* Shell: Footer. Slots 1–4 link to their configured destinations; Slot 5 opens Navigation Menu. */
 .shell--footer {
   box-sizing: border-box;
   position: fixed;
