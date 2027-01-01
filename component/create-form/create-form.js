@@ -64,6 +64,7 @@ export function createForm(configuration = {}) {
         control.append(row);
       };
       (Array.isArray(field.options) ? field.options : []).forEach(addOption);
+      selected.forEach(value => addOption({value, label:value, checked:true}));
       if (field.allowAddOption !== false) {
         const add = document.createElement("button");
         add.type = "button";
