@@ -31,10 +31,12 @@
   <script type="module">
     import { createBrandLogo } from "./component/brand-logo/brand-logo.js";
     import { createBrandTitle } from "./component/brand-title/brand-title.js";
-    import { createDocumentTitle } from "./component/document-title/document-title.js";
     import { activeColorMode, applyColorMode, toggleColorMode } from "./component/color-mode/color-mode.js";
     import { navigationMarkup, toggleNavigation } from "./area/navigation-menu/navigation-menu.js";
     import { notificationMarkup, toggleNotification } from "./area/notification-panel/notification-panel.js";
+    import { renderHeader } from "./shell/header/header.js";
+    import { renderFooter } from "./shell/footer/footer.js";
+    import { renderBody } from "./shell/body/body.js";
 
     const pages = [
       {id:"4436156ae4b380d08646f9514953e66b",name:"Root",slug:"root",file:"/page/root/",views:[
@@ -113,60 +115,6 @@
     if (!window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(rootPage, defaultView(rootPage)));
     }
-    const navIcon = '<svg class="navigation-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/navigation/navigation.svg#menu"></use></svg>';
-    const notificationIcon = '<svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/notification/notification.svg#bell"></use></svg>';
-    const footerIcons = {
-      Home: '<svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/home/home.svg#home"></use></svg>',
-      Service: '<svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/service/service.svg#service"></use></svg>',
-      Product: '<svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/product/product.svg#product"></use></svg>',
-      Account: '<svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + BASE + '/icon/account/account.svg#account"></use></svg>'
-    };
-
-    function renderHeader() {
-      const slotsByName = new Map(headerSlots.map(slot => [slot.name, slot]));
-      const consumedSlots = new Set();
-      const renderedSlots = [];
-
-      headerSlots.forEach(slot => {
-        if (consumedSlots.has(slot.name)) return;
-        const spanTargets = Array.isArray(slot.spanTo) ? slot.spanTo : [];
-        const mergedSlots = [slot.name, ...spanTargets];
-        const validTargets = spanTargets.filter(name => slotsByName.has(name));
-        const spanCount = 1 + validTargets.length;
-        validTargets.forEach(name => consumedSlots.add(name));
-
-        let markup = "";
-        if (slot.contained === "Brand Logo" && slot.action === "Redirect to Home") {
-          const logoUrl = "";
-          const logo = createBrandLogo(logoUrl || null);
-          markup = '<a class="header-slot header-slot--brand" href="' + hrefFor(homePage, defaultView(homePage)) + '" aria-label="Home" title="Home">' + logo.outerHTML + '</a>';
-        } else if (slot.contained === "Brand Title" && slot.action === "Nothing") {
-          markup = '<div class="header-slot header-slot--brand-title">' + createBrandTitle().outerHTML + '</div>';
-        } else if (slot.action === "Open Notification Panel" && slot.contained === "Notification") {
-          markup = '<button class="header-slot header-slot--action" type="button" data-notification-toggle aria-label="Open Notification Panel" aria-expanded="false">' + notificationIcon + '</button>';
-        } else {
-          markup = '<div class="header-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
-        }
-
-        const spanStyle = spanCount > 1 ? ' style="grid-column: span ' + spanCount + ';"' : "";
-        renderedSlots.push(markup.replace(/class="([^"]+)"/, 'class="$1"' + spanStyle));
-      });
-
-      headerShell.innerHTML = '<div class="header-slot-grid">' + renderedSlots.join("") + '</div>';
-    }
-    function renderFooter() {
-      footerShell.innerHTML = '<div class="footer-slot-grid">' + footerSlots.map(slot => {
-        if (slot.action === "Open Navigation Menu" && slot.contained === "Navigation") {
-          return '<button class="footer-slot footer-slot--action" type="button" data-navigation-toggle aria-label="Open Navigation Menu" aria-expanded="false">' + navIcon + '</button>';
-        }
-        if (slot.pageSlug && slot.viewSlug && footerIcons[slot.contained]) {
-          const page = pages.find(item => item.slug === slot.pageSlug);
-          const view = page && page.views.find(item => item.slug === slot.viewSlug);
-          if (page && view) return '<a class="footer-slot footer-slot--action" href="' + hrefFor(page,view) + '" aria-label="' + esc(slot.contained) + '" title="' + esc(slot.contained) + '">' + footerIcons[slot.contained] + '</a>';
-        }
-        return '<div class="footer-slot" data-slot="' + esc(slot.name) + '" aria-hidden="true"></div>';
-      }).join("") + '</div>';
-    }
     // Navigation Menu Items snapshot from the Notion Navigation Menu Items database.
     const navigationPageOrder = [
       "4436156ae4b380d08646f9514953e66b",
@@ -209,27 +157,11 @@
       }
       viewLink.href = BASE + view.file + page.slug + "-" + view.slug + ".css";
     }
-    function renderBody() {
-      const state = currentRoute();
-      const page = state.page;
-      const view = state.view;
-      setEntityStyles(page,view);
-      document.title = view.name + " | 3B TECH HUB";
-      bodyShell.innerHTML =
-        '<section class="view-content" data-page="' + esc(page.name) + '" data-view="' + esc(view.name) + '">' +
-        createDocumentTitle(view.name).outerHTML +
-        '<div class="view-stage" aria-label="' + esc(view.name) + ' content area"></div></section>' +
-        navigationMarkup({pages,pageOrder:navigationPageOrder,preferences:navigationPreferenceItems,hrefFor,esc}) + notificationMarkup();
-
-      const stage = bodyShell.querySelector(".view-stage");
-      const routeKey = page.slug + "/" + view.slug;
-      stage.dataset.route = routeKey;
-
-      // Data operations are handled by the Supabase-backed Data Flow module.
-      window.dispatchEvent(new CustomEvent("3btechhub:view-rendered"));
-
-      applyColorMode(activeColorMode());
-    }
+    const renderActiveBody = () => renderBody({
+      bodyShell,currentRoute,setEntityStyles,navigationMarkup,notificationMarkup,
+      applyColorMode,activeColorMode,esc,navigationPageOrder,
+      navigationPreferenceItems,hrefFor,pages
+    });
     document.addEventListener("click", event => {
       if (event.target.closest("[data-color-mode-toggle]")) {
         toggleColorMode();
@@ -259,10 +191,10 @@
         toggleNotification(false);
       }
     });
-    window.addEventListener("hashchange", () => { renderBody(); });
-    renderHeader();
-    renderFooter();
-    renderBody();
+    window.addEventListener("hashchange", renderActiveBody);
+    renderHeader({headerShell,headerSlots,pages,homePage,defaultView,hrefFor,esc,BASE,createBrandLogo,createBrandTitle});
+    renderFooter({footerShell,footerSlots,pages,hrefFor,esc,BASE});
+    renderActiveBody();
   </script>
   <script type="module" src="./view/service/content-service.js"></script>
   <script type="module" src="./view/service/home-service.js"></script>
