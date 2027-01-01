@@ -1,8 +1,29 @@
-// View entity: Account / Sign-In.
-// Its content and behavior remain configurable; no additional content is prescribed by Notion.
-export const view = Object.freeze({"id":"4426156ae4b381788f8fe3588e540fc9","name":"Sign-In","slug":"sign-in","order":1,"type":"Page View","parentPageId":"4426156ae4b38174acadfb89458842f1","components":["4426156ae4b380b7b997f434788f4f59"],"accessRoles":["4486156ae4b380ff9f84c5ff9191e665","4486156ae4b380ef9b46e9dccda26fe9"],"file":"/view/sign-in/"});
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createSignInForm } from "../../component/sign-in-form/sign-in-form.js";
 
-export function render({stage} = {}) {
-  // This View has no Data Flow behavior configured yet.
-  return stage || null;
+export const view = Object.freeze({"id":"4426156ae4b381788f8fe3588e540fc9","name":"Sign-In","slug":"sign-in","order":1,"type":"Page View","parentPageId":"4426156ae4b38174acadfb89458842f1","components":["4426156ae4b380b7b997f434788f4f59","4486156ae4b380fd9d17c00c69654874"],"accessRoles":["4486156ae4b380ff9f84c5ff9191e665","4486156ae4b380ef9b46e9dccda26fe9"],"file":"/view/sign-in/"});
+
+const supabase=createClient("https://sburxeuxkrilbfppxylm.supabase.co","sb_publishable_lqGGahZ0ST267jqsI3Zelg_477szac");
+let activeStage=null;
+const node=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;};
+
+async function render() {
+  const stage=document.querySelector("#body-shell .view-stage");
+  if(!stage||stage.dataset.route!=="account/sign-in")return;
+  activeStage=stage;
+  const root=node("section","account-auth-view");
+  root.append(node("h2","","Sign In"));
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user) {
+    root.append(node("p","data-crud__muted","You are already signed in."));
+    const link=node("a","","Open Profile");
+    link.href="#/account/profile";
+    root.append(link);
+  } else {
+    root.append(createSignInForm({supabase,onSuccess:()=>{window.location.hash="#/account/profile";}}));
+  }
+  stage.replaceChildren(root);
 }
+document.addEventListener("3btechhub:view-rendered",render);
+supabase.auth.onAuthStateChange(()=>{if(activeStage)render();});
+render();
