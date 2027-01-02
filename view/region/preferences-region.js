@@ -22,12 +22,13 @@ async function render() {
  const root=node("div","data-crud");root.append(node("h2","","Region records"));const status=node("p","data-crud__status","");root.append(status);
  try {
   const {data:{session}}=await supabase.auth.getSession();
-  if(session?.user)root.append(createForm({fields:regionFields(),submitLabel:"Create Region",onSubmit:async values=>{const {error}=await supabase.from("region").insert({name:String(values.name||"").trim(),description:String(values.description||"").trim()});if(error)throw error;await render();}}));
-  else root.append(node("p","data-crud__muted","Sign in to create, edit or delete Region records."));
+  const isOwner=session?.user?.app_metadata?.role==="Owner";
+  if(isOwner)root.append(createForm({fields:regionFields(),submitLabel:"Create Region",onSubmit:async values=>{const {error}=await supabase.from("region").insert({name:String(values.name||"").trim(),description:String(values.description||"").trim()});if(error)throw error;await render();}}));
+  else root.append(node("p","data-crud__muted","Owner permission is required to manage Region records."));
   const {data,error}=await supabase.from("region").select("*").order("name");if(error)throw error;
   const list=createListCard({className:"entity-record-list",items:(data||[]).map(row=>({title:row.name,content:row.description}))});
   if(!data?.length)list.append(node("p","data-crud__muted","No Region records yet."));
-  if(session?.user)[...list.children].forEach((card,index)=>{
+  if(isOwner)[...list.children].forEach((card,index)=>{
    const row=data[index],actions=node("div","create-form__actions");
    const edit=node("button","create-form__reset","Edit");edit.type="button";edit.addEventListener("click",()=>editRegion(card,row));
    const remove=node("button","create-form__reset","Delete");remove.type="button";remove.addEventListener("click",async()=>{if(!confirm("Delete this Region record?"))return;const {error}=await supabase.from("region").delete().eq("id",row.id);if(error){status.textContent=error.message;return;}await render();});
