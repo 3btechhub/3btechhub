@@ -2,14 +2,14 @@
 -- Role assignment is read from Supabase Auth app_metadata.role.
 -- No user-role relation is created because Notion does not define one.
 
-insert into public.role (name, description, assigned_permissions)
+insert into public.role (name, description)
 values
-  ('Owner', '', array['Create','Read','Update','Delete']::text[]),
-  ('Admin', '', array[]::text[]),
-  ('Member', '', array[]::text[]),
-  ('Visitor', '', array[]::text[])
+  ('Owner', ''),
+  ('Admin', ''),
+  ('Member', ''),
+  ('Visitor', '')
 on conflict (name) do update
-set assigned_permissions = excluded.assigned_permissions;
+set description = excluded.description;
 
 alter table public.service enable row level security;
 alter table public.role enable row level security;
