@@ -11,7 +11,6 @@ function roleFields(record={}) {
  return [
   {name:"name",label:"Name",type:"text",required:true,value:record.name||""},
   {name:"description",label:"Description",type:"textarea",value:record.description||""},
-  {name:"assigned_permissions",label:"Assigned Permission",type:"checklist",options:[],value:record.assigned_permissions||[],allowAddOption:true}
  ];
 }
 async function authPanel(root) {
@@ -33,10 +32,10 @@ async function render() {
  try {
   const {data:{session}}=await supabase.auth.getSession();
   if(session?.user) {
-   root.append(createForm({fields:roleFields(),submitLabel:"Create Role",onSubmit:async values=>{const {error}=await supabase.from("role").insert({name:String(values.name||"").trim(),description:String(values.description||"").trim(),assigned_permissions:values.assigned_permissions||[]});if(error)throw error;await render();}}));
+   root.append(createForm({fields:roleFields(),submitLabel:"Create Role",onSubmit:async values=>{const {error}=await supabase.from("role").insert({name:String(values.name||"").trim(),description:String(values.description||"").trim()});if(error)throw error;await render();}}));
   } else root.append(node("p","data-crud__muted","Sign in to create, edit or delete Role records."));
   const {data,error}=await supabase.from("role").select("*").order("name");if(error)throw error;
-  const list=createListCard({className:"entity-record-list",items:(data||[]).map(row=>({title:row.name,content:row.description,fields:[{label:"Assigned Permission",value:row.assigned_permissions||[]}]}))});
+  const list=createListCard({className:"entity-record-list",items:(data||[]).map(row=>({title:row.name,content:row.description,fields:[]}))});
   if(!data?.length)list.append(node("p","data-crud__muted","No Role records yet."));
   if(session?.user)[...list.children].forEach((card,index)=>{
    const row=data[index],actions=node("div","create-form__actions");
