@@ -69,6 +69,13 @@
     const footerShell = document.getElementById("footer-shell");
     const BASE = new URL(".", window.location.href).pathname.replace(/\/$/, "");
     const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    // Role names come from Supabase app_metadata; accessRoles in Notion are Role page IDs.
+    const roleIdByName = Object.freeze({
+      Owner: "4486156ae4b380ff9f84c5ff9191e665",
+      Admin: "4486156ae4b380a6963bfd75461cfe7a",
+      Member: "4486156ae4b3808ea7d0fa32454ac70d",
+      Visitor: "4486156ae4b380ef9b46e9dccda26fe9"
+    });
 
     const rootPage = pages.find(page => page.slug === "root");
     const homePage = pages.find(page => page.slug === "home");
@@ -113,8 +120,9 @@
         window.history.replaceState(null, "", window.location.pathname + window.location.search + hrefFor(landingPage, defaultView(landingPage)));
       }
       const state = currentRoute();
-      const allowedRoles = Array.isArray(state.view.accessRoles) ? state.view.accessRoles : [];
-      if (!role || !allowedRoles.includes(role)) {
+      const allowedRoleIds = Array.isArray(state.view.accessRoles) ? state.view.accessRoles : [];
+      const currentRoleId = role ? roleIdByName[role] : null;
+      if (!currentRoleId || !allowedRoleIds.includes(currentRoleId)) {
         document.title = "Access Restricted | 3B TECH HUB";
         bodyShell.replaceChildren();
         const notice = document.createElement("section");
